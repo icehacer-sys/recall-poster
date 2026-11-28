@@ -1,8 +1,8 @@
 {
   "_quota": {
-    "day": "2026-11-27",
-    "units": 8,
-    "uploads": 2
+    "day": "2026-11-28",
+    "units": 4,
+    "uploads": 1
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -444,6 +444,18 @@
     "publishAtSent": "2026-11-28T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-11-28T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:28-the-pain-is-inside": {
+    "videoId": "CoZghQiAARs",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-11-28T17:04:45.640Z",
+    "slotAt": "2026-11-29T17:00:00.000Z",
+    "titleSent": "حالة 31: \"بطني بتتقطع يا دكتور!\"… | Surgery | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-11-29T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-11-29T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
