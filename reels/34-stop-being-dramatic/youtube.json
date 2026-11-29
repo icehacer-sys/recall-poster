@@ -1,0 +1,42 @@
+{
+  "title": "حالة 34: \"قومي يا نور بطلي دلع\"… | Cardiology | Recall Engine",
+  "description": "مامتها بتقول بتتدلع… بس نور مش قادرة تنام على ضهرها 🫀\nRecall Engine | Cardiology | حالة لطلبة الطب\n\nنور عندها 25 سنة وكانت متشخصة بـ pericarditis من كام يوم\n\nدلوقتي بتنهج ومش قادرة تنام على ضهرها وصوت قلبها مكتوم. تفتكر عندها إيه؟\n\nاحفظها للامتحان عشان نهجان بعد pericarditis عمره ما يبقى دلع\n\nابعتها لصاحبك اللي عنده امتحان باطنة 🫀\n\nاللينك في القناة 🔗\n\n#طلبة_طب #باطنة",
+  "tags": [
+    "medstudent",
+    "cardiology",
+    "internal medicine",
+    "طلبة طب",
+    "Recall Engine",
+    "medical student",
+    "clinical case"
+  ],
+  "publishAt": "2026-12-03T17:00:00.000Z",
+  "publishAtCairo": "Thu 3 Dec 2026 19:00 Africa/Cairo",
+  "categoryId": "27",
+  "defaultLanguage": "ar",
+  "defaultAudioLanguage": "ar",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "musicCleared": true,
+  "notifySubscribers": true,
+  "caseNumber": "34",
+  "approved": true,
+  "durationSec": 119,
+  "width": 1080,
+  "height": 1920,
+  "video": {
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case34-tamponade-v10/out/reel-case-34-semi-yt.mp4",
+    "bytes": 52665058,
+    "sha256": "4259a187d91a43fbd1c11228871064001afb25bd493118c62ed1268a2b289038",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/34-stop-being-dramatic/20261129T163756-reel-case-34-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/34-stop-being-dramatic/20261129T163756-reel-case-34-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzQtc3RvcC1iZWluZy1kcmFtYXRpYy8yMDI2MTEyOVQxNjM3NTYtcmVlbC1jYXNlLTM0LXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NTk3MDMyMiwiZXhwIjoxNzk2NTc1MTIyfQ.6yHG-ulwDgubb9XjTZl97qL9RkEdhNlYT0Wv-Fs_B1k",
+      "videoBytes": 52665058,
+      "uploadedAt": "2026-11-29T16:38:40.441Z",
+      "expiresAt": "2026-12-06T16:37:40.441Z"
+    }
+  },
+  "slug": "34-stop-being-dramatic",
+  "note": "29 Nov 2026 seat 3: v11 YouTube cut of the tamponade reel (Gemini B v3 voice). Owner OK relayed by hello@ 6:34 PM (\"Yes, queue it\"): YouTube Thu 3 Dec 7 PM. containsSyntheticMedia false mirrors case 33; owner may change it before the upload."
+}
