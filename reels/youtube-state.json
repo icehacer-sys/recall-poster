@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-11-28",
+    "day": "2026-11-29",
     "units": 4,
     "uploads": 1
   },
@@ -456,6 +456,18 @@
     "publishAtSent": "2026-11-29T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-11-29T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:32-belly-of-plenty": {
+    "videoId": "P7mdZVRmVis",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-11-29T17:04:49.079Z",
+    "slotAt": "2026-11-30T17:00:00.000Z",
+    "titleSent": "حالة 32: \"ده خير يا دكتور! بطنه كبيرة عشان بياكل كويس\"… | Pediatrics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-11-30T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-11-30T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
