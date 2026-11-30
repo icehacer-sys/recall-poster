@@ -9,18 +9,18 @@
   "postAtCairo": "Tue 1 Dec 2026 19:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 66822038,
-  "videoSha256": "dfdb426bc0ad132d",
+  "videoBytes": 56694355,
+  "videoSha256": "653a4b01a513c51e",
   "draft": false,
-  "note": "30 Nov 2026 seat 3: v11 cauda equina reel, Gemini B v3 voice (owner approved B v3 on 29 Nov), no caption band, one-line clean captions, @recallengine. Slot from the owner-approved calendar (arms.json plan: Tue 1 Dec 7 PM, T1). On screen حالة 35. Pinned comment in the source folder (posted by hand).",
+  "note": "30 Nov 2026 seat 3: v11 reel, Gemini B v3 voice at case 34's pace (owner 30 Nov: 'Yes, upload'; speed 1.10x pitch-kept, row gaps matched to case 34), no caption band, one-line clean captions, @recallengine. Slot from arms.json plan (Tue 1 Dec 7 PM, T1). On screen حالة 35. Pinned comment in the source folder (posted by hand).",
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "35-just-give-me-the-shot/20261130T110508-reel-case-35-v11.mp4",
-    "coverPath": "35-just-give-me-the-shot/20261130T110508-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/35-just-give-me-the-shot/20261130T110508-reel-case-35-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzM1LWp1c3QtZ2l2ZS1tZS10aGUtc2hvdC8yMDI2MTEzMFQxMTA1MDgtcmVlbC1jYXNlLTM1LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MDM2NzQ3LCJleHAiOjE3OTY2NDE1NDd9.0Eqsc7ZwqiMAAQfxahf2ybS1tF8EmmzCoDiI5Psupw0",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/35-just-give-me-the-shot/20261130T110508-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzM1LWp1c3QtZ2l2ZS1tZS10aGUtc2hvdC8yMDI2MTEzMFQxMTA1MDgtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjAzNjc0OCwiZXhwIjoxNzk2NjQxNTQ4fQ.-bSSp0jTjuZC_54j1tveszVaeJqxY6A1alvDS_GLCWg",
-    "videoBytes": 66822038,
-    "uploadedAt": "2026-11-30T11:05:44.530Z",
-    "expiresAt": "2026-12-07T11:04:44.530Z"
+    "videoPath": "35-just-give-me-the-shot/20261130T114708-reel-case-35-v11.mp4",
+    "coverPath": "35-just-give-me-the-shot/20261130T114708-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/35-just-give-me-the-shot/20261130T114708-reel-case-35-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzM1LWp1c3QtZ2l2ZS1tZS10aGUtc2hvdC8yMDI2MTEzMFQxMTQ3MDgtcmVlbC1jYXNlLTM1LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MDM5MjYyLCJleHAiOjE3OTY2NDQwNjJ9.AnVyA-9N5E1aKZ4vQwmhK1y2612EhRhNZ2krkndkPWU",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/35-just-give-me-the-shot/20261130T114708-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzM1LWp1c3QtZ2l2ZS1tZS10aGUtc2hvdC8yMDI2MTEzMFQxMTQ3MDgtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjAzOTI2MywiZXhwIjoxNzk2NjQ0MDYzfQ.ipqsSMz_zkD9DkTIzQd0Q4onEpVVhzWd2Rxm1boGFWE",
+    "videoBytes": 56694355,
+    "uploadedAt": "2026-11-30T11:47:39.015Z",
+    "expiresAt": "2026-12-07T11:46:39.015Z"
   }
 }
