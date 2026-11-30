@@ -56,6 +56,10 @@ export interface PostState {
   stagedAt?: string;
   stagedPaths?: string[];
   cleanedAt?: string;
+  /** Reels only: id of the first comment this bot posted, or why it failed (never retried in a loop). */
+  firstCommentId?: string;
+  firstCommentError?: string;
+  firstCommentAt?: string;
   /** How the post was recorded: "published" by this bot, or "found" on Instagram (already live). */
   recordedFrom?: string;
 }
@@ -74,6 +78,9 @@ export interface Reel {
   captionFile: string;
   /** Caption snapshot, exactly as it will be posted. Refreshed from captionFile by --sync. */
   caption: string;
+  /** First comment snapshot from pinned-comment.txt (--sync), posted right after a successful publish.
+   *  Pinning stays manual: the Graph API has no pin endpoint. */
+  firstComment?: string;
   /** When to publish (UTC ISO). Default: one reel per day at REELS_POST_TIME Africa/Cairo. */
   postAt: string;
   /** Human-readable postAt, e.g. "Sun 25 Oct 2026 19:00 Africa/Cairo". Informational only. */

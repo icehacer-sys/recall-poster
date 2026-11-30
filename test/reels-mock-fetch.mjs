@@ -47,6 +47,15 @@ globalThis.fetch = async (url, init = {}) => {
       return json({ id: `C${++container}` });
     }
     if (u.includes("fields=status_code")) return json({ status_code: "FINISHED" });
+    if (u.endsWith("/M-PUBLISHED-1/comments") && method === "POST") {
+      const message = new URLSearchParams(init.body).get("message");
+      if (!message) return json({ error: { message: "no message" } }, 400);
+      if (process.env.MOCK_COMMENT_FAIL) {
+        // Echo the text back in the error to prove the log never prints it.
+        return json({ error: { message: `mock comment failure for ${message}` } }, Number(process.env.MOCK_COMMENT_FAIL));
+      }
+      return json({ id: "COMMENT-1" });
+    }
     if (u.endsWith("/me/media_publish")) {
       if (process.env.MOCK_PUBLISH_FAIL) return json({ error: { message: "mock publish failure" } }, 500);
       return json({ id: "M-PUBLISHED-1" });

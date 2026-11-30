@@ -26,6 +26,7 @@ import {
   containerStatus,
   createReelContainer,
   publishingQuotaUsage,
+  postMediaComment,
   publishReelContainer,
   recentMedia,
   type ReelContainerParams,
@@ -81,6 +82,7 @@ const reelsCfg = {
     .replace(/\/+$/, ""),
   // A reel more than this many hours past its postAt is NOT auto-posted (laptop was off etc.).
   maxLateHours: num("REELS_MAX_LATE_HOURS", 3),
+  commentRetryMs: num("REELS_COMMENT_RETRY_MS", 10_000),
   // At most this many reels per live run, so a backlog can never burst out at once.
   maxPerRun: num("REELS_MAX_PER_RUN", 1),
   // Second, reel-specific live latch (on top of BOT_CONFIRM_LIVE).
@@ -117,6 +119,9 @@ function saveReel(reel: Reel): void {
 const stateKey = (slug: string) => `reel:${slug}`;
 
 // ---------------------------------------------------------------- sync
+
+const FIRST_COMMENT_FILE = "pinned-comment.txt";
+const MAX_FIRST_COMMENT = 2200; // Instagram's comment limit, in characters
 
 function readCaption(path: string): string {
   return readFileSync(path, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/[ \t]+\n/g, "\n").trim();
@@ -180,6 +185,7 @@ function runSync(): void {
       cover,
       captionFile,
       caption: readCaption(join(abs, captionFile)),
+      ...(files.includes(FIRST_COMMENT_FILE) ? { firstComment: readCaption(join(abs, FIRST_COMMENT_FILE)) } : {}),
       postAt,
       postAtCairo: cairoLabel(postAt),
       thumbOffsetMs: prev?.thumbOffsetMs ?? 0,
@@ -279,6 +285,11 @@ function preflight(reel: Reel): Check {
   const mentions = cap.match(/(^|\s)@[\w.]+/g) ?? [];
   if (mentions.length > MAX_MENTIONS) errors.push(`${mentions.length} mentions (max ${MAX_MENTIONS})`);
   if (/[\u2014\u2013]/.test(cap)) warnings.push("caption contains an em or en dash (house rule: none)");
+  if (reel.firstComment !== undefined) {
+    const n = [...reel.firstComment].length;
+    if (!reel.firstComment.trim()) errors.push("firstComment is empty (delete pinned-comment.txt or fill it, then --sync)");
+    else if (n > MAX_FIRST_COMMENT) errors.push(`firstComment is ${n} chars (max ${MAX_FIRST_COMMENT})`);
+  }
   if (Number.isNaN(Date.parse(reel.postAt))) errors.push(`postAt is not a valid date: ${reel.postAt}`);
 
   const abs = join(reelsCfg.sourceDir, reel.sourceFolder);
@@ -315,6 +326,9 @@ function preflight(reel: Reel): Check {
   }
   if (readCaptionSafe(join(abs, reel.captionFile)) !== null && readCaptionSafe(join(abs, reel.captionFile)) !== cap) {
     warnings.push(`${reel.captionFile} changed since the last --sync (the snapshot in reel.json is what posts)`);
+  }
+  if (reel.firstComment !== undefined && readCaptionSafe(join(abs, FIRST_COMMENT_FILE)) !== null && readCaptionSafe(join(abs, FIRST_COMMENT_FILE)) !== reel.firstComment) {
+    warnings.push(`${FIRST_COMMENT_FILE} changed since the last --sync (the snapshot in reel.json is what posts)`);
   }
   return { errors, warnings };
 }
@@ -446,6 +460,9 @@ async function runDry(checkUrls: boolean): Promise<void> {
     for (const e of check.errors) console.log(`  ERROR: ${e}`);
     for (const w of check.warnings) console.log(`  warn: ${w}`);
     if (!check.errors.length) console.log("  preflight: OK");
+    if (r.firstComment) {
+      console.log(`then (after a successful publish): POST /<media-id>/comments {message}  slug ${r.slug}, ${[...r.firstComment].length} chars, starts "${[...r.firstComment].slice(0, 40).join("").replace(/\n/g, " ")}"`);
+    }
     console.log("--- caption ---");
     console.log(r.caption);
   }
@@ -502,6 +519,37 @@ async function alreadyLive(r: Reel, claimedByOthers: Set<string>): Promise<{ id:
 function mediaClaimedByOthers(reels: Reel[], state: State, slug: string): Set<string> {
   const ids = reels.filter((x) => x.slug !== slug).map((x) => state.get(stateKey(x.slug)).igMediaId);
   return new Set(ids.filter((id): id is string => !!id));
+}
+
+/**
+ * Post the reel's first comment once. Never throws and never fails the publish. The outcome is saved
+ * to state first-class (firstCommentId or firstCommentError), so a rerun never posts it twice.
+ * One retry after 10 s on a 5xx. The log shows the slug, the comment id, and the length only.
+ */
+async function postFirstComment(r: Reel, state: State, mediaId: string): Promise<void> {
+  const key = stateKey(r.slug);
+  const s = state.get(key);
+  if (!r.firstComment || !r.firstComment.trim() || s.firstCommentId || s.firstCommentError) return;
+  const chars = [...r.firstComment].length;
+  let lastErr = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const { id } = await postMediaComment(mediaId, r.firstComment);
+      state.set(key, { firstCommentId: id, firstCommentAt: new Date().toISOString() });
+      console.log(`  ${r.slug}: first comment posted as ${id} (${chars} chars). Pin it by hand in the app.`);
+      return;
+    } catch (e) {
+      const err = e as Error & { status?: number };
+      lastErr = err.message;
+      if (attempt === 0 && typeof err.status === "number" && err.status >= 500) {
+        await new Promise((res) => setTimeout(res, reelsCfg.commentRetryMs));
+        continue;
+      }
+      break;
+    }
+  }
+  state.set(key, { firstCommentError: lastErr.slice(0, 300), firstCommentAt: new Date().toISOString() });
+  console.error(`  ${r.slug}: first comment FAILED (${chars} chars): ${lastErr.slice(0, 200)}. The reel is published; add the comment by hand.`);
 }
 
 async function runLive(): Promise<void> {
@@ -599,6 +647,7 @@ async function runLive(): Promise<void> {
       state.set(key, { postedAt: new Date().toISOString(), igMediaId: id, recordedFrom: "published" });
       console.log(`  published as ${id}`);
       published++;
+      await postFirstComment(r, state, id);
       if (reelsCfg.hosting === "supabase") await cleanupReel(r, state, "published");
     } catch (e) {
       // Files stay staged for the retry window; the missed branch above deletes them after it.
