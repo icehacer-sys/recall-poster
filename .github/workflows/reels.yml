@@ -65,8 +65,12 @@ jobs:
           echo "Cairo time $now."
           echo "go=yes" >> "$GITHUB_OUTPUT"
 
+      # The newest tip of the run's branch, not the commit the run was queued on: a run that waited in the
+      # concurrency queue behind an exact-minute run must see the reel state that run pushed (as in youtube.yml).
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'yes'
+        with:
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v4
         if: steps.gate.outputs.go == 'yes'
