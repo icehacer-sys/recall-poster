@@ -31,7 +31,7 @@ jobs:
     # 80 minutes: exact-minute posting (REELS_EXACT below). The external trigger dispatches this workflow about
     # an hour BEFORE each slot (about 16:04 UTC for the 17:00 UTC slot, 18:04 UTC for 19:00 UTC). That run
     # prepares the reel, creates the Instagram container 8 minutes before postAt, then waits and publishes at
-    # postAt to the second. It lasts up to about 62 minutes. cancel-in-progress stays false, so the next dispatch
+    # postAt to the second. It lasts up to about 71 minutes in the worst case (timeout 80). cancel-in-progress stays false, so the next dispatch
     # queues behind the waiting run instead of cancelling it. If anything fails early, the first dispatch after
     # the slot publishes the reel the old way (late, but it posts). One reel per run.
     timeout-minutes: 80
