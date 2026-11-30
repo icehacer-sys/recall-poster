@@ -46,7 +46,7 @@ globalThis.fetch = async (url, init = {}) => {
       if (body.get("media_type") !== "REELS" || !body.get("video_url")) return json({ error: { message: "bad params" } }, 400);
       return json({ id: `C${++container}` });
     }
-    if (u.includes("fields=status_code")) return json({ status_code: "FINISHED" });
+    if (u.includes("fields=status_code")) return json({ status_code: process.env.MOCK_STATUS ?? "FINISHED" });
     if (u.endsWith("/M-PUBLISHED-1/comments") && method === "POST") {
       const message = new URLSearchParams(init.body).get("message");
       if (!message) return json({ error: { message: "no message" } }, 400);

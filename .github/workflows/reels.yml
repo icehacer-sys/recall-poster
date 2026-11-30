@@ -28,7 +28,13 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 80 minutes: exact-minute posting (REELS_EXACT below). The external trigger dispatches this workflow about
+    # an hour BEFORE each slot (about 16:04 UTC for the 17:00 UTC slot, 18:04 UTC for 19:00 UTC). That run
+    # prepares the reel, creates the Instagram container 8 minutes before postAt, then waits and publishes at
+    # postAt to the second. It lasts up to about 62 minutes. cancel-in-progress stays false, so the next dispatch
+    # queues behind the waiting run instead of cancelling it. If anything fails early, the first dispatch after
+    # the slot publishes the reel the old way (late, but it posts). One reel per run.
+    timeout-minutes: 80
     steps:
       - name: gate
         id: gate
@@ -77,6 +83,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           REELS_HOSTING: signed
           REELS_STATE_FILE: reels/state.json
+          REELS_EXACT: "yes"
           BOT_CONFIRM_LIVE: ${{ (github.event_name == 'schedule' || inputs.mode == 'live') && 'yes' || '' }}
           REELS_CONFIRM_LIVE: ${{ (github.event_name == 'schedule' || inputs.mode == 'live') && 'yes' || '' }}
         run: |

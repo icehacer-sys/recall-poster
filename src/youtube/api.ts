@@ -5,6 +5,7 @@
 // calls cost quota too) and refused when it would pass the uploader's share of the daily quota.
 
 import { yt } from "./config.js";
+import { secretEnv } from "../env-guard.js";
 import type { YtState } from "./state.js";
 
 /** Quota costs (developers.google.com/youtube/v3/determine_quota_cost, checked 28 Oct 2026). */
@@ -44,7 +45,7 @@ export interface InsertBody {
 }
 
 export function missingSecrets(): string[] {
-  return ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"].filter((n) => !(process.env[n] ?? "").trim());
+  return ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"].filter((n) => !secretEnv(n));
 }
 
 async function googleError(res: Response, what: string): Promise<YoutubeApiError> {
@@ -69,9 +70,9 @@ export class YouTubeClient {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
-        client_id: process.env.YT_CLIENT_ID!.trim(),
-        client_secret: process.env.YT_CLIENT_SECRET!.trim(),
-        refresh_token: process.env.YT_REFRESH_TOKEN!.trim(),
+        client_id: secretEnv("YT_CLIENT_ID"),
+        client_secret: secretEnv("YT_CLIENT_SECRET"),
+        refresh_token: secretEnv("YT_REFRESH_TOKEN"),
         grant_type: "refresh_token",
       }).toString(),
     });

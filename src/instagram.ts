@@ -154,6 +154,17 @@ export async function publishReelContainer(containerId: string): Promise<string>
   return id;
 }
 
+/** Poll a reel container until FINISHED (throws on ERROR, EXPIRED, or timeout). Used by exact-minute posting. */
+export async function waitReelContainer(containerId: string): Promise<void> {
+  await waitForContainer(containerId, REEL_STATUS_TRIES, REEL_STATUS_DELAY_MS);
+}
+
+/** media_publish a container that is already FINISHED, with no status poll first (exact-minute posting). */
+export async function publishFinishedReel(containerId: string): Promise<string> {
+  const { id } = await igPost("/me/media_publish", { creation_id: containerId });
+  return id;
+}
+
 /** Posts used in the current 24 h window, so a publish never runs into the API cap blind. */
 export async function publishingQuotaUsage(): Promise<number | null> {
   try {

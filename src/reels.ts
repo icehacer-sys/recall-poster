@@ -27,8 +27,10 @@ import {
   createReelContainer,
   publishingQuotaUsage,
   postMediaComment,
+  publishFinishedReel,
   publishReelContainer,
   recentMedia,
+  waitReelContainer,
   type ReelContainerParams,
 } from "./instagram.js";
 import type { Reel } from "./types.js";
@@ -87,7 +89,37 @@ const reelsCfg = {
   maxPerRun: num("REELS_MAX_PER_RUN", 1),
   // Second, reel-specific live latch (on top of BOT_CONFIRM_LIVE).
   confirmLive: (process.env.REELS_CONFIRM_LIVE ?? "").toLowerCase() === "yes",
+  // Exact-minute posting (owner 30 Nov 2026). On: a run started up to exactWindowMinutes before a slot
+  // prepares the reel, then waits and calls media_publish at postAt to the second (UTC clock).
+  exact: (process.env.REELS_EXACT ?? "").trim().toLowerCase() === "yes",
+  exactWindowMinutes: num("REELS_EXACT_WINDOW_MINUTES", 65),
+  // The container is created this many minutes before postAt so Instagram has time to process the video.
+  containerLeadMinutes: num("REELS_CONTAINER_LEAD_MINUTES", 8),
 };
+
+// ---------------------------------------------------------------- clock
+// Every wait in the live path goes through this clock so tests never really wait.
+// REELS_TEST_CLOCK=fake freezes time at process start and lets sleep() jump it forward instantly.
+export const clock: { now: () => number; sleep: (ms: number) => Promise<void> } = (() => {
+  if ((process.env.REELS_TEST_CLOCK ?? "") === "fake") {
+    let t = Date.now();
+    return { now: () => t, sleep: async (ms: number) => { t += Math.max(0, ms); } };
+  }
+  return { now: () => Date.now(), sleep: (ms: number) => new Promise<void>((res) => setTimeout(res, Math.max(0, ms))) };
+})();
+
+const utcMs = (ms: number) => new Date(ms).toISOString();
+const cairoSec = (ms: number) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, dateStyle: "medium", timeStyle: "medium" }).format(new Date(ms));
+const stamp = (ms: number) => `${utcMs(ms)} UTC, ${cairoSec(ms)} Cairo`;
+
+/** Sleep until `target` (epoch ms) on the clock. Long waits are chopped so a clock slip is corrected; the last hop is exact. */
+async function sleepUntil(target: number): Promise<void> {
+  for (;;) {
+    const left = target - clock.now();
+    if (left <= 0) return;
+    await clock.sleep(Math.min(left, 30_000));
+  }
+}
 
 // Instagram Reels limits (graph API reference, Reels specifications).
 const MAX_VIDEO_BYTES = 300 * 1024 * 1024;
@@ -566,10 +598,26 @@ async function runLive(): Promise<void> {
   if (reelsCfg.hosting === "url" && !reelsCfg.publicBase) throw new Error("REELS_PUBLIC_BASE must be set when REELS_HOSTING=url.");
   const reels = loadReels();
   const state = new State(reelsCfg.stateFile);
-  const now = Date.now();
+  const now = clock.now();
   let published = 0;
 
-  for (const r of reels) {
+  // Exact-minute mode: a reel not yet due whose postAt is within the window is prepared now and published at
+  // postAt to the second. Late reels go first, so a wait for a future slot never starves a due one.
+  // statusOf stays as it is (staging covers the last 60 minutes only).
+  const exactEligible = (r: Reel): boolean => {
+    if (!reelsCfg.exact) return false;
+    const st = statusOf(r, state, now);
+    if (st !== "staging" && st !== "scheduled") return false;
+    const ahead = Date.parse(r.postAt) - now;
+    return ahead > 0 && ahead <= reelsCfg.exactWindowMinutes * 60_000;
+  };
+  const ordered = [
+    ...reels.filter((r) => !exactEligible(r)),
+    ...reels.filter(exactEligible).sort((a, b) => Date.parse(a.postAt) - Date.parse(b.postAt)),
+  ];
+
+  for (const r of ordered) {
+    const exact = exactEligible(r);
     const st = statusOf(r, state, now);
     const key = stateKey(r.slug);
     const staged = !!state.get(key).stagedPaths?.length && !state.get(key).cleanedAt;
@@ -583,7 +631,7 @@ async function runLive(): Promise<void> {
       console.log(`  ${r.slug}: missed its slot (${cairoLabel(r.postAt)}) by more than ${reelsCfg.maxLateHours} h. Not posting. Move its postAt.`);
       continue;
     }
-    if (st !== "due" && st !== "staging") continue;
+    if (st !== "due" && st !== "staging" && !exact) continue;
 
     const check = preflight(r);
     if (check.errors.length) {
@@ -606,7 +654,8 @@ async function runLive(): Promise<void> {
         continue;
       }
     }
-    if (st !== "due" || published >= reelsCfg.maxPerRun) continue; // staged early, publish at the slot
+    if (published >= reelsCfg.maxPerRun) continue; // one reel per run: a later reel waits for its own run
+    if (st !== "due" && !exact) continue; // staged early, publish at the slot
 
     const params = containerParams(r);
     const v = await probeUrl(params.video_url);
@@ -626,7 +675,15 @@ async function runLive(): Promise<void> {
       continue;
     }
 
+    const postAtMs = Date.parse(r.postAt);
+    const containerAtMs = postAtMs - reelsCfg.containerLeadMinutes * 60_000;
+    if (exact) {
+      console.log(`  ${r.slug}: exact-minute plan. Container at ${stamp(Math.max(containerAtMs, clock.now()))}; publish at ${stamp(postAtMs)}.`);
+    }
     try {
+      // Exact mode: wait until postAt minus the lead before creating the container (a failure from here on
+      // leaves state as the late path expects, and the next dispatch after the slot posts it the old way).
+      if (exact) await sleepUntil(containerAtMs);
       let containerId = state.get(key).reelContainerId;
       if (containerId) {
         const s = await containerStatus(containerId).catch(() => "");
@@ -647,12 +704,24 @@ async function runLive(): Promise<void> {
           continue;
         }
         containerId = await createReelContainer(params);
-        state.set(key, { reelContainerId: containerId, reelContainerCreatedAt: new Date().toISOString() });
+        state.set(key, { reelContainerId: containerId, reelContainerCreatedAt: new Date(clock.now()).toISOString() });
+        if (exact) console.log(`  ${r.slug}: container ${containerId} created at ${stamp(clock.now())}.`);
       }
-      console.log(`Publishing reel ${r.slug} (container ${containerId}) ...`);
-      const id = await publishReelContainer(containerId);
-      state.set(key, { postedAt: new Date().toISOString(), igMediaId: id, recordedFrom: "published" });
+      let id: string;
+      if (exact) {
+        await waitReelContainer(containerId); // FINISHED, or throws (ERROR, EXPIRED, timeout)
+        console.log(`  ${r.slug}: container ${containerId} FINISHED at ${stamp(clock.now())}. Waiting for ${stamp(postAtMs)}.`);
+        await sleepUntil(postAtMs);
+        console.log(`Publishing reel ${r.slug} (container ${containerId}) at ${stamp(clock.now())} ...`);
+        id = await publishFinishedReel(containerId);
+      } else {
+        console.log(`Publishing reel ${r.slug} (container ${containerId}) ...`);
+        id = await publishReelContainer(containerId);
+      }
+      const publishedAt = clock.now();
+      state.set(key, { postedAt: new Date(publishedAt).toISOString(), igMediaId: id, recordedFrom: "published" });
       console.log(`  published as ${id}`);
+      if (exact) console.log(`  ${r.slug}: published at ${stamp(publishedAt)} (planned ${stamp(postAtMs)}, ${((publishedAt - postAtMs) / 1000).toFixed(1)} s after).`);
       published++;
       await postFirstComment(r, state, id);
       if (reelsCfg.hosting === "supabase") await cleanupReel(r, state, "published");
