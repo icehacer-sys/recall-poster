@@ -287,8 +287,9 @@ function preflight(reel: Reel): Check {
   if (/[\u2014\u2013]/.test(cap)) warnings.push("caption contains an em or en dash (house rule: none)");
   if (reel.firstComment !== undefined) {
     const n = [...reel.firstComment].length;
-    if (!reel.firstComment.trim()) errors.push("firstComment is empty (delete pinned-comment.txt or fill it, then --sync)");
-    else if (n > MAX_FIRST_COMMENT) errors.push(`firstComment is ${n} chars (max ${MAX_FIRST_COMMENT})`);
+    // Warnings only: a comment problem must never block the reel itself (seat 3 review, 30 Nov).
+    if (!reel.firstComment.trim()) warnings.push("firstComment is empty, so no first comment will be posted (fill pinned-comment.txt, then --sync)");
+    else if (n > MAX_FIRST_COMMENT) warnings.push(`firstComment is ${n} chars (max ${MAX_FIRST_COMMENT}): the comment call will fail and the reel still posts; shorten pinned-comment.txt, then --sync`);
   }
   if (Number.isNaN(Date.parse(reel.postAt))) errors.push(`postAt is not a valid date: ${reel.postAt}`);
 
