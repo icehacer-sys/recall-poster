@@ -170,3 +170,33 @@ export async function recentMedia(): Promise<Array<{ id: string; caption?: strin
   const json = await igGet("/me/media?fields=id,caption,timestamp,permalink,media_product_type&limit=25");
   return Array.isArray(json?.data) ? json.data : [];
 }
+
+/**
+ * Post a top-level comment on a published media item (used for a reel's first comment).
+ * Same host, API version, and token as the publish calls. Never put the comment text in an error:
+ * the thrown message carries the HTTP status and Meta's error message only, with any echo of the text removed.
+ */
+export async function postMediaComment(mediaId: string, message: string): Promise<{ id: string }> {
+  const res = await fetch(`${config.igBase}/${encodeURIComponent(mediaId)}/comments`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${requireEnv("IG_ACCESS_TOKEN")}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({ message }).toString(),
+  });
+  const text = await res.text();
+  let json: any = {};
+  try {
+    json = text ? JSON.parse(text) : {};
+  } catch {
+    /* non-JSON body: reported by status only */
+  }
+  if (!res.ok || json?.error || !json?.id) {
+    const detail = String(json?.error?.message ?? "no detail").split(message).join("<comment>").slice(0, 200);
+    const err = new Error(`comment failed (HTTP ${res.status}): ${detail}`) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
+  }
+  return { id: String(json.id) };
+}

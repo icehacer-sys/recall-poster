@@ -101,5 +101,47 @@ const checks=[
 ];
 let bad=0;for(const [n,ok] of checks){console.log((ok?"ok   ":"FAIL ")+n);if(!ok)bad++;}
 process.exit(bad?1:0);' "$TMP" "$EXP"
+echo "--- first comment: posted once after publish, failure is recorded and never fails the publish, rerun never reposts"
+export REELS_COMMENT_RETRY_MS=0
+FC_TEXT="Pin this: the one rule to remember. Secret-marker-1234"
+setup_fc() { # $1 = with | without
+  rm -f "$TMP/state.json"
+  node -e '
+  const fs=require("fs");const f=process.argv[1]+"/reels/'"$SLUG"'/reel.json";const r=JSON.parse(fs.readFileSync(f,"utf8"));
+  delete r.media;r.postAt=new Date(Date.now()-10*60e3).toISOString();
+  if(process.argv[2]==="with")r.firstComment=process.argv[3];else delete r.firstComment;
+  fs.writeFileSync(f,JSON.stringify(r));' "$TMP" "$1" "$FC_TEXT"
+}
+LIVE="npx tsx --import ./test/reels-mock-fetch.mjs src/reels.ts --live"
+setup_fc with
+$LIVE > "$TMP/f1.txt" 2>&1
+cp "$TMP/state.json" "$TMP/state-ok.json"
+$LIVE > "$TMP/f2.txt" 2>&1
+setup_fc with
+F3=0; MOCK_COMMENT_FAIL=500 $LIVE > "$TMP/f3.txt" 2>&1 || F3=$?
+cp "$TMP/state.json" "$TMP/state-fail.json"
+MOCK_COMMENT_FAIL=400 $LIVE > "$TMP/f4.txt" 2>&1 || true
+setup_fc without
+$LIVE > "$TMP/f5.txt" 2>&1
+echo "--- first comment dry run"
+setup_fc with
+npx tsx src/reels.ts --dry-run > "$TMP/f6.txt" 2>&1
+node -e '
+const fs=require("fs");const d=process.argv[1];const rd=(n)=>fs.readFileSync(d+"/"+n,"utf8");
+const [f1,f2,f3,f4,f5,f6]=["f1","f2","f3","f4","f5","f6"].map((n)=>rd(n+".txt"));
+const ok=JSON.parse(rd("state-ok.json"))["reel:'"$SLUG"'"], bad=JSON.parse(rd("state-fail.json"))["reel:'"$SLUG"'"];
+const n=(t,re)=>(t.match(re)||[]).length;
+const checks=[
+ ["comment posted once after the publish", n(f1,/POST \/v21\.0\/M-PUBLISHED-1\/comments/g)===1 && f1.indexOf("media_publish")<f1.indexOf("/comments") && ok.firstCommentId==="COMMENT-1"],
+ ["rerun does not post the comment twice", !/comments/.test(f2) && !/media_publish/.test(f2)],
+ ["5xx retried once, failure recorded, publish still succeeded", n(f3,/POST \/v21\.0\/M-PUBLISHED-1\/comments/g)===2 && !!bad.postedAt && !!bad.firstCommentError && !bad.firstCommentId && process.argv[2]==="0"],
+ ["failed comment is not retried by a rerun", n(f4,/\/comments/g)===0],
+ ["no comment call when firstComment is absent", n(f5,/\/comments/g)===0 && /published as/.test(f5)],
+ ["logs never show the comment text or the token", ![f1,f3].some((t)=>t.includes("Secret-marker-1234")||t.includes("fake-test-token")) && /first comment posted as COMMENT-1 \(\d+ chars\)/.test(f1)],
+ ["dry run shows the planned comment and posts nothing", /POST \/<media-id>\/comments .*\d+ chars, starts "Pin this/.test(f6) && !/MOCK CALLS/.test(f6)],
+];
+let b=0;for(const [m,o] of checks){console.log((o?"ok   ":"FAIL ")+m);if(!o)b++;}
+if(b){for(const n of ["f1","f3"])console.log("----- "+n+"\n"+rd(n+".txt"));}
+process.exit(b?1:0);' "$TMP" "$F3"
 rm -rf "$TMP"
 echo "reels:test passed"

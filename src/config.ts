@@ -60,8 +60,10 @@ export const config = {
 };
 
 export function requireEnv(name: string): string {
-  const v = process.env[name];
-  if (!v || v.trim() === "") {
+  // Strip a byte-order mark and spaces: on 30 Nov 2026 a secret saved with a UTF-8 BOM broke a reel publish
+  // ("character at index 7 has a value of 65279" in the Authorization header).
+  const v = (process.env[name] ?? "").replace(/^﻿/, "").trim();
+  if (v === "") {
     throw new Error(`Missing required env var ${name}. Copy .env.example to .env and fill it in.`);
   }
   return v;
