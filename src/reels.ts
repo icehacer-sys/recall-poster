@@ -122,6 +122,12 @@ const stateKey = (slug: string) => `reel:${slug}`;
 
 const FIRST_COMMENT_FILE = "pinned-comment.txt";
 const MAX_FIRST_COMMENT = 2200; // Instagram's comment limit, in characters
+// Owner 30 Nov 2026: auto first comment for case reels from 35 on only (folders "35-..." to "89-...").
+// Founder reels ("00-..."), tributes ("9x-..."), and older cases keep their manual comment.
+const firstCommentScope = (folder: string): boolean => {
+  const m = /^(\d{2})-/.exec(folder);
+  return !!m && Number(m[1]) >= 35 && Number(m[1]) <= 89;
+};
 
 function readCaption(path: string): string {
   return readFileSync(path, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/[ \t]+\n/g, "\n").trim();
@@ -185,7 +191,7 @@ function runSync(): void {
       cover,
       captionFile,
       caption: readCaption(join(abs, captionFile)),
-      ...(files.includes(FIRST_COMMENT_FILE) ? { firstComment: readCaption(join(abs, FIRST_COMMENT_FILE)) } : {}),
+      ...(files.includes(FIRST_COMMENT_FILE) && firstCommentScope(folder) ? { firstComment: readCaption(join(abs, FIRST_COMMENT_FILE)) } : {}),
       postAt,
       postAtCairo: cairoLabel(postAt),
       thumbOffsetMs: prev?.thumbOffsetMs ?? 0,
