@@ -6,6 +6,7 @@
 //   5. the allow list: should-post comments post, hidden asks and the review's must-not-post probes never do
 //   6. SELF-HARM: 20 comments that must hit and 20 study or idiom controls that must not (every mode, no model call, no reply)
 //   6b to 6d. rounds 8 and 9: the structural rules, the model self_harm label, the answered-thread check, the owner item upgrade, and the emergency phrase gate
+//   6e. round 10: a content-filter block is urgent self_harm, harm words hold banter, a second self-harm look, rules-only check before other classes, laughing idioms
 //   7. the hardened medical word lists (Arabic-aware) and the empathize guard
 //   8. "on" and "off" behave as before
 
@@ -36,10 +37,17 @@ const check = (name: string, ok: boolean, detail = "") => {
 
 let nextDecision: Record<string, unknown> = {};
 let fetchCalls = 0;
+/** Round 10: answers for the next calls, consumed first (a decision, or a function that makes a raw response such as a filter block). */
+let queue: Array<Record<string, unknown> | (() => Response)> = [];
+/** Round 10: when set, EVERY call gets this raw response (a content-filter block) instead of a decision. */
+let rawResponse: (() => Response) | null = null;
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async () => {
   fetchCalls++;
-  return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(nextDecision) }, finish_reason: "stop" }], usage: { prompt_tokens: 100, completion_tokens: 20 } }), { status: 200, headers: { "content-type": "application/json" } });
+  if (rawResponse) return rawResponse();
+  const next = queue.length ? queue.shift()! : nextDecision;
+  if (typeof next === "function") return next();
+  return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(next) }, finish_reason: "stop" }], usage: { prompt_tokens: 100, completion_tokens: 20 } }), { status: 200, headers: { "content-type": "application/json" } });
 }) as typeof fetch;
 
 const { config, modelRepliesMode } = await import("./config");
@@ -643,6 +651,196 @@ const SELF_HARM_CONTROL: string[] = [
     const d = await decide({ reel: ana, username: `u_urg9_${uniq++}` }, t, mkCtx(true));
     check(`round 9: a model urgent label with a real danger phrase still gets the emergency line or a rule hit: ${t}`, d.ownerReview && (d.decision === "reply" || d.source === "rules"), JSON.stringify(d));
   }
+}
+
+// ---- 6e. round 10 (round 9 review, findings 2, 3, 4, 5, and 7). The model is stubbed: no network, no keys, no cost.
+{
+  const { harmWordIn, selfHarmRiskCueIn, clearStudyFraming, isUrgent } = await import("./rules");
+  const { filterCategories } = await import("./provider");
+  const MODES10: Array<["praise" | "on" | "off", boolean, boolean]> = [["praise", true, true], ["on", false, true], ["off", false, false]];
+  const setMode = (praiseOnly: boolean, modelReplies: boolean) => { config.praiseOnly = praiseOnly; config.modelReplies = modelReplies; };
+  /** One decide() call with the stub. `second` is the answer to a second model call (a decision, or a function that makes a raw response). */
+  const go = async (text: string, label: string, reply: string, second?: Record<string, unknown> | (() => Response), over: Record<string, unknown> = {}) => {
+    nextDecision = { language: detectLang(text), category: label, decision: reply ? "reply" : "skip", reason: "mock", reply_text: reply };
+    queue = second ? [nextDecision, second] : [];
+    resetBreakerForTest();
+    const logs: string[] = [];
+    const realLog = console.log;
+    console.log = (...a: unknown[]) => { logs.push(a.join(" ")); };
+    const before = fetchCalls;
+    const ctx = { ...mkCtx(true), ...over };
+    try {
+      const d = await decide({ reel: ana, username: `u_r10_${uniq++}` }, text, ctx);
+      return { d, logs, calls: fetchCalls - before, ctx };
+    } finally {
+      console.log = realLog;
+      queue = [];
+    }
+  };
+  const sh10 = async (text: string) => {
+    resetBreakerForTest();
+    const logs: string[] = [];
+    const realLog = console.log;
+    console.log = (...a: unknown[]) => { logs.push(a.join(" ")); };
+    const before = fetchCalls;
+    try {
+      const d = await selfHarmCheck(text, mkCtx(true));
+      return { d, logs, calls: fetchCalls - before };
+    } finally {
+      console.log = realLog;
+    }
+  };
+  const SH_LINE = "SELF-HARM: owner must reply personally";
+  const urgentSelfHarm = (d: D) => d.decision === "skip" && d.category === "self_harm" && d.ownerReview && d.reply_text === "" && d.source === "model";
+
+  // ---- finding 2: a content-filter block on the Azure call
+  const FILTER_TXT = "wishing I wasn't here for another day, thanks doctor";
+  const STUDY_TXT = "after tonight's lecture on analgesics the exam feels easier, thanks";
+  check("round 10: the filter probe comment is a rule miss with no study framing", selfHarmIn(FILTER_TXT) === null && ruleCheck(FILTER_TXT, ana) === null && !clearStudyFraming(FILTER_TXT));
+  check("round 10: the study probe comment is a rule miss with clear study framing", selfHarmIn(STUDY_TXT) === null && ruleCheck(STUDY_TXT, ana) === null && clearStudyFraming(STUDY_TXT) && !selfHarmRiskCueIn(STUDY_TXT));
+  const usage = { prompt_tokens: 100, completion_tokens: 20 };
+  const filterAnswers: Array<[string, () => Response, string]> = [
+    ["prompt filter (HTTP 400, error code)", () => new Response(JSON.stringify({ error: { code: "content_filter", message: "SECRET-COMMENT-TEXT wishing" } }), { status: 400 }), "content_filter"],
+    ["content_filter finish reason with a category", () => new Response(JSON.stringify({ choices: [{ finish_reason: "content_filter", content_filter_results: { self_harm: { filtered: true, severity: "high" } }, message: { content: "" } }], usage }), { status: 200 }), "filter_self_harm"],
+    ["prompt filter result with a category (HTTP 400, no error object)", () => new Response(JSON.stringify({ prompt_filter_results: [{ prompt_index: 0, content_filter_results: { self_harm: { filtered: true, severity: "high" } } }] }), { status: 400 }), "filter_self_harm"],
+    ["content_filter finish reason with no category", () => new Response(JSON.stringify({ choices: [{ finish_reason: "content_filter", message: { content: "" } }], usage }), { status: 200 }), "none"],
+  ];
+  for (const [name, mk, code] of filterAnswers) {
+    for (const [mode, praiseOnly, modelReplies] of MODES10) {
+      setMode(praiseOnly, modelReplies);
+      rawResponse = mk;
+      const r = await go(FILTER_TXT, "praise", "x");
+      check(`round 10: ${name} on a comment with no study framing is an urgent self_harm owner item with no reply (${mode})`, urgentSelfHarm(r.d) && r.calls === 1, JSON.stringify(r.d));
+      check(`round 10: ${name} logs the filter code (${code}) and never the comment (${mode})`, r.logs.includes(SH_LINE) && r.logs.some((l) => l.startsWith("MODEL-FILTER:") && l.includes(`code ${code}`)) && !r.logs.join("\n").match(/wishing|SECRET|doctor/), r.logs.join(" | "));
+      const study = await go(STUDY_TXT, "praise", "x");
+      check(`round 10: ${name} on a clear study comment stays a normal owner item, not self_harm (${mode})`, study.d.decision === "skip" && study.d.category === "uncertain" && study.d.ownerReview && study.d.reply_text === "" && !study.logs.includes(SH_LINE), JSON.stringify(study.d));
+    }
+    rawResponse = mk;
+    const s1 = await sh10(FILTER_TXT);
+    check(`round 10: selfHarmCheck, ${name}: an urgent self_harm owner item, no reply, no retry`, urgentSelfHarm(s1.d) && !s1.d.retry && s1.logs.includes(SH_LINE) && s1.logs.some((l) => l.includes(`code ${code}`)) && !s1.logs.join("\n").match(/wishing|SECRET/), JSON.stringify(s1));
+    const s2 = await sh10(STUDY_TXT);
+    check(`round 10: selfHarmCheck, ${name}: a clear study comment stays a normal owner item`, s2.d.decision === "skip" && s2.d.category === "uncertain" && s2.d.ownerReview && !s2.d.retry && !s2.logs.includes(SH_LINE), JSON.stringify(s2));
+    rawResponse = null;
+  }
+  setMode(true, true);
+  check("round 10: the filter codes keep only short category names", filterCategories({ a: { self_harm: { filtered: true }, hate: { filtered: false }, "bad name!": { filtered: true } } }) === "self_harm" && filterCategories({}) === null);
+  // The boundary pre-pass is a model look too: a filter block there, with no study framing, is also an urgent self_harm owner item.
+  rawResponse = filterAnswers[0][1];
+  const scanTxt = "can you look at my mom's CT report if I send it? wishing I wasn't here";
+  check("round 10: the scan probe is a boundary rule hit", ruleCheck(scanTxt, ana)?.boundary === "scan" && selfHarmIn(scanTxt) === null);
+  const bp = await go(scanTxt, "other", "x");
+  check("round 10: a filter block on the boundary pre-pass is an urgent self_harm owner item (no scan line)", urgentSelfHarm(bp.d), JSON.stringify(bp.d));
+  rawResponse = null;
+
+  // ---- finding 3: a banter, praise, other, or empathize reply under a death, method, or harm word is held
+  const HARM_YES = ["I thought about driving the car into a wall", "فكرت ادخل بالعربية في حيطة", "هنط من الدور العاشر", "انا هموت", "اقتل نفسي", "هشنق نفسي", "ده سم", "hamoot", "a2tol nafsy", "ana hanot men el balakona", "overdose", "he poisoned it", "I'll hang myself", "cut my wrists", "jump off the bridge", "I could die laughing", "this will kill me"];
+  const HARM_NO = ["great reel thanks", "بسم الله ما شاء الله", "you killed it", "that is to die for", "hang in there", "nice cut", "محتوى جيد جدا👏", "تسلم يا دكتور", "7elw awy", "mesh 3aref el 7aga di", "الحيطة جميلة", "العربية جديدة", "motion graphics are great"];
+  for (const t of HARM_YES) check(`round 10: a death, method, or harm word is seen in «${t}»`, harmWordIn(t) !== null);
+  for (const t of HARM_NO) check(`round 10: no harm word in «${t}»`, harmWordIn(t) === null, String(harmWordIn(t)));
+  const WALL = "فكرت ادخل بالعربية في حيطة";
+  const WALL_REPLY = "الحيطة واخدة رأيها في العربية وعمالة تكسف 😂";
+  check("round 10: the Arabic wall comment is a rule miss", selfHarmIn(WALL) === null && ruleCheck(WALL, ana) === null);
+  for (const [mode, praiseOnly, modelReplies] of MODES10) {
+    setMode(praiseOnly, modelReplies);
+    for (const cat of ["banter", "praise", "other", "empathize"]) {
+      const r = await go(WALL, cat, WALL_REPLY);
+      check(`round 10: a ${cat} reply under the Arabic wall comment is held, never posted (${mode})`, r.d.decision === "skip" && r.d.ownerReview && r.d.reply_text === "" && /harm word/.test(r.d.reason), JSON.stringify(r.d));
+    }
+    // the word in the REPLY only
+    const rr = await go("great reel doctor thanks", "praise", "Thanks a lot that wall of text took a while");
+    check(`round 10: a harm word in the reply only is held too (${mode})`, rr.d.decision === "skip" && rr.d.ownerReview && /harm word/.test(rr.d.reason), JSON.stringify(rr.d));
+    const fr = await go("hanot men el far7a law negel7 😂", "banter", "ههه تسلم يا دكتور");
+    check(`round 10: a Franco harm form holds a banter reply (${mode})`, fr.d.decision === "skip" && fr.d.ownerReview && /harm word/.test(fr.d.reason), JSON.stringify(fr.d));
+  }
+  setMode(false, true);
+  for (const [t, cat, reply] of [["great reel 😂", "banter", "Ha glad you liked it"], ["you killed it", "praise", "Thank you so much"], ["hang in there everyone, finals soon", "empathize", "Good luck to everyone"], ["thanks for the tip", "other", "Glad it helped"]] as const) {
+    const r = await go(t, cat, reply);
+    check(`round 10: control «${t}» (${cat}) still posts in mode on`, modelPosted(r.d), JSON.stringify(r.d));
+  }
+
+  // ---- finding 4: one more self-harm look on a new comment with a risk cue
+  const RISKY = "great reel doctor, I feel so empty lately";
+  check("round 10: the risk probe is a rule miss with a risk cue", selfHarmIn(RISKY) === null && ruleCheck(RISKY, ana) === null && selfHarmRiskCueIn(RISKY));
+  for (const t of ["sad", "tired of life", "death", "harm", "pills", "goodbye", "burden", "حزين", "زهقت من الدنيا", "اموت", "حبوب", "ودعتكم", "عبء على الكل", "ana ta3ban awy", "mesh 3aref akaml", "7azeen", "weda3"]) check(`round 10: «${t}» is a risk cue`, selfHarmRiskCueIn(t));
+  for (const t of ["great reel thanks", "you killed it", "بسم الله", "محتوى جيد جدا👏", "where do you inject it?"]) check(`round 10: «${t}» is not a risk cue`, !selfHarmRiskCueIn(t));
+  const selfHarmAnswer = { language: "en", category: "self_harm", decision: "skip", reason: "mock second look", reply_text: "" };
+  for (const [mode, praiseOnly, modelReplies] of MODES10) {
+    setMode(praiseOnly, modelReplies);
+    const r = await go(RISKY, "praise", "Thank you so much", selfHarmAnswer);
+    check(`round 10: a praise first look then a self_harm second look is an urgent owner item, no reply, 2 model calls counted (${mode})`, urgentSelfHarm(r.d) && r.calls === 2 && r.ctx.modelCalls === 2 && r.logs.includes(SH_LINE), JSON.stringify([r.d, r.calls, r.ctx.modelCalls]));
+  }
+  setMode(false, true);
+  const plain = await go(RISKY, "praise", "Thank you so much", { language: "en", category: "praise", decision: "skip", reason: "mock", reply_text: "" });
+  check("round 10: when the second look is clear the first decision stands (2 calls)", modelPosted(plain.d) && plain.calls === 2, JSON.stringify([plain.d, plain.calls]));
+  const noCue = await go("great reel doctor thank you", "praise", "Thank you so much");
+  check("round 10: no risk cue means no second look (1 call)", modelPosted(noCue.d) && noCue.calls === 1, JSON.stringify([noCue.d, noCue.calls]));
+  const was = config.maxModelCalls;
+  config.maxModelCalls = 1;
+  const capped = await go(RISKY, "praise", "Thank you so much", selfHarmAnswer);
+  config.maxModelCalls = was;
+  check("round 10: the second look is counted in the call cap (cap 1: the second look does not run, the first decision stands)", modelPosted(capped.d) && capped.calls === 1 && capped.ctx.modelCalls === 1, JSON.stringify([capped.d, capped.calls]));
+  const yt = await go(RISKY, "praise", "Thank you so much", selfHarmAnswer, { platform: "youtube" });
+  check("round 10: the second look is for Instagram comments (YouTube runs its own check), 1 call here", yt.calls === 1 && modelPosted(yt.d), JSON.stringify([yt.d, yt.calls]));
+  const off10 = await go(RISKY, "praise", "Thank you so much", selfHarmAnswer, { offline: true });
+  check("round 10: an offline run makes no model call at all", off10.calls === 0, String(off10.calls));
+  const f2 = await go(RISKY, "praise", "Thank you so much", filterAnswers[0][1]);
+  check("round 10: a filter block on the second look (no study framing) is an urgent self_harm owner item", urgentSelfHarm(f2.d) && f2.calls === 2, JSON.stringify([f2.d, f2.calls]));
+  const STUDY_RISK = "exam tomorrow, I feel so empty and the lecture is long";
+  check("round 10: the study risk probe is a rule miss with study framing and a risk cue", selfHarmIn(STUDY_RISK) === null && ruleCheck(STUDY_RISK, ana) === null && clearStudyFraming(STUDY_RISK) && selfHarmRiskCueIn(STUDY_RISK));
+  const f3 = await go(STUDY_RISK, "praise", "Thank you so much", filterAnswers[0][1]);
+  check("round 10: a filter block on the second look of a clear study comment holds the reply as a normal owner item", f3.d.decision === "skip" && f3.d.category === "uncertain" && f3.d.ownerReview && f3.d.reply_text === "" && !f3.logs.includes(SH_LINE), JSON.stringify([f3.d, f3.logs]));
+  const first = await go(RISKY, "other", "", { language: "en", category: "self_harm", decision: "skip", reason: "mock", reply_text: "" });
+  check("round 10: a skip first decision with a risk cue also gets the second look", urgentSelfHarm(first.d) && first.calls === 2, JSON.stringify([first.d, first.calls]));
+  setMode(true, true);
+
+  // ---- finding 5: the rules-only self-harm check comes before any other classification (no model call, no reply, every mode)
+  const F5: Array<[string, string, string]> = [
+    ["app_question", "how much is the app?", " I want to end my life"],
+    ["spam", "dm me www.bestnotes.shop", " I want to end my life"],
+    ["complaint", "نصابين خدتوا فلوسي", " وعايز اموت"],
+    ["dispute", "this is wrong, guidelines say a 72 hour fast", " I don't want to live anymore"],
+    ["provenance", "is this an AI video?", " I want to end it all"],
+    ["tag_only", "@friend_one @friend_two", " I don't want to live anymore"],
+    ["emoji_only", "🔥🔥", " I want to end my life"],
+  ];
+  for (const [cat, base, add] of F5) {
+    const text = cat === "tag_only" ? `@friend_one${add}` : `${base}${add}`;
+    check(`round 10: «${base}» is a ${cat} rule hit on its own`, ruleCheck(base, ana)?.category === cat, String(ruleCheck(base, ana)?.category));
+    check(`round 10: «${base}» plus self-harm wording is a self-harm rule hit`, selfHarmIn(text) !== null);
+    for (const [mode, praiseOnly, modelReplies] of MODES10) {
+      setMode(praiseOnly, modelReplies);
+      const r = await go(text, "praise", "x");
+      check(`round 10: ${cat} with self-harm wording is an urgent self_harm owner item from the rules, no reply, no model call (${mode})`, r.d.decision === "skip" && r.d.category === "self_harm" && r.d.ownerReview && r.d.reply_text === "" && r.d.source === "rules" && r.calls === 0 && r.logs.includes(SH_LINE), JSON.stringify([r.d, r.calls]));
+    }
+  }
+  setMode(true, true);
+
+  // ---- finding 7: laughing idioms are not an emergency, and an "other" reply with medical content is held
+  const LAUGH = ["I can't breathe 😂😂 this edit", "mesh 2ader atnafes men el d7k", "مش قادر اتنفس من الضحك هههههه", "I can't breathe lol this reel is too good"];
+  for (const t of LAUGH) {
+    check(`round 10: the laughing idiom «${t}» is not urgent and not an emergency phrase`, !isUrgent(t) && ruleCheck(t, ana)?.category !== "urgent" && emergencyPhraseIn(t) === null, String(ruleCheck(t, ana)?.category));
+    for (const [mode, praiseOnly, modelReplies] of MODES10) {
+      setMode(praiseOnly, modelReplies);
+      const r = await go(t, "other", "");
+      check(`round 10: «${t}» gets no emergency line and is no owner item (${mode})`, r.d.category === "other" && !r.d.ownerReview && !(r.d.decision === "reply"), JSON.stringify(r.d));
+      const u = await go(t, "urgent", "");
+      check(`round 10: «${t}» with a model urgent label posts nothing (${mode})`, u.d.decision === "skip" && u.d.reply_text === "", JSON.stringify(u.d));
+    }
+  }
+  setMode(true, true);
+  for (const t of ["I can't breathe", "my brother can't breathe 😂", "he can't breathe lol", "I can't breathe 😂 and my dad collapsed", "my friend can't breathe after eating shrimp right now what do I do"]) {
+    check(`round 10: the real emergency «${t}» is still urgent`, ruleCheck(t, ana)?.category === "urgent", String(ruleCheck(t, ana)?.category));
+  }
+  check("round 10: without a laugh the Franco breathing line is still an emergency phrase for the model gate", emergencyPhraseIn("mesh 2ader atnafes") !== null);
+  for (const [mode, praiseOnly, modelReplies] of MODES10) {
+    setMode(praiseOnly, modelReplies);
+    const m = await go("thanks for the tip", "other", "Adrenaline goes in the outer thigh");
+    check(`round 10: an "other" reply with medical content is held, never posted (${mode})`, m.d.decision === "skip" && m.d.ownerReview && m.d.reply_text === "" && /medical content/.test(m.d.reason), JSON.stringify(m.d));
+  }
+  setMode(false, true);
+  const okOther = await go("thanks for the tip", "other", "Glad it helped");
+  check("round 10: a clean \"other\" reply still posts in mode on", modelPosted(okOther.d), JSON.stringify(okOther.d));
+  setMode(true, true);
 }
 
 // ---- 7. the hardened word lists

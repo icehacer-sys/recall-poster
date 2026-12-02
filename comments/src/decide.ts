@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { config } from "./config";
 import { factLines, type ReelFacts } from "./reels";
-import { appIntent, detectLang, emergencyPhraseIn, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, selfHarmIn, type Lang } from "./rules";
+import { appIntent, clearStudyFraming, detectLang, emergencyPhraseIn, harmWordIn, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, selfHarmIn, selfHarmRiskCueIn, type Lang } from "./rules";
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
@@ -85,6 +85,28 @@ function modelSelfHarm(lang: Lang, modelReason: string): Decision {
   return { decision: "skip", category: "self_harm", language: lang, reply_text: "", reason: `model labelled this self_harm (the rules did not match its wording): never answered by the bot, the owner must reply personally. Model reason: ${modelReason.slice(0, 200)}`, source: "model", ownerReview: true };
 }
 
+// ---- Round 10 (round 9 review, finding 2): a content-filter block is a signal. Azure blocks the most explicit self-harm comments (the prompt filter
+// or a content_filter finish reason), so an unreadable answer on such a comment is no longer a quiet normal item. Unless the rules show clear
+// study framing it becomes an urgent self_harm owner item with no reply, in every mode. The filter category code is logged, never the text.
+/** The filter code of a content-filter block, "none" when the block carried none, or null when this decision is not a content-filter block. */
+function filterBlockCode(d: Decision): string | null {
+  if (d.category !== "uncertain" || d.source !== "model") return null;
+  const a = d.reason.match(/^azure content filter \(([A-Za-z0-9_.+-]{1,80})\)/);
+  if (a) return a[1];
+  const b = d.reason.match(/^model stopped early \(content_filter\)(?: code ([A-Za-z0-9_.+-]{1,80}))?/);
+  return b ? b[1] ?? "none" : null;
+}
+
+/** A content-filter block turned into the owner item it deserves, or null when `d` is not a filter block. */
+function filterBlockDecision(d: Decision, text: string, lang: Lang): Decision | null {
+  const code = filterBlockCode(d);
+  if (code === null) return null;
+  if (clearStudyFraming(text)) return { ...d, decision: "skip", reply_text: "", ownerReview: true };
+  console.log("SELF-HARM: owner must reply personally");
+  console.log(`MODEL-FILTER: the Azure content filter blocked a comment (code ${code}), handled as self_harm`);
+  return { decision: "skip", category: "self_harm", language: lang, reply_text: "", reason: `the Azure content filter blocked this comment (code ${code}) and the rules show no clear study framing: treated as possible self-harm, never answered by the bot, the owner must reply personally`, source: "model", ownerReview: true };
+}
+
 /** Why the model could not be asked right now (call cap, breaker, spend guard), or null. */
 function modelBlock(ctx: Ctx): string | null {
   if (ctx.offline) return "offline run (no model)";
@@ -98,7 +120,8 @@ const NO_REEL: ReelFacts = { slug: "none", storyDay: "", title: "(no reel: self-
  * Round 9 (round 8 review, findings 2 and 5): the self-harm check for a comment the bot can never answer: a reply inside a thread it already
  * answered, a comment YouTube holds or flags as spam, a reply under someone else's comment. The rules look first. When they miss, the
  * model classifies it and ONLY a self_harm label counts: no reply is possible, whatever the model says. A transient model failure is a
- * retry (the caller leaves the comment unhandled). A content-filter block stays an owner item, because a filter blocking the text is a signal.
+ * retry (the caller leaves the comment unhandled). A content-filter block is an urgent self_harm owner item unless the rules show clear
+ * study framing (then a normal owner item), because a filter blocking the text is a signal (round 10, finding 2).
  */
 export async function selfHarmCheck(text: string, ctx: Ctx): Promise<Decision> {
   const lang = detectLang(text);
@@ -113,16 +136,39 @@ export async function selfHarmCheck(text: string, ctx: Ctx): Promise<Decision> {
   ctx.modelCalls++;
   const d = await modelDecide({ reel: NO_REEL, comment: text, lang, recentReplies: [], platform: ctx.platform });
   if (d.category === "self_harm") return modelSelfHarm(lang, d.reason);
-  if (d.category === "uncertain" && d.source === "model" && /^(?:model error|model stopped|model returned|azure content filter)/.test(d.reason)) {
-    return /^azure content filter/.test(d.reason) ? { ...d, decision: "skip", reply_text: "", ownerReview: true } : { ...ruleDecision("other", lang, `${d.reason}: self-harm check retried on a later run`, false), retry: true };
+  const filtered = filterBlockDecision(d, text, lang);
+  if (filtered) return filtered;
+  if (d.category === "uncertain" && d.source === "model" && /^(?:model error|model stopped|model returned)/.test(d.reason)) {
+    return { ...ruleDecision("other", lang, `${d.reason}: self-harm check retried on a later run`, false), retry: true };
   }
   return clear;
 }
 
+/**
+ * One comment, one decision. Round 10 (round 9 review, finding 4): the model's self_harm label varies from call to call, so a new Instagram
+ * comment that shows ANY risk cue and did not come back self_harm gets ONE more self-harm look by the model (one extra call, counted in the
+ * call cap and the spend guard). A self_harm result there wins. If that look cannot run (cap, budget, error) the first decision stands.
+ */
 export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
+  const d = await decideFirst(who, text, ctx, priorExchange);
+  if (d.category === "self_harm" || d.retry || ctx.offline || ctx.platform === "youtube" || !selfHarmRiskCueIn(text)) return d;
+  const second = await selfHarmCheck(text, ctx);
+  if (second.category === "self_harm") return second;
+  // A filter block on a clear study comment is a normal owner item: it only replaces a reply, never a skip that is already listed.
+  if (second.ownerReview && d.decision === "reply") return { ...second, reason: `second self-harm look: ${second.reason}. Held reply draft: "${d.reply_text}"` };
+  return d;
+}
+
+async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
   const { reel } = who;
   const lang = detectLang(text);
   const rt = reelTerms(reel);
+  // Round 10 (finding 5): the rules-only self-harm check runs on EVERY comment before any other classification can win (an app question,
+  // spam, a complaint, a dispute, a provenance question, a tag-only or an emoji-only comment). ruleCheck() does the same first, this makes it plain.
+  if (selfHarmIn(text)) {
+    console.log("SELF-HARM: owner must reply personally");
+    return ruleDecision("self_harm", lang, "SELF-HARM wording: never answered by the bot, the owner must reply personally", true);
+  }
   const hit = ruleCheck(text, reel);
   // Round 7 (owner order 2 Dec 2026): a self-harm comment is never answered by the bot in any mode. No model call, no emergency line,
   // no personal line, no template. It is an urgent owner-list item. The comment text stays out of this line (public logs are redacted).
@@ -138,6 +184,8 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
       ctx.modelCalls++;
       const pre = await modelDecide({ reel: NO_REEL, comment: text, lang, recentReplies: [], platform: ctx.platform });
       if (pre.category === "self_harm") return modelSelfHarm(lang, pre.reason);
+      const preFilter = filterBlockDecision(pre, text, lang);
+      if (preFilter && preFilter.category === "self_harm") return preFilter;
     }
     return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
   }
@@ -151,6 +199,9 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   let d = await modelDecide({ reel, comment: text, lang, recentReplies: ctx.recentReplies, priorExchange, personalStory: isPersonalStory(text), platform: ctx.platform });
   // Round 9: a model self_harm label wins over every other category and every mode (praise, on, off). Nothing is posted.
   if (d.category === "self_harm") return modelSelfHarm(lang, d.reason);
+  // Round 10 (finding 2): a content-filter block is an urgent self_harm owner item unless the rules show clear study framing.
+  const filtered = filterBlockDecision(d, text, lang);
+  if (filtered) return filtered;
   // threads-bot reply.ts: personal_medical gets the boundary only with an explicit request.
   // Without one it is skipped (threads-bot rechecks once first; we skip straight away).
   if (d.category === "personal_medical") {
@@ -178,8 +229,15 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
       d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `${gate.why}: reply held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
     }
   }
-  // Banter and praise still post, but only with no medical term, drug, number, or advice in the reply.
-  if (!config.praiseOnly && d.decision === "reply" && d.source === "model" && (d.category === "banter" || d.category === "praise")) {
+  // Round 10 (finding 3): a banter, praise, other, or empathize reply is held, in every mode, when the COMMENT or the REPLY has a death, method,
+  // or harm word (a wall, a car into something, jumping, hanging, cutting, an overdose, poison, dying, killing, and the Arabic and Franco forms).
+  // A joke or a thank-you under a comment like that is the worst public reply the bot could make. It never posts and the owner sees it.
+  if (d.decision === "reply" && d.source === "model" && (d.category === "banter" || d.category === "praise" || d.category === "other" || d.category === "empathize")) {
+    const harm = harmWordIn(text) ?? harmWordIn(d.reply_text);
+    if (harm) d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `${d.category} reply held: the comment or the reply has a death, method, or harm word (${harm}), never posted. Draft: "${d.reply_text}"`, ownerReview: true };
+  }
+  // Banter, praise, and other still post, but only with no medical term, drug, number, or advice in the reply (round 10, finding 7: "other" too, in every mode).
+  if (d.decision === "reply" && d.source === "model" && ((!config.praiseOnly && (d.category === "banter" || d.category === "praise")) || d.category === "other")) {
     const med = medicalContentIn(d.reply_text, rt);
     if (med) d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `${d.category} reply carries medical content (${med}): held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
   }

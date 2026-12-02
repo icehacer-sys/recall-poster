@@ -57,9 +57,30 @@ export interface AzureUsage {
 }
 
 export type AzureResult =
-  | { kind: "ok"; text: string; finish: string | null; usage: { input_tokens: number; output_tokens: number } | undefined }
+  | { kind: "ok"; text: string; finish: string | null; usage: { input_tokens: number; output_tokens: number } | undefined; filterCode?: string }
   | { kind: "filtered"; code: string }
   | { kind: "error"; code: string; status: number | null };
+
+/**
+ * Round 10 (round 9 review, finding 2): the filter CATEGORY codes in a filter result, for the log. Only the names of the categories that
+ * blocked ("self_harm", "hate", "violence", "jailbreak"), never a severity text and never any comment text. Each name must be a short identifier.
+ */
+export function filterCategories(v: unknown): string | null {
+  const names = new Set<string>();
+  const walk = (x: unknown, depth: number): void => {
+    if (!x || typeof x !== "object" || depth > 4) return;
+    if (Array.isArray(x)) {
+      for (const y of x) walk(y, depth + 1);
+      return;
+    }
+    for (const [k, val] of Object.entries(x as Record<string, unknown>)) {
+      if (val && typeof val === "object" && (val as { filtered?: unknown }).filtered === true && /^[a-z_]{1,40}$/.test(k)) names.add(k);
+      else walk(val, depth + 1);
+    }
+  };
+  walk(v, 0);
+  return names.size ? [...names].sort().join("+") : null;
+}
 
 /**
  * The error code in an Azure error body, never its message. The code, then error.type and error.param when
@@ -82,7 +103,8 @@ async function errorCode(res: Response): Promise<{ code: string | null; filtered
       body?.choices?.some((c) => c?.finish_reason === "content_filter" || c?.content_filter_results !== undefined) === true ||
       body?.content_filter_results !== undefined ||
       body?.prompt_filter_results !== undefined;
-    return { code: parts.length ? [...new Set(parts)].join("_") : null, filtered };
+    const cats = filtered ? filterCategories([body?.choices, body?.prompt_filter_results, body?.content_filter_results]) : null;
+    return { code: parts.length ? [...new Set(parts)].join("_") : cats ? `filter_${cats}` : null, filtered };
   } catch {
     return { code: null, filtered: false };
   }
@@ -121,7 +143,7 @@ export async function azureChat(cfg: AzureConfig, system: string, user: string, 
     if (res.status === 400 && (isContentFilter(code) || filtered)) return { kind: "filtered", code: code ?? "content_filter" };
     return { kind: "error", code: `azure_http_${res.status}${code ? `_${code}` : ""}`, status: res.status };
   }
-  let body: { choices?: Array<{ message?: { content?: unknown }; finish_reason?: unknown }>; usage?: AzureUsage };
+  let body: { choices?: Array<{ message?: { content?: unknown }; finish_reason?: unknown; content_filter_results?: unknown }>; usage?: AzureUsage; prompt_filter_results?: unknown };
   try {
     body = (await res.json()) as typeof body;
   } catch {
@@ -132,5 +154,7 @@ export async function azureChat(cfg: AzureConfig, system: string, user: string, 
   const u = body?.usage;
   const usage =
     u && typeof u.prompt_tokens === "number" && typeof u.completion_tokens === "number" ? { input_tokens: u.prompt_tokens, output_tokens: u.completion_tokens } : undefined;
-  return { kind: "ok", text, finish: typeof choice?.finish_reason === "string" ? choice.finish_reason : null, usage };
+  const finish = typeof choice?.finish_reason === "string" ? choice.finish_reason : null;
+  const filterCode = finish === "content_filter" ? filterCategories([choice?.content_filter_results, body?.prompt_filter_results]) ?? undefined : undefined;
+  return { kind: "ok", text, finish, usage, ...(filterCode ? { filterCode: `filter_${filterCode}` } : {}) };
 }

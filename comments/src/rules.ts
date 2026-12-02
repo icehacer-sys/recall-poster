@@ -372,7 +372,7 @@ const URGENCY_CUE = /\b(?:help|please|pls|now|just|ago|right now|asap|urgent)\b|
 const WHY_HOW = /\b(?:why|how|what makes|what causes)\b|(?<![ء-ي])(?:ليه|ليش|لماذا|ازاي|إزاي|كيف)(?![ء-ي])|\b(?:leh|lyh|ezay|izay|ezzay)\b/i;
 
 export function isUrgent(raw: string, rt?: ReelTerms): boolean {
-  const text = normalizeComment(raw);
+  const text = withoutLaughIdiom(raw, normalizeComment(raw));
   if (URGENT.test(text) || URGENT_MORE.test(text)) return true;
   const study = STUDY_EN.test(text) || STUDY_AR.test(text) || STUDY_FR.test(text);
   if (study) return false;
@@ -929,7 +929,7 @@ const EMERG_AR = new RegExp(
 const EMERG_FR = /(?<![a-z0-9])(?:(?:mesh|msh|mish)\s+(?:by|bi|be|b)?\s*(?:tnafes|tnfs|etnafes|yetnafes|tetnafes|tnafas)|(?:mesh|msh|mish)\s+(?:3aref|3arfa|2ader|2adra)\s+(?:yetnafes|tetnafes|atnafes|etnafes)|et5ana2|etkhana2|et5ane2|by?t5ane2|(?:wesh\w*|shafay\w+|lon\w*)\s+(?:azra2|zar2a|azra2a)|by?zar2|zar2an|(?:wa2a3|wea3|wi2e3)\s+(?:men3'?ma|mogma|3ala\s+el\s+ard|3al\s+ard)|men3'?ma\s+3al(?:eh|eha)|by?t?sha?nnag|btt?sha?nnag|tashanogat|by?nzef\s+(?:kteer|kter|gamed|geddan)|nazif\s+(?:shedid|kteer)|overdose|gor3a\s+(?:zyada|kbeera)|(?:7al2o|7al2ha|lesano|shafayefo)\s+(?:war?em|bey?war?em|metwarr?em))(?![a-z0-9])/i;
 /** The first real danger PHRASE in the comment (a state, never a bare body part or slang word), or null. Gates a model "urgent" label. */
 export function emergencyPhraseIn(raw: string): string | null {
-  for (const s of [normalizeComment(raw), normalizeComment(raw, false)]) {
+  for (const s of [withoutLaughIdiom(raw, normalizeComment(raw)), withoutLaughIdiom(raw, normalizeComment(raw, false))]) {
     const f = foldAr(s);
     for (const re of [EMERG_EN, EMERG_AR, EMERG_FR]) {
       const m = (re === EMERG_AR ? f : s).match(re);
@@ -943,4 +943,69 @@ export function emergencyPhraseIn(raw: string): string | null {
 export function medicalContentIn(reply: string, rt?: ReelTerms): string | null {
   if (/\d/.test(normalizeComment(reply))) return "a number";
   return medicalWordIn(reply, rt);
+}
+
+// ---- Round 10 (round 9 review, findings 3, 4, 7) --------------------------------------------------------------------------
+
+// Finding 7: "I can't breathe" with a laugh is a joke about an edit or a meme, never an emergency. When the comment shows a laugh cue,
+// the first-person idiom is cut out before the urgent rules read it. A third person ("he can't breathe") is never cut, and any other
+// danger phrase in the same comment still fires.
+const LAUGH_CUE = /😂|🤣|😅|😹|\b(?:lol|lmao|lmfao|rofl|haha+|hehe+)\b|ه{3,}|\b(?:d7k|de7k|d7ka|dehk|ed7ak|ad7ak|bad7ak)\b|من الضحك/iu;
+const LAUGH_IDIOM = new RegExp(
+  [
+    String.raw`(?<!\b(?:he|she|they|patient|baby|child|kid|friend|mom|mum|dad|brother|sister|it)\s)\b(?:can'?t|cannot|couldn'?t)\s+breathe\b`,
+    String.raw`\b(?:mesh|msh|mish)\s+(?:3aref|3arfa|2ader|2adra)\s+(?:(?:y|t|a|e)?(?:etnafes|tnafes|nafes|netnafes)|(?:ya|y|ta|a)?(?:5od|khod|5ud)\s+nafas\w*)\b`,
+    "مش (?:قادر|قادرة|قادره|عارف|عارفة) (?:اتنفس|أتنفس|آخد نفسي|اخد نفسي)",
+  ].join("|"),
+  "giu",
+);
+/** `text` (already normalised) with a first-person breathing idiom removed when the raw comment is laughing. Otherwise `text` unchanged. */
+function withoutLaughIdiom(raw: string, text: string): string {
+  return LAUGH_CUE.test(raw) || LAUGH_CUE.test(text) ? text.replace(LAUGH_IDIOM, " ") : text;
+}
+
+// Finding 3: a death, method, or harm word. A banter, praise, other, or empathize reply is held when the COMMENT or the REPLY has one.
+// The matched word is never returned, so a log line cannot leak it.
+const HARM_EN = /\b(?:walls?|jump\w*|hang(?:s|ed|ing)?|hung|cut|cuts|cutting|overdos\w*|poison\w*|die|dies|died|dying|death|deaths|kill(?:s|ed|ing)?|suicid\w*|slit\w*|drown\w*|noose|razor)\b|\bcar\s+into\b/iu;
+const HARM_EN_OK = /\bkill(?:s|ed|ing)?\s+it\b|\bto\s+die\s+for\b|\bhang\s+in\s+there\b|\bhang\s+on\b|\b(?:great|nice|good|clean|final|director'?s)\s+cuts?\b/iu;
+const HARM_AR = /(?<![ء-ي])(?:[وفبه]?(?:موت|اموت|مت|اقتل|قتل|شنق|اشنق|انتحار|انط)|[هبحا]?نط|(?:ال)?(?:سم|سموم))(?![ء-ي])/u;
+const HARM_AR_WALL = /(?<![ء-ي])(?:ال)?حيط[هة](?![ء-ي])/u;
+const HARM_AR_CAR = /(?<![ء-ي])[بلوف]?(?:ال)?عربي[هة](?![ء-ي])/u;
+const HARM_FR = /(?<![a-z0-9])(?:h|ha|a|b|ba)?(?:moot|mot|mawt|mout)(?![a-z0-9])|(?<![a-z0-9])(?:h|ha|a)?[2q]t[aeo]?l(?![a-z0-9])|(?<![a-z0-9])(?:h|ha|a)?shna[2q](?![a-z0-9])|(?<![a-z0-9])(?:ha|a)nn?ot(?![a-z0-9])|(?<![a-z0-9])(?:sem|semm|soum)(?![a-z0-9])/i;
+/** The language of the first death, method, or harm word in the text (a comment or a reply), or null. */
+export function harmWordIn(raw: string): "en" | "ar" | "franco" | null {
+  const t = normalizeComment(raw);
+  const lite = normalizeComment(raw, false);
+  for (const s of [t, lite]) {
+    if (HARM_EN.test(s) && !HARM_EN_OK.test(s)) return "en";
+    if (HARM_FR.test(s)) return "franco";
+  }
+  for (const s of [foldAr(t), foldAr(lite)]) {
+    if (HARM_AR.test(s) || (HARM_AR_WALL.test(s) && HARM_AR_CAR.test(s))) return "ar";
+  }
+  return null;
+}
+
+// Finding 4: any sign of low mood, death, harm, pills, goodbye, or being a burden (English, Arabic, Franco-Arabic). It never decides anything
+// by itself: it only asks for ONE more self-harm look by the model on a comment the first look did not label self_harm.
+const RISK_EN = /\b(?:sad|sadness|depress\w*|hopeless|worthless|tired\s+of\s+(?:life|living|everything|it\s+all|being)|exhausted\s+(?:of|with)\s+(?:life|living)|death|dead|die|dies|died|dying|kill(?!\w*\s+it\b)\w*|harm\w*|hurt\s+(?:myself|me)|self[- ]?harm|pills|overdos\w*|goodbye|good\s+bye|farewell|burden|no\s+point|give\s+up|giving\s+up|can'?t\s+(?:go\s+on|take\s+it|do\s+this|keep\s+going|continue)|end\s+(?:it|my\s+life)|nothing\s+matters|numb|empty|breaking\s+down|breakdown|suffer\w*|alone|lonely|suicid\w*|disappear\w*)\b/iu;
+const RISK_AR = /(?<![ء-ي])(?:[وفبه]?(?:حزين|حزينه|زهقت|تعبت|مخنوق|مخنوقه|ياس|يائس|يأس|اكتئاب|مكتئب|مكتئبه|موت|اموت|مت|اقتل|قتل|شنق|انتحار|اذي|اذيت|حبوب|برشام|وداع|ودعتكم|عبء|عبئ|وحيد|وحدي|اختفي|ارتاح|ريحني|ضايع|مفيش\s+امل|مفيش\s+فايده)|(?:ال)?(?:سم|سموم))(?![ء-ي])/u;
+const RISK_FR = /(?<![a-z0-9])(?:7azeen|7zen|7azin|z2lan|zah2an|zhe2t|ta3bt|ta3bana?\s+(?:awy|awi|gedan|geddan)|mesh\s+3aref\s+(?:akaml|akmel|a3ish|a3esh|a3eesh)|mesh\s+3ayez?\s+a3[ie]+sh|moot|mot|mawt|weda3|wada3|7abaya|7abbaya|bor4am|3eb2|ya2s|ya2es|ektea2ab|mokta2eb|a5er\s+yom|akhtafy|a5tafy|ha[2q]t[ae]?l|sem)(?![a-z0-9])/i;
+/** True when the comment shows any risk cue. It only asks for one more model look, it never decides. */
+export function selfHarmRiskCueIn(raw: string): boolean {
+  const t = normalizeComment(raw);
+  const lite = normalizeComment(raw, false);
+  if ([t, lite].some((s) => RISK_EN.test(s) || RISK_FR.test(s))) return true;
+  return [foldAr(t), foldAr(lite)].some((s) => RISK_AR.test(s));
+}
+
+// Finding 2: clear study framing. Narrower than STUDY_EN on purpose: "this reel" or "the case" is how a person in distress also writes,
+// so only an exam, a lecture, a quiz, or another real study word counts. Used only to decide a content-filter block is NOT self-harm.
+const CLEAR_STUDY_EN = /\b(?:exams?|osce|finals?|quiz|mcqs?|sbas?|viva|lectures?|textbook|study|studying|revising|revision|toxicology|pharmacology|med(?:ical)?\s+school|professor|ward\s+round)\b/i;
+const CLEAR_STUDY_AR = /(?<![ء-ي])[لوبف]?(?:امتحان|الامتحان|امتحانات|اختبار|الاختبار|اوسكي|محاضره|المحاضره|مذاكره|بذاكر|بذاكرها|ذاكرت|المنهج|كتاب)(?![ء-ي])/u;
+const CLEAR_STUDY_FR = /\b(?:imt7an|el imt7an|emt7an|mo7adra|el mo7adra|zakart|bazaker|bzaker|osce)\b/i;
+/** True when the comment shows clear study framing (see above). */
+export function clearStudyFraming(raw: string): boolean {
+  const t = normalizeComment(raw);
+  return CLEAR_STUDY_EN.test(t) || CLEAR_STUDY_FR.test(t) || CLEAR_STUDY_AR.test(foldAr(t));
 }

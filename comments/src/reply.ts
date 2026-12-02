@@ -238,7 +238,7 @@ async function azureDecide(userText: string, system: string, lang: Lang, reel: R
     } else if (r.status !== null && r.status >= 401 && r.status <= 404) modelBroken = r.code;
     return skip("uncertain", lang, `model error: ${r.code}`, "model");
   }
-  if (r.finish === "length" || r.finish === "content_filter") return skip("uncertain", lang, `model stopped early (${r.finish})`, "model");
+  if (r.finish === "length" || r.finish === "content_filter") return skip("uncertain", lang, `model stopped early (${r.finish})${r.finish === "content_filter" && r.filterCode ? ` code ${r.filterCode}` : ""}`, "model");
   let parsed: unknown;
   try {
     parsed = JSON.parse(r.text);

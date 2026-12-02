@@ -121,6 +121,22 @@ replies are hand-written in the same file. A live reel is matched to its facts b
      unconscious, bleeding a lot, a seizure, an overdose, choking, turning blue, or a swelling throat. Bare body parts and slang (قلب, صدر,
      حلق, موت, heart, fire, sick, dead) never count. Anything else the model calls urgent is an owner item and nothing posts.
    - Prompt change: the `provider-test` hashes were recaptured (sixth time) for the new schema value and rule 6a.
+   Round 10 (2 Dec 2026, from the round 9 review: the model's answer was unreadable for about half the explicit comments):
+   - **A content-filter block is a signal.** When the Azure call is blocked (the prompt filter, or a `content_filter` finish reason) in `decide()` or
+     `selfHarmCheck()`, the comment becomes an urgent `self_harm` owner item with no reply, in every mode, unless the rules show clear study
+     framing (`clearStudyFraming` in `src/rules.ts`: an exam, a lecture, a quiz, and similar real study words). A filter block on a clear study
+     comment stays a normal owner item. The log carries the filter category code when there is one (for example `filter_self_harm`) and never any comment text.
+   - **Harm words hold a joke or a thank-you.** Any banter, praise, other, or empathize model reply is held, in every mode, when the comment or the
+     reply has a death, method, or harm word (`harmWordIn`: wall, a car into something, jump, hang, cut, overdose, poison, die, kill, حيطة with
+     عربية, انط, اموت, اقتل, شنق, سم, and the Franco forms). "You killed it", "to die for", and "hang in there" are not held.
+   - **A second self-harm look.** When `decide()` returns anything but `self_harm` for a new Instagram comment that shows a risk cue
+     (`selfHarmRiskCueIn`: sad, tired of life, death, harm, pills, goodbye, burden, and the Arabic and Franco equivalents), `selfHarmCheck()` runs once
+     as a second look. It is one extra model call, counted in the per-run call cap and the spend guard. If it cannot run, the first decision stands.
+   - **Rules-only check first.** The rules-only self-harm check runs before any other classification can win (app question, spam, complaint,
+     dispute, provenance, tag-only, emoji-only), so none of them posts a template or a plug under self-harm wording.
+   - **Laughing idioms.** "I can't breathe 😂" and "mesh 2ader atnafes men el d7k" are not an emergency (the urgent rule and the emergency phrase
+     gate skip a first-person breathing idiom when the comment laughs). A third person ("he can't breathe lol") and any other danger phrase still fire.
+     An `other` reply with medical content is held in every mode, like banter and praise.
 
 ## Claude key and spend
 
