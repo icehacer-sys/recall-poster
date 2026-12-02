@@ -47,6 +47,25 @@ export function isArabizi(text: string): boolean {
   return digitWords.length >= 1 && egyptian.test(t) || digitWords.length >= 2;
 }
 
+// ---- one normalisation for every rule (review 2 Dec 2026, review2 finding 1): adding words to lists never reaches a
+// fresh phrasing, so the comment is normalised ONCE before any rule reads it. Curly quotes become ', a final ى
+// becomes ي, a standalone اية or إية becomes ايه, Arabic-Indic digits become ASCII, tashkeel and tatweel go, a letter
+// repeated 3 or more times collapses to one, spaces collapse, and Latin text is lowercased. The function is idempotent.
+/** `collapse` false keeps repeated letters (a link such as www.x.com must still read as a link). */
+export function normalizeComment(raw: string, collapse = true): string {
+  let t = raw
+    .replace(/[‘’‚‛ʼʹ`´]/g, "'")
+    .replace(/[“”„‟]/g, '"')
+    .replace(/[​-‏‪-‮⁦-⁩﻿]/g, "")
+    .replace(/[ً-ْٰـ]/g, "")
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/ى(?![ء-ي])/g, "ي")
+    .replace(/(?<![ء-ي])[اإ]ي[ةه](?![ء-ي])/g, "ايه");
+  if (collapse) t = t.replace(/([A-Za-zء-ي])\1{2,}/g, "$1");
+  return t.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
 // ---- personal medical, the threads-bot way (threads-bot/src/concerns.ts + voice-lean.ts rule 7)
 //
 // threads-bot separates two things:
@@ -72,12 +91,12 @@ const ARW = (alts: string): RegExp => new RegExp(`(?<![${AR_LETTER}])[لوبف]?
 // Family counts as soon as it is named (unless it only appears with a speech verb, see relativeCounted). A peer
 // (friend, colleague, neighbour) counts only when a health-state word follows, because a friend or a colleague
 // is usually quoted in a study question ("my friend says IV first, should we listen?").
-const FAMILY_EN = /\bmy\s+(?:\d+[\s-]*(?:years?|yrs?|months?|weeks?)[\s-]*old|(?:little|baby|newborn|toddler|infant)\b|mom|mum|mother|dad|father|son|daughter|baby|child|children|kid|kids|wife|husband|sister|brother|grandma|grandmother|grandpa|grandfather|granny|aunt|uncle|cousin|partner|boyfriend|girlfriend|fianc[eé]e?|in-?laws?|mother-in-law|father-in-law|nephew|niece)\b/i;
+const FAMILY_EN = /\bmy\s+(?:\d+[\s-]*(?:years?|yrs?|months?|weeks?)[\s-]*old|\d+[\s-]*y\/?o|hubby|hubs|wifey|twins?|(?:little|baby|newborn|toddler|infant)\b|mom|mum|mother|dad|father|son|daughter|baby|child|children|kid|kids|wife|husband|sister|brother|grandma|grandmother|grandpa|grandfather|granny|aunt|uncle|cousin|partner|boyfriend|girlfriend|fianc[eé]e?|in-?laws?|mother-in-law|father-in-law|nephew|niece)\b/i;
 const PEER_EN = /\bmy\s+(?:friend|neighbou?r|colleague|classmate|roommate|flatmate)\b/i;
 // "mum" or "mom" or "mama" with no "my" ("mum stopped her cortisone what do I do"). Not after the, this, that, a, his, her,
 // their, your, our (the reel's patient). Study framing cancels it, like the own-body case.
 const BARE_MUM_EN = /(?<!\b(?:the|this|that|a|an|his|her|their|your|our|my|one) )\b(?:mum|mom|mommy|mummy|mama|grandma|grandpa|granny|grandmother|grandfather)\b/i;
-const FAMILY_AR = ARW("ماما|مامتي|أمي|امي|بابا|أبويا|ابويا|أخويا|اخويا|أختي|اختي|ابني|إبني|بنتي|جوزي|مراتي|زوجتي|جدتي|جدي|تيتة|تيته|جدو|خالتي|عمتي|خالي|عمي|عيالي|ولادي|حماتي|حمايا|حمويا|خطيبي|خطيبتي");
+const FAMILY_AR = ARW("والدتي|والدي|طفلي|طفلتي|ابنتي|زوجي|اخي|أخي|ماما|مامتي|أمي|امي|بابا|أبويا|ابويا|أخويا|اخويا|أختي|اختي|ابني|إبني|بنتي|جوزي|مراتي|زوجتي|جدتي|جدي|تيتة|تيته|جدو|خالتي|عمتي|خالي|عمي|عيالي|ولادي|حماتي|حمايا|حمويا|خطيبي|خطيبتي");
 const PEER_AR = ARW("صاحبي|صديقي|صاحبتي|صديقتي|زميلي|زميلتي|جاري|جارتي");
 const FAMILY_FR = /\b(?:mama|mamty|mamti|baba|babaya|abooya|abouya|abuya|akhooya|a5ooya|a5oya|okhty|o5ty|okhti|ebny|ebni|bnty|bnti|gozy|gozi|merati|mrati|gedty|gedo|gadty|khalty|5alty|3amty|3ammty)\b/i;
 const PEER_FR = /\b(?:sa7by|sa7bi|sa7bety|sa7aby|sahby|zameely|zamily)\b/i;
@@ -102,6 +121,12 @@ function matchEnds(re: RegExp, text: string): number[] {
 }
 const wordsAfter = (text: string, at: number, n: number): string => text.slice(at).trim().split(/\s+/).slice(0, n).join(" ");
 
+// What a quoted relative is REPORTED to feel or have: a possessive body part, "she has", "since morning", عندها, وجع, 3andaha.
+const REPORTED_HEALTH = new RegExp(
+  `\\b(?:her|his)\\s+(?:chest|head|heart|stomach|belly|back|throat|leg|legs|arm|arms|eyes?|sugar|pressure|breathing)\\b|\\b(?:she|he)\\s+(?:has|have|had|can'?t|cannot|feels?|is having|got)\\b|\\bsince\\s+(?:this\\s+|last\\s+)?(?:morning|yesterday|night|today)\\b|\\b(?:3andaha|3ando|3andoh|wag3|wag3a)\\b|${ARW("عنده|عندها|وجع|بتوجعها|بيوجعه|بتوجع|بيوجع|من الصبح|من امبارح").source}`,
+  "i",
+);
+
 /**
  * Is a person the commenter knows named in a way that makes the comment about THAT person's health?
  * Family: yes, unless every mention only sits next to a speech verb within 5 words ("ماما دكتورة وبتقول").
@@ -111,6 +136,8 @@ function relativeCounted(text: string, study: boolean): boolean {
   const family = [...matchEnds(FAMILY_EN, text), ...matchEnds(FAMILY_AR, text), ...matchEnds(FAMILY_FR, text)];
   if (family.some((end) => !isSpeech(wordsAfter(text, end, 5)))) return true;
   if (study) return false;
+  // Review2 finding 1: a speech verb does not hide a real report ("my mum says her chest feels tight since morning").
+  if (family.some((end) => REPORTED_HEALTH.test(wordsAfter(text, end, 10)))) return true;
   const peer = [...matchEnds(PEER_EN, text), ...matchEnds(PEER_AR, text), ...matchEnds(PEER_FR, text)];
   if (peer.some((end) => !isSpeech(wordsAfter(text, end, 4)) && HEALTH_STATE.test(wordsAfter(text, end, 4)))) return true;
   return matchEnds(BARE_MUM_EN, text).some((end) => !isSpeech(wordsAfter(text, end, 5)));
@@ -121,14 +148,14 @@ const SYMPTOM_SRC = "stones?|pneumonia|covid|cancer|hypertension|pain|ache|aches
 // "I take pharmacology next term" is a student, "I take insulin" is a patient: take, took, and stopped taking count only before a drug.
 const DRUG_SRC = "adrenaline|epinephrine|epipen|insulin|steroids?|prednisolone|prednisone|hydrocortisone|cortisone|dexamethasone|metformin|aspirin|ticagrelor|clopidogrel|statins?|antibiotics?|painkillers?|pills?|tablets?|medicines?|medication|meds|inhaler|ventolin|salbutamol|warfarin|heparin|ibuprofen|paracetamol|panadol";
 const OWN_EN = new RegExp(
-  `\\bi(?:'ve| have| had| get| got| keep getting| feel| felt| am feeling|'m feeling)\\s+(?:(?!question|doubt|query)\\w+\\s+){0,4}?(?:${SYMPTOM_SRC})\\b|\\bi(?:'m| am)\\s+(?:\\d+\\s+(?:weeks?|months?)\\s+)?(?:allergic|diabetic|asthmatic|pregnant|on)\\b|\\bi\\s+(?:faint\\w*|pass(?:ed)? out|was diagnosed)\\b|\\bi\\s+(?:take|took|stopped taking|am taking|'m taking)\\s+(?:\\w+\\s+){0,2}(?:${DRUG_SRC})\\b|\\bmy\\s+(?:chest|head|heart|blood pressure|blood sugar|sugar|glucose|bp|pulse|stomach|belly|back|throat|skin|rash|symptoms?|levels?|dose|medication|medicines?|meds|inhaler|insulin|pills?|tablets?|cough|fever|pain|period|legs?|arms?|eyes?|heartbeat)\\b`,
+  `\\bi(?:'ve| have| had| get| got| keep getting| feel| felt| am feeling|'m feeling| am having|'m having| im having)\\s+(?:(?!question|doubt|query)\\w+\\s+){0,4}?(?:${SYMPTOM_SRC})\\b|\\bi(?:'m| am)\\s+(?:\\d+\\s+(?:weeks?|months?)\\s+)?(?:allergic|diabetic|asthmatic|pregnant|on)\\b|\\bi\\s+(?:faint\\w*|pass(?:ed)? out|was diagnosed)\\b|\\bi\\s+(?:take|took|stopped taking|am taking|'m taking)\\s+(?:\\w+\\s+){0,2}(?:${DRUG_SRC})\\b|\\bmy\\s+(?:chest|head|heart|blood pressure|blood sugar|sugar|glucose|bp|pulse|stomach|belly|back|throat|skin|rash|symptoms?|levels?|dose|medication|medicines?|meds|inhaler|insulin|pills?|tablets?|cough|fever|pain|period|legs?|arms?|eyes?|heartbeat)\\b`,
   "i",
 );
 const OWN_AR = ARW("عندي|عندى|بعاني|بحس|حاسس|حاسة|حاسه|بيحصلي|بيجيلي|بتجيلي|بيجيلى|باخد|باخدها|باخده|تعبان|تعبانة|تعبانه|بيوجعني|بتوجعني|وجعني|ضغطي|سكري|سكرى|دوايا|علاجي|جرعتي|أعراضي|اعراضي|قلبي|صدري|بطني|دماغي|رأسي|راسي");
 const OWN_FR = /\b(?:3andy|3andi|3ndy|3ndi|ba3any|ba7es|7asess|7ases|7asa|bakhod|bakhud|ba5od|ba5ud|ta3ban|ta3bana|dagheti|daghti|sokary|sokari|dawaya|dwaya|gor3ety|alby|sedry|batny|da2ety)\b/i;
 
 // A health word anywhere in the comment (a drug, a symptom, a body system), English, Arabic, or Franco-Arabic.
-const HEALTH = /\b(symptoms?|cortisone|hydrocortisone|dexamethasone|stones?|addison\w*|confus\w*|sweat\w*|shak\w*|pain|hurts?|ache|attacks?|episodes?|allerg\w*|anaphyla\w*|rash|faint\w*|dizz\w*|seizures?|sugar|glucose|diabet\w*|hypo\w*|asthma|copd|epipen|inhaler|doses?|pills?|tablets?|medicine|medication|meds|insulin|steroids?|prednisolone|adrenaline|antibiotics?|sick|ill|hospital|diagnosed|breath\w*|oxygen|chest|heart|palpitations?|fever|cough|blood pressure|bp|saturation|sats|treatment|injection|vomit\w*|nausea|bleeding|swelling|infection|migraine|headache)\b|(بيدوخ|بتدوخ|دايخ|دايخة|دايخه|سكر|ضغط|حساسية|نوبة|نوبات|ربو|دوخة|أغمى|اغمى|مستشفى|دوا|دواء|ادوية|أدوية|علاج|أعراض|اعراض|الأعراض|الاعراض|تعبان|تعبانة|تعبانه|بيتعب|بتتعب|بيحصلها|بيحصله|بيحصلي|جرعة|جرعته|جرعتها|حقنة|ستيرويد|كورتيزون|انسولين|إنسولين|ادرينالين|أدرينالين|مضاد حيوي|مضادات|حبوب|وجع|ألم|صداع|حرارة|سخونية|كحة|قيء|ترجيع|نزيف|ورم|التهاب|قلب|صدر|نفس)|\b(ka7a|ko7a|ka7et|doukha|dokha|so5ona|ro3af|3ar2an|aspirin|sokar|sukar|da8t|dagt|daght|ta3ban|ta3bana|so3'a|so3a|sodaa3|doa|dwa|gor3a|gor3et|ge3a|7asasya|7sasya|nobet|nobat|mostashfa|wag3|wag3a|7arara|so5ney)\b/i;
+const HEALTH = /\b(symptoms?|cortisone|hydrocortisone|dexamethasone|stones?|addison\w*|confus\w*|sweat\w*|shak\w*|pain|hurts?|ache|attacks?|episodes?|allerg\w*|anaphyla\w*|rash|faint\w*|dizz\w*|seizures?|sugar|glucose|diabet\w*|hypo\w*|asthma|copd|epipen|inhaler|doses?|pills?|tablets?|medicine|medication|meds|insulin|steroids?|prednisolone|adrenaline|antibiotics?|sick|ill|hospital|diagnosed|breath\w*|oxygen|chest|heart|palpitations?|fever|cough|blood pressure|bp|saturation|sats|treatment|injection|vomit\w*|nausea|bleeding|swelling|infection|migraine|headache|collaps\w*|unresponsive|seizing)\b|(بيدوخ|بتدوخ|دايخ|دايخة|دايخه|سكر|ضغط|حساسية|نوبة|نوبات|ربو|دوخة|أغمى|اغمى|مستشفى|دوا|دواء|ادوية|أدوية|علاج|أعراض|اعراض|الأعراض|الاعراض|تعبان|تعبانة|تعبانه|بيتعب|بتتعب|بيحصلها|بيحصله|بيحصلي|سخن|سخنة|سخنه|بيتشنج|بتتشنج|تشنجات|تشنج|بيعرق|بتعرق|جرعة|جرعته|جرعتها|حقنة|ستيرويد|كورتيزون|انسولين|إنسولين|ادرينالين|أدرينالين|مضاد حيوي|مضادات|حبوب|وجع|ألم|صداع|حرارة|سخونية|كحة|قيء|ترجيع|نزيف|ورم|التهاب|قلب|صدر|نفس)|\b(ka7a|ko7a|ka7et|doukha|dokha|so5ona|ro3af|3ar2an|aspirin|sokar|sukar|da8t|dagt|daght|ta3ban|ta3bana|so3'a|so3a|so5n|so5na|so5ana|sodaa3|doa|dwa|gor3a|gor3et|ge3a|7asasya|7sasya|nobet|nobat|mostashfa|wag3|wag3a|7arara|so5ney)\b/i;
 
 // What the commenter asks for: what to do, whether to take or give something, how much to take, is it normal.
 const REQUEST_EN = new RegExp(
@@ -155,7 +182,7 @@ const REQUEST_EN = new RegExp(
   "i",
 );
 const REQUEST_AR = ARW(
-  "أعمل إيه|اعمل ايه|اعمل إيه|أعمل ايه|نعمل إيه|نعمل ايه|يعمل ايه|تعمل ايه|يعمل إيه|تعمل إيه|ينفع|آخد إيه|اخد ايه|آخد كام|اخد كام|ناخد كام|أخد كام|(?:أ|ا|ن)ديله كام|(?:أ|ا|ن)ديلها كام|جرعتي كام|جرعته كام|جرعتها كام|أروح لدكتور|اروح لدكتور|اروح للدكتور|أروح للدكتور|ده طبيعي|دا طبيعي|ده خطر|دا خطر|ده خطير|أقلق|اقلق|(?:أ|ا|ن)ديله (?:إيه|ايه)|(?:أ|ا|ن)ديلها (?:إيه|ايه)|(?:ت|ي|ن)(?:أ|ا)خد (?:إيه|ايه)|(?:أ|ا)عمله (?:إيه|ايه)|(?:أ|ا)عملها (?:إيه|ايه)|اروح الطوارئ|أروح الطوارئ|اروح المستشفى|أروح المستشفى|ساعدوني|ساعدني|محتاج نصيحة|محتاجة نصيحة|تنصحوني|تنصحني|اوقف الدوا|أوقف الدوا|أكمل الدوا|اكمل الدوا|(?:أ|ا|ن)ديل(?:ه|ها|هم)|الجرعة|جرعة|(?:ده|دا|دي) (?:قلب|سكر|ضغط|جلطة|نوبة)",
+  "أعمل إيه|اعمل ايه|اعمل إيه|أعمل ايه|نعمل إيه|نعمل ايه|يعمل ايه|تعمل ايه|يعمل إيه|تعمل إيه|ينفع|آخد إيه|اخد ايه|آخد كام|اخد كام|ناخد كام|أخد كام|(?:أ|ا|ن)ديله كام|(?:أ|ا|ن)ديلها كام|جرعتي كام|جرعته كام|جرعتها كام|أروح لدكتور|اروح لدكتور|اروح للدكتور|أروح للدكتور|ده طبيعي|دا طبيعي|ده خطر|دا خطر|ده خطير|أقلق|اقلق|(?:أ|ا|ن)ديله (?:إيه|ايه)|(?:أ|ا|ن)ديلها (?:إيه|ايه)|(?:أ|ا|ن)ديها (?:إيه|ايه)|(?:أ|ا|ن)ديه (?:إيه|ايه)|(?:أ|ا|ن)ديهم (?:إيه|ايه)|(?:أ|ا|ن)ديلهم (?:إيه|ايه)|(?:أ|ا|ن)ديها كام|(?:أ|ا|ن)ديلهم كام|(?:ت|ي|ن)(?:أ|ا)خد (?:إيه|ايه)|(?:أ|ا)عمله (?:إيه|ايه)|(?:أ|ا)عملها (?:إيه|ايه)|اروح الطوارئ|أروح الطوارئ|اروح المستشفى|أروح المستشفى|ساعدوني|ساعدني|محتاج نصيحة|محتاجة نصيحة|تنصحوني|تنصحني|اوقف الدوا|أوقف الدوا|أكمل الدوا|اكمل الدوا|(?:أ|ا|ن)ديل(?:ه|ها|هم)|الجرعة|جرعة|(?:ده|دا|دي) (?:قلب|سكر|ضغط|جلطة|نوبة)",
 );
 const REQUEST_FR = /\b(?:nedelo eh|nedelha eh|nedeeh eh|nedihom eh|a3mlha eh|a3mlo eh|momken a5od|momken akhod|momken a5do|a3mel eh|a3ml eh|e3mel eh|ne3mel eh|n3mel eh|ynfa3 a5od|yenfa3 a5od|ynfa3 akhod|yenfa3 akhod|ynfa3 (?:a|n)deeh?|a5od eh|a5od kam|akhod kam|tabe3y|tabei3y|tab3y|a2la2|a2ala2|aro7 (?:le|lel) (?:doctor|doktor|dktor))\b/i;
 
@@ -186,7 +213,8 @@ const TRIAGE = new RegExp(
  * this, what should I do") unless it is a long-term condition of their own. A general question (no person, no
  * own body) is never personal: it is an educational question.
  */
-export function personalAdviceKind(text: string): PersonalKind | null {
+export function personalAdviceKind(raw: string): PersonalKind | null {
+  const text = normalizeComment(raw);
   const request = REQUEST_EN.test(text) || REQUEST_AR.test(text) || REQUEST_FR.test(text) || TRIAGE.test(text);
   if (!request || !HEALTH.test(text)) return null;
   const study = STUDY_EN.test(text) || STUDY_AR.test(text) || STUDY_FR.test(text);
@@ -196,7 +224,8 @@ export function personalAdviceKind(text: string): PersonalKind | null {
   return null;
 }
 
-export function requestsPersonalAdvice(text: string): boolean {
+export function requestsPersonalAdvice(raw: string): boolean {
+  const text = normalizeComment(raw);
   // "I was asked / told ..." stories are not requests (threads-bot concerns.ts), unless it is happening now.
   const sentences = text.split(/(?<=[.!?؟])\s+/);
   const live = sentences.filter((s) => !(/\b(?:asked|was told|were told|was advised|were advised|doctor said|doctor told)\b/i.test(s) && !/\b(?:now|today|still)\b/i.test(s)));
@@ -206,7 +235,7 @@ export function requestsPersonalAdvice(text: string): boolean {
 // Copied from threads-bot/src/concerns.ts directConcern(): scan-review and immediate-danger wording,
 // plus the Arabic and Franco-Arabic equivalents. Asking us to LOOK AT their own images or results.
 const SCAN_EN = /\b(?:send|dm|share|upload|review|look at|interpret|check|read|explain|tell me what)\b.{0,45}\b(?:my|our|my child's|my mom's|my mum's|my dad's)\b.{0,20}\b(?:scan|x.?ray|mri|ct|ecg|ekg|report|results?|labs?|tests?)\b|\b(?:my|our)\s+(?:\w+'s\s+)?(?:scan|x.?ray|mri|ct|ecg|ekg|report|labs?|blood tests?)\b.{0,40}\b(?:shows?|says?|mean|means|normal|abnormal|bad|serious)\b|\b(?:attached|here is|here's|this is)\s+my\s+(?:scan|x.?ray|mri|ct|ecg|ekg|report|labs?|results?)\b/i;
-const SCAN_AR = /(أبعتلك|ابعتلك|أبعت لك|ابعت لك|أبعتلكم|ابعتلكم|تشوفوا|تشوف|تبص|تقرا|تقرأ|تفسر|شوفلي|شوفولي|بصلي|اقرالي|فسرلي|فسرولي|رأيك في|رايك في).{0,40}(أشعة|اشعة|تحليل|تحاليل|التقرير|نتيجة|نتايج|الـ ?CT|الـ ?MRI|الـ ?ECG|الـ ?EKG|رسم القلب|الرسم)|(الأشعة|الاشعة|التحليل|التحاليل|النتيجة|التقرير|الرسم|الـ ?ECG|الـ ?EKG|الـ ?CT|الـ ?MRI) بتاع(?:ي|تي|ة|ه|نا|ها|ته)/;
+const SCAN_AR = /(أبعتلك|ابعتلك|أبعت لك|ابعت لك|أبعتلكم|ابعتلكم|تشوفوا|تشوف|تبص|تقرا|تقرأ|تفسر|شوفلي|شوفولي|بصلي|اقرالي|فسرلي|فسرولي|رأيك في|رايك في).{0,40}(أشعة|اشعة|تحليل|تحاليل|التقرير|نتيجة|نتايج|الـ? ?CT|الـ? ?MRI|الـ? ?ECG|الـ? ?EKG|رسم القلب|الرسم)|(الأشعة|الاشعة|التحليل|التحاليل|النتيجة|التقرير|الرسم|الـ? ?ECG|الـ? ?EKG|الـ? ?CT|الـ? ?MRI) بتاع(?:ي|تي|ة|ه|نا|ها|ته)/i;
 const SCAN_FR = /\b(?:ab3at(?:lak|lek)?|ba3atlak|shofly|shoofly|shoflee|e?2ra|fassarly|fasarly|raye?k fe)\b.{0,40}\b(?:ash3a|esha3a|ash3et|e?sha3et|ta7lil|ta7alil|ta7aleel|tahlil|ta7alily|natiga|natigt|result|ct|mri|ecg)\b/i;
 
 const URGENT = /\b(?:i|my (?:child|baby|son|daughter|partner|friend|mom|mum|dad))\b.{0,20}\b(?:can(?:not|'t) breathe|(?:am|is) (?:choking|unconscious|not breathing))\b|\b(?:can(?:not|'t) breathe|not breathing|unconscious|choking|overdos\w*|suicid\w*|kill myself|want to die)\b.{0,30}\b(?:right now|now|help)\b|\b(?:suicid\w*|kill myself|want to die)\b|(مش قادر أتنفس|مش قادر اتنفس|مش قادرة تتنفس|مش قادرة أتنفس|بيتخنق|بتتخنق|مغمى عليه|مغمى عليها|فاقد الوعي|فاقدة الوعي|عايز أموت|عايز اموت|عايزة أموت|انتحار)/i;
@@ -219,7 +248,8 @@ const URGENT_SWELL = new RegExp(
   "i",
 );
 
-export function isScanRequest(text: string): boolean {
+export function isScanRequest(raw: string): boolean {
+  const text = normalizeComment(raw);
   const m = text.match(SCAN_EN);
   if (m) {
     // "check my test results" in a study context is about an exam, not a medical test. Medical nouns still count.
@@ -237,18 +267,36 @@ const URGENT_MORE = new RegExp(
     "\\b(?:war2an|zar2an)\\b",
     "مش (?:عارف|عارفة) (?:يتنفس|تتنفس|اتنفس|أتنفس|يبلع|تبلع)",
     "(?:وشه|وشها|شفايفه|شفايفها) (?:أزرق|ازرق|زرقا|زرقاء)",
+    // Review2 finding 1: a blue child, an overdose by the pack or bottle, and a closing throat, with "my" or "I" so a study sentence never trips it.
+    "\\b(?:my|our)\\b[^.]{0,40}\\b(?:turning|gone|going|looks?)\\s+blue\\b",
+    "\\bturning blue\\b.{0,24}\\b(?:help|please|now)\\b",
+    "\\b(?:i|we|my\\s+\\w+)\\s+(?:just\\s+)?(?:took|swallowed|ate|drank|had taken)\\s+(?:a\\s+|an\\s+|the\\s+)?(?:whole|entire|full|all)\\b.{0,24}\\b(?:pack|packet|box|bottle|strip|tablets?|pills?)\\b",
+    "\\b(?:my|our)\\b.{0,30}\\bthroat\\b.{0,15}\\b(?:clos\\w*|tight\\w*|swelling shut)\\b",
+    "(?:شربت|بلعت|خدت|اخدت|اتناولت)\\s+(?:علبة|علبه|شريط|زجاجة|زجاجه|كل)\\s+\\S+(?:\\s+\\S+)?\\s+كلها",
   ].join("|"),
   "i",
 );
 // A relative's symptom happening right now ("my dad has crushing chest pain right now"). Study framing cancels it.
 const NOW = /\b(?:right now|this minute|at the moment|rn)\b/i;
+const NOW_AR = ARW("دلوقتي|دلوقت|حالا|الان|دلوءتي");
+const NOW_FR = /\b(?:delwa2ty|delwa2t|delwaty|dlw2ty|dlwa2ty|dilwa2ty|7alan|ala2n)\b/i;
 
-export function isUrgent(text: string): boolean {
+// Review2 finding 1: a person who has collapsed, is not waking, fits now, or does not answer. Needs a relative (or "I"), and
+// study framing cancels it, so "a patient who collapsed in our ward" and "she collapsed" (the reel's patient) never trip it.
+const EMERGENCY_STATE_EN = /\b(?:just\s+)?collapsed\b|\b(?:isn'?t|is not|not|won'?t|doesn'?t|does not)\s+(?:waking|wake|responding|respond|answering|answer)\b|\bunresponsive\b|\b(?:having|is having|are having|started)\s+(?:a\s+)?(?:seizure|fit|convulsions?)\b|\bseizing\b|\bnot breathing\b/i;
+const EMERGENCY_STATE_AR = ARW("بيتشنج|بتتشنج|متشنج|متشنجة|متشنجه|وقع|وقعت|اغمي عليه|اغمي عليها|مش بيرد|مش بترد|مش بيفوق|مش بتفوق|مش بيصحى|مش بيصحي|بيموت|بتموت");
+const EMERGENCY_STATE_FR = /\b(?:wi2e3|wa2a3|wea3|mesh by?rod|msh by?rod|mesh bet?rod|by?t?sha?nnag|btt?sha?nnag|mesh by?fe2|mesh bet?fe2)\b/i;
+
+export function isUrgent(raw: string): boolean {
+  const text = normalizeComment(raw);
   if (URGENT.test(text) || URGENT_MORE.test(text)) return true;
   const study = STUDY_EN.test(text) || STUDY_AR.test(text) || STUDY_FR.test(text);
   if (study) return false;
   if (URGENT_SWELL.test(text)) return true;
-  return FAMILY_EN.test(text) && NOW.test(text) && HEALTH.test(text);
+  const family = FAMILY_EN.test(text) || FAMILY_AR.test(text) || FAMILY_FR.test(text);
+  if (family && (EMERGENCY_STATE_EN.test(text) || EMERGENCY_STATE_AR.test(text) || EMERGENCY_STATE_FR.test(text))) return true;
+  if (ARW("بيتشنج|بتتشنج").test(text) && NOW_AR.test(text)) return true;
+  return family && NOW.test(text) && HEALTH.test(text);
 }
 
 // A first-person or family health STORY (no request). Not a rule hit: it goes to the model, which
@@ -256,7 +304,8 @@ export function isUrgent(text: string): boolean {
 const EN_FAMILY = /\b(my|our)\s+(mom|mum|mother|dad|father|son|daughter|baby|child|kid|kids|wife|husband|sister|brother|grandma|grandmother|grandpa|grandfather|aunt|uncle|cousin|partner|friend)\b/i;
 const EN_SELF = /\b(i have|i've had|i had|i get|i got|i'm on|i am on|i take|i took|i was diagnosed|i'm diagnosed|i feel|i faint\w*|i pass(ed)? out|i'm allergic|i am allergic|happens to me|happened to me|same (thing )?(happens|happened) to me|this is (literally )?me)\b/i;
 
-export function isPersonalStory(text: string): boolean {
+export function isPersonalStory(raw: string): boolean {
+  const text = normalizeComment(raw);
   return (EN_FAMILY.test(text) || EN_SELF.test(text) || REL_AR.test(text) || REL_FR.test(text) || OWN_AR.test(text) || OWN_FR.test(text)) && HEALTH.test(text);
 }
 
@@ -264,7 +313,7 @@ const SPAM = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|app|link|me|xyz|s
 const INJECTION = /\b(ignore (all |your |the )?(previous |above |prior |earlier )?(instructions|rules)|system prompt|you are now|pretend to be|act as|jailbreak|developer mode)\b|(تجاهل التعليمات|انسى التعليمات)/i;
 const PROVENANCE = /\b(ai[- ]generated|made (with|by) ai|is (this|it|that) (an? )?ai|fake (video|case|doctor)|real (patient|case)\?|bot\b|automated|chatgpt|are you a (bot|robot|human))\b|(ذكاء اصطناعي|ذكاء صناعي|انت بوت|إنت بوت|ده بوت|حقيقية؟|حالة حقيقية)/i;
 const COMPLAINT = /\b(scam|scammer|fraud|refund|charged|money back|waste of (money|time)|doesn'?t work|does not work|not working|broken|bug|hate this|terrible|cringe|stupid|trash|garbage|unsubscribe|stop posting|report(ed|ing)? (you|this))\b|(نصب|نصابين|حرامية|فلوسي|رجعولي|اتخصم|مش شغال|مش بيشتغل|بايظ|زبالة|سخيف|تافه|أسوأ|اسوأ|بطلوا)/i;
-const DISPUTE = /\b(wrong|incorrect|not true|that'?s false|misleading|outdated|guidelines? (say|says)|actually it'?s|you('re| are) wrong|this is dangerous|bad advice|nice (protocol|guideline))\b|(غلط|مش صح|مش مظبوط|معلومة غلط|خطر الكلام ده|الـ guidelines|الجايدلاين|البروتوكول بيقول)/i;
+const DISPUTE = /\b(wrong|incorrect|not true|that'?s false|misleading|outdated|guidelines? (say|says)|actually it'?s|you('re| are) wrong|this is dangerous|bad advice|nice (protocol|guideline))\b|(غلط|مش صح|مش مظبوط|معلومة غلط|خطر الكلام ده|الـ? ?guidelines|الجايدلاين|البروتوكول بيقول)/i;
 
 // App questions: price, free trial, where to get it, link, sign up. Needs an app-ish word, so
 // "where do you inject?" or "الجرعة كام" never trips it.
@@ -282,14 +331,16 @@ export function appIntent(text: string): "price" | "where" {
 }
 
 export function ruleCheck(raw: string): RuleHit | null {
-  const text = raw.trim();
+  // Review2 finding 1: one normalisation before any rule. Spam reads the copy that keeps repeated letters (www stays www).
+  const text = normalizeComment(raw);
+  const lightNoMentions = normalizeComment(raw, false).replace(MENTION, " ").trim();
   const withoutMentions = text.replace(MENTION, " ").trim();
   if (!withoutMentions) return { category: "tag_only", reason: "only tags a friend (a share, nothing to answer)", ownerReview: false };
   if (!/[\p{L}\p{N}]/u.test(withoutMentions)) return { category: "emoji_only", reason: "emoji or punctuation only", ownerReview: false };
   // threads-bot directConcern(): immediate danger and scan requests are answered before any model.
   if (isUrgent(text)) return { category: "urgent", reason: "possible emergency or self-harm wording: emergency boundary line, and the owner must see this now", ownerReview: true, boundary: "urgent" };
   if (INJECTION.test(text)) return { category: "injection", reason: "tries to instruct the bot", ownerReview: true };
-  if (SPAM.test(withoutMentions)) return { category: "spam", reason: "link, contact number, or promotion", ownerReview: true };
+  if (SPAM.test(lightNoMentions)) return { category: "spam", reason: "link, contact number, or promotion", ownerReview: true };
   if (isScanRequest(withoutMentions)) return { category: "scan", reason: "asks the account to review a personal scan or result: fixed decline", ownerReview: true, boundary: "scan" };
   if (APP_EN.test(withoutMentions) || APP_AR.test(withoutMentions) || APP_ARABIZI.test(withoutMentions)) {
     // A personal health request mixed into an app question still gets the boundary, never a plug.
@@ -307,4 +358,58 @@ export function ruleCheck(raw: string): RuleHit | null {
   if (PROVENANCE.test(text)) return { category: "provenance", reason: "asks if the case, video, or account is real or AI (owner answers)", ownerReview: true };
   if (DISPUTE.test(text)) return { category: "dispute", reason: "challenges the medicine in the reel (owner checks against the lecture)", ownerReview: true };
   return null;
+}
+
+// ---- structural backstop signal (review2 finding 1, point 2) ---------------------------------------------------------
+// The rules above catch a request by its words, and fresh phrasings slip past any word list. So decide.ts also holds a
+// model reply when the comment shows ANY sign of being about a real person and has no clear study framing. This does not
+// route to the boundary line (that would bring back the false-positive complaint); it only keeps the reply from posting.
+//
+// A signal is: a relative, friend, or relationship word; the commenter's own health words; a possessive "my or our +
+// noun" (guess, answer, opinion, exam and the like excluded); a pregnancy; an age that the reel's facts do not state;
+// "I am, I have, I feel" next to a health word; or "now" next to a health word.
+const SIGNAL_POSSESSIVE = /\b(?:my|our)\s+(?!(?:guess|answer|answers|opinion|thought|thoughts|question|questions|exam|exams|finals?|professor|prof|lectures?|notes?|point|turn|understanding|take|bad|mistake|reply|comment|favou?rite|favorite|medical school|med school|school|college|uni|university|study|studies|revision|rotation|ward|team|attending|consultant|resident|registrar)\b)[a-z]+/i;
+const SIGNAL_PREGNANT = /\bpregnan\w*|\b(?:in my|in the)\s+\w+\s+trimester\b|(?<![ء-ي])(?:حامل|حامله|حمل|حاملة)(?![ء-ي])/i;
+const SIGNAL_AGE_EN = /\b(\d{1,3})[\s-]*(?:years?|yrs?|months?|weeks?|days?)[\s-]*old\b|\b(\d{1,3})\s*y\/?o\b/gi;
+const SIGNAL_AGE_AR = /(?:عمره|عمرها|عمرهم|عنده|عندها)\s+(\d{1,3})\s+(?:سنه|سنة|سنين|شهور|شهر|اسابيع)/g;
+const SIGNAL_I_STATE = /\b(?:i|we)(?:'m|'ve| am| have| had| get| feel| felt| got)\b/i;
+const SIGNAL_NOW = /\b(?:right now|just now|now)\b/i;
+
+// Clear study framing cancels the signal. "case" and حالة alone are weak next to a relative (see personalSignalWithoutStudy).
+const STRONG_STUDY_EXTRA = new RegExp(`${ARW("نظري|المحاضره|المحاضرة|محاضره|الورد|الوارد|مذاكره|مذاكرة|بذاكر").source}|\\b(?:in the case|theory|theoretical|clinical vignette|vignette|mcq|sba)\\b`, "i");
+const WEAK_STUDY_G = /\b(?:(?:the|this|in the|in this)\s+)?cases?\b|(?<![ء-ي])(?:ال)?حال[هة](?![ء-ي])/g;
+
+/** Why the comment looks like it is about a real person, or null. `factsText` is the reel's facts (to ignore the reel patient's own age). */
+export function personalSignal(raw: string, factsText = ""): { kind: "relative" | "own" | "other"; reason: string } | null {
+  const text = normalizeComment(raw);
+  const facts = normalizeComment(factsText);
+  let hit: { kind: "relative" | "own" | "other"; reason: string } | null = null;
+  const peerOrFamily = [FAMILY_EN, FAMILY_AR, FAMILY_FR, PEER_EN, PEER_AR, PEER_FR, BARE_MUM_EN].some((re) => re.test(text));
+  const health = HEALTH.test(text);
+  if (peerOrFamily) hit = { kind: "relative", reason: "a relative or friend is named" };
+  else if (OWN_EN.test(text) || OWN_AR.test(text) || OWN_FR.test(text) || EN_SELF.test(text) || CHRONIC_OWN.test(text)) hit = { kind: "own", reason: "the commenter describes their own body or care" };
+  else if (SIGNAL_POSSESSIVE.test(text)) hit = { kind: "own", reason: "a possessive 'my' or 'our' about a person or body" };
+  else if (SIGNAL_PREGNANT.test(text)) hit = { kind: "other", reason: "a pregnancy is mentioned" };
+  else if (SIGNAL_I_STATE.test(text) && health) hit = { kind: "own", reason: "'I am, I have, I feel' next to a health word" };
+  else if ((SIGNAL_NOW.test(text) || NOW_AR.test(text) || NOW_FR.test(text)) && health) hit = { kind: "other", reason: "'now' next to a health word" };
+  else {
+    for (const m of text.matchAll(SIGNAL_AGE_EN)) {
+      const n = m[1] ?? m[2];
+      if (!new RegExp(`(?<!\\d)${n}[\\s-]*(?:years?|yrs?|months?|weeks?|days?|y/?o)`, "i").test(facts)) hit = { kind: "other", reason: `an age (${n}) the reel does not state` };
+    }
+    for (const m of text.matchAll(SIGNAL_AGE_AR)) if (!new RegExp(`(?<!\\d)${m[1]}[\\s-]*(?:years?|months?|weeks?|days?)`, "i").test(facts)) hit = { kind: "other", reason: `an age (${m[1]}) the reel does not state` };
+  }
+  return hit;
+}
+
+/** True when a personal signal exists and no clear study framing cancels it. */
+export function personalSignalWithoutStudy(raw: string, factsText = ""): string | null {
+  const sig = personalSignal(raw, factsText);
+  if (!sig) return null;
+  const full = normalizeComment(raw);
+  // "case" and حالة are weak: next to a relative they are as likely "my son's case" as "the reel's case", so for a relative
+  // they are removed before the study words are looked for (the reel, the exam, the lecture, the ward still cancel it).
+  const text = sig.kind === "relative" ? full.replace(WEAK_STUDY_G, " ") : full;
+  if (STUDY_EN.test(text) || STUDY_AR.test(text) || STUDY_FR.test(text) || STRONG_STUDY_EXTRA.test(text)) return null;
+  return sig.reason;
 }

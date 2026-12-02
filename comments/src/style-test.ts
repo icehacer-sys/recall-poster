@@ -204,8 +204,8 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
   for (const g of ["app_question", "youtube_app_question"]) for (const lang of ["en", "ar"] as const) for (const intent of ["price", "where"]) check(`3 variants: ${g}.${lang}.${intent}`, T[g][lang][intent].length === 3);
   const igText = JSON.stringify(T.app_question);
   check("app templates state the CURRENT offer, never the old 50 credits or the 7 day library", !/credit|كريدت|library/i.test(igText) && !/50/.test(igText));
-  check("Instagram app lines carry the link-in-bio and the 3 free generations and 100 a day", /bio/.test(T.app_question.en.price[0]) && /البايو/.test(T.app_question.ar.price[0]) && T.app_question.en.price.every((x: string) => /3 free generations/.test(x) || /100 questions/.test(x)));
-  check("offer facts match the app: 3 generations, 7 day trial, 100 a day, 15 a day after", T.app_question.en.price.some((x: string) => /3 free generations/.test(x)) && T.app_question.en.price.some((x: string) => /7 day/.test(x)) && T.app_question.en.price.some((x: string) => /100 questions/.test(x)) && T.app_question.en.price.some((x: string) => /15 questions/.test(x)));
+  check("Instagram app lines carry the link-in-bio, the 3 free generations, and the full question bank", /bio/.test(T.app_question.en.price[0]) && /البايو/.test(T.app_question.ar.price[0]) && T.app_question.en.price.every((x: string) => /3 free generations/.test(x) && /full question bank/.test(x)) && T.app_question.ar.price.every((x: string) => /لبنك الأسئلة كله/.test(x)));
+  check("offer facts match the app: 3 generations, 7 days of the full question bank, 15 a day after, and the silent 100 a day fair use is never advertised (owner 2 Dec 2026)", T.app_question.en.price.some((x: string) => /3 free generations/.test(x)) && T.app_question.en.price.some((x: string) => /7 days of the full question bank/.test(x)) && T.app_question.en.price.some((x: string) => /15 questions/.test(x)) && !/100/.test(JSON.stringify({ a: T.app_question, y: T.youtube_app_question })));
   const yt = JSON.stringify({ en: T.youtube_app_question.en, ar: T.youtube_app_question.ar });
   check("YouTube lines keep the no-link rule (no URL, no bio) and say channel page", !/https?:|www\.|\.com|bio|البايو/i.test(yt) && /channel page/.test(yt) && /صفحة القناة/.test(yt));
   check("approval flags: Instagram app lines approved, YouTube lines still await the owner", T.app_question.en.approved === true && T.app_question.ar.approved === true && T.youtube_app_question.en.approved === false && T.youtube_app_question.ar.approved === false);
@@ -364,9 +364,26 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
   nextDecision = { language: "ar", category: "discussion", decision: "reply", reply_text: SAMPLE, reason: "general human point tied to the lesson" };
   const dd = await decide({ reel: ecg, username: "u9" }, discussionComments[0], mkCtx());
   check("decide: the families-deny-pain comment gets a discussion reply from the model", dd.decision === "reply" && dd.category === "discussion" && dd.source === "model" && dd.reply_text === SAMPLE, JSON.stringify(dd));
-  nextDecision = { language: "en", category: "discussion", decision: "reply", reply_text: "Families often hope it will pass or fear the diagnosis and that is why the lesson is to take the patient's own complaint seriously", reason: "x" };
+  nextDecision = { language: "en", category: "discussion", decision: "reply", reply_text: "Families sometimes hope it will pass or fear the diagnosis and that is why the lesson is to take the patient's own complaint seriously", reason: "x" };
   const de = await decide({ reel: ecg, username: "u10" }, discussionComments[3], mkCtx());
   check("decide: an English discussion comment gets an English reply", de.decision === "reply" && de.category === "discussion" && de.language === "en", JSON.stringify(de));
+
+  // Review2 finding 1 (point 2): a model reply to a comment with ANY personal signal and no study framing is held for the owner.
+  for (const [cat, comment] of [
+    ["case_question", "my son has this what is the treatment"],
+    ["wrong_guess", "ابني عنده الحالة دي ليه مش IV"],
+    ["partial_guess", "I'm pregnant is it adrenaline"],
+    ["discussion", "my mum waves pain away why"],
+  ] as const) {
+    nextDecision = { language: /[ء-ي]/.test(comment) ? "ar" : "en", category: cat, decision: "reply", reply_text: cat === "discussion" ? "Families sometimes fear the diagnosis so the lesson is to take the complaint seriously" : /[ء-ي]/.test(comment) ? "الـ adrenaline في الفخد هو الخطوة" : "IM adrenaline into the outer thigh is the move", reason: "x" };
+    const hd = await decide({ reel: ana, username: "u11" }, comment, mkCtx());
+    check(`decide backstop: ${cat} to "${comment.slice(0, 30)}" is held for the owner, not posted`, hd.decision === "skip" && hd.ownerReview && /personal signal/.test(hd.reason) && hd.reply_text === "", JSON.stringify(hd));
+  }
+  nextDecision = { language: "en", category: "case_question", decision: "reply", reply_text: "IM adrenaline into the outer thigh is the move", reason: "x" };
+  const ctl = await decide({ reel: ana, username: "u12" }, "why IM and not IV in anaphylaxis?", mkCtx());
+  check("decide backstop: a plain study question with no personal signal is still answered", ctl.decision === "reply" && ctl.category === "case_question", JSON.stringify(ctl));
+  const ctl2 = await decide({ reel: ana, username: "u13" }, "in my exam they asked why IM and not IV for my patient", mkCtx());
+  check("decide backstop: clear study framing cancels the hold", ctl2.decision === "reply", JSON.stringify(ctl2));
 
   // Review 2 Dec 2026, finding B: fresh personal and emergency phrasings the rules used to miss.
   const freshPersonal = [

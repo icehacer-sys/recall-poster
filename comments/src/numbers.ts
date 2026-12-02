@@ -118,10 +118,12 @@ function factQuantities(reel: ReelFacts): { pairs: Set<string>; bare: Set<string
  * same unit next to it (up to 50 characters after it or 14 before) and the reply's number is not one of them, it is
  * the wrong dose for that drug. A word with no quantity of that unit near it (dose, age) proves nothing, so it passes.
  */
-function wrongForTerm(text: string, q: Quantity, factsText: string): string | null {
+function wrongForTerm(text: string, q: Quantity, factsText: string, realTerms: Set<string>): string | null {
   const before = toLatinDigits(text.slice(0, q.index)).match(/([A-Za-z][A-Za-z0-9-]{3,})\s*$/);
   if (!before) return null;
   const term = before[1].toLowerCase();
+  // Review2 finding 5: only a real drug or one of the reel's own medical terms names a dose ("within 120 minutes" does not).
+  if (!realTerms.has(term)) return null;
   const facts = factsText.toLowerCase();
   let at = facts.indexOf(term);
   let sawOther = false;
@@ -147,6 +149,9 @@ const AR_NUMBER_WORDS = new Set(
     "نص", "نصف", "ربع", "تلت", "ثلث",
     "ضعف", "ضعفين", "الضعف", "بالضعف", "ثلثين", "تلتين", "ربعين",
     "مرتين", "يومين", "ساعتين", "دقيقتين", "اسبوعين", "شهرين", "سنتين",
+    // Review2 finding 2: six and eight as spelled in Egyptian Arabic, and the ordinals third to tenth.
+    "ست", "تمن", "تالت", "تالتة", "ثالث", "ثالثة", "رابع", "رابعة", "خامس", "خامسة", "سادس", "سادسة", "سابع", "سابعة",
+    "تامن", "تامنة", "ثامن", "ثامنة", "تاسع", "تاسعة", "عاشر", "عاشرة",
   ].map(foldArabic),
 );
 
@@ -224,18 +229,131 @@ export function doseWordProblems(text: string, reel: ReelFacts): string[] {
   return [...new Set(out)];
 }
 
+// ---------------------------------------------------------------- counts, ordinals, drug-side digits, vague quantifiers (review2 findings 2 and 5)
+
+// Real drug and route words (the word before a number names a dose only when it is one of these or a reel medical term).
+const DRUG_WORDS = [
+  "adrenaline", "epinephrine", "aspirin", "ticagrelor", "clopidogrel", "dexamethasone", "prednisolone", "prednisone", "hydrocortisone",
+  "cortisone", "salbutamol", "albuterol", "ipratropium", "insulin", "glucagon", "glucose", "dextrose", "heparin", "paracetamol",
+  "acetaminophen", "ibuprofen", "morphine", "atropine", "amiodarone", "calcium", "gluconate", "furosemide", "oxygen", "ivig",
+  "immunoglobulin", "metformin", "warfarin", "penicillin", "antibiotic", "antibiotics", "steroid", "steroids", "nebuliser", "nebulizer", "inhaler",
+];
+const ROUTE_WORDS = ["im", "iv", "io", "sc", "oral", "orally", "nebulised", "nebulized", "inhaled", "sublingual", "rectal", "intramuscular", "intravenous", "subcutaneous", "intranasal"];
+
+/** The drug names and reel medical terms (lowercase) a number may be tied to. */
+function realTerms(reel: ReelFacts): Set<string> {
+  return new Set([...DRUG_WORDS, ...reel.medicalTerms.map((w) => w.toLowerCase())]);
+}
+
+const EN_CARDINAL = "two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|couple|dozen";
+const EN_ORDINAL = "second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth";
+const EN_COUNT_NOUN = "puffs|tablets|pills|shots|injections|injectors|auto ?injectors|doses|pens|capsules|drops|sprays|vials|ampoules|courses|rounds|times|boluses|sachets|patches|breaths|compressions|cycles|attempts";
+const EN_NUMBER_WORD_RE = new RegExp(`^(?:${EN_CARDINAL}|${EN_ORDINAL})$`);
+const EN_COUNTED_RE = new RegExp(`\\b(?:\\d+|one|${EN_CARDINAL})\\s+(?:${EN_COUNT_NOUN})\\b`, "g");
+const AR_COUNT_NOUN_PLURAL = new Set(["حقن", "حبوب", "حبايات", "بخات", "ابر", "جرعات", "قطرات", "اقراص", "امبولات", "مرات", "كبسولات", "بخاخات", "لفات", "جلسات", "كورسات"].map(foldArabic));
+// Dual count nouns (two injections, two puffs, two tablets, two drops): the dual form is a number in one word.
+const AR_DUAL_COUNT_NOUN = new Set(
+  ["حقنتين", "حقنتان", "بختين", "بخين", "بختان", "بخيتين", "بخيتن", "بخيتان", "بخيتين", "قرصين", "قرصان", "حبايتين", "حبتين", "حبتان", "نقطتين", "امبولين", "امبولتين", "كبسولتين", "جرعتين", "جرعتان", "بخاختين", "بخاخين", "لفتين", "كورسين", "جلستين"].map(foldArabic),
+);
+const AR_ORDINALS_FOLDED = new Set(["تالت", "تالته", "ثالث", "ثالثه", "رابع", "رابعه", "خامس", "خامسه", "سادس", "سادسه", "سابع", "سابعه", "تامن", "تامنه", "ثامن", "ثامنه", "تاسع", "تاسعه", "عاشر", "عاشره"]);
+
+/**
+ * English cardinals two to thousand and ordinals second to tenth, a plural count noun after any number, an Arabic dual count
+ * noun, an Arabic ordinal, and an Arabic plural count noun after a number. Each is held unless the exact phrase is in the facts
+ * (review2 finding 2: "four puffs", "two auto injectors", "the fifth minute", "بخيتن", "حقنتين", "تالت حقنة" all posted).
+ * "one" and "first" stay allowed.
+ */
+export function countWordProblems(text: string, reel: ReelFacts): string[] {
+  const out: string[] = [];
+  const facts = factLines(reel).join(" ").toLowerCase().replace(/[-_]/g, " ");
+  const lower = text.toLowerCase().replace(/[-_]/g, " ");
+  const words = lower.split(/[^a-z0-9']+/).filter(Boolean);
+  words.forEach((w, i) => {
+    if (!EN_NUMBER_WORD_RE.test(w)) return;
+    const phrase = words[i + 1] ? `${w} ${words[i + 1]}` : w;
+    if (!facts.includes(phrase)) out.push(`number or ordinal word "${phrase}"`);
+  });
+  for (const m of lower.matchAll(EN_COUNTED_RE)) if (!facts.includes(m[0])) out.push(`counted noun "${m[0]}"`);
+  const tokens = foldArabic(toLatinDigits(text)).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  tokens.forEach((tok, i) => {
+    const fs = forms(tok);
+    if (fs.some((f) => AR_DUAL_COUNT_NOUN.has(f))) out.push(`Arabic dual count noun ${tok}`);
+    if (fs.some((f) => AR_ORDINALS_FOLDED.has(f))) out.push(`Arabic ordinal ${tok}`);
+    const prev = tokens[i - 1];
+    if (prev && fs.some((f) => AR_COUNT_NOUN_PLURAL.has(f)) && (/^\d/.test(prev) || forms(prev).some((f) => AR_NUMBER_WORDS.has(f)))) out.push(`Arabic counted noun ${prev} ${tok}`);
+  });
+  return [...new Set(out)];
+}
+
+const VAGUE_EN = /(?<!\bthe\s)\bmost\b|\b(?:usually|often|rarely|mostly|generally|typically|commonly|frequently|seldom|several)\b/gi;
+const VAGUE_AR = ["اغلب", "اغلبيه", "معظم", "غالبا", "الغالب", "غالبيه", "نادرا", "عاده"].map(foldArabic);
+
+/** A vague quantifier (most, usually, often, rarely, أغلب, معظم, غالبا) the vetted facts do not use. */
+export function vagueQuantifiers(text: string, reel: ReelFacts): string[] {
+  const out: string[] = [];
+  const facts = factLines(reel).join(" ").toLowerCase();
+  const factsFolded = foldArabic(facts);
+  for (const m of text.matchAll(VAGUE_EN)) if (!new RegExp(`\\b${m[0].toLowerCase()}\\b`).test(facts)) out.push(`vague quantifier ${m[0]}`);
+  const tokens = foldArabic(text).split(/[^\p{L}\p{N}]+/u).filter((t) => /[ء-ي]/.test(t));
+  for (const tok of tokens) {
+    const hit = forms(tok).find((f) => VAGUE_AR.includes(f));
+    if (hit && !factsFolded.includes(hit)) out.push(`vague quantifier ${tok}`);
+  }
+  return [...new Set(out)];
+}
+
+/**
+ * A digit with no unit next to a drug or route word ("300 of adrenaline", "IV 2"). It is held unless the facts state the SAME
+ * bare number next to that word with no unit either. A number that carries a unit in the facts ("300 micrograms") is a dose,
+ * and a reply that drops the unit is exactly the wrong-dose shape the guard exists for.
+ */
+export function unitlessDrugNumbers(text: string, reel: ReelFacts, factsText: string): string[] {
+  const out: string[] = [];
+  const terms = new Set([...realTerms(reel), ...ROUTE_WORDS]);
+  const skipTerms = new Set(["mg", "ml", "dose", "age", "mmol", "l", "ms"]);
+  const latin = toLatinDigits(text);
+  for (const q of quantities(latin)) {
+    if (q.unit) continue;
+    const before = latin.slice(0, q.index).split(/[^A-Za-z0-9]+/).filter(Boolean).slice(-2).reverse();
+    const after = latin.slice(q.index + q.num.length).split(/[^A-Za-z0-9]+/).filter((w) => w && w.toLowerCase() !== "of").slice(0, 3);
+    const term = [...before, ...after].map((w) => w.toLowerCase()).find((w) => terms.has(w) && !skipTerms.has(w) && !/^\d/.test(w));
+    if (!term) continue;
+    const facts = factsText.toLowerCase();
+    let at = facts.indexOf(term);
+    let ok = false;
+    while (at !== -1 && !ok) {
+      const near = [...quantities(facts.slice(at + term.length, at + term.length + 50)), ...quantities(facts.slice(Math.max(0, at - 14), at))];
+      if (near.some((x) => x.num === q.num && !x.unit)) ok = true;
+      at = facts.indexOf(term, at + term.length);
+    }
+    if (!ok) out.push(`${q.num} next to ${term} with no unit`);
+  }
+  return out;
+}
+
 /**
  * Quantities in a reply that the vetted facts do not state: a number with the wrong or an unknown unit, a bare
- * number that is not in the facts, any Arabic number word, a bare Arabic quantity unit, or a spelled-out English
- * number with a unit. Empty list = every quantity is vetted.
+ * number that is not in the facts, any Arabic number word, a bare Arabic quantity unit, a spelled-out English
+ * number with a unit, an English count or ordinal word, a counted noun, a dual Arabic count noun, a unitless digit
+ * next to a drug, or a vague quantifier. Empty list = every quantity is vetted.
  */
 export function unknownNumbers(text: string, reel: ReelFacts): string[] {
   const { pairs, bare, text: factsText } = factQuantities(reel);
   const numbers = quantities(text).flatMap((q) => {
     if (!q.unit) return bare.has(q.num) ? [] : [q.shown];
     if (!pairs.has(`${q.num}|${q.unit}`)) return [q.shown];
-    const wrong = wrongForTerm(text, q, factsText);
+    const wrong = wrongForTerm(text, q, factsText, realTerms(reel));
     return wrong ? [wrong] : [];
   });
-  return [...new Set([...doseWordProblems(text, reel), ...numbers, ...arabicQuantityWords(text), ...spelledNumbersNotInFacts(text, reel)])];
+  return [
+    ...new Set([
+      ...doseWordProblems(text, reel),
+      ...numbers,
+      ...arabicQuantityWords(text),
+      ...spelledNumbersNotInFacts(text, reel),
+      ...countWordProblems(text, reel),
+      ...unitlessDrugNumbers(text, reel, factsText),
+      ...vagueQuantifiers(text, reel),
+    ]),
+  ];
 }

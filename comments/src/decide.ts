@@ -4,8 +4,8 @@
 
 import { readFileSync } from "node:fs";
 import { config } from "./config";
-import type { ReelFacts } from "./reels";
-import { appIntent, detectLang, isPersonalStory, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
+import { factLines, type ReelFacts } from "./reels";
+import { appIntent, detectLang, isPersonalStory, personalSignalWithoutStudy, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
@@ -100,6 +100,15 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   // emergency line (the same line as a rule hit) and always lists it for the owner. Before this the model could only skip.
   if (d.category === "urgent" && d.source === "model") {
     d = boundaryReply("urgent", "urgent", lang, who, `model: ${d.reason}`, ctx);
+  }
+  // Review2 finding 1 (structural backstop): the word lists cannot reach every fresh phrasing, so a comment that shows ANY
+  // sign of being about a real person and has no clear study framing never gets a posted answer, whatever category the
+  // model chose. This holds the reply for the owner. It does NOT post a boundary line (that brought back false positives).
+  if (d.decision === "reply" && d.source === "model" && ["case_question", "wrong_guess", "partial_guess", "discussion"].includes(d.category)) {
+    const signal = personalSignalWithoutStudy(text, factLines(reel).join(" "));
+    if (signal) {
+      d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `personal signal (${signal}) and no study framing: reply held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
+    }
   }
   // Review 2 Dec 2026 (finding D): discussion replies stay drafts for the owner until about 20 have been approved.
   if (!config.discussionLive && d.decision === "reply" && d.category === "discussion") {

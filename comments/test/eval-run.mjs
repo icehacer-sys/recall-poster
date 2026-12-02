@@ -1,4 +1,4 @@
-// Eval of the reply pipeline on realistic comments (test/eval-comments.json, 84 of them after the second 2 Dec 2026 review). Each comment goes through
+// Eval of the reply pipeline on realistic comments (test/eval-comments.json, 111 of them after the third 2 Dec 2026 review). Each comment goes through
 // the FULL decide pipeline (rules, approved templates, the model, the guards, and the punctuation sanitizer)
 // exactly as a draft run would, but NOTHING is posted and no Instagram or YouTube call is made.
 //

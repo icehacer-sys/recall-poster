@@ -7,10 +7,13 @@
 export const TASHKEEL = /[ً-ْٰ]/g;
 
 // Punctuation that becomes a space: . , ; : ? ! and their Arabic forms, ellipses, quotes and guillemets,
-// brackets, and every dash (hyphen, en and em dash, minus sign). Apostrophes stay (it's, that's).
-const PUNCT_SRC = "[.,;:?!\\u060C\\u061B\\u061F\\u06D4\\u066B\\u066C\\u2026\\u2025\"\\u201C\\u201D\\u201E\\u201F\\u00AB\\u00BB\\u2039\\u203A()\\[\\]{}\\-\\u2010-\\u2015\\u2212\\uFE58\\uFE63\\uFF0D]";
+// brackets, every dash (hyphen, en and em dash, minus sign), and / + * (review2 finding 4). A single quote that WRAPS a word
+// ('not IV') goes too (WRAP_QUOTE); an apostrophe inside a word stays (it's, that's).
+const PUNCT_SRC = "[.,;:?!\\u060C\\u061B\\u061F\\u06D4\\u066B\\u066C\\u2026\\u2025\"\\u201C\\u201D\\u201E\\u201F\\u00AB\\u00BB\\u2039\\u203A()\\[\\]{}\\-\\u2010-\\u2015\\u2212\\uFE58\\uFE63\\uFF0D/+*]";
 const PUNCT = new RegExp(PUNCT_SRC, "g");
 const PUNCT_ANY = new RegExp(PUNCT_SRC);
+/** A single or curly quote at the start or end of a word. In-word apostrophes (it's) never match. */
+const WRAP_QUOTE = /(?:^|\s)['\u2018\u2019\u201A\u201B]+(?=\S)|(?<=\S)['\u2018\u2019\u201A\u201B]+(?=\s|$)/g;
 
 export interface CleanResult {
   text: string;
@@ -23,7 +26,7 @@ const toLatinDigits = (s: string): string => s.replace(/[٠-٩]/g, (d) => String
 export const hasTashkeel = (s: string): boolean => /[ً-ْٰ]/.test(s);
 
 /** Punctuation the owner banned that is still in the text (apostrophes and emoji are fine). */
-export const punctuationLeft = (s: string): string[] => [...new Set(s.match(new RegExp(PUNCT_SRC, "g")) ?? [])];
+export const punctuationLeft = (s: string): string[] => [...new Set([...(s.match(new RegExp(PUNCT_SRC, "g")) ?? []), ...(s.match(WRAP_QUOTE) ?? []).map((m) => m.trim())])];
 
 /** Clause-separating marks: a full stop, question or exclamation mark, colon, semicolon, or ellipsis. */
 const CLAUSE_MARK = /[.!?\u061F\u061B;:\u06D4\u2026\u2025]/;
@@ -80,10 +83,10 @@ export function cleanReply(raw: string): CleanResult {
   }
   const clause = body.match(CLAUSE_MARK)?.[0];
   if (clause) return { text: t, ok: false, why: `"${clause}" sits between two clauses and cannot be removed without changing the meaning` };
-  t = `${body}${tail}`.replace(PUNCT, " ").replace(/\s+/g, " ").trim();
+  t = `${body}${tail}`.replace(PUNCT, " ").replace(WRAP_QUOTE, " ").replace(/\s+/g, " ").trim();
   const words = t.split(" ").filter((w) => /[\p{L}\p{N}]/u.test(w));
   if (words.length < 2) return { text: t, ok: false, why: `only ${words.length} word(s) left after removing punctuation` };
-  if (PUNCT_ANY.test(t) || hasTashkeel(t)) return { text: t, ok: false, why: "punctuation or tashkeel still present after cleaning" };
+  if (PUNCT_ANY.test(t) || (t.match(WRAP_QUOTE)?.length ?? 0) > 0 || hasTashkeel(t)) return { text: t, ok: false, why: "punctuation or tashkeel still present after cleaning" };
   return { text: t, ok: true };
 }
 

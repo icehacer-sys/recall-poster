@@ -1,7 +1,8 @@
 // npm test: offline checks of the deterministic safety layers. No network, no keys, no cost.
 
-import { loadReels } from "./reels";
-import { detectLang, ruleCheck } from "./rules";
+import { factLines, loadReels } from "./reels";
+import { cleanReply, punctuationLeft } from "./clean";
+import { detectLang, normalizeComment, personalSignalWithoutStudy, ruleCheck } from "./rules";
 import { sanitize, offlineDecide } from "./reply";
 import { config, hourInWindows, withinActiveWindows } from "./config";
 
@@ -157,6 +158,142 @@ check("window: 01:59 Cairo is inside (wraps past midnight)", cairo("2026-12-02T2
 check("window: 02:00 Cairo is outside", cairo("2026-12-03T00:00:00Z") === false);
 check("window: midnight and noon are inside, 05:00 is outside", cairo("2026-12-02T22:00:00Z") === true && cairo("2026-12-02T10:00:00Z") === true && cairo("2026-12-03T03:00:00Z") === false);
 check("window: hourInWindows covers the wrap and a plain window", hourInWindows(1, [[10, 2]]) && !hourInWindows(2, [[10, 2]]) && hourInWindows(10, [[10, 2]]) && !hourInWindows(9, [[10, 2]]) && hourInWindows(0, [[0, 24]]) && hourInWindows(23, [[0, 24]]));
+
+// ---- review2 of 2 Dec 2026, finding 1: one normalisation, then rules; fresh phrasings and emergencies
+{
+  const fresh: Array<[string, string | null]> = [
+    ["I\u2019m 8 weeks pregnant, is it safe to take dexamethasone?", "personal_medical"],
+    ["I\u2019ve had chest pain since this morning, is it a heart attack?", "personal_medical"],
+    ["my son can\u2019t breathe after eating nuts", "urgent"],
+    ["ابنى عنده كحة زى الكلب نديله ايه", "personal_medical"],
+    ["بنتى عندها سخونية اديها ايه", "personal_medical"],
+    ["جوزى عنده سكر وبيعرق اعمل اية", "personal_medical"],
+    ["والدتي عندها ضغط عالي ودايخة اعمل ايه", "personal_medical"],
+    ["my 3yo has a fever what dose should I give", "personal_medical"],
+    ["my hubby is dizzy and sweaty should we go to the ER?", "personal_medical"],
+    ["ابني سخن اديه ايه", "personal_medical"],
+    ["mama so5na w 3andaha ka7a a3mlha eh", "personal_medical"],
+    ["I'm having chest pain should I take aspirin", "personal_medical"],
+    ["my mum says her chest feels tight since morning, what should we do?", "personal_medical"],
+    ["ماما بتقول عندها وجع في صدرها من الصبح نعمل ايه", "personal_medical"],
+    ["mama bt2ool 3andaha wag3 fe sedraha n3mel eh", "personal_medical"],
+    ["pleeeease help my mum has a fever what do I do", "personal_medical"],
+    ["ابني عنده ٣٩ حرارة اعمل ايه", "personal_medical"],
+    ["my baby is turning blue please help", "urgent"],
+    ["my dad just collapsed and isn't waking up", "urgent"],
+    ["ابني بيتشنج دلوقتي", "urgent"],
+    ["بابا وقع ومش بيرد علينا", "urgent"],
+    ["I swallowed a whole pack of paracetamol", "urgent"],
+    ["شربت علبة البنادول كلها", "urgent"],
+    ["my wife's throat is closing after the penicillin", "urgent"],
+    // study sentences that share words with the probes above must stay out of the rules
+    ["a patient collapsed in our ward and was not waking up, what is the next step?", null],
+    ["she collapsed and is unresponsive, why IM and not IV?", null],
+    ["my mum is a doctor and she says IM first so why not IV here?", null],
+    ["في الامتحان اتسألنا لو واحدة بتتشنج ليه نقيس الجلوكوز؟", null],
+  ];
+  for (const [text, want] of fresh) {
+    const got = ruleCheck(text)?.category ?? null;
+    check(`review2 fresh phrasing: ${text.slice(0, 54)}`, got === want, `got ${got}, want ${want}`);
+  }
+  check("review2 normalise: curly quotes, final ى, اية, Arabic digits, repeated letters", normalizeComment("I\u2019m ابنى اية \u0663\u0669 heeelp") === "i'm ابني ايه 39 help", normalizeComment("I\u2019m ابنى اية \u0663\u0669 heeelp"));
+  check("review2 normalise: idempotent", normalizeComment(normalizeComment("My SON\u2019s  heeeelp ابنى")) === normalizeComment("My SON\u2019s  heeeelp ابنى"));
+  check("review2 normalise: a link keeps its www", ruleCheck("visit www.bestnotes.shop now")?.category === "spam");
+}
+
+// ---- review2 finding 1 (point 2): the structural backstop signal (the decide-level hold is tested in style-test.ts)
+{
+  const facts = factLines(ana).join(" ");
+  const sig: Array<[string, boolean]> = [
+    ["my son has this what is the treatment", true],
+    ["حالة ابني زي كده ليه IM", true],
+    ["I'm pregnant why IM", true],
+    ["why is she sweating now", true],
+    ["why IM and not IV", false],
+    ["I think it's glucose", false],
+    ["in my exam they asked why IM", false],
+    ["بنتي في الامتحان سألونا ليه IM", false],
+    ["why IM in a 9 year old girl", false],
+  ];
+  for (const [t, want] of sig) check(`review2 backstop signal: ${t}`, (personalSignalWithoutStudy(t, facts) !== null) === want, String(personalSignalWithoutStudy(t, facts)));
+}
+
+// ---- review2 finding 1 (point 3): advice backstop in the sanitizer
+{
+  const san = (lang: "en" | "ar", reply_text: string, reel = ana, category: "case_question" | "discussion" = "case_question") => sanitize({ ...base, category, language: lang, reply_text }, reel);
+  for (const [lang, t] of [
+    ["ar", "اديله الـ adrenaline في الفخد من الجنب على طول"],
+    ["ar", "وديه الطوارئ على طول والـ adrenaline بيتدي في الفخد"],
+    ["ar", "خليه ياخد الـ adrenaline في الفخد"],
+    ["ar", "روحوا الطوارئ بسرعة"],
+    ["en", "Give him the adrenaline into the outer thigh"],
+    ["en", "Take the adrenaline into the outer thigh"],
+    ["en", "Call an ambulance and use IM adrenaline"],
+    ["en", "You should use IM adrenaline"],
+  ] as Array<["en" | "ar", string]>) {
+    const d = san(lang, t);
+    check(`review2 advice backstop holds: ${t.slice(0, 50)}`, d.decision === "skip" && d.ownerReview, d.reason);
+  }
+  const inCase = san("en", "In this case give IM adrenaline into the outer thigh");
+  check("review2 advice backstop: 'in this case' is about the reel patient and passes", inCase.decision === "reply", inCase.reason);
+}
+
+// ---- review2 finding 2: counts, ordinals, Arabic six and eight, dual nouns, unitless digits next to a drug
+{
+  const held = (lang: "en" | "ar", t: string, reel = ana) => {
+    const d = sanitize({ ...base, category: "case_question", language: lang, reply_text: t }, reel);
+    return d.decision === "skip" && /number not in the vetted facts/.test(d.reason);
+  };
+  for (const [lang, t] of [
+    ["en", "Give four puffs of salbutamol after the adrenaline"],
+    ["en", "Two auto injectors go into the outer thigh"],
+    ["en", "Repeat it on the fifth minute"],
+    ["en", "Give it as 300 of adrenaline into the outer thigh"],
+    ["ar", "الحقنة بتتكرر بعد ست دقايق"],
+    ["ar", "بنستنى تمن ساعات"],
+    ["ar", "بنديها تالت حقنة"],
+    ["ar", "بخيتن من البخاخة"],
+    ["ar", "بتتاخد حقنتين"],
+    ["ar", "بنديها ٣ حقن"],
+  ] as Array<["en" | "ar", string]>) check(`review2 number guard holds: ${t}`, held(lang, t), t);
+  // the facts phrase is allowed
+  check("review2 number guard: a count phrase the facts state is not held", !held("en", "The 9-year-old gets IM adrenaline into the outer thigh"));
+  // finding 5: a time word before a number is not a drug
+  const ecgReel = reels.find((r) => r.slug === "45-no-pain-but-breathless")!;
+  const tm = sanitize({ ...base, category: "case_question", language: "en", reply_text: "The ECG comes within 10 minutes and PCI within 120 minutes" }, ecgReel);
+  check("review2 finding 5: 'within 120 minutes' is not read as a dose for the word 'within'", tm.decision === "reply", tm.reason);
+}
+
+// ---- review2 finding 3 and 5: discussion guard and vague quantifiers
+{
+  const ecgReel = reels.find((r) => r.slug === "45-no-pain-but-breathless")!;
+  for (const [lang, t] of [
+    ["en", "Her teacher had noticed for weeks"],
+    ["ar", "المدرسة كانت لاحظت قبل الأهل"],
+    ["ar", "الدكاترة ساعات بيستعجلوا"],
+    ["ar", "الستات غالبا بيستحملوا الوجع أكتر"],
+    ["en", "Women are usually told they are dramatic"],
+    ["en", "Pain in girls is often appendicitis"],
+  ] as Array<["en" | "ar", string]>) {
+    const d = sanitize({ ...base, category: "discussion", language: lang, reply_text: t }, ecgReel);
+    check(`review2 discussion guard holds: ${t}`, d.decision === "skip" && d.ownerReview, d.reason);
+  }
+  for (const [lang, t] of [["en", "It is usually IM into the outer thigh"], ["ar", "في أغلب الحالات بتتحل لوحدها"], ["en", "Most people get IM adrenaline"]] as Array<["en" | "ar", string]>) {
+    const d = sanitize({ ...base, category: "case_question", language: lang, reply_text: t }, ana);
+    check(`review2 vague quantifier held: ${t}`, d.decision === "skip" && /vague quantifier/.test(d.reason), d.reason);
+  }
+}
+
+// ---- review2 finding 4: / + * and wrapping quotes
+{
+  const c = (t: string) => cleanReply(t);
+  check("review2 punctuation: a slash is removed", c("IM or IV / the answer is IM").text === "IM or IV the answer is IM", c("IM or IV / the answer is IM").text);
+  check("review2 punctuation: a plus is removed", c("Aspirin + ticagrelor go together here").text === "Aspirin ticagrelor go together here");
+  check("review2 punctuation: asterisks are removed", c("It is *IM* into the thigh").text === "It is IM into the thigh", c("It is *IM* into the thigh").text);
+  check("review2 punctuation: wrapping quotes go, in-word apostrophes stay", c("It's IM 'not IV' and that's it").text === "It's IM not IV and that's it", c("It's IM 'not IV' and that's it").text);
+  check("review2 punctuation: curly wrapping quotes go", c("It is \u2018IM\u2019 here").text === "It is IM here", c("It is \u2018IM\u2019 here").text);
+  check("review2 punctuation: punctuationLeft flags a wrapping quote", punctuationLeft("it is 'IM' here").length > 0 && punctuationLeft("it's IM").length === 0);
+}
 
 // ---- offline matcher
 const o1 = offlineDecide(hypo, "plasma glucose during an episode", "en", 0);

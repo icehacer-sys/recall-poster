@@ -1,29 +1,29 @@
 {
-  "_note": "Code owns every fact in these lines and the model never writes them (threads-bot/src/products.ts pattern). Only entries with approved: true are posted live. App replies were rewritten on 2 Dec 2026 for the CURRENT offer (owner order: update it too): every new account gets 3 free generations from their own lectures with no card (recall-engine lib/free-generations.ts FREE_SIGNUP_GENERATIONS = 3, no signup credits), a 7 day free trial of the question bank with up to 100 questions a day (lib/bank/trial.ts), and after the trial the Free plan keeps 15 bank questions a day. The link is in the Instagram bio. Every line obeys the reply rules of 2 Dec 2026: no commas, periods, question or exclamation marks, colons, semicolons, Arabic punctuation, dashes, brackets, or tashkeel, and in Arabic no English word first or last or next to a number. Boundary lines keep their approved meaning with punctuation and tashkeel removed (a linking word replaces a full stop where two sentences ran together). src/clean.ts cleans these texts again at post time.",
+  "_note": "Code owns every fact in these lines and the model never writes them (threads-bot/src/products.ts pattern). Only entries with approved: true are posted live. App replies were rewritten on 2 Dec 2026 for the CURRENT offer (owner order: update it too): every new account gets 3 free generations from their own lectures with no card (recall-engine lib/free-generations.ts FREE_SIGNUP_GENERATIONS = 3, no signup credits), 7 days of the full question bank free (lib/bank/trial.ts), and after the trial the Free plan keeps 15 bank questions a day. The link is in the Instagram bio. Every line obeys the reply rules of 2 Dec 2026: no commas, periods, question or exclamation marks, colons, semicolons, Arabic punctuation, dashes, brackets, or tashkeel, and in Arabic no English word first or last or next to a number. Boundary lines keep their approved meaning with punctuation and tashkeel removed (a linking word replaces a full stop where two sentences ran together). src/clean.ts cleans these texts again at post time.",
   "app_question": {
     "en": {
       "approved": true,
       "price": [
-        "It's free to start with no card needed and you get 3 free generations from your own lectures plus a 7 day free trial of the question bank with up to 100 questions a day and the link is in our bio",
-        "You pay nothing to start and get 3 free generations from your own lectures plus a 7 day trial of the question bank at up to 100 questions a day then the free plan keeps 15 questions a day and the link's in our bio",
-        "Try it free first with no card and you get 3 free generations from your own lectures plus 7 days of the question bank at up to 100 questions a day and the link's in our bio"
+        "It's free to start with no card needed and you get 3 free generations from your own lectures plus 7 days of the full question bank free and the link is in our bio",
+        "You pay nothing to start and get 3 free generations from your own lectures plus 7 days of the full question bank then the free plan keeps 15 questions a day and the link's in our bio",
+        "Try it free first with no card and you get 3 free generations from your own lectures plus 7 days of the full question bank and the link's in our bio"
       ],
       "where": [
         "This case is from Recall Engine and the link is in our bio and you can start free with no card and 3 free generations from your own lectures",
-        "The link's in our bio and your first 7 days of the question bank are a free trial with up to 100 questions a day",
+        "The link's in our bio and your first 7 days give you the full question bank free",
         "You'll find it through the link in our bio and starting is free with 3 free generations from your own lectures and no card"
       ]
     },
     "ar": {
       "approved": true,
       "price": [
-        "تقدر تبدأ ببلاش ومن غير كارت وهتاخد 3 مرات توليد مجانية من محاضراتك انت وكمان تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في البايو",
-        "مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في البايو",
-        "جرب الأول ببلاش ومن غير كارت وهتلاقي 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في البايو"
+        "تقدر تبدأ ببلاش ومن غير كارت وهتاخد 3 مرات توليد مجانية من محاضراتك انت وكمان تجربة مجانية 7 أيام لبنك الأسئلة كله واللينك في البايو",
+        "مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة كله وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في البايو",
+        "جرب الأول ببلاش ومن غير كارت وهتلاقي 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة كله واللينك في البايو"
       ],
       "where": [
         "الحالة دي من Recall Engine نفسه واللينك في البايو وتقدر تبدأ ببلاش ومن غير كارت وفيه 3 مرات توليد مجانية من محاضراتك",
-        "هتلاقيه في البايو وفيه تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم",
+        "هتلاقيه في البايو وفيه تجربة مجانية 7 أيام لبنك الأسئلة كله",
         "اللينك في البايو والبداية ببلاش ومن غير كارت وفيها 3 مرات توليد مجانية من محاضراتك انت"
       ]
     }
@@ -33,26 +33,26 @@
     "en": {
       "approved": false,
       "price": [
-        "It's free to start with no card needed and you get 3 free generations from your own lectures plus a 7 day free trial of the question bank with up to 100 questions a day and the link is on our channel page",
-        "You pay nothing to start and get 3 free generations from your own lectures plus a 7 day trial of the question bank at up to 100 questions a day then the free plan keeps 15 questions a day and the link's on our channel page",
-        "Try it free first with no card and you get 3 free generations from your own lectures plus 7 days of the question bank at up to 100 questions a day and the link's on our channel page"
+        "It's free to start with no card needed and you get 3 free generations from your own lectures plus 7 days of the full question bank free and the link is on our channel page",
+        "You pay nothing to start and get 3 free generations from your own lectures plus 7 days of the full question bank then the free plan keeps 15 questions a day and the link's on our channel page",
+        "Try it free first with no card and you get 3 free generations from your own lectures plus 7 days of the full question bank and the link's on our channel page"
       ],
       "where": [
         "This case is from Recall Engine and the link is on our channel page and you can start free with no card and 3 free generations from your own lectures",
-        "The link's on our channel page and your first 7 days of the question bank are a free trial with up to 100 questions a day",
+        "The link's on our channel page and your first 7 days give you the full question bank free",
         "You'll find it through the link on our channel page and starting is free with 3 free generations from your own lectures and no card"
       ]
     },
     "ar": {
       "approved": false,
       "price": [
-        "تقدر تبدأ ببلاش ومن غير كارت وهتاخد 3 مرات توليد مجانية من محاضراتك انت وكمان تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في صفحة القناة",
-        "مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في صفحة القناة",
-        "جرب الأول ببلاش ومن غير كارت وهتلاقي 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في صفحة القناة"
+        "تقدر تبدأ ببلاش ومن غير كارت وهتاخد 3 مرات توليد مجانية من محاضراتك انت وكمان تجربة مجانية 7 أيام لبنك الأسئلة كله واللينك في صفحة القناة",
+        "مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة كله وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في صفحة القناة",
+        "جرب الأول ببلاش ومن غير كارت وهتلاقي 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة كله واللينك في صفحة القناة"
       ],
       "where": [
         "الحالة دي من Recall Engine نفسه واللينك في صفحة القناة وتقدر تبدأ ببلاش ومن غير كارت وفيه 3 مرات توليد مجانية من محاضراتك",
-        "هتلاقيه في صفحة القناة وفيه تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم",
+        "هتلاقيه في صفحة القناة وفيه تجربة مجانية 7 أيام لبنك الأسئلة كله",
         "اللينك في صفحة القناة والبداية ببلاش ومن غير كارت وفيها 3 مرات توليد مجانية من محاضراتك انت"
       ]
     }

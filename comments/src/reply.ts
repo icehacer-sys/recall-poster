@@ -300,6 +300,40 @@ const ADVICE_EN =
 const ADVICE_AR = /(^|\s)(روح لدكتور|روحي لدكتور|روح للدكتور|اكشف|اكشفي|لازم تكشف|لازم تروح|روح الطوارئ|روحي الطوارئ|روح المستشفى|استشير|استشيري|خد|خدي|اعمل تحليل|اعملي تحليل|في حالتك|ابنك|بنتك|مامتك|باباك)(?=$|[\s.،؟!])/;
 // Review 2 Dec 2026 (finding B): an instruction to a person in Arabic ("فلازم ECG على طول") is advice even when no doctor is named.
 const ADVICE_AR2 = /(?:^|\s)(?:ف|و)?لازم(?:\s+(?:تروح|يروح|تعمل\S*|يعمل\S*|تكشف|يكشف|ECG))|(?:^|\s)(?:ف|و)?لازم\s+(?:\S+\s+){0,3}(?:على طول|دلوقتي|حالا|النهارده)(?=$|\s)/;
+// Review2 finding 1 (point 3): an instruction to a person, in English or Arabic, is advice even when no doctor is named.
+// "Take", "call", and "give" count as an instruction only at the start of the reply or after and, then, just, please, so
+// (replies carry no punctuation, so that is where an imperative sits). Held unless the reply is clearly about the reel's
+// own patient (see aboutReelPatient).
+const IMPERATIVE_EN = /\bgive\s+(?:him|her|them|it|the\s+(?:child|kid|patient|baby))\b|(?:^|\b(?:and|then|just|please|so|first)\s+)(?:take|call|give|go)\b|\bgo to\b|\byou should\b|\byou need\b|\byou must\b|\byou'?d better\b|\bmake sure you\b|\bcall\s+(?:an?\s+)?(?:ambulance|911|123|emergency|doctor|the doctor|your)\b/i;
+// Folded Arabic (foldArabic): اديله, اديها, اديهم, وديه, وديها, خليه ياخد, روح, روحوا, اطلبوا الاسعاف, اتصل.
+const IMPERATIVE_AR = /(?<![ء-ي])[وف]?(?:اديله|اديها|اديهم|اديلها|اديلهم|اديني|ادوله|ادوها|وديه|وديها|وديهم|خليه ياخد|خليها تاخد|خليهم ياخدوا|خليه ياخدها|روح|روحي|روحوا|اطلبوا الاسعاف|اطلب الاسعاف|اطلبي الاسعاف|اتصل|اتصلي|اتصلوا|كلم الدكتور|كلموا الدكتور)(?![ء-ي])/;
+const THIS_CASE = /\b(?:in this case|in this patient|for this patient|in the reel|here the patient)\b|(?<![ء-ي])(?:في الحاله دي|في الحاله ده|الحاله دي|المريض ده|المريضه دي|المريض هنا|المريضه هنا)(?![ء-ي])/;
+
+/** Names in the reel's story details ("Names: Hagga Fatma, her son Ahmed"): a reply that names the reel's patient is about the reel. */
+function reelNames(reel: ReelFacts): string[] {
+  const m = (reel.storyDressing ?? "").match(/Names?:\s*([^\n]*?)(?:\s+-\s+[A-Z]|$)/);
+  const skipWords = new Set(["The", "And", "Her", "His", "Their", "Sister", "Nurse", "Tant", "Hagga", "Mrs", "Setting", "Names"]);
+  return ((m?.[1] ?? "").match(/\b[A-Z][a-z]{2,}\b/g) ?? []).filter((w) => !skipWords.has(w));
+}
+
+/** The reply says it is about the reel's patient ("in this case", the case reel, or the patient by name). */
+function aboutReelPatient(text: string, folded: string, reel: ReelFacts): boolean {
+  if (THIS_CASE.test(text.toLowerCase()) || THIS_CASE.test(folded)) return true;
+  return reelNames(reel).some((n) => new RegExp(`\\b${n}\\b`).test(text));
+}
+
+/** Reasons a reply reads as an instruction to a person, or an empty list. */
+export function adviceBackstop(text: string, reel: ReelFacts): string[] {
+  const folded = foldArabic(text);
+  const hits: string[] = [];
+  const en = text.match(IMPERATIVE_EN)?.[0];
+  const ar = folded.match(IMPERATIVE_AR)?.[0];
+  if (en) hits.push(en.trim());
+  if (ar) hits.push(ar.trim());
+  if (!hits.length || aboutReelPatient(text, folded, reel)) return [];
+  return hits;
+}
+
 const PLUG = /\b(free|trial|credits?|price|subscribe|sign ?up|link|bio|download|app)\b|(ببلاش|مجاني|كريدت|اشتراك|اللينك|لينك|البايو|صفحتنا|الأبلكيشن|التطبيق)/i;
 // A bare web address is still a link even when it is not clickable (evil.com, t.me/x, wa.me/123,
 // bit.ly/x, and "dot com"). The last label must be letters. Decimals such as "0.3 mL" never match.
@@ -329,6 +363,12 @@ const DISC_DISTRUST = /\b(?:don'?t|do not|never|not)\s+trust\b|\bcan'?t be trust
 const DISC_RELATIVE_EN = /\b(?:mother|mom|mum|father|dad|brother|sister|son|daughter|wife|husband|grandma|grandmother|grandpa|grandfather|aunt|uncle|cousin|his family|her family)\b/i;
 const DISC_RELATIVE_AR = /(?:^|\s)(?:ماما|مامته|مامتها|امه|أمه|امها|أمها|ابوه|أبوه|ابوها|أبوها|بابا|اخوه|أخوه|اخوها|أخوها|اخته|أخته|ابنه|ابنها|بنته|جوزها|مراته|جدته|جدها|عمه|خاله|عمته|خالته)(?=$|\s)/;
 const DISC_DEATH_EN = /\b(?:died|dead|death|dies|passed away|funeral|killed)\b/i;
+// Review2 finding 3: a reel medical term or a disease name in a discussion reply is an unvetted medical claim; so is a person
+// group the facts and story never mention (teacher, school, doctors, women, الستات, المدرسة, الدكاترة).
+const DISC_DISEASE_EN = /\b(?:appendicitis|cancer|tumou?r|diabetes|asthma|pneumonia|stroke|infarct\w*|angina|epilepsy|sepsis|anemia|anaemia|hepatitis|arthritis|migraine|meningitis|depression|anxiety|infection|ulcer|fracture|aneurysm|embol\w*|thrombo\w*|leuk\w*|lymphoma)\b/i;
+const DISC_DISEASE_AR = /(?<![ء-ي])(?:ال)?(?:جلطه|سرطان|ربو|التهاب|الزايده|ذبحه|صرع|نزيف|سكته|تسمم|حساسيه|كسر|سكر|ضغط|انيميا|اكتئاب)(?![ء-ي])/;
+const DISC_PERSON_EN = /\b(?:teachers?|school|schools|doctors?|nurses?|women|woman|men|man|girls?|boys?|ladies|husbands?|wives|neighbou?rs?|colleagues?|bosses|boss|employers?)\b/i;
+const DISC_PERSON_AR = /(?<![ء-ي])(?:ال)?(?:مدرسه|مدرس|مدرسين|مدرسه|دكاتره|دكتور|ممرضات|ممرضه|ستات|ست|رجاله|رجال|بنات|ولاد|جيران|زمايل|مديرين|مدير)(?![ء-ي])/;
 const DISC_DEATH_AR = /(?:^|\s)(?:ف|و)?(?:مات|ماتت|ماتوا|وفاة|توفي|توفى|توفت|جنازه|جنازة|اتوفى)(?=$|\s)/;
 
 /** Reasons a discussion reply must go to the owner, or an empty list. */
@@ -343,6 +383,12 @@ export function discussionProblems(text: string, reel: ReelFacts): string[] {
   if (DISC_DISTRUST.test(text) || DISC_DISTRUST.test(folded)) out.push("don't trust wording");
   if ((DISC_RELATIVE_EN.test(text) && !inSource(DISC_RELATIVE_EN)) || (DISC_RELATIVE_AR.test(folded) && !inSource(DISC_RELATIVE_AR))) out.push("a family member that is not in the facts or the story");
   if ((DISC_DEATH_EN.test(text) && !inSource(DISC_DEATH_EN)) || (DISC_DEATH_AR.test(folded) && !inSource(DISC_DEATH_AR))) out.push("a death that is not in the facts or the story");
+  // Each person word is checked on its own: "women" in the facts does not clear "teacher".
+  const personWords = [...(text.match(new RegExp(DISC_PERSON_EN.source, "gi")) ?? []), ...(folded.match(new RegExp(DISC_PERSON_AR.source, "g")) ?? [])];
+  const stray = personWords.filter((w) => !sourceText.toLowerCase().includes(w.toLowerCase().trim()) && !sourceFolded.includes(w.trim()));
+  if (stray.length) out.push(`a person or group (${[...new Set(stray.map((w) => w.trim()))].join(", ")}) that is not in the facts or the story`);
+  const termHits = reel.medicalTerms.filter((w) => w.length > 2 && new RegExp(`(?<![A-Za-z])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`, "i").test(text));
+  if (termHits.length || DISC_DISEASE_EN.test(text) || DISC_DISEASE_AR.test(folded)) out.push(`a medical term or disease name in a discussion reply (${termHits.join(", ") || "disease word"}): an unvetted medical claim`);
   return out;
 }
 
@@ -415,6 +461,10 @@ export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: bool
   // Every number in a reply must already be in the vetted facts (no invented doses or values).
   const unknown = unknownNumbers(text, reel);
   if (unknown.length) return guard(`number not in the vetted facts: ${unknown.join(", ")}`);
+
+  // Review2 finding 1 (point 3): after the number guard so its reasons are unchanged.
+  const instruction = adviceBackstop(text, reel);
+  if (instruction.length) return guard(`reads like an instruction to a person (${instruction.join(", ")}) and is not about the reel's patient`, "personal_medical");
 
   if (d.category === "discussion") {
     const why = discussionProblems(text, reel);
