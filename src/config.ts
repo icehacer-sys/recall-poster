@@ -34,6 +34,10 @@ export const config = {
   // Instagram Graph API. Token-scoped via /me/media (no separate user id needed).
   igBase: process.env.IG_GRAPH_BASE ?? "https://graph.instagram.com/v21.0",
 
+  // Instagram API with Facebook Login (graph.facebook.com). Used ONLY for reels that carry a poll
+  // (poll_attachment is not offered on Instagram Login). Token IG_FB_ACCESS_TOKEN and id IG_FB_USER_ID are read lazily.
+  igFbBase: (process.env.IG_FB_GRAPH_BASE || "https://graph.facebook.com/v25.0").replace(/\/+$/, ""),
+
   // Public base for slide image URLs (see .env.example). Trailing slash trimmed.
   githubRawBase: (process.env.GITHUB_RAW_BASE ?? "").replace(/\/+$/, ""),
 

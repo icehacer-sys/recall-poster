@@ -106,6 +106,31 @@ cannot post a reel by itself.
    `npm run reels:stage-test` uploads a tiny dummy jpeg to the real bucket, checks its public
    URL, and deletes it. `npm run reels:bucket` creates the bucket if it is missing.
 
+### Polls on reels (owner order 2 Dec 2026)
+
+A reel whose `reel.json` has a `poll` gets an Instagram poll:
+
+```json
+"poll": { "question": "One line, no dashes", "options": ["Option A", "Option B"], "extended": false }
+```
+
+- Rules (checked by the dry run and by the live run): 2 to 4 options, each 1 to 25 characters (emoji count as one),
+  the serialized `poll_attachment` at most 200 characters, a one-line question with no Arabic diacritics and no em dash,
+  and question plus caption within 2200 characters. A problem is a warning that drops the poll for that run. The reel
+  still posts. `extended: true` keeps the poll open longer than the default 3 days.
+- The caption sent is the question, a blank line, then the normal caption (Instagram uses the caption as the poll
+  question). A reel without a poll sends its caption unchanged.
+- Polls need the Instagram API with Facebook Login. A reel with a valid poll is created on `IG_FB_GRAPH_BASE`
+  (`https://graph.facebook.com/v25.0`) as `<IG_FB_USER_ID>/media` with `IG_FB_ACCESS_TOKEN` in the Authorization header.
+  If either value is missing, or the Facebook create call fails, the reel posts on the usual Instagram Login path without
+  the poll. `state.json` records `"api": "fb"` next to the container id before publishing, so a rerun resumes on the
+  same host and never posts twice. The first comment always uses the Instagram Login token.
+- After publishing, `caption_add_on_attachment_status` (for example `POLL_CREATION_FAILURE`) is logged and saved. A poll
+  cannot be changed after the reel is published, and it cannot be combined with a comment prompt.
+- `REELS_CONFIRM_POLL_TEST=yes npm run reels:poll-test -- <slug>` creates the Facebook container with the poll (the reel's
+  own, or a built-in sample when it has none), polls its status for up to 6 minutes, prints the result, and never publishes.
+- `npm run poll:test` runs the poll rules offline. `npm run reels:test` includes it and the Facebook path scenarios.
+
 ### Hosting the video (Meta fetches `video_url` itself)
 
 Instagram Login tokens (`graph.instagram.com`) publish reels from a public `video_url`. Meta's

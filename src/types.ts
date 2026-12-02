@@ -52,6 +52,8 @@ export interface PostState {
    *  rerun reuses it (or detects that it already published) instead of posting twice. */
   reelContainerId?: string;
   reelContainerCreatedAt?: string;
+  /** Reels only: set when the Facebook Login container (the one with the poll) failed after it was created. Later runs skip Facebook and post on the Instagram Login path without the poll. */
+  fbFailedAt?: string;
   /** Reels only: files uploaded to the public staging bucket, and when they were removed. */
   stagedAt?: string;
   stagedPaths?: string[];
@@ -62,6 +64,21 @@ export interface PostState {
   firstCommentAt?: string;
   /** How the post was recorded: "published" by this bot, or "found" on Instagram (already live). */
   recordedFrom?: string;
+  /** Reels only: which Graph API made the container ("fb" = Instagram API with Facebook Login, carries the poll;
+   *  "ig" = Instagram Login). Saved with the container id BEFORE publishing so a rerun resumes on the same host. */
+  api?: "fb" | "ig";
+  /** Reels only: caption_add_on_attachment_status from the publish response (e.g. POLL_CREATION_FAILURE), when present. */
+  captionAddOnStatus?: string;
+}
+
+/** Optional reel poll (caption add-on). Sent only through the Facebook Login API; see src/poll.ts for the rules. */
+export interface ReelPoll {
+  /** One line. Becomes the first line of the caption, which Instagram uses as the poll question. */
+  question: string;
+  /** 2 to 4 options, each 1 to 25 characters (emoji count as one). */
+  options: string[];
+  /** true = the poll runs longer than the default 3 days (is_poll_duration_extended). */
+  extended: boolean;
 }
 
 /** A scheduled reel. Persisted as reels/<slug>/reel.json (tracked, small, no media). */
@@ -105,6 +122,8 @@ export interface Reel {
   note?: string;
   /** Cloud mode: signed URLs to the PRIVATE bucket, written by `npm run reels:upload` on the laptop. */
   media?: ReelMedia;
+  /** Optional poll. A bad poll is a warning that drops the poll for that run; the reel still posts. */
+  poll?: ReelPoll;
 }
 
 /**

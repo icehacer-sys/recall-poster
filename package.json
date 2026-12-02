@@ -17,6 +17,8 @@
     "reels:dry": "tsx src/reels.ts --dry-run",
     "reels:check": "tsx src/reels.ts --dry-run --check-urls",
     "reels:live": "tsx src/reels.ts --live",
+    "reels:poll-test": "tsx src/reels.ts --poll-test",
+    "poll:test": "tsx test/poll-test.ts",
     "typecheck": "tsc --noEmit",
     "reels:test": "bash test/reels-test.sh",
     "reels:bucket": "tsx src/reels.ts --bucket",

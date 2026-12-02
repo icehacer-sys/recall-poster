@@ -12,6 +12,7 @@
 // Slide image URLs MUST be public at publish time (Meta fetches them server-side).
 
 import { config, requireEnv } from "./config.js";
+import { secretEnv } from "./env-guard.js";
 
 // ~2 minutes of polling: remote raw.githubusercontent.com fetches of 6 images can be slow.
 const STATUS_TRIES = 30;
@@ -21,51 +22,80 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * Which Graph API a call goes to. "ig" = Instagram Login (graph.instagram.com, IG_ACCESS_TOKEN, /me/...), the path
+ * every post used before polls. "fb" = Instagram API with Facebook Login (graph.facebook.com, IG_FB_ACCESS_TOKEN,
+ * /<IG_FB_USER_ID>/...), the only API that accepts poll_attachment. The token is only ever sent in the Authorization header.
+ */
+export type GraphApi = "ig" | "fb";
+
+/** True when both Facebook Login values are set (a bad token character counts as not set; the reel still posts on "ig"). */
+export function fbConfigured(): boolean {
+  try {
+    return secretEnv("IG_FB_ACCESS_TOKEN") !== "" && (process.env.IG_FB_USER_ID ?? "").trim() !== "";
+  } catch {
+    return false;
+  }
+}
+
+function target(api: GraphApi, path: string): { url: string; token: string } {
+  if (api === "ig") return { url: `${config.igBase}${path}`, token: requireEnv("IG_ACCESS_TOKEN") };
+  const id = (process.env.IG_FB_USER_ID ?? "").trim();
+  if (!id) throw new Error("Missing required env var IG_FB_USER_ID.");
+  return { url: `${config.igFbBase}${path.replace(/^\/me(?=\/|$)/, `/${encodeURIComponent(id)}`)}`, token: requireEnv("IG_FB_ACCESS_TOKEN") };
+}
+
+const apiLabel = (api: GraphApi) => (api === "fb" ? "Instagram (Facebook Login)" : "Instagram");
+
 /** POST a form-encoded body to the IG Graph API and return the parsed JSON. */
-async function igPost(path: string, params: Record<string, string>): Promise<any> {
-  const res = await fetch(`${config.igBase}${path}`, {
+async function igPost(path: string, params: Record<string, string>, api: GraphApi = "ig"): Promise<any> {
+  const t = target(api, path);
+  const res = await fetch(t.url, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${requireEnv("IG_ACCESS_TOKEN")}`,
+      Authorization: `Bearer ${t.token}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams(params).toString(),
+    ...(api === "fb" ? { signal: AbortSignal.timeout(60_000) } : {}),
   });
   const text = await res.text();
   let json: any;
   try {
     json = text ? JSON.parse(text) : {};
   } catch {
-    throw new Error(`Instagram POST ${path} returned non-JSON (${res.status}): ${text}`);
+    throw new Error(`${apiLabel(api)} POST ${path} returned non-JSON (${res.status}): ${text}`);
   }
   if (!res.ok || json?.error) {
-    throw new Error(`Instagram POST ${path} failed (${res.status}): ${json?.error?.message ?? text}`);
+    throw new Error(`${apiLabel(api)} POST ${path} failed (${res.status}): ${json?.error?.message ?? text}`);
   }
   return json;
 }
 
 /** GET from the IG Graph API (Authorization header only) and return the parsed JSON. */
-async function igGet(path: string): Promise<any> {
-  const res = await fetch(`${config.igBase}${path}`, {
-    headers: { Authorization: `Bearer ${requireEnv("IG_ACCESS_TOKEN")}` },
+async function igGet(path: string, api: GraphApi = "ig"): Promise<any> {
+  const t = target(api, path);
+  const res = await fetch(t.url, {
+    headers: { Authorization: `Bearer ${t.token}` },
+    ...(api === "fb" ? { signal: AbortSignal.timeout(60_000) } : {}),
   });
   const text = await res.text();
   let json: any;
   try {
     json = text ? JSON.parse(text) : {};
   } catch {
-    throw new Error(`Instagram GET ${path} returned non-JSON (${res.status}): ${text}`);
+    throw new Error(`${apiLabel(api)} GET ${path} returned non-JSON (${res.status}): ${text}`);
   }
   if (!res.ok || json?.error) {
-    throw new Error(`Instagram GET ${path} failed (${res.status}): ${json?.error?.message ?? text}`);
+    throw new Error(`${apiLabel(api)} GET ${path} failed (${res.status}): ${json?.error?.message ?? text}`);
   }
   return json;
 }
 
 /** Poll a container until it reports FINISHED, throwing on ERROR/EXPIRED/timeout. */
-async function waitForContainer(containerId: string, tries = STATUS_TRIES, delayMs = STATUS_DELAY_MS): Promise<void> {
+async function waitForContainer(containerId: string, tries = STATUS_TRIES, delayMs = STATUS_DELAY_MS, api: GraphApi = "ig"): Promise<void> {
   for (let i = 0; i < tries; i++) {
-    const { status_code } = await igGet(`/${containerId}?fields=status_code`);
+    const { status_code } = await igGet(`/${containerId}?fields=status_code`, api);
     if (status_code === "FINISHED") return;
     if (status_code === "ERROR" || status_code === "EXPIRED") {
       throw new Error(`Instagram container ${containerId} status ${status_code}`);
@@ -131,38 +161,69 @@ export interface ReelContainerParams {
   thumb_offset?: string;
   /** Trial reel: JSON, e.g. {"graduation_strategy":"MANUAL"}. */
   trial_params?: string;
+  /** Poll caption add-on, JSON {"option_a":..,"option_b":..}. Facebook Login API only. The caption is the poll question. */
+  poll_attachment?: string;
+  /** "true" = the poll runs longer than 3 days. Only with poll_attachment. */
+  is_poll_duration_extended?: "true";
 }
 
 /** Create a REELS container and return its id (does not publish). */
-export async function createReelContainer(params: ReelContainerParams): Promise<string> {
+export async function createReelContainer(params: ReelContainerParams, api: GraphApi = "ig"): Promise<string> {
   const body: Record<string, string> = {};
   for (const [k, v] of Object.entries(params)) if (v != null && v !== "") body[k] = String(v);
-  const { id } = await igPost("/me/media", body);
+  const { id } = await igPost("/me/media", body, api);
   return id;
 }
 
 /** Current status_code of a container (IN_PROGRESS | FINISHED | PUBLISHED | ERROR | EXPIRED). */
-export async function containerStatus(containerId: string): Promise<string> {
-  const { status_code } = await igGet(`/${containerId}?fields=status_code`);
+export async function containerStatus(containerId: string, api: GraphApi = "ig"): Promise<string> {
+  const { status_code } = await igGet(`/${containerId}?fields=status_code`, api);
   return String(status_code ?? "");
 }
 
+/** status_code plus Meta's human-readable `status` text (the error detail on ERROR). Used by the poll test. */
+export async function containerStatusDetail(containerId: string, api: GraphApi = "ig"): Promise<{ status_code: string; status?: string }> {
+  // Some container types reject the `status` field. On any error retry with status_code alone before the caller reports FAIL.
+  const j = await igGet(`/${containerId}?fields=status_code,status`, api).catch(() => igGet(`/${containerId}?fields=status_code`, api));
+  return { status_code: String(j?.status_code ?? ""), ...(j?.status != null ? { status: String(j.status) } : {}) };
+}
+
+/** What media_publish returned: the media id, and Meta's poll verdict when a caption add-on was attached. */
+export interface PublishResult {
+  id: string;
+  captionAddOnStatus?: string;
+}
+
+async function publishRaw(containerId: string, api: GraphApi): Promise<PublishResult> {
+  const j = await igPost("/me/media_publish", { creation_id: containerId }, api);
+  const s = j?.caption_add_on_attachment_status;
+  return { id: j.id, ...(s != null && s !== "" ? { captionAddOnStatus: String(s) } : {}) };
+}
+
+/** Wait for a reel container to finish processing, then media_publish it. Returns the media id and any add-on status. */
+export async function publishReelContainerEx(containerId: string, api: GraphApi = "ig"): Promise<PublishResult> {
+  await waitForContainer(containerId, REEL_STATUS_TRIES, REEL_STATUS_DELAY_MS, api);
+  return publishRaw(containerId, api);
+}
+
 /** Wait for a reel container to finish processing, then media_publish it. Returns the media id. */
-export async function publishReelContainer(containerId: string): Promise<string> {
-  await waitForContainer(containerId, REEL_STATUS_TRIES, REEL_STATUS_DELAY_MS);
-  const { id } = await igPost("/me/media_publish", { creation_id: containerId });
-  return id;
+export async function publishReelContainer(containerId: string, api: GraphApi = "ig"): Promise<string> {
+  return (await publishReelContainerEx(containerId, api)).id;
 }
 
 /** Poll a reel container until FINISHED (throws on ERROR, EXPIRED, or timeout). Used by exact-minute posting. */
-export async function waitReelContainer(containerId: string): Promise<void> {
-  await waitForContainer(containerId, REEL_STATUS_TRIES, REEL_STATUS_DELAY_MS);
+export async function waitReelContainer(containerId: string, api: GraphApi = "ig"): Promise<void> {
+  await waitForContainer(containerId, REEL_STATUS_TRIES, REEL_STATUS_DELAY_MS, api);
 }
 
 /** media_publish a container that is already FINISHED, with no status poll first (exact-minute posting). */
-export async function publishFinishedReel(containerId: string): Promise<string> {
-  const { id } = await igPost("/me/media_publish", { creation_id: containerId });
-  return id;
+export async function publishFinishedReelEx(containerId: string, api: GraphApi = "ig"): Promise<PublishResult> {
+  return publishRaw(containerId, api);
+}
+
+/** media_publish a container that is already FINISHED, with no status poll first (exact-minute posting). */
+export async function publishFinishedReel(containerId: string, api: GraphApi = "ig"): Promise<string> {
+  return (await publishFinishedReelEx(containerId, api)).id;
 }
 
 /** Posts used in the current 24 h window, so a publish never runs into the API cap blind. */

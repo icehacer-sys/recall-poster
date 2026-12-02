@@ -15,6 +15,15 @@
 // share_to_feed, cover_url | thumb_offset} -> poll status_code until FINISHED -> POST
 // /me/media_publish. The container id is saved to state.json BEFORE publishing, so a rerun
 // reuses it or sees PUBLISHED and records it instead of creating a second post.
+//
+// Polls (owner order 2 Dec 2026): a reel whose reel.json has "poll" is created through the Instagram API with
+// Facebook Login (graph.facebook.com, IG_FB_ACCESS_TOKEN + IG_FB_USER_ID) because poll_attachment is not offered on
+// Instagram Login. The caption sent is poll.question + blank line + caption. state.json records which API made the
+// container ("api": "fb" | "ig") with the container id, so a rerun resumes on the right host. If the Facebook create
+// call fails, the reel falls back to the Instagram Login path without the poll and still posts on time. A poll
+// problem is only ever a warning. The first comment always uses the Instagram Login path.
+//   --poll-test <slug>   Creates the Facebook container WITH the poll, polls status, never publishes.
+//                        Needs REELS_CONFIRM_POLL_TEST=yes.
 
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -24,15 +33,19 @@ import { config } from "./config.js";
 import { State } from "./state.js";
 import {
   containerStatus,
+  containerStatusDetail,
   createReelContainer,
+  fbConfigured,
   publishingQuotaUsage,
   postMediaComment,
-  publishFinishedReel,
-  publishReelContainer,
+  publishFinishedReelEx,
+  publishReelContainerEx,
   recentMedia,
   waitReelContainer,
+  type GraphApi,
   type ReelContainerParams,
 } from "./instagram.js";
+import { captionFor, planPoll, type PollPlan } from "./poll.js";
 import type { Reel } from "./types.js";
 import { MEDIA_BUCKET, ensureMediaBucket, probeUrl, redactUrl, signMedia, uploadMedia } from "./media.js";
 import { addDays, cairoLabel, captionKey, loadReelsFrom, localToUtcIso, localYmd, signedProblem } from "./reels-manifest.js";
@@ -235,6 +248,7 @@ function runSync(): void {
       draft: prev?.draft ?? false,
       manual: prev?.manual,
       note: prev?.note,
+      poll: prev?.poll,
     };
     // Keep the signed media only while it still matches this exact video; a new render must be re-uploaded.
     if (prev?.media && prev.video === video && prev.media.videoBytes === reel.videoBytes && prev.videoSha256 === reel.videoSha256) reel.media = prev.media;
@@ -329,6 +343,12 @@ function preflight(reel: Reel): Check {
     if (!reel.firstComment.trim()) warnings.push("firstComment is empty, so no first comment will be posted (fill pinned-comment.txt, then --sync)");
     else if (n > MAX_FIRST_COMMENT) warnings.push(`firstComment is ${n} chars (max ${MAX_FIRST_COMMENT}): the comment call will fail and the reel still posts; shorten pinned-comment.txt, then --sync`);
   }
+  // Poll problems are warnings only: a bad poll is dropped for the run and the reel still posts (owner order 2 Dec 2026).
+  const pollPlan = planPoll(reel.poll, reel.caption ?? "");
+  if (pollPlan) {
+    for (const w of pollPlan.warnings) warnings.push(w);
+    if (pollPlan.valid && !fbConfigured()) warnings.push("reel has a poll but IG_FB_ACCESS_TOKEN or IG_FB_USER_ID is not set: it posts on the Instagram Login path WITHOUT the poll");
+  }
   if (Number.isNaN(Date.parse(reel.postAt))) errors.push(`postAt is not a valid date: ${reel.postAt}`);
 
   const abs = join(reelsCfg.sourceDir, reel.sourceFolder);
@@ -398,12 +418,23 @@ function publicUrl(slug: string, file: string): string {
   return `${reelsCfg.publicBase}/${encodeURIComponent(slug)}/${encodeURIComponent(file)}`;
 }
 
-export function containerParams(reel: Reel): ReelContainerParams {
+/**
+ * How a reel will be sent. The Facebook Login path is used only when the reel has a VALID poll and both
+ * IG_FB_ACCESS_TOKEN and IG_FB_USER_ID are set. Everything else takes the Instagram Login path as before.
+ */
+export function pollRoute(reel: Reel): { plan: PollPlan | null; useFb: boolean } {
+  const plan = planPoll(reel.poll, reel.caption ?? "");
+  return { plan, useFb: !!plan?.valid && fbConfigured() };
+}
+
+/** The form fields for POST /me/media. `withPoll` adds the poll and puts its question first in the caption. */
+export function containerParams(reel: Reel, withPoll: boolean = pollRoute(reel).useFb): ReelContainerParams {
   const signed = reelsCfg.hosting === "signed" ? reel.media : undefined;
+  const plan = withPoll ? planPoll(reel.poll, reel.caption ?? "") : null;
   const p: ReelContainerParams = {
     media_type: "REELS",
     video_url: signed?.videoUrl ?? publicUrl(reel.slug, reel.video),
-    caption: reel.caption,
+    caption: captionFor(reel.caption, plan),
     share_to_feed: reel.shareToFeed === false ? "false" : "true",
   };
   if (signed?.coverUrl) p.cover_url = signed.coverUrl;
@@ -411,6 +442,10 @@ export function containerParams(reel: Reel): ReelContainerParams {
   else p.thumb_offset = String(reel.thumbOffsetMs ?? 0);
   if (reel.trial === "MANUAL" || reel.trial === "SS_PERFORMANCE") {
     p.trial_params = JSON.stringify({ graduation_strategy: reel.trial });
+  }
+  if (plan?.valid && plan.attachment) {
+    p.poll_attachment = plan.attachment;
+    if (plan.extended) p.is_poll_duration_extended = "true";
   }
   return p;
 }
@@ -477,7 +512,8 @@ async function runDry(checkUrls: boolean): Promise<void> {
       console.log(`1. stage at ${cairoLabel(stageAt)}: upload ${r.video}${r.cover ? ` and ${r.cover}` : ""} to ${STAGING_BUCKET}/${r.slug}/`);
       console.log(`2. at the slot: HEAD both public URLs (200 and matching size), then:`);
     }
-    console.log("POST /me/media (form fields, token in the Authorization header only):");
+    const route = pollRoute(r);
+    console.log(route.useFb ? "POST <IG_FB_USER_ID>/media on the Facebook Login host (form fields, token in the Authorization header only):" : "POST /me/media (form fields, token in the Authorization header only):");
     if (reelsCfg.hosting === "signed") {
       const m = signedProblem(r, now);
       console.log(m ? `  MEDIA: ${m}` : `  media: signed URLs valid until ${cairoLabel(r.media!.expiresAt)}`);
@@ -485,6 +521,11 @@ async function runDry(checkUrls: boolean): Promise<void> {
     const shown = { ...params, caption: `<${[...params.caption].length} chars, see below>`, video_url: redactUrl(params.video_url), ...(params.cover_url ? { cover_url: redactUrl(params.cover_url) } : {}) };
     console.log(JSON.stringify(shown, null, 2).replace(/^/gm, "  "));
     console.log("then: poll GET /<container-id>?fields=status_code every 15 s until FINISHED, then POST /me/media_publish {creation_id}");
+    if (route.plan) {
+      console.log(`poll: question "${route.plan.question}"  options ${JSON.stringify(route.plan.options)}  ${route.plan.extended ? "extended" : "default 3 days"}`);
+      if (route.useFb) console.log("api: fb (Instagram API with Facebook Login). If its container create fails the reel falls back to the Instagram Login path without the poll.");
+      else console.log(`api: ig (Instagram Login), NO poll this run: ${route.plan.valid ? "IG_FB_ACCESS_TOKEN or IG_FB_USER_ID is not set" : "the poll failed its checks (see warnings)"}`);
+    }
     if (reelsCfg.hosting === "supabase") {
       console.log(`3. delete both staged files after publish (or after ${reelsCfg.maxLateHours} h if publishing keeps failing).`);
     }
@@ -503,7 +544,7 @@ async function runDry(checkUrls: boolean): Promise<void> {
       console.log(`then (after a successful publish): POST /<media-id>/comments {message}  slug ${r.slug}, ${[...r.firstComment].length} chars, starts "${[...r.firstComment].slice(0, 40).join("").replace(/\n/g, " ")}"`);
     }
     console.log("--- caption ---");
-    console.log(r.caption);
+    console.log(params.caption);
   }
   console.log("\nreels dry-run: nothing uploaded, nothing posted.");
 }
@@ -550,8 +591,22 @@ async function cleanupReel(r: Reel, state: State, why: string): Promise<void> {
 async function alreadyLive(r: Reel, claimedByOthers: Set<string>): Promise<{ id: string; timestamp?: string } | null> {
   const key = captionKey(r.caption);
   if (!key) return null;
+  // A reel posted with a poll starts with the poll question, so that first line is a match too.
+  // A poll post matches only when its first line is the question AND the next non-empty content is this reel's caption line:
+  // two reels may share a poll question, and a question alone must never mark a newer reel as already live.
+  const plan = planPoll(r.poll, r.caption);
+  const qk = plan?.valid ? captionKey(plan.question) : null;
+  const afterFirst = (c: string): string => {
+    const l = c.split("\n");
+    const i = l.findIndex((x) => x.trim());
+    return i < 0 ? "" : captionKey(l.slice(i + 1).join("\n"));
+  };
   const media = await recentMedia();
-  return media.find((m) => !claimedByOthers.has(m.id) && captionKey(m.caption ?? "") === key) ?? null;
+  return media.find((m) => {
+    if (claimedByOthers.has(m.id)) return false;
+    const c = m.caption ?? "";
+    return captionKey(c) === key || (qk !== null && captionKey(c) === qk && afterFirst(c) === key);
+  }) ?? null;
 }
 
 /** Instagram media ids the state records for every reel except `slug`. */
@@ -657,7 +712,12 @@ async function runLive(): Promise<void> {
     if (published >= reelsCfg.maxPerRun) continue; // one reel per run: a later reel waits for its own run
     if (st !== "due" && !exact) continue; // staged early, publish at the slot
 
-    const params = containerParams(r);
+    const route = pollRoute(r);
+    for (const w of route.plan?.warnings ?? []) console.log(`  ${r.slug}: warn: ${w}`);
+    if (route.plan?.valid && !route.useFb) console.log(`  ${r.slug}: warn: poll skipped, IG_FB_ACCESS_TOKEN or IG_FB_USER_ID is not set. Posting on the Instagram Login path without it.`);
+    // Once the Facebook container failed for this reel (fbFailedAt), every later run skips Facebook and posts on the Instagram Login path without the poll.
+    const useFb = route.useFb && !state.get(key).fbFailedAt;
+    const params = containerParams(r, useFb);
     const v = await probeUrl(params.video_url);
     if (!v.ok || (r.videoBytes && v.bytes && v.bytes !== r.videoBytes)) {
       console.log(`  ${r.slug}: video_url not reachable (${v.status}${v.bytes ? `, ${v.bytes} bytes` : ""}). Not posting.`);
@@ -680,13 +740,16 @@ async function runLive(): Promise<void> {
     if (exact) {
       console.log(`  ${r.slug}: exact-minute plan. Container at ${stamp(Math.max(containerAtMs, clock.now()))}; publish at ${stamp(postAtMs)}.`);
     }
+    let api: GraphApi = state.get(key).api === "fb" ? "fb" : "ig";
+    let fbLive = false; // true once a Facebook container is about to be waited on or published
     try {
       // Exact mode: wait until postAt minus the lead before creating the container (a failure from here on
       // leaves state as the late path expects, and the next dispatch after the slot posts it the old way).
       if (exact) await sleepUntil(containerAtMs);
       let containerId = state.get(key).reelContainerId;
+      // The API that made a saved container decides the host for its status, wait, and publish calls.
       if (containerId) {
-        const s = await containerStatus(containerId).catch(() => "");
+        const s = await containerStatus(containerId, api).catch(() => "");
         if (s === "PUBLISHED") {
           state.set(key, { postedAt: new Date().toISOString() });
           console.log(`  ${r.slug}: container ${containerId} was already PUBLISHED. Recorded, not reposted.`);
@@ -694,6 +757,12 @@ async function runLive(): Promise<void> {
           continue;
         }
         if (s !== "FINISHED" && s !== "IN_PROGRESS") containerId = undefined; // ERROR / EXPIRED / unknown
+        // A Facebook container that already failed, or is dead now, never gets a second Facebook post: the lost-state guard
+        // below runs, then the Instagram Login path posts once without the poll.
+        if (api === "fb" && (state.get(key).fbFailedAt || s === "ERROR" || s === "EXPIRED")) {
+          if (!state.get(key).fbFailedAt) state.set(key, { fbFailedAt: new Date().toISOString() });
+          containerId = undefined;
+        }
       }
       if (!containerId) {
         const live = await alreadyLive(r, mediaClaimedByOthers(reels, state, r.slug));
@@ -703,24 +772,43 @@ async function runLive(): Promise<void> {
           if (reelsCfg.hosting === "supabase") await cleanupReel(r, state, "already live");
           continue;
         }
-        containerId = await createReelContainer(params);
-        state.set(key, { reelContainerId: containerId, reelContainerCreatedAt: new Date(clock.now()).toISOString() });
-        if (exact) console.log(`  ${r.slug}: container ${containerId} created at ${stamp(clock.now())}.`);
+        if (useFb && !state.get(key).fbFailedAt) {
+          try {
+            containerId = await createReelContainer(params, "fb");
+            api = "fb";
+          } catch (e) {
+            // The reel must still post on time: log the reason (Meta's message, never a token) and take today's path without the poll.
+            console.error(`  ${r.slug}: poll container (Facebook Login) failed: ${(e as Error).message.slice(0, 300)}. Falling back to the Instagram Login path without the poll.`);
+            api = "ig";
+            containerId = await createReelContainer(containerParams(r, false), "ig");
+          }
+        } else {
+          api = "ig";
+          // params may carry the poll (computed before a saved Facebook container turned out dead): the Instagram Login host never gets it.
+          containerId = await createReelContainer(useFb ? containerParams(r, false) : params, "ig");
+        }
+        // Saved BEFORE publishing, with the API that made it ("fb" only; absent means the Instagram Login path, which keeps
+        // state.json identical for reels without a poll): a rerun resumes on this host and never makes a second post.
+        state.set(key, { reelContainerId: containerId, api: api === "fb" ? "fb" : undefined, reelContainerCreatedAt: new Date(clock.now()).toISOString() });
+        if (exact) console.log(`  ${r.slug}: container ${containerId} created at ${stamp(clock.now())}${api === "fb" ? " (with the poll, Facebook Login)" : ""}.`);
       }
+      fbLive = api === "fb";
       let id: string;
+      let addOn: string | undefined;
       if (exact) {
-        await waitReelContainer(containerId); // FINISHED, or throws (ERROR, EXPIRED, timeout)
+        await waitReelContainer(containerId, api); // FINISHED, or throws (ERROR, EXPIRED, timeout)
         console.log(`  ${r.slug}: container ${containerId} FINISHED at ${stamp(clock.now())}. Waiting for ${stamp(postAtMs)}.`);
         await sleepUntil(postAtMs);
         console.log(`Publishing reel ${r.slug} (container ${containerId}) at ${stamp(clock.now())} ...`);
-        id = await publishFinishedReel(containerId);
+        ({ id, captionAddOnStatus: addOn } = await publishFinishedReelEx(containerId, api));
       } else {
         console.log(`Publishing reel ${r.slug} (container ${containerId}) ...`);
-        id = await publishReelContainer(containerId);
+        ({ id, captionAddOnStatus: addOn } = await publishReelContainerEx(containerId, api));
       }
       const publishedAt = clock.now();
-      state.set(key, { postedAt: new Date(publishedAt).toISOString(), igMediaId: id, recordedFrom: "published" });
+      state.set(key, { postedAt: new Date(publishedAt).toISOString(), igMediaId: id, recordedFrom: "published", ...(addOn ? { captionAddOnStatus: addOn } : {}) });
       console.log(`  published as ${id}`);
+      if (addOn) console.log(`  ${r.slug}: caption_add_on_attachment_status ${addOn}${/FAIL/i.test(addOn) ? " (the reel is live but the poll was NOT created)" : ""}`);
       if (exact) console.log(`  ${r.slug}: published at ${stamp(publishedAt)} (planned ${stamp(postAtMs)}, ${((publishedAt - postAtMs) / 1000).toFixed(1)} s after).`);
       published++;
       await postFirstComment(r, state, id);
@@ -728,6 +816,9 @@ async function runLive(): Promise<void> {
     } catch (e) {
       // Files stay staged for the retry window; the missed branch above deletes them after it.
       console.error(`  FAILED to publish ${r.slug}: ${(e as Error).message}`);
+      // The Facebook container exists but did not publish: the next run checks it (PUBLISHED is recorded, never reposted),
+      // then posts once on the Instagram Login path without the poll.
+      if (fbLive && !state.get(key).fbFailedAt) state.set(key, { fbFailedAt: new Date().toISOString() });
       process.exitCode = 1;
     }
   }
@@ -846,6 +937,60 @@ async function runStageTest(): Promise<void> {
   if (!ok) process.exitCode = 1;
 }
 
+// ---------------------------------------------------------------- poll test
+
+/** The poll used by --poll-test when the reel has none yet. Never published, so the wording does not matter. */
+const SAMPLE_POLL = { question: "Poll test", options: ["Yes", "No"], extended: false };
+
+/**
+ * npm run reels:poll-test -- <slug>
+ * Creates the Facebook Login REELS container WITH the poll, polls its status until FINISHED or ERROR (about 6 minutes),
+ * prints the status_code and any error text, and NEVER publishes. Needs REELS_CONFIRM_POLL_TEST=yes. Prints no secret.
+ */
+async function runPollTest(args: string[]): Promise<void> {
+  if ((process.env.REELS_CONFIRM_POLL_TEST ?? "").trim().toLowerCase() !== "yes") {
+    throw new Error("Poll test creates a real (unpublished) container on Instagram. Set REELS_CONFIRM_POLL_TEST=yes to run it.");
+  }
+  const slug = args.find((a) => !a.startsWith("--"));
+  if (!slug) throw new Error("usage: npm run reels:poll-test -- <slug>");
+  const r = loadReels().find((x) => x.slug === slug);
+  if (!r) throw new Error(`no reels/${slug}/reel.json`);
+  if (!fbConfigured()) throw new Error("IG_FB_ACCESS_TOKEN and IG_FB_USER_ID must both be set.");
+  const usedSample = !r.poll;
+  const withPoll: Reel = { ...r, poll: r.poll ?? SAMPLE_POLL };
+  const plan = planPoll(withPoll.poll, withPoll.caption);
+  if (!plan?.valid) throw new Error(`the poll failed its checks: ${plan?.warnings.join("; ")}`);
+  if (reelsCfg.hosting === "signed") {
+    const problem = signedProblem(r, clock.now());
+    if (problem) throw new Error(`${r.slug}: ${problem}`);
+  }
+  const params = containerParams(withPoll, true);
+  const v = await probeUrl(params.video_url);
+  if (!v.ok) throw new Error(`${r.slug}: video_url not reachable (${v.status}).`);
+  console.log(`poll test for ${r.slug}: ${usedSample ? "reel has no poll yet, using a built-in sample poll" : "using the reel's poll"} (${plan.options.length} options${plan.extended ? ", extended" : ""}). Nothing will be published.`);
+  const id = await createReelContainer(params, "fb");
+  console.log(`container ${id} created on the Facebook Login host.`);
+  const tries = 24; // 24 x 15 s = 6 minutes
+  let last = "";
+  for (let i = 0; i < tries; i++) {
+    const s = await containerStatusDetail(id, "fb");
+    if (s.status_code !== last) console.log(`status_code ${s.status_code}${s.status ? `  (${s.status.slice(0, 300)})` : ""}`);
+    last = s.status_code;
+    if (s.status_code === "FINISHED") {
+      console.log("poll test: PASS. The container is FINISHED with the poll attached. It was not published and will expire on its own.");
+      return;
+    }
+    if (s.status_code === "ERROR" || s.status_code === "EXPIRED") {
+      console.log(`poll test: FAIL. status_code ${s.status_code}${s.status ? `: ${s.status.slice(0, 300)}` : ""}`);
+      process.exitCode = 1;
+      return;
+    }
+    await clock.sleep(15_000);
+  }
+  console.log(`poll test: FAIL. Not FINISHED after ${tries} checks (about 6 minutes). Last status_code ${last || "none"}.`);
+  process.exitCode = 1;
+}
+
 // ---------------------------------------------------------------- main
 
 async function main(): Promise<void> {
@@ -854,6 +999,7 @@ async function main(): Promise<void> {
   if (a.includes("--upload")) return runUpload(a.filter((x) => x !== "--upload"));
   if (a.includes("--bucket")) return runBucket();
   if (a.includes("--stage-test")) return runStageTest();
+  if (a.includes("--poll-test")) return runPollTest(a.filter((x) => x !== "--poll-test"));
   if (a.includes("--live")) return runLive();
   return runDry(a.includes("--check-urls"));
 }

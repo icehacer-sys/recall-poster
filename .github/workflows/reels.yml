@@ -85,6 +85,10 @@ jobs:
         if: steps.gate.outputs.go == 'yes'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # Instagram API with Facebook Login: used only for a reel that has a poll (reel.json "poll").
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: https://graph.facebook.com/v25.0
           REELS_HOSTING: signed
           REELS_STATE_FILE: reels/state.json
           REELS_EXACT: "yes"
