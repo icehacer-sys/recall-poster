@@ -1,8 +1,8 @@
 {
   "_quota": {
     "day": "2026-12-02",
-    "units": 4,
-    "uploads": 1
+    "units": 8,
+    "uploads": 2
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -492,6 +492,18 @@
     "publishAtSent": "2026-12-02T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-02T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:34-stop-being-dramatic": {
+    "videoId": "-UFNDPlL-0Y",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-02T17:04:51.542Z",
+    "slotAt": "2026-12-03T17:00:00.000Z",
+    "titleSent": "حالة 34: \"قومي يا نور بطلي دلع\"… | Cardiology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-03T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-03T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
