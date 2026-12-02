@@ -22,6 +22,14 @@ function onOff(name: string, fallback: boolean): boolean {
   return ["1", "on", "yes", "true"].includes(raw);
 }
 
+/** BOT_MODEL_REPLIES: on (default, empty), praise, or off. Any other value fails closed to off. */
+export function modelRepliesMode(): "on" | "off" | "praise" {
+  const raw = (process.env.BOT_MODEL_REPLIES ?? "").trim().toLowerCase();
+  if (!raw || ["1", "on", "yes", "true"].includes(raw)) return "on";
+  if (raw === "praise") return "praise";
+  return "off";
+}
+
 // Active windows as [startHour, endHour) pairs in activeTz, e.g. "10-2" (wraps past midnight). Owner order
 // 2 Dec 2026 ("approved the widen hours"): replies go out from 10:00 to 01:59 Cairo time, so the default is 10-2.
 function parseActiveWindows(): Array<[number, number]> {
@@ -78,7 +86,9 @@ export const config = {
   /** Review 2 Dec 2026 (finding D): discussion replies are drafts only until the owner has approved about 20. Set BOT_DISCUSSION=on to post them. */
   discussionLive: onOff("BOT_DISCUSSION", false),
   /** Round 5 finding 2: BOT_MODEL_REPLIES=off holds EVERY reply whose source is the model (all categories) as an owner draft. Only rule and template lines post. */
-  modelReplies: onOff("BOT_MODEL_REPLIES", true),
+  modelReplies: modelRepliesMode() !== "off",
+  /** Round 6: BOT_MODEL_REPLIES=praise lets a model reply post ONLY when src/praise.ts passes it (a clean praise or banter comment and reply). Everything else is an owner draft. */
+  praiseOnly: modelRepliesMode() === "praise",
 };
 
 /** True when `hour` (0 to 23) falls in one of the [start, end) windows. A window with end before start wraps past midnight. */

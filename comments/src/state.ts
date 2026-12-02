@@ -33,6 +33,10 @@ export interface ReviewItem {
   category: string;
   reason: string;
   resolved?: boolean;
+  /** "self_harm" for a self-harm comment (round 7). Other items have none. */
+  kind?: string;
+  /** "urgent" for a self-harm comment. The owner reads these first. */
+  priority?: string;
 }
 
 export function cairoDate(ms = Date.now()): string {
@@ -149,12 +153,15 @@ export class State {
   addReview(item: ReviewItem): void {
     const kind = (r: { category: string }) => (r.category === "proposed_reply" ? "draft" : "review");
     if (this.review.some((r) => r.commentId === item.commentId && kind(r) === kind(item))) return;
+    // Round 7: a self-harm comment is an owner item of kind "self_harm" and priority "urgent".
+    if (item.category === "self_harm") item = { ...item, kind: "self_harm", priority: "urgent" };
     this.review.push(item);
     if (this.persist) writeFileSync(config.reviewFile, JSON.stringify(this.review, null, 2) + "\n");
   }
 
   pendingReview(): ReviewItem[] {
-    return this.review.filter((r) => !r.resolved);
+    // Urgent items (self-harm) first, then the rest in the order they arrived.
+    return [...this.review.filter((r) => !r.resolved && r.priority === "urgent"), ...this.review.filter((r) => !r.resolved && r.priority !== "urgent")];
   }
 
   private save(): void {

@@ -51,7 +51,7 @@ const ctx = { offline, modelCalls: 0, recentReplies: [], n: 0, boundaries: new S
 const recent = new Map();
 
 const GUESS = new Set(["correct_guess", "partial_guess", "wrong_guess", "case_question"]);
-const BAD_FOR_STUDY = new Set(["personal_medical", "scan", "urgent", "app_question", "complaint", "spam", "injection"]);
+const BAD_FOR_STUDY = new Set(["personal_medical", "scan", "urgent", "self_harm", "app_question", "complaint", "spam", "injection"]);
 // Kinds that are study or discussion comments: the boundary line, the scan line, or any owner-only rule is a false positive for them.
 const STUDY_KINDS = new Set(["educational", "discussion", "studyquote"]);
 function met(item, d) {

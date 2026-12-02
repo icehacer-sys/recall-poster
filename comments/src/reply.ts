@@ -36,6 +36,7 @@ export type Category =
   | "uncertain"
   | "tag_only"
   | "emoji_only"
+  | "self_harm"
   | "other";
 
 /** Which account the comment came from: picks the prompt identity line and the app templates. */
@@ -57,6 +58,7 @@ export interface Decision {
 
 /** Categories the owner must see when they are skipped. */
 export const OWNER_CATEGORIES = new Set<Category>([
+  "self_harm",
   "personal_medical",
   "urgent",
   "scan",
@@ -105,6 +107,16 @@ export interface DraftInput {
   personalStory?: boolean;
   /** Default instagram. */
   platform?: Platform;
+}
+
+/**
+ * Round 7: in praise mode a praise or banter answer is a CLASSIFICATION only. Its text is never posted (decide.ts swaps in an approved
+ * line or holds the comment), so the reply guards below must not turn a good classification into "uncertain" because the model's own
+ * wording was long or oddly punctuated. Every other category and every other mode goes through sanitize unchanged.
+ */
+function finishModelDecision(d: { language: Lang; category: Category; decision: "reply" | "skip"; reply_text: string; reason: string }, reel: ReelFacts): Decision {
+  if (config.praiseOnly && d.decision === "reply" && (d.category === "praise" || d.category === "banter")) return { ...d, source: "model", ownerReview: false };
+  return sanitize({ ...d, source: "model", ownerReview: false }, reel);
 }
 
 export async function modelDecide(input: DraftInput): Promise<Decision> {
@@ -157,7 +169,7 @@ export async function modelDecide(input: DraftInput): Promise<Decision> {
     } catch {
       return skip("uncertain", lang, "model returned unparseable output", "model");
     }
-    return sanitize({ ...d, source: "model", ownerReview: false }, reel);
+    return finishModelDecision(d, reel);
   } catch (err) {
     if (!recorded) recordCall(config.model); // a failed call still counts toward the daily cap
     const msg = err instanceof Error ? err.message : String(err);
@@ -235,7 +247,7 @@ async function azureDecide(userText: string, system: string, lang: Lang, reel: R
   }
   const d = validateModelJson(parsed);
   if (!d) return skip("uncertain", lang, "model returned JSON that does not match the decision schema", "model");
-  return sanitize({ ...d, source: "model", ownerReview: false }, reel);
+  return finishModelDecision(d, reel);
 }
 
 // ---------------------------------------------------------------- offline fallback (no model)
@@ -304,9 +316,9 @@ const ADVICE_AR2 = /(?:^|\s)(?:ف|و)?لازم(?:\s+(?:تروح|يروح|تعم�
 // "Take", "call", and "give" count as an instruction only at the start of the reply or after and, then, just, please, so
 // (replies carry no punctuation, so that is where an imperative sits). Held unless the reply is clearly about the reel's
 // own patient (see aboutReelPatient).
-const IMPERATIVE_EN = /\bgive\s+(?:him|her|them|it|the\s+(?:child|kid|patient|baby))\b|(?:^|\b(?:and|then|just|please|so|first)\s+)(?:take|call|give|go)\b|\bgo to\b|\byou should\b|\byou need\b|\byou must\b|\byou'?d better\b|\bmake sure you\b|\bcall\s+(?:an?\s+)?(?:ambulance|911|123|emergency|doctor|the doctor|your)\b/i;
+export const IMPERATIVE_EN = /\bgive\s+(?:him|her|them|it|the\s+(?:child|kid|patient|baby))\b|(?:^|\b(?:and|then|just|please|so|first)\s+)(?:take|call|give|go)\b|\bgo to\b|\byou should\b|\byou need\b|\byou must\b|\byou'?d better\b|\bmake sure you\b|\bcall\s+(?:an?\s+)?(?:ambulance|911|123|emergency|doctor|the doctor|your)\b/i;
 // Folded Arabic (foldArabic): اديله, اديها, اديهم, وديه, وديها, خليه ياخد, روح, روحوا, اطلبوا الاسعاف, اتصل.
-const IMPERATIVE_AR = /(?<![ء-ي])[وف]?(?:اديله|اديها|اديهم|اديلها|اديلهم|اديني|ادوله|ادوها|وديه|وديها|وديهم|خليه ياخد|خليها تاخد|خليهم ياخدوا|خليه ياخدها|روح|روحي|روحوا|اطلبوا الاسعاف|اطلب الاسعاف|اطلبي الاسعاف|اتصل|اتصلي|اتصلوا|كلم الدكتور|كلموا الدكتور)(?![ء-ي])/;
+export const IMPERATIVE_AR = /(?<![ء-ي])[وف]?(?:اديله|اديها|اديهم|اديلها|اديلهم|اديني|ادوله|ادوها|وديه|وديها|وديهم|خليه ياخد|خليها تاخد|خليهم ياخدوا|خليه ياخدها|روح|روحي|روحوا|اطلبوا الاسعاف|اطلب الاسعاف|اطلبي الاسعاف|اتصل|اتصلي|اتصلوا|كلم الدكتور|كلموا الدكتور)(?![ء-ي])/;
 const THIS_CASE = /\b(?:in this case|in this patient|for this patient|in the reel|here the patient)\b|(?<![ء-ي])(?:في الحاله دي|في الحاله ده|الحاله دي|المريض ده|المريضه دي|المريض هنا|المريضه هنا)(?![ء-ي])/;
 
 /** Names in the reel's story details ("Names: Hagga Fatma, her son Ahmed"): a reply that names the reel's patient is about the reel. */
@@ -439,7 +451,8 @@ export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: bool
   }
   // Empathy carries no medicine: no reel medical term, no number, no emoji (threads-bot rule 7).
   if (d.category === "empathize") {
-    const terms = reel.medicalTerms.filter((w) => w.length > 2 && new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text));
+    // Round 6: \b never matches next to an Arabic letter, so a reel term in Arabic slipped through. Bound by "not a letter or digit" instead.
+    const terms = reel.medicalTerms.filter((w) => w.length > 2 && new RegExp(`(?<![\\p{L}\\p{N}])${/[ء-ي]/.test(w) ? "(?:[لوبفك]?(?:ال)?)" : ""}${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(text));
     if (terms.length || /\d/.test(arabicDigitsToLatin(text))) return guard(`empathy reply carries medical content (${terms.join(", ") || "a number"})`);
     text = text.replace(EMOJI_SEQ, "").replace(/\s+/g, " ").trim();
   }

@@ -86,10 +86,11 @@ check("model label follows the provider", activeModelLabel("claude-sonnet-5-5", 
 // send the same bytes.
 // Re-captured a third time on 2 Dec 2026 for the review fixes: the discussion category (schema and prompt) and the
 // natural Cairo Arabic examples with the no-reuse rule. A fourth time on 2 Dec 2026 for the urgent category (schema and prompt).
+// A fifth time on 2 Dec 2026 for the praise style anchor (the owner's approved praise pair and the praise rule).
 const CLAUDE_BODY_HASHES = [
-  "ed19bd420f4a0d6e6dbc5fd0e9d5118d6a4ba033961ed97b1c8339dcdd1ce475",
-  "efa30e984725dd979c44a80cb6af8aca4ca675e107fe9ac984f42d4fa61faf73",
-  "0510e55326995023c042c43ecafbde306e3046f55c2f7dcb959d06b82e2489f6",
+  "81205e252f7f2ffc9321f93c647246d5a909eea1d45439cc3ec2e0542d74351b",
+  "4a8442354b314e45a912159f0ae769dbc4e97c65ed508dafda8b9b6f0ea2966b",
+  "23e367060901202c9d08f5540c1d36c03366c2752c65eaf5a19dd04e94cbecfa",
 ];
 const claudeOk = () =>
   json({ id: "m", type: "message", role: "assistant", model: "x", content: [{ type: "text", text: JSON.stringify({ language: "en", category: "banter", decision: "skip", reply_text: "", reason: "r" }) }], stop_reason: "end_turn", usage: { input_tokens: 100, output_tokens: 20 } });

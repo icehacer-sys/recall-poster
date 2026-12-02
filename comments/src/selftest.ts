@@ -183,8 +183,9 @@ check("window: hourInWindows covers the wrap and a plain window", hourInWindows(
     ["my dad just collapsed and isn't waking up", "urgent"],
     ["ابني بيتشنج دلوقتي", "urgent"],
     ["بابا وقع ومش بيرد علينا", "urgent"],
-    ["I swallowed a whole pack of paracetamol", "urgent"],
-    ["شربت علبة البنادول كلها", "urgent"],
+    // Round 7: an overdose with intent is a self-harm hit (never any bot reply, the owner replies personally)
+    ["I swallowed a whole pack of paracetamol", "self_harm"],
+    ["شربت علبة البنادول كلها", "self_harm"],
     ["my wife's throat is closing after the penicillin", "urgent"],
     // study sentences that share words with the probes above must stay out of the rules
     ["a patient collapsed in our ward and was not waking up, what is the next step?", null],

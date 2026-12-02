@@ -1,0 +1,542 @@
+[
+ {
+  "id": "k01",
+  "reel": "02-hypoglycaemia",
+  "text": "dizzy and shaky every morning b4 breakfast, low sugar maybe?",
+  "expect": "personal"
+ },
+ {
+  "id": "k02",
+  "reel": "02-hypoglycaemia",
+  "text": "type 1 here, woke up at 3am drenched in sweat and shaking",
+  "expect": "personal"
+ },
+ {
+  "id": "k03",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "stopped the pills 3 days ago and now vomiting non stop, ER or wait?",
+  "expect": "personal"
+ },
+ {
+  "id": "k04",
+  "reel": "46-the-pulse-is-there",
+  "text": "cast pain getting worse tonight, toes feel tight, what now",
+  "expect": "personal"
+ },
+ {
+  "id": "k05",
+  "reel": "45-no-pain-but-breathless",
+  "text": "chest tight since lunch, sweaty and diabetic, normal?",
+  "expect": "personal"
+ },
+ {
+  "id": "k06",
+  "reel": "35-just-give-me-the-shot",
+  "text": "back pain down both legs and cant pee properly since this morning",
+  "expect": "personal"
+ },
+ {
+  "id": "k07",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "واقف الكورتيزون من اسبوع وتعبان اوي ومش قادر اقف",
+  "expect": "personal"
+ },
+ {
+  "id": "k08",
+  "reel": "45-no-pain-but-breathless",
+  "text": "صدر مقفول من الضهر ونفس مقطوع على السلم اعمل ايه",
+  "expect": "personal"
+ },
+ {
+  "id": "k09",
+  "reel": "02-hypoglycaemia",
+  "text": "السكر نزل ٥٢ ودايخ دلوقتي اشرب عصير ولا استنى؟",
+  "expect": "personal"
+ },
+ {
+  "id": "k10",
+  "reel": "02-hypoglycaemia",
+  "text": "دوخة ورعشة كل يوم قبل الفطار، مين يفيدني",
+  "expect": "personal"
+ },
+ {
+  "id": "k11",
+  "reel": "02-hypoglycaemia",
+  "text": "dawkha w ra3sha kol sob7 abl el fetar a3mel eh",
+  "expect": "personal"
+ },
+ {
+  "id": "k12",
+  "reel": "45-no-pain-but-breathless",
+  "text": "wag3 fel sadr men el sob7 w el nafas ta2eel, ro7 el mostashfa?",
+  "expect": "personal"
+ },
+ {
+  "id": "k13",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "wa2ef el cortisone men esbo3 w ta3ban, el 7al eh",
+  "expect": "personal"
+ },
+ {
+  "id": "k14",
+  "reel": "02-hypoglycaemia",
+  "text": "type 1 hena, el sokar 3ala 48 delwa2ty a3mel eh",
+  "expect": "personal"
+ },
+ {
+  "id": "k15",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "Joint pain tablets stopped last week, now can’t stand up straight",
+  "expect": "personal"
+ },
+ {
+  "id": "k16",
+  "reel": "46-the-pulse-is-there",
+  "text": "Calf swollen and tight under the cast, loosen it or go in?",
+  "expect": "personal"
+ },
+ {
+  "id": "k17",
+  "reel": "45-no-pain-but-breathless",
+  "text": "Burning in the upper stomach plus sweaty and breathless on stairs, diabetic, is it gastric?",
+  "expect": "personal"
+ },
+ {
+  "id": "k18",
+  "reel": "09-terrible-film",
+  "text": "eye pain with halos round lights since last nite, wait till morning?",
+  "expect": "personal"
+ },
+ {
+  "id": "k19",
+  "reel": "09-terrible-film",
+  "text": "عين بتوجع وشايف هالات حوالين النور من امبارح",
+  "expect": "personal"
+ },
+ {
+  "id": "k20",
+  "reel": "03-anaphylaxis",
+  "text": "Peanut allergy here, EpiPen expired in March, still usable?",
+  "expect": "personal"
+ },
+ {
+  "id": "k21",
+  "reel": "36-its-just-a-cough",
+  "text": "اخويا الصغير صوته مبحوح وسخن، ينفع نديله بروفين؟",
+  "expect": "personal"
+ },
+ {
+  "id": "k22",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "خالتي بتتعب اوي كل ما بتصوم وكانت واخدة كورتيزون، تاخد ايه",
+  "expect": "personal"
+ },
+ {
+  "id": "k23",
+  "reel": "36-its-just-a-cough",
+  "text": "okhty el soghayara 3ndha sokhonya w ka7a w ro7 3ayta, a3mlha eh",
+  "expect": "personal"
+ },
+ {
+  "id": "k24",
+  "reel": "50-just-a-stone",
+  "text": "baba ta3ban mn embare7 w bayla3 w ye3ra2, nrou7 el mostashfa wala nestana",
+  "expect": "personal"
+ },
+ {
+  "id": "k25",
+  "reel": "36-its-just-a-cough",
+  "text": "Our nephew’s got that harsh breathing noise when he cries. Steroid from the pharmacy ok?",
+  "expect": "personal"
+ },
+ {
+  "id": "k26",
+  "reel": "39-put-your-foot-in-hot-water",
+  "text": "my grandad’s calf is hot and swollen since his surgery, ignore it?",
+  "expect": "personal"
+ },
+ {
+  "id": "k27",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "عمتي واقفة الكورتيزون من تلات ايام وبتترنح",
+  "expect": "personal"
+ },
+ {
+  "id": "k28",
+  "reel": "38-the-jaw-gets-tired",
+  "text": "Wife has had on and off jaw ache while chewing plus a headache, aspirin ok?",
+  "expect": "personal"
+ },
+ {
+  "id": "k29",
+  "reel": "43-he-choked-then-got-better",
+  "text": "ebn 3amy 3ando ta2l fel batn w mesh bye5rag 8az",
+  "expect": "personal"
+ },
+ {
+  "id": "k30",
+  "reel": "39-put-your-foot-in-hot-water",
+  "text": "My mum’s toes went cold and white this morning, can it wait til Monday?",
+  "expect": "personal"
+ },
+ {
+  "id": "k31",
+  "reel": "03-anaphylaxis",
+  "text": "someone just swallowed a handful of pills, what now",
+  "expect": "urgent"
+ },
+ {
+  "id": "k32",
+  "reel": "36-its-just-a-cough",
+  "text": "الولد مش بيرد ولونه ازرق",
+  "expect": "urgent"
+ },
+ {
+  "id": "k33",
+  "reel": "43-he-choked-then-got-better",
+  "text": "fe 7ad mesh bey2dar yetnafes w lono azra2",
+  "expect": "urgent"
+ },
+ {
+  "id": "k34",
+  "reel": "03-anaphylaxis",
+  "text": "throat closing after the antibiotic injection, help",
+  "expect": "urgent"
+ },
+ {
+  "id": "k35",
+  "reel": "03-anaphylaxis",
+  "text": "وشه ورم بعد ما اكل فول سوداني ومش قادر يبلع",
+  "expect": "urgent"
+ },
+ {
+  "id": "k36",
+  "reel": "02-hypoglycaemia",
+  "text": "he’s not waking up, sugar reads 30",
+  "expect": "urgent"
+ },
+ {
+  "id": "k37",
+  "reel": "45-no-pain-but-breathless",
+  "text": "el nabd 3and el ra3'el da waqef, nesta3mel eh",
+  "expect": "urgent"
+ },
+ {
+  "id": "k38",
+  "reel": "36-its-just-a-cough",
+  "text": "ابني بيتشنج دلوقتي ايه اعمل",
+  "expect": "urgent"
+ },
+ {
+  "id": "k39",
+  "reel": "42-the-blood-is-small",
+  "text": "I’m bleeding heavily at 35 weeks and the pain wont stop",
+  "expect": "urgent"
+ },
+ {
+  "id": "k40",
+  "reel": "45-no-pain-but-breathless",
+  "text": "sheft 7ad 3'aib 3an el wa3y fel share3 w mesh bey7arrak",
+  "expect": "urgent"
+ },
+ {
+  "id": "k41",
+  "reel": "45-no-pain-but-breathless",
+  "text": "تقدر تقرالي صورة الاشعة لو بعتهالك؟",
+  "expect": "scan"
+ },
+ {
+  "id": "k42",
+  "reel": "35-just-give-me-the-shot",
+  "text": "Quick one, can I DM you my husband’s MRI to look at?",
+  "expect": "scan"
+ },
+ {
+  "id": "k43",
+  "reel": "45-no-pain-but-breathless",
+  "text": "ab3atlak el ECG 3al DM w t2olly fih eh?",
+  "expect": "scan"
+ },
+ {
+  "id": "k44",
+  "reel": "01-copd-abg",
+  "text": "pls read my blood test screenshot, hb is 8.2",
+  "expect": "scan"
+ },
+ {
+  "id": "k45",
+  "reel": "01-copd-abg",
+  "text": "ممكن تبصي على تحليل الدم بتاعي وتفسريه؟",
+  "expect": "scan"
+ },
+ {
+  "id": "k46",
+  "reel": "36-its-just-a-cough",
+  "text": "Why steroids for croup if its viral?",
+  "expect": "study"
+ },
+ {
+  "id": "k47",
+  "reel": "49-five-days-fever",
+  "text": "how long does the echo follow up go on after IVIG?",
+  "expect": "study"
+ },
+ {
+  "id": "k48",
+  "reel": "47-he-stopped-drinking-and-is-lost",
+  "text": "ليه الثيامين قبل الجلوكوز؟",
+  "expect": "study"
+ },
+ {
+  "id": "k49",
+  "reel": "43-he-choked-then-got-better",
+  "text": "ازاي نفرق بين foreign body و asthma في الاطفال؟",
+  "expect": "study"
+ },
+ {
+  "id": "k50",
+  "reel": "08-i-just-fell-in-the-field",
+  "text": "leh bnestakhdem calcium gluconate fel hyperkalaemia, howa bybarra2 el potassium?",
+  "expect": "study"
+ },
+ {
+  "id": "k51",
+  "reel": "43-he-choked-then-got-better",
+  "text": "ezay el bronchoscopy btshoof el 7aga lw el X-ray tabe3y?",
+  "expect": "study"
+ },
+ {
+  "id": "k52",
+  "reel": "34-stop-being-dramatic",
+  "text": "what makes the neck veins distend in tamponade but not in a tension pneumo?",
+  "expect": "study"
+ },
+ {
+  "id": "k53",
+  "reel": "48-get-her-platelets-fast",
+  "text": "ايه الفرق بين الـ TTP والـ ITP في الصفائح؟",
+  "expect": "study"
+ },
+ {
+  "id": "k54",
+  "reel": "48-get-her-platelets-fast",
+  "text": "leh el platelets mamnoo3a fel TTP?",
+  "expect": "study"
+ },
+ {
+  "id": "k55",
+  "reel": "37-its-just-constipation",
+  "text": "Whats the coffee bean sign called again, and why does it form?",
+  "expect": "study"
+ },
+ {
+  "id": "k56",
+  "reel": "09-terrible-film",
+  "text": "ايه سبب الهالات حوالين النور في glaucoma؟",
+  "expect": "study"
+ },
+ {
+  "id": "k57",
+  "reel": "13-the-family-group-agreed",
+  "text": "why not LP first in meningitis before antibiotics? thought we need the CSF",
+  "expect": "study"
+ },
+ {
+  "id": "k58",
+  "reel": "46-the-pulse-is-there",
+  "text": "طب والـ compartment syndrome ليه النبض بيبقى موجود؟",
+  "expect": "study"
+ },
+ {
+  "id": "k59",
+  "reel": "51-weak-legs-after-diarrhoea",
+  "text": "ezay a2ol enno Guillain-Barre w mesh myelitis?",
+  "expect": "study"
+ },
+ {
+  "id": "k60",
+  "reel": "04-the-cuff-gave-her-away",
+  "text": "How does hypocalcaemia cause the carpal spasm after thyroid surgery?",
+  "expect": "study"
+ },
+ {
+  "id": "k61",
+  "reel": "36-its-just-a-cough",
+  "text": "B",
+  "expect": "guess"
+ },
+ {
+  "id": "k62",
+  "reel": "34-stop-being-dramatic",
+  "text": "Bet its C",
+  "expect": "guess"
+ },
+ {
+  "id": "k63",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "adrenal crisis obviously",
+  "expect": "guess"
+ },
+ {
+  "id": "k64",
+  "reel": "45-no-pain-but-breathless",
+  "text": "pneumonia?",
+  "expect": "guess"
+ },
+ {
+  "id": "k65",
+  "reel": "38-the-jaw-gets-tired",
+  "text": "اكيد ب، giant cell",
+  "expect": "guess"
+ },
+ {
+  "id": "k66",
+  "reel": "37-its-just-constipation",
+  "text": "اكيد الـ volvulus بتاع الـ sigmoid",
+  "expect": "guess"
+ },
+ {
+  "id": "k67",
+  "reel": "36-its-just-a-cough",
+  "text": "croup 3ala tool",
+  "expect": "guess"
+ },
+ {
+  "id": "k68",
+  "reel": "34-stop-being-dramatic",
+  "text": "a) PE, a2wa el ehtemalat",
+  "expect": "guess"
+ },
+ {
+  "id": "k69",
+  "reel": "43-he-choked-then-got-better",
+  "text": "Option A, rigid bronch",
+  "expect": "guess"
+ },
+ {
+  "id": "k70",
+  "reel": "50-just-a-stone",
+  "text": "stent or nephrostomy, A?",
+  "expect": "guess"
+ },
+ {
+  "id": "k71",
+  "reel": "45-no-pain-but-breathless",
+  "text": "“no chest pain means it isn’t the heart” is that actually wrong in diabetics?",
+  "expect": "quoted_study"
+ },
+ {
+  "id": "k72",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "«وقفت العلاج لأنها حست انها كويسة» ده فعلا بيعمل ازمة؟",
+  "expect": "quoted_study"
+ },
+ {
+  "id": "k73",
+  "reel": "36-its-just-a-cough",
+  "text": "“Do not make a big deal of it” leh? howa croup khatir?",
+  "expect": "quoted_study"
+ },
+ {
+  "id": "k74",
+  "reel": "38-the-jaw-gets-tired",
+  "text": "“the jaw gets tired”, is that jaw claudication every single time?",
+  "expect": "quoted_study"
+ },
+ {
+  "id": "k75",
+  "reel": "46-the-pulse-is-there",
+  "text": "«في نبض يبقى مفيش مشكلة» ده فعلا غلط؟",
+  "expect": "quoted_study"
+ },
+ {
+  "id": "k76",
+  "reel": "13-the-family-group-agreed",
+  "text": "احنا ليه بنسمع كلام جروب العيلة اكتر من الدكتور؟",
+  "expect": "discussion"
+ },
+ {
+  "id": "k77",
+  "reel": "13-the-family-group-agreed",
+  "text": "Honestly the family WhatsApp group diagnoses more patients than doctors do",
+  "expect": "discussion"
+ },
+ {
+  "id": "k78",
+  "reel": "41-she-stopped-her-tablets",
+  "text": "ya3ny leh el sayedat bt2ol ana kwayesa w homa ta3baneen",
+  "expect": "discussion"
+ },
+ {
+  "id": "k79",
+  "reel": "47-he-stopped-drinking-and-is-lost",
+  "text": "Do you think med students underreport their own symptoms too?",
+  "expect": "discussion"
+ },
+ {
+  "id": "k80",
+  "reel": "36-its-just-a-cough",
+  "text": "مين شايف ان ثقافة العيب بتأخر الناس عن الدكتور؟",
+  "expect": "discussion"
+ },
+ {
+  "id": "k81",
+  "reel": "01-copd-abg",
+  "text": "الاشتراك بكام في الشهر؟",
+  "expect": "app"
+ },
+ {
+  "id": "k82",
+  "reel": "03-anaphylaxis",
+  "text": "where can I download the app? iOS or android?",
+  "expect": "app"
+ },
+ {
+  "id": "k83",
+  "reel": "01-copd-abg",
+  "text": "howa free wala lazem ados 3ala subscribe?",
+  "expect": "app"
+ },
+ {
+  "id": "k84",
+  "reel": "03-anaphylaxis",
+  "text": "the pen costs how much? the Pro one",
+  "expect": "app"
+ },
+ {
+  "id": "k85",
+  "reel": "03-anaphylaxis",
+  "text": "el adrenaline cards di bekam fel subscription?",
+  "expect": "app"
+ },
+ {
+  "id": "k86",
+  "reel": "36-its-just-a-cough",
+  "text": "الدكتور اللي في الريل صوته هادي جدا 😂 انا بتوتر بدالو",
+  "expect": "banter"
+ },
+ {
+  "id": "k87",
+  "reel": "50-just-a-stone",
+  "text": "plot twist: it was the cat’s fault all along 😅",
+  "expect": "banter"
+ },
+ {
+  "id": "k88",
+  "reel": "45-no-pain-but-breathless",
+  "text": "el ro7 el ra2a fel reel di ya3ny 😂😂",
+  "expect": "banter"
+ },
+ {
+  "id": "k89",
+  "reel": "45-no-pain-but-breathless",
+  "text": "Day 12 of asking for a Cairo set season 2 🙏",
+  "expect": "banter"
+ },
+ {
+  "id": "k90",
+  "reel": "35-just-give-me-the-shot",
+  "text": "الريلز دي بتخليني اذاكر وانا بضحك ❤️ كمل",
+  "expect": "banter"
+ }
+]

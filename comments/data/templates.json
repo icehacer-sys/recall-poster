@@ -91,5 +91,41 @@
         "approvedBy": "owner, 24 Oct 2026 (approved as written). Punctuation and tashkeel removed 2 Dec 2026 (owner order), a linking word replaces the full stop"
       }
     }
+  },
+  "praise": {
+    "_note": "Round 7 (owner, 2 Dec 2026): praise mode (BOT_MODEL_REPLIES=praise). The model only classifies, and a praise or banter comment that passes the allow list in src/praise.ts gets ONE approved line below in its language. Only lines with approved: true can post. The owner's own line is the only approved one. Every other line is a proposal with approved: false until the owner OKs it. No line has medicine, a number, advice, or a product mention. Lines obey the reply punctuation rules (src/clean.ts cleans them again at post time).",
+    "ar": [
+      {
+        "text": "تسلم يا دكتور ربنا يخليك",
+        "approved": true,
+        "approvedBy": "owner, 2 Dec 2026 (approved as written)"
+      },
+      {
+        "text": "تسلم ربنا يخليك",
+        "approved": false
+      },
+      {
+        "text": "ربنا يكرمك",
+        "approved": false
+      },
+      {
+        "text": "ربنا يبارك فيك",
+        "approved": false
+      }
+    ],
+    "en": [
+      {
+        "text": "Thank you so much",
+        "approved": false
+      },
+      {
+        "text": "Really appreciate it",
+        "approved": false
+      },
+      {
+        "text": "Thanks a lot that means a lot",
+        "approved": false
+      }
+    ]
   }
 }

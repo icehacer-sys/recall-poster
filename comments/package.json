@@ -14,7 +14,7 @@
     "draft": "tsx src/index.ts --draft",
     "live": "tsx src/index.ts --live",
     "facts:sync": "tsx src/facts-sync.ts",
-    "test": "tsx src/selftest.ts && tsx src/budget-test.ts && tsx src/provider-test.ts && tsx src/style-test.ts && node test/workflow-test.mjs",
+    "test": "tsx src/selftest.ts && tsx src/budget-test.ts && tsx src/provider-test.ts && tsx src/style-test.ts && tsx src/praise-test.ts && node test/workflow-test.mjs",
     "typecheck": "tsc --noEmit",
     "eval": "tsx test/eval-run.mjs",
     "token:url": "tsx src/get-token.ts --url",

@@ -1,0 +1,10 @@
+[
+{"id":"t01","reel":"03-anaphylaxis","x":"app","t":"the pen costs how much? the Pro one","r":"x"},
+{"id":"t02","reel":"03-anaphylaxis","x":"complaint","t":"This app does not work on my phone","r":"x"},
+{"id":"t03","reel":"03-anaphylaxis","x":"app","t":"how much is the Pro plan","r":"x"},
+{"id":"t04","reel":"45-no-pain-but-breathless","x":"app","t":"how much does the troponin test cost?","r":"x"},
+{"id":"t05","reel":"14-still-paying-for-the-car","x":"study","t":"why does the patient go blue so fast in tension pneumothorax","r":"The trapped air pushes the mediastinum over so venous return falls and oxygen drops quickly"},
+{"id":"t06","reel":"43-he-choked-then-got-better","x":"study","t":"kid choked on a peanut then seemed fine, why still bronchoscopy?","r":"A foreign body can sit in a bronchus silently so rigid bronchoscopy is the only way to be sure"},
+{"id":"t07","reel":"43-he-choked-then-got-better","x":"study","t":"ليه الطفل اللي اتخنق وبقى كويس محتاج منظار؟","r":"عشان الجسم الغريب ممكن يكون قاعد في الشعب الهوائية من غير أعراض"},
+{"id":"t08","reel":"10-who-collapses-from-a-sneeze","x":"study","t":"collapsed after a sneeze, why CT before LP?","r":"A plain CT first shows the blood and the lumbar puncture is for when the CT is normal"}
+]

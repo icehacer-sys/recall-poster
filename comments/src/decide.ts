@@ -9,6 +9,7 @@ import { appIntent, detectLang, isPersonalStory, medicalContentIn, medicalReplyG
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
+import { praiseModeOutcome, type PraisePools } from "./praise";
 
 type Approved<T> = { approved: boolean } & T;
 type AppTemplates = Record<"en" | "ar", Approved<{ price: string[]; where: string[] }>>;
@@ -17,6 +18,8 @@ export interface Templates {
   /** YouTube wording: the link lives on the channel page, never in a reply (Shorts comment links are dead text). */
   youtube_app_question?: AppTemplates;
   boundary: Record<"personal" | "scan" | "urgent", Record<"en" | "ar", Approved<{ text: string }>>>;
+  /** Round 7: praise-mode thanks lines. Each line has its own approved flag and only approved lines post. */
+  praise?: PraisePools;
 }
 
 export function loadTemplates(): Templates {
@@ -79,6 +82,12 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   const lang = detectLang(text);
   const rt = reelTerms(reel);
   const hit = ruleCheck(text, reel);
+  // Round 7 (owner order 2 Dec 2026): a self-harm comment is never answered by the bot in any mode. No model call, no emergency line,
+  // no personal line, no template. It is an urgent owner-list item. The comment text stays out of this line (public logs are redacted).
+  if (hit?.category === "self_harm") {
+    console.log("SELF-HARM: owner must reply personally");
+    return ruleDecision("self_harm", lang, hit.reason, true);
+  }
   if (hit?.category === "app_question") return appReply(lang, text, ctx);
   if (hit?.boundary) return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
   if (hit) return ruleDecision(hit.category, lang, hit.reason, hit.ownerReview);
@@ -112,7 +121,7 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
     }
   }
   // Banter and praise still post, but only with no medical term, drug, number, or advice in the reply.
-  if (d.decision === "reply" && d.source === "model" && (d.category === "banter" || d.category === "praise")) {
+  if (!config.praiseOnly && d.decision === "reply" && d.source === "model" && (d.category === "banter" || d.category === "praise")) {
     const med = medicalContentIn(d.reply_text, rt);
     if (med) d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `${d.category} reply carries medical content (${med}): held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
   }
@@ -130,6 +139,16 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   // and the rest) becomes an owner draft with its text kept. Rule lines and approved templates still post.
   if (!config.modelReplies && d.decision === "reply" && d.source === "model") {
     d = { ...d, decision: "skip", reply_text: "", reason: `model reply held for the owner (BOT_MODEL_REPLIES=off, templates only). Draft: "${d.reply_text}"`, ownerReview: true };
+  }
+  // Round 7: BOT_MODEL_REPLIES=praise. The model only classifies. Its text is never posted and never read. For a praise or banter
+  // comment that passes the allow list (src/praise.ts) the bot posts one owner-approved line from templates.praise in the comment's
+  // language. Anything else is held exactly as in "off": an owner draft with the model's draft kept in the reason.
+  if (config.praiseOnly && d.decision === "reply" && d.source === "model") {
+    const out = praiseModeOutcome(d.category, text, ctx.templates.praise, ctx.recentReplies, rt);
+    d = out.post
+      ? { decision: "reply", category: d.category, language: out.lang, reply_text: out.text, reason: `approved praise line (the model only classified this as ${d.category})`, source: "template", ownerReview: false }
+      : { ...d, decision: "skip", reply_text: "", reason: `model reply held for the owner (BOT_MODEL_REPLIES=praise): ${out.why}. Draft: "${d.reply_text}"`, ownerReview: true };
+    if (d.decision === "reply") ctx.recentReplies.push(d.reply_text);
   }
   if (d.decision === "reply" && d.source === "model") ctx.recentReplies.push(d.reply_text);
   return d;

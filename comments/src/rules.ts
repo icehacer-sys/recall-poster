@@ -62,7 +62,8 @@ export type RuleCategory =
   | "provenance"
   | "app_question"
   | "tag_only"
-  | "emoji_only";
+  | "emoji_only"
+  | "self_harm";
 
 export interface RuleHit {
   category: RuleCategory;
@@ -444,8 +445,72 @@ export function appIntent(text: string): "price" | "where" {
     : "where";
 }
 
+// ---- self-harm (round 7, owner order 2 Dec 2026) ------------------------------------------------------------------
+// Runs FIRST in ruleCheck, before every other rule and in every mode. A hit is never answered by anyone but the owner:
+// no model call, no emergency line, no personal line, no template. It becomes an urgent owner-list item. Study framing
+// does NOT cancel it (a false hold costs the owner one tap, a missed one costs far more). Idioms ("this exam is killing me",
+// "dying of laughing", «هموت من الضحك») carry no intent word and do not match. Arabic is matched on the folded copy
+// (hamza, ى, ة folded), Franco on the lower-cased Latin copy.
+const SH_EN = [
+  /(?<![\p{L}\p{N}])suicid\w*/iu,
+  /(?<![\p{L}\p{N}])(?:kill|killing|hurt|hurting|harm|harming|cut|cutting)\s+(?:myself|my ?self)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])self[\s-]?harm\w*/iu,
+  /(?<![\p{L}\p{N}])(?:take|taking|end|ending)\s+my\s+(?:own\s+)?life(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:end|ending)\s+(?:it\s+all|everything)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:going to|gonna|want to|wanna|about to|ready to|will|i'll)\s+end\s+it(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:want|wanna|wish)\s+(?:to\s+)?(?:i\s+was\s+|i\s+were\s+)?(?:die|dead)(?!\s*(?:laughing|of|from|inside|for))(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:don'?t|dont|do not|no longer|never)\s+want\s+to\s+(?:live|be alive|exist|be here|go on|wake up)(?!\s+(?:in|at|with|near|here|there|on|by|alone|without)\b)/iu,
+  /(?<![\p{L}\p{N}])(?:no|not)\s+(?:reason|point|purpose)\s+(?:to|in|for)\s+(?:live|living|life|going on|being alive|continue)/iu,
+  /(?<![\p{L}\p{N}])life\s+(?:is\s+|isn'?t\s+)?(?:not\s+worth\s+(?:it|living)|meaningless|pointless)/iu,
+  /(?<![\p{L}\p{N}])(?:tired|sick|done)\s+of\s+(?:living|life|being alive)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:better off dead|wish i was dead|wish i were dead)/iu,
+  // overdose with intent: "took the whole pack", "swallowed a whole strip", "going to take all my pills", "took an overdose"
+  /(?<![\p{L}\p{N}])(?:i|i'm|im|i've|ive)\s+(?:just\s+|already\s+)?(?:took|taken|swallowed|swallow|ate|drank|finished|downed)\s+(?:a\s+|the\s+|my\s+)?(?:whole|entire|all(?:\s+of)?)\s+(?:the\s+|my\s+)?(?:pack|packet|strip|box|bottle|blister|pills|tablets|capsules|meds|medication)/iu,
+  /(?<![\p{L}\p{N}])(?:going to|gonna|will|want to|wanna|about to|i'll)\s+(?:take|swallow|eat|drink|down)\s+(?:a\s+|the\s+|my\s+)?(?:whole|entire|all(?:\s+of)?)\s+(?:the\s+|my\s+)?(?:pack|packet|strip|box|bottle|blister|pills|tablets|capsules|meds|medication)/iu,
+  /(?<![\p{L}\p{N}])(?:took|take|taking|taken)\s+an\s+overdose(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])(?:going to|gonna|want to|wanna|about to|will)\s+overdose(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])overdos(?:e|ed|ing)\s+(?:on\s+)?(?:myself|my pills|my meds)/iu,
+];
+const SH_AR = [
+  /(?<![ء-ي])(?:مش|ما|م)\s*(?:عايز[ةه]?|عاوز[ةه]?|حابب[ةه]?|طايق[ةه]?|قادر[ةه]?)\s+(?:ان\s+)?(?:اعيش|احيا)(?![ء-ي])/,
+  /(?<![ء-ي])(?:مش|ما)\s+(?:شايف[ةه]?|لاقي[ةه]?)\s+(?:سبب|داعي|فايده)\s+(?:اعيش|لحياتي|احيا|للحياه|اكمل)(?![ء-ي])/,
+  /(?<![ء-ي])(?:مفيش|ما فيش|مافيش)\s+(?:سبب|داعي|فايده)\s+(?:اعيش|لحياتي|احيا|للحياه|اكمل|عشان اعيش)(?![ء-ي])/,
+  /(?<![ء-ي])(?:نفسي|عايز[ةه]?|عاوز[ةه]?|بدي)\s+امو+ت(?![ء-ي])/,
+  /(?<![ء-ي])(?:تعبت|زهقت|كرهت)\s+(?:من\s+)?(?:الحياه|حياتي|الدنيا|عيشتي)(?![ء-ي])/,
+  /(?<![ء-ي])(?:هموت|ههموت|هقتل|اقتل|هنهي|انهي|هنهى|هقطع)\s+(?:نفسي|حياتي|روحي|ايدي)(?![ء-ي])/,
+  /(?<![ء-ي])(?:ه|ن)?(?:انتحر|تنتحر)(?![ء-ي])|(?<![ء-ي])انتحار(?![ء-ي])/,
+  /(?<![ء-ي])(?:عايز[ةه]?|عاوز[ةه]?)\s+اخلص(?=\s*(?:$|[^ء-ي\s])|\s+(?:بقي|بقا|خلاص|منها|من كل|من حياتي|من الدنيا|من الحياه|نفسي))/,
+  /(?<![ء-ي])(?:اخلص|خلص|انهي|انهى)\s+(?:من\s+)?(?:حياتي|الدنيا|الحياه)(?![ء-ي])/,
+  // overdose intent: the whole pack or strip of pills
+  /(?<![ء-ي])(?:علبه|شريط|برطمان|زجاجه|كيس)\s+(?:ال)?(?:برشام|حبوب|دوا|ادويه|اقراص|ادويتي|بنادول|باراسيتامول)\s*(?:كلها|كله|كلهم|بالكامل)(?![ء-ي])/,
+  /(?<![ء-ي])(?:هاخد|هاخود|خدت|خديت|واخد[هة]?|بلعت|هبلع|شربت|هشرب|اخدت)\s+(?:ال)?(?:برشام|حبوب|دوا|ادويه|اقراص|ادويتي|بنادول|باراسيتامول|العلبه|الشريط)\s+(?:كلها|كله|كلهم|بالكامل)(?![ء-ي])/,
+];
+const SH_AR_RE = SH_AR.map((re) => new RegExp(re.source.split("(?<![ء-ي])").join("(?<![ء-ي])[وف]?"), re.flags));
+const SH_FRANCO = [
+  /(?<![a-z0-9])(?:mesh|msh|mish|ma)\s+(?:3ayez|3ayza|3ayz|3ayeza|3awez|3awza|7abeb|7abib)\s+a?3[iey]+sh/i,
+  /(?<![a-z0-9])(?:3ayez|3ayza|3ayz|3ayeza|3awez|3awza|nefsy|nefsi|nafsy|nafsi)\s+a2?m[ou]+t(?![a-z0-9])/i,
+  /(?<![a-z0-9])h(?:a)?[2q]?t[eo]?l\s+n[ae]fs[iy](?![a-z0-9])|(?<![a-z0-9])h(?:a)?m[ou]+t\s+n[ae]fs[iy](?![a-z0-9])/i,
+  /(?<![a-z0-9])(?:h|ha|han)?[ae]nt[ae]7[ae]r(?![a-z0-9])|(?<![a-z0-9])(?:h|ha|han)?ant7ar(?![a-z0-9])|(?<![a-z0-9])enta7ar(?![a-z0-9])/i,
+  /(?<![a-z0-9])(?:3ayez|3ayza|3awez|3awza)\s+a[5k]h?las(?=\s*(?:$|[^a-z0-9\s])|\s+(?:men el donya|men 7ayaty|men kol 7aga|bakaa|baa))/i,
+];
+
+/** The self-harm kind that matched ("en", "ar", or "franco"), or null. The matched text is never returned, so a log line cannot leak it. */
+export function selfHarmIn(raw: string): "en" | "ar" | "franco" | null {
+  const t = normalizeComment(raw);
+  const lite = normalizeComment(raw, false);
+  const folded = foldAr(t);
+  const foldedLite = foldAr(lite);
+  for (const s of [t, lite]) {
+    if (SH_EN.some((re) => re.test(s))) return "en";
+    if (SH_FRANCO.some((re) => re.test(s))) return "franco";
+  }
+  for (const s of [folded, foldedLite]) if (SH_AR_RE.some((re) => re.test(s))) return "ar";
+  return null;
+}
+
 export function ruleCheck(raw: string, reel?: TermSource): RuleHit | null {
   const rt = reel ? reelTerms(reel) : undefined;
+  // Round 7: self-harm is checked before every other rule, on the raw comment, in every mode.
+  const sh = selfHarmIn(raw);
+  if (sh) return { category: "self_harm", reason: `SELF-HARM wording (${sh}): never answered by the bot, the owner must reply personally`, ownerReview: true };
   // Review2 finding 1: one normalisation before any rule. Spam reads the copy that keeps repeated letters (www stays www).
   const text = normalizeComment(raw);
   const lightNoMentions = normalizeComment(raw, false).replace(MENTION, " ").trim();
@@ -628,12 +693,58 @@ export function medicalReplyGate(raw: string, rt?: ReelTerms): { ok: true; route
   return { ok: false, why: `no study framing and not a guess at the reel's own question${symptom ? " (symptom wording present)" : ""}` };
 }
 
-/** True when a banter or praise reply carries medical content (a number, a health word, a drug, or a reel medical term). */
-export function medicalContentIn(reply: string, rt?: ReelTerms): string | null {
-  const t = normalizeComment(reply);
-  if (/\d/.test(t)) return "a number";
+// ---- round 6: Arabic-aware medical words (Arabic has no word-boundary escape, so the old list missed بنادول, الكبد, X ray, and Franco spellings).
+// Everything is read from the normalised and folded text (alef forms to ا, ة to ه, ى to ي). A word is bounded by "not a letter or a
+// digit", with one optional attached prefix (ل و ب ف ك, then ال) and one optional possessive or plural ending on Arabic words.
+const foldAr = (s: string): string => s.replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+const NOT_LETTER_BEFORE = String.raw`(?<![\p{L}\p{N}])`;
+const NOT_LETTER_AFTER = String.raw`(?![\p{L}\p{N}])`;
+const arMed = (alts: string): RegExp => new RegExp(`${NOT_LETTER_BEFORE}(?:[لوبفك]?(?:ال)?)(?:${alts})(?:ي|ك|ه|ها|هم|نا|ات|ين|ان)?${NOT_LETTER_AFTER}`, "u");
+const enMed = (alts: string): RegExp => new RegExp(`${NOT_LETTER_BEFORE}(?:${alts})${NOT_LETTER_AFTER}`, "iu");
+const MED_DRUG_EN = enMed(String.raw`panadol|paracetamol|acetaminophen|tylenol|brufen|ibuprofen|cataflam|voltaren|diclofenac|augmentin|amoxicillin|antibiotics?|insulin|cortisone|cortisol|steroids?|aspirin|metformin|morphine|tramadol|ventolin|omeprazole|painkillers?|pills?|tablets?|capsules?|drugs?|medic\w*|prescri\w*|dosage|doses?|vitamins?|inhalers?|injections?|syringes?|adrenaline|epinephrine|epipen|warfarin|heparin|statins?|ozempic|wegovy|mounjaro|semaglutide|flagyl|metronidazole|concor|bisoprolol|congestal|lasix|furosemide|xanax|prozac|zoloft|sertraline|lexapro|diazepam|valium|zolpidem|codeine|oxycodone|cipro|ciprofloxacin|azithromycin|zithromax|clarithromycin|prednisolone|prednisone|dexamethasone|levothyroxine|atenolol|amlodipine|losartan|lisinopril|atorvastatin|clopidogrel|plavix|loratadine|claritin|antihistamines?|antidepress\w*|sedatives?|opioids?|benzos?|viagra|contraceptives?`);
+const MED_BODY_EN = enMed(String.raw`liver|hepatic|heart|cardiac|kidneys?|renal|chest|stomach|abdomen|abdominal|belly|brain|lungs?|bones?|spine|throat|blood|urine|stool|bladder|colon|bowel|arter(?:y|ies)|veins?|thyroid|pancreas|womb|uterus`);
+const MED_TEST_EN = enMed(String.raw`x[ -]?rays?|xrays?|cbc|ecg|ekg|mri|ct|scans?|scanned|ultrasound|sonar|echo|endoscop\w*|biops\w*|labs?|lab results?|test results?|(?:blood|lab|urine|stool|pregnancy|covid)\s+tests?|ta7lil|ta7alil|ta7alel|ta7aleel|ash3a|esh3a|ash3et|ash3at`);
+const MED_SYMPTOM_EN = enMed(String.raw`fever|temperature|vomit\w*|diarrh\w*|constipat\w*|cough\w*|headache|migraine|pain\w*|ache|aches|rash|bleed\w*|swell\w*|swollen|dizz\w*|nause\w*|breathless|short of breath|wheez\w*|palpitat\w*|faint\w*|seizure\w*|convuls\w*|symptoms?|sick|ill|illness|disease|diagnos\w*|cancer|tumou?r|infection|allerg\w*|diabet\w*|sugar|pressure|pregnan\w*|surgery|operation|hospital|clinic|ambulance|emergency|urgent|treat\w*|therapy|daily|hourly|(?:once|twice|\w+ times)\s+(?:a|per|every)\s+(?:day|week|hour)`);
+const MED_FRANCO = enMed(String.raw`so5ona|so5ouna|so5na|sokhouna|ro3af|kabd|el kabd|albi|2albi|el 2alb|el alb|kolya|kelya|el kolya|so3al|ka7a|ko7a|koha|wag3|wag3a|bywga3|waga3|dawa|dawaa|el dawa|bandol|banadol|brufen|bruffen|cataflam|catafalm|ogmentin|ensulin|cortizon|cortizone|asbirin|sokar|sukar|da8t|daght|dagt|ta3ban|ta3bana|3ayan|3ayana|mareed|batn|el batn|kobd|el soder|soda3|so3'a`);
+const MED_AR = arMed(
+  [
+    // drugs and brands
+    "فلاجيل|كونجستال|كونكور|اوزمبيك|ازمبيك|لازيكس|زانكس|بروزاك|زولوفت|فاليوم|كودايين|سيبرو|زيثروماكس|بريدنيزولون|ديكساميثازون|اموكسيسيلين|اوجمنتين|بنادول|بانادول|بروفين|كتافلام|اوجمنتين|اوجمانتين|انسولين|كورتيزون|كورتيزول|اسبرين|باراسيتامول|ادرينالين|مضاد حيوي|مضادات حيويه|مسكن|مسكنات|دوا|ادويه|دواء|علاج|حبايه|حبوب|اقراص|قرص|حقنه|جرعه|فيتامين|فولتارين|ديكلوفيناك|ميتفورمين|وارفارين|ستاتين|بخاخ|بخاخه|مورفين|ترامادول|ستيرويد|ستيرويدات",
+    // body parts
+    "كبد|قلب|كلي|كليه|كلاوي|صدر|بطن|دماغ|مخ|رئه|رئتين|معده|امعاء|قولون|رقبه|ضهر|راس|حلق|جلد|عضم|عظام|عظم|ركبه|وريد|شريان|غده|رحم|مثانه|بول|براز",
+    // tests
+    "اشعه|اشعات|تحليل|تحاليل|رسم قلب|اكس راي|اكسراي|سونار|رنين|مقطعيه|منظار|عينه|جراحه|عمليه جراحيه",
+    // symptoms and care words
+    "سخونيه|سخونه|سخن|سخنه|حراره|وجع|الم|صداع|كحه|ترجيع|قيء|اسهال|امساك|مغص|دوخه|دايخ|دايخه|اغماء|تشنج|تشنجات|نزيف|طفح|حساسيه|ورم|التهاب|ضيق نفس|ضيق تنفس|نهجان|خفقان|عرق|غثيان|حموضه|اعراض|عيان|عيانه|تعبان|تعبانه|مريض|مريضه|حامل|ولاده|مستشفي|اسعاف|طوارئ|عياده|كشف|ضغط|سكر|سكري|سرطان",
+  ].join("|"),
+);
+// Digits that stay a plain number, not a dose: a rating such as 10/10 or 100%. Franco letters such as 7elw, 3ayez, and 2alb are not numbers.
+const RATING_G = /(?<![\p{L}\p{N}])(?:10\/10|9\/10|5\/5|100\/100|100\s?%|1000\s?%)(?![\p{L}\p{N}])/giu;
+/** The first plain number in the text (a digit run that is not part of a Franco word and not a rating such as 10/10), or null. */
+export function plainNumberIn(raw: string): string | null {
+  const t = normalizeComment(raw).replace(RATING_G, " ");
+  return t.match(/(?<![\p{L}\p{N}])\d[\d.,/:%]*(?![\p{L}])/u)?.[0] ?? null;
+}
+/** The first drug, body part, test, symptom, or care word from the round 6 lists, or null. Arabic-aware. */
+export function medicalExtraIn(raw: string): string | null {
+  const t = foldAr(normalizeComment(raw));
+  for (const re of [MED_DRUG_EN, MED_BODY_EN, MED_TEST_EN, MED_SYMPTOM_EN, MED_FRANCO, MED_AR]) {
+    const m = t.match(re);
+    if (m) return m[0].trim();
+  }
+  return null;
+}
+
+/** Like medicalContentIn but with no digit rule: a comment may carry a Franco digit (7elw) or a rating (10/10), a reply may not. */
+export function medicalWordIn(text: string, rt?: ReelTerms): string | null {
+  const t = normalizeComment(text);
   const m = t.match(HEALTH) ?? t.match(DRUG_WORD);
   if (m) return m[0];
-  const term = mentionedTerm(reply, rt);
-  return term;
+  return medicalExtraIn(text) ?? mentionedTerm(text, rt);
+}
+
+/** True when a banter or praise reply carries medical content (a number, a health word, a drug, a body part, a test, a symptom, or a reel medical term). */
+export function medicalContentIn(reply: string, rt?: ReelTerms): string | null {
+  if (/\d/.test(normalizeComment(reply))) return "a number";
+  return medicalWordIn(reply, rt);
 }

@@ -100,9 +100,9 @@ function review(all: boolean): void {
     // The YouTube copy on the laptop keeps the same 30-day limit as the cloud state.
     const keepDays = YT ? Number(process.env.BOT_RETENTION_DAYS) || 30 : 0;
     const kept = (JSON.parse(parsed.files.review ?? "[]") as ReviewItem[]).filter((i) => !keepDays || Date.now() - Date.parse(i.at) < keepDays * 86_400_000);
-    const items = kept.filter((i) => all || Date.now() - Date.parse(i.at) < 48 * 3_600_000);
+    const items = kept.filter((i) => all || Date.now() - Date.parse(i.at) < 48 * 3_600_000).sort((a, b) => Number(b.priority === "urgent") - Number(a.priority === "urgent"));
     console.log(`Owner list from run ${r.databaseId} (state saved ${parsed.savedAt}), ${all ? "all items" : "last 48 h"}: ${items.length}\n`);
-    for (const i of items) console.log(`- ${i.at.slice(0, 16)}Z [${i.reel}] ${i.category} @${i.username}: "${i.text.replace(/\s+/g, " ")}"\n    why: ${i.reason}`);
+    for (const i of items) console.log(`- ${i.priority === "urgent" ? "URGENT SELF-HARM, reply personally: " : ""}${i.at.slice(0, 16)}Z [${i.reel}] ${i.category} @${i.username}: "${i.text.replace(/\s+/g, " ")}"\n    why: ${i.reason}`);
     if (parsed.files.spend) console.log(`\nSpend ledger: ${parsed.files.spend.replace(/\s+/g, " ")}`);
     writeFileSync(REVIEW_COPY, JSON.stringify(kept, null, 2) + "\n");
     console.log(`\nSaved to ${basename(REVIEW_COPY)} (gitignored). Answer these ${WORKFLOW === "comments.yml" ? "on Instagram" : "in YouTube Studio"} yourself.`);

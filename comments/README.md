@@ -81,6 +81,20 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    banter, and praise) is held as an owner draft with its text kept. Rule lines and approved templates
    (the boundary, scan, emergency, and app lines) still post. It is wired in `comments.yml` as
    `${{ vars.BOT_MODEL_REPLIES || 'on' }}` and in `youtube-comments.yml` the same way.
+   A third value, `praise`, never posts model text (`src/praise.ts`). The model only classifies the comment. When the category is
+   praise or banter and the comment passes the allow list, the bot posts ONE approved line from `data/templates.json` (`praise`, one
+   `approved` flag per line) in the comment's language. No approved line in that language means an owner draft. Only the owner's
+   line «تسلم يا دكتور ربنا يخليك» is approved. The 3 other Arabic lines and the 3 English lines are proposals until the owner OKs
+   them. The allow list strips praise, thanks, blessing, address, intensifier, laughter, and emoji words and holds the comment when
+   more than 2 words remain. It also holds a question mark, a digit (a rating such as 10/10 is fine), a mention, a link, a turn
+   with but or also or بس, hostile or sexual wording, a leftover medical word, a personal signal, and a self-harm hit. A connector
+   such as and or with counts as a word when another word is already outside the list. Everything else is an owner draft exactly
+   as in `off`. Any other value fails closed to `off`.
+8. **Self-harm rule** (every mode, checked first in `ruleCheck`). English, Egyptian Arabic, and Franco wording about wanting to die,
+   suicide, hurting oneself, ending it, no reason to live, or an overdose with intent never reaches the model and gets NO bot reply
+   of any kind (no emergency line, no personal line, no template). It becomes an owner-list item of kind `self_harm` and priority
+   `urgent`, listed first by `npm run review`, and the log prints `SELF-HARM: owner must reply personally` with no comment text.
+   Study framing does not cancel it. Idioms such as "this exam is killing me" do not match.
 
 ## Claude key and spend
 
@@ -123,6 +137,41 @@ every scheduled run drafts: it writes the proposed replies and the owner-list it
 state (`npm run review` on the laptop) and posts nothing. Drafted comments are not marked handled, so a
 later live run still answers them. A manual run with mode `live` posts only when `IG_REPLIES` is `live` too (the same
 latch as YouTube). Going live is one repository variable: `gh variable set IG_REPLIES --body live`. Back to draft: `gh variable delete IG_REPLIES`.
+
+## Loop mode: keeps the bot running when GitHub throttles the cron (3 Dec 2026)
+
+GitHub runs only a few scheduled runs a day on a public repo. The 15-minute cron alone therefore leaves long gaps.
+`comments.yml` therefore has a manual mode `loop`. One loop run is one job of up to 355 minutes (timeout) that does the
+following:
+
+- It runs the same gate and the same bot call every 15 minutes (23 iterations, about 5.5 hours). The restored encrypted state stays on disk
+  between iterations.
+- It posts only when the repository variable `IG_REPLIES` is `live` and otherwise drafts. The variable is read again every iteration through the
+  API. If the workflow token cannot read variables (not verified), the value from the start of the run is used until the next loop.
+- Outside 10:00 to 01:59 Cairo an iteration skips the bot call and sleeps.
+- It packs and saves the encrypted state (`actions/cache/save`, a unique key per save) after every 4 iterations and again at the end. A crash
+  loses at most 4 iterations of state. Lost state is safe anyway (see the top of this file).
+- At the end it starts the next loop with `gh workflow run comments.yml -f mode=loop` (the workflow has `actions: write`).
+- The caps are unchanged (40 model calls a day, 5 USD a month, 20 replies per reel per day, 40 a day). The repo is public. Standard runner
+  minutes are free and a loop costs nothing.
+
+Only one loop runs at a time. All comment runs share the concurrency group `recall-comments` (no cancel), a loop run exits at the start when
+another loop is in progress, and the next loop is not started when one is already waiting. Scheduled and manual runs wait for the loop's turn
+and so never overlap a bot call. A scheduled run that fires when no loop is running or waiting starts one, which restarts a broken chain. A
+scheduled run that waits behind a loop can replace a waiting next loop. That only delays the chain by one scheduled run, because that run then
+starts a new loop.
+
+```bash
+gh workflow run comments.yml -f mode=loop                   # start (a loop also starts itself from the next scheduled run)
+gh run list -w comments.yml -L 10                           # check: a loop is titled "comments loop"
+gh run view <run id> --log                                  # the iteration lines show the Cairo time and draft or live
+gh variable set COMMENTS_LOOP --body off                    # stop: the loop ends and starts no other
+gh run cancel <run id>                                      # also needed to end a loop that is running now if variables are not readable
+gh variable delete COMMENTS_LOOP                            # allow loops again (a scheduled run or a manual start begins one)
+```
+
+`CLOUD_BOTS` set to `off` stops loops too (and every other cloud bot). Cancelling a loop run does not start the next one. Without
+`COMMENTS_LOOP` set to `off` a later scheduled run starts a new loop.
 
 ## Reply style, study questions, and the boundary (owner orders, 2 Dec 2026)
 
