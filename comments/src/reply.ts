@@ -77,7 +77,7 @@ const SCHEMA = {
     language: { type: "string", enum: ["ar", "en"] },
     category: {
       type: "string",
-      enum: ["correct_guess", "partial_guess", "wrong_guess", "case_question", "discussion", "banter", "praise", "empathize", "app_question", "personal_medical", "urgent", "complaint", "dispute", "provenance", "spam", "uncertain", "other"],
+      enum: ["correct_guess", "partial_guess", "wrong_guess", "case_question", "discussion", "banter", "praise", "empathize", "app_question", "personal_medical", "urgent", "self_harm", "complaint", "dispute", "provenance", "spam", "uncertain", "other"],
     },
     decision: { type: "string", enum: ["reply", "skip"] },
     reply_text: { type: "string" },

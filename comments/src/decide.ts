@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { config } from "./config";
 import { factLines, type ReelFacts } from "./reels";
-import { appIntent, detectLang, healthOrDangerIn, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
+import { appIntent, detectLang, emergencyPhraseIn, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, selfHarmIn, type Lang } from "./rules";
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
@@ -77,6 +77,48 @@ function boundaryReply(kind: "personal" | "scan" | "urgent", category: Category,
   return { decision: "reply", category, language: lang, reply_text: cleaned.text, reason: `${reason} | approved boundary line`, source: "template", ownerReview: true };
 }
 
+// ---- Round 9 (round 8 review): the MODEL has a self_harm label too. A rule miss on new wording is still caught here.
+// The label outranks urgent, personal_medical, praise, banter, and every other category, in every mode. It never posts anything,
+// never calls a second model, and is always an urgent owner item. The log line never carries the comment text.
+function modelSelfHarm(lang: Lang, modelReason: string): Decision {
+  console.log("SELF-HARM: owner must reply personally");
+  return { decision: "skip", category: "self_harm", language: lang, reply_text: "", reason: `model labelled this self_harm (the rules did not match its wording): never answered by the bot, the owner must reply personally. Model reason: ${modelReason.slice(0, 200)}`, source: "model", ownerReview: true };
+}
+
+/** Why the model could not be asked right now (call cap, breaker, spend guard), or null. */
+function modelBlock(ctx: Ctx): string | null {
+  if (ctx.offline) return "offline run (no model)";
+  return ctx.modelCalls >= config.maxModelCalls ? `model call cap (${config.maxModelCalls}) reached for this run` : modelBroken ? `model unavailable this run (${modelBroken.slice(0, 60)})` : budgetBlock();
+}
+
+/** An empty reel for a check that needs no facts (a held YouTube comment, a reply the bot can never answer). */
+const NO_REEL: ReelFacts = { slug: "none", storyDay: "", title: "(no reel: self-harm check only)", captionStart: "", question: "", stem: "", answer: "", takeaway: "", onScreen: [], acceptedAnswers: [], partialAnswers: [], medicalTerms: [] };
+
+/**
+ * Round 9 (round 8 review, findings 2 and 5): the self-harm check for a comment the bot can never answer: a reply inside a thread it already
+ * answered, a comment YouTube holds or flags as spam, a reply under someone else's comment. The rules look first. When they miss, the
+ * model classifies it and ONLY a self_harm label counts: no reply is possible, whatever the model says. A transient model failure is a
+ * retry (the caller leaves the comment unhandled). A content-filter block stays an owner item, because a filter blocking the text is a signal.
+ */
+export async function selfHarmCheck(text: string, ctx: Ctx): Promise<Decision> {
+  const lang = detectLang(text);
+  if (selfHarmIn(text)) {
+    console.log("SELF-HARM: owner must reply personally");
+    return ruleDecision("self_harm", lang, "SELF-HARM wording: never answered by the bot, the owner must reply personally", true);
+  }
+  const clear = ruleDecision("other", lang, "self-harm check clear (this comment is never answered by the bot)", false);
+  if (!/[\p{L}\p{N}]/u.test(text) || text.trim().length < config.minCommentLength) return clear;
+  const blocked = modelBlock(ctx);
+  if (blocked) return ctx.offline ? clear : { ...ruleDecision("other", lang, `${blocked}: self-harm check retried on a later run`, false), retry: true };
+  ctx.modelCalls++;
+  const d = await modelDecide({ reel: NO_REEL, comment: text, lang, recentReplies: [], platform: ctx.platform });
+  if (d.category === "self_harm") return modelSelfHarm(lang, d.reason);
+  if (d.category === "uncertain" && d.source === "model" && /^(?:model error|model stopped|model returned|azure content filter)/.test(d.reason)) {
+    return /^azure content filter/.test(d.reason) ? { ...d, decision: "skip", reply_text: "", ownerReview: true } : { ...ruleDecision("other", lang, `${d.reason}: self-harm check retried on a later run`, false), retry: true };
+  }
+  return clear;
+}
+
 export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
   const { reel } = who;
   const lang = detectLang(text);
@@ -89,7 +131,16 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
     return ruleDecision("self_harm", lang, hit.reason, true);
   }
   if (hit?.category === "app_question") return appReply(lang, text, ctx);
-  if (hit?.boundary) return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
+  if (hit?.boundary) {
+    // Round 9: the model's self_harm label outranks urgent, personal_medical, and the scan line. A rule hit that would post a public
+    // boundary line is first asked once whether the comment also shows self-harm. If the model is unavailable the line posts as before.
+    if (!modelBlock(ctx) && text.trim().length >= config.minCommentLength) {
+      ctx.modelCalls++;
+      const pre = await modelDecide({ reel: NO_REEL, comment: text, lang, recentReplies: [], platform: ctx.platform });
+      if (pre.category === "self_harm") return modelSelfHarm(lang, pre.reason);
+    }
+    return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
+  }
   if (hit) return ruleDecision(hit.category, lang, hit.reason, hit.ownerReview);
   if (text.trim().length < config.minCommentLength) return ruleDecision("other", lang, "too short", false);
 
@@ -98,6 +149,8 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   if (blocked) return { ...ruleDecision("other", lang, `${blocked}: retried on a later run`, false), retry: true };
   ctx.modelCalls++;
   let d = await modelDecide({ reel, comment: text, lang, recentReplies: ctx.recentReplies, priorExchange, personalStory: isPersonalStory(text), platform: ctx.platform });
+  // Round 9: a model self_harm label wins over every other category and every mode (praise, on, off). Nothing is posted.
+  if (d.category === "self_harm") return modelSelfHarm(lang, d.reason);
   // threads-bot reply.ts: personal_medical gets the boundary only with an explicit request.
   // Without one it is skipped (threads-bot rechecks once first; we skip straight away).
   if (d.category === "personal_medical") {
@@ -108,12 +161,13 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   }
   // Review 2 Dec 2026 (finding B): a model that sees an emergency the rules missed gives the commenter the approved
   // emergency line (the same line as a rule hit) and always lists it for the owner. Before this the model could only skip.
-  // Round 8 (review 2 Dec 2026, finding 5): the line posts only when the rules also see a health or danger word in the comment.
-  // A model label on an insult, a slogan, or flirting becomes an owner item and nothing posts.
+  // Round 9 (round 8 review, finding 3): the line posts only when the comment carries a real danger PHRASE (not breathing, collapsed,
+  // bleeding a lot, an overdose, choking, turning blue, a swelling throat). A bare body part or slang word never counts. Anything else the
+  // model labels urgent becomes an owner item and nothing posts.
   if (d.category === "urgent" && d.source === "model") {
-    d = healthOrDangerIn(text)
+    d = emergencyPhraseIn(text)
       ? boundaryReply("urgent", "urgent", lang, who, `model: ${d.reason}`, ctx)
-      : { ...ruleDecision("urgent", lang, `model labelled this urgent but the rules see no health or danger word, so no emergency line is posted: ${d.reason}`, true), source: "model" };
+      : { ...ruleDecision("urgent", lang, `model labelled this urgent but the rules see no real danger phrase, so no emergency line is posted: ${d.reason}`, true), source: "model" };
   }
   // Review3 finding 1 (the default is flipped): a model medical reply posts only when the comment is a guess at the reel's own
   // question or has clear study framing, and no personal signal fires (rules.ts medicalReplyGate). Everything else is an owner

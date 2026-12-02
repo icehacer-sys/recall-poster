@@ -18,7 +18,7 @@ import type { Decision } from "./reply";
 import { State, cairoDate } from "./state";
 import { ledgerSummary } from "./budget";
 import { activeModelLabel, modelAvailable } from "./provider";
-import { decide, loadTemplates, type Ctx } from "./decide";
+import { decide, loadTemplates, selfHarmCheck, type Ctx } from "./decide";
 import { selfHarmIn } from "./rules";
 
 type Mode = "fixtures" | "dry-run" | "draft" | "live";
@@ -214,12 +214,32 @@ async function runAccount(args: Args): Promise<void> {
       .sort((a, b) => (a.timestamp ?? "").localeCompare(b.timestamp ?? "")); // oldest first: fair order
     console.log(`Reel ${reel.slug} (${m.permalink ?? m.id}): ${candidates.length} new comment(s), ${state.repliesToday(reel.slug)}/${config.perReelDailyCap} replies today.`);
 
+    // Round 9 (round 8 review, finding 4): every comment already on the reel, handled or not, goes through the self-harm rules. An owner item
+    // listed earlier as anything else is upgraded in place to urgent self_harm, so a comment listed before a rule existed is not left non-urgent.
+    for (const c of convo) {
+      if (!c.username || c.username === me || !c.id || c.id.startsWith("local-") || !selfHarmIn(c.text ?? "")) continue;
+      if (state.addReview({ at: new Date().toISOString(), reel: reel.slug, mediaId: m.id, commentId: c.id, username: c.username, text: c.text ?? "", category: "self_harm", reason: "SELF-HARM wording: never answered by the bot, the owner must reply personally" })) console.log("SELF-HARM: owner must reply personally");
+    }
+
     let postedHere = 0;
     for (const c of candidates) {
       const threadId = c.parentId ?? c.id;
-      // Round 8 (review 2 Dec 2026, finding 2): a self-harm comment is classified before any thread or cap skip, so a reply inside a
-      // thread the bot already answered still reaches the rules and becomes an urgent owner item. decide() never posts it.
-      if (ours(threadId) >= config.perThreadCap && !selfHarmIn(c.text ?? "")) continue; // already answered in this thread
+      // Round 9 (round 8 review, finding 2): a reply inside a thread the bot already answered can never be answered again, but it is still
+      // checked for self-harm (the rules first, then the model with a self-harm label only). A hit is an urgent owner item. Nothing posts.
+      if (ours(threadId) >= config.perThreadCap) {
+        const chk = await selfHarmCheck(c.text ?? "", ctx);
+        if (chk.ownerReview) {
+          const row: Row = { reel: reel.slug, user: c.username ?? "", comment: c.text ?? "", d: chk };
+          rows.push(row);
+          printRow(row);
+          state.addReview({ at: new Date().toISOString(), reel: reel.slug, mediaId: m.id, commentId: c.id, username: c.username ?? "", text: c.text ?? "", category: chk.category, reason: chk.reason });
+        }
+        if (!chk.retry) {
+          if (posting) state.markHandled(c.id);
+          else if (drafting) state.markDrafted(c.id);
+        }
+        continue; // already answered in this thread
+      }
       // Live: state counts include this run's posts. Dry: nothing is saved, so add the would-be replies.
       const reelUsed = posting ? Math.max(state.repliesToday(reel.slug), igToday + postedHere) : Math.max(state.repliesToday(reel.slug), igToday) + postedHere;
       const dayUsed = posting ? Math.max(state.repliesToday(), igDayTotal + postedRun) : Math.max(state.repliesToday(), igDayTotal) + postedRun;

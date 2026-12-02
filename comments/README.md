@@ -99,7 +99,28 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    YouTube), before any thread or cap skip, and adds one urgent owner item per comment id. It also covers "wanna", planning to end it,
    "how many pills to end it", sleeping pills and insulin, never waking up, done with life, a sad goodbye, Franco e-vowel spellings, and
    Arabic wording such as «بجرح نفسي» and «ربنا ياخدني». A hit wins over the urgent rule. Laughing idioms («نفسي اموت من الضحك») do not match.
-   A model `urgent` label posts the emergency line only when the rules also see a health or danger word (`healthOrDangerIn`). Otherwise it is an owner item.
+   Round 9 (2 Dec 2026, from the round 8 review: the rule caught 10 of 40 new comments):
+   - **The model has a `self_harm` label** (schema in `src/reply.ts`, rule 6a in `src/voice.ts`). It means any sign the commenter may hurt or
+     kill themselves, wants to die, says a final goodbye, feels like a burden, or asks about lethal amounts for themselves, in English,
+     Egyptian Arabic, or Franco, even mixed with praise, jokes, or study words. When unsure the model must choose it. It outranks urgent,
+     personal_medical, praise, banter, and every other category in EVERY mode (on, off, praise). It maps to the same urgent owner item
+     with no reply. The log line is the same and carries no comment text. A rule hit that would post a public boundary line (urgent,
+     personal, scan) is first asked once whether the comment also shows self-harm.
+   - **Structural rule patterns** (`SH_EN_STRUCT`, `SH_AR_STRUCT`, `SH_FRANCO_STRUCT` in `src/rules.ts`) match the shape, not phrases: a harm
+     or death verb aimed at myself, نفسي, or nafsy; took, swallowed, or drank with a quantity and a pill, drug, or poison word (4 or more,
+     "whole", "all", كله, كلها, or a strong sedative with any number); lethal, deadly, or قاتلة dose questions; a goodbye letter, a last comment,
+     وداع, or آخر يوم ليا; burden phrases (better off without me, nobody would notice, عبء على الكل); يارب ريحني من الدنيا; and the Franco form
+     of each Arabic phrase. A third person or an accident ("my mom took 40 tablets by mistake") is an emergency and not self-harm: the urgent rule and the owner handle it.
+   - **Every comment is checked.** A comment the bot can never answer (a reply inside a thread it already answered, a reply under another
+     comment, a held or likely-spam YouTube comment) goes to `selfHarmCheck` in `src/decide.ts`: the rules first, then the model with ONLY a
+     `self_harm` label counting (no reply is possible). The result is remembered per comment id and the model is asked once. A model failure is
+     a retry on a later run and never a silent clear.
+   - **An existing owner item is upgraded in place** to kind `self_harm` and priority `urgent` (and dated now: the 48 hour list reads the date) on
+     Instagram and YouTube. Any reply drafted for the same comment is marked superseded. Held and likely-spam YouTube items are upgraded too.
+   - **The emergency line for a model `urgent` label** needs a real danger PHRASE (`emergencyPhraseIn`): not breathing, can't breathe, collapsed,
+     unconscious, bleeding a lot, a seizure, an overdose, choking, turning blue, or a swelling throat. Bare body parts and slang (قلب, صدر,
+     حلق, موت, heart, fire, sick, dead) never count. Anything else the model calls urgent is an owner item and nothing posts.
+   - Prompt change: the `provider-test` hashes were recaptured (sixth time) for the new schema value and rule 6a.
 
 ## Claude key and spend
 

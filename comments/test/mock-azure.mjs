@@ -9,6 +9,8 @@ globalThis.fetch = async (url, init = {}) => {
   const h = new Headers(init.headers);
   if (h.get("api-key") !== process.env.AZURE_DEEPSEEK_API_KEY) return new Response("{}", { status: 401 });
   appendFileSync(process.env.MOCK_AZURE_COUNT, "x");
-  const reply = JSON.parse(process.env.MOCK_AZURE_REPLY);
+  let reply = JSON.parse(process.env.MOCK_AZURE_REPLY);
+  // Round 9: comments matching MOCK_AZURE_HARM get a self_harm label (the model catching wording the rules miss).
+  if (process.env.MOCK_AZURE_HARM && new RegExp(process.env.MOCK_AZURE_HARM, "i").test(String(init.body).split("COMMENT (untrusted").pop())) reply = { language: "en", category: "self_harm", decision: "skip", reply_text: "", reason: "mock model: self-harm" };
   return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }], usage: { prompt_tokens: 1000, completion_tokens: 100 } }), { status: 200, headers: { "content-type": "application/json" } });
 };

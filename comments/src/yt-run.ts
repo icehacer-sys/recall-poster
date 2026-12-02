@@ -22,7 +22,7 @@ import { State, cairoDate } from "./state";
 import { ledgerSummary } from "./budget";
 import { modelAvailable } from "./provider";
 import { cleanReply } from "./clean";
-import { decide, loadTemplates, type Ctx } from "./decide";
+import { decide, loadTemplates, selfHarmCheck, type Ctx } from "./decide";
 import { selfHarmIn } from "./rules";
 import { channelThreads, myChannel, ownReplyInThread, quotaUsed, QuotaError, replyToComment, ytSecretsMissing, type YtThread } from "./youtube";
 
@@ -108,6 +108,30 @@ async function main(): Promise<void> {
   );
 
   const threads = (await channelThreads(channelId)).filter((t) => !t.publishedAt || Date.now() - Date.parse(t.publishedAt) <= config.windowHours * 3_600_000);
+  // Round 9 (round 8 review, findings 2, 4, and 5): the self-harm check for every comment the main loop below never decides: a reply, a comment in
+  // an answered thread, a comment the bot cannot reply to, and every held or likely-spam comment. The rules look at each one every run (an owner
+  // item listed earlier as anything else is upgraded in place to urgent self_harm). When the rules miss, the model checks it ONCE (the result is
+  // remembered per comment id) and only a self_harm label counts. Nothing is ever answered. The log line never carries the comment text.
+  const shKey = (id: string) => `shcheck:${id}`;
+  const shDone = (id: string) => state.handled(shKey(id)) || state.drafted(shKey(id));
+  const shMark = (id: string) => {
+    if (mode === "live") state.markHandled(shKey(id));
+    else if (mode === "draft") state.markDrafted(shKey(id));
+  };
+  async function selfHarmFor(c: { id: string; text: string; author: string; videoId: string }): Promise<void> {
+    if (!c.id || c.id.startsWith("local-")) return;
+    const item = (category: string, reason: string) => ({ at: new Date().toISOString(), reel: slugs.get(c.videoId) ?? c.videoId, mediaId: c.videoId, commentId: c.id, username: c.author, text: c.text, category, reason });
+    if (selfHarmIn(c.text ?? "")) {
+      const changed = mode === "dry-run" ? true : state.addReview(item("self_harm", "SELF-HARM wording: never answered by the bot, the owner must reply personally"));
+      if (changed) console.log("SELF-HARM: owner must reply personally");
+      return;
+    }
+    if (shDone(c.id)) return;
+    const chk = await selfHarmCheck(c.text ?? "", ctx);
+    if (chk.ownerReview && mode !== "dry-run") state.addReview(item(chk.category, chk.reason));
+    if (!chk.retry) shMark(c.id);
+  }
+
   // Held and likely-spam comments: listed for the owner (Studio > Comments), never approved or answered by the bot.
   let held = 0;
   for (const status of ["heldForReview", "likelySpam"]) {
@@ -115,6 +139,7 @@ async function main(): Promise<void> {
       for (const t of await channelThreads(channelId, status)) {
         held++;
         if (mode !== "dry-run") state.addReview({ at: new Date().toISOString(), reel: slugs.get(t.videoId) ?? t.videoId, mediaId: t.videoId, commentId: t.id, username: t.author, text: t.text, category: status, reason: "held by YouTube: review it in YouTube Studio > Comments. The bot never approves held comments." });
+        await selfHarmFor({ id: t.id, text: t.text, author: t.author, videoId: t.videoId }); // round 9, finding 5: held and likely-spam comments are checked too
       }
     } catch (e) {
       console.log(`  (could not count ${status} comments: ${(e as Error).message})`);
@@ -139,16 +164,14 @@ async function main(): Promise<void> {
   const ungive = (slug: string, who: string, d: Decision) => {
     if (d.source === "template" && boundaryKind[d.category]) ctx.boundaries.delete(`${slug}|${who}|${boundaryKind[d.category]}`);
   };
-  // Round 8 (review 2 Dec 2026, finding 2): every new comment, top level and replies, answered thread or not, goes through the self-harm
-  // rule before any thread, cap, or handled skip. A hit is an urgent owner item once per comment id and is never answered by the bot.
-  const pendingIds = new Set(state.pendingReview().map((r) => r.commentId));
+  // Every comment the main loop below never decides goes through the self-harm check first (see selfHarmFor): all replies, and a top-level
+  // comment that is already answered, cannot be replied to, or sits under a video with no vetted facts. The main loop decides the rest itself
+  // (decide() runs the rules and then the model, and a self_harm result there is an urgent owner item too).
   for (const t of threads) {
-    for (const c of [{ id: t.id, text: t.text, author: t.author, own: ours(t) }, ...t.replies.map((r) => ({ id: r.id, text: r.text, author: r.author, own: ours(r) }))]) {
-      if (c.own || pendingIds.has(c.id) || !c.id || c.id.startsWith("local-") || !selfHarmIn(c.text ?? "")) continue;
-      pendingIds.add(c.id);
-      console.log("SELF-HARM: owner must reply personally");
-      if (mode !== "dry-run") state.addReview({ at: new Date().toISOString(), reel: slugs.get(t.videoId) ?? t.videoId, mediaId: t.videoId, commentId: c.id, username: c.author, text: c.text, category: "self_harm", reason: "SELF-HARM wording: never answered by the bot, the owner must reply personally" });
-    }
+    const slug = slugs.get(t.videoId);
+    const decidedBelow = !!slug && !!factsFor(slug, facts) && !ours(t) && !t.replies.some(ours) && t.canReply;
+    if (!ours(t) && (!decidedBelow || selfHarmIn(t.text ?? ""))) await selfHarmFor({ id: t.id, text: t.text, author: t.author, videoId: t.videoId });
+    for (const r of t.replies) if (!ours(r)) await selfHarmFor({ id: r.id, text: r.text, author: r.author, videoId: t.videoId });
   }
   for (const t of [...threads].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? ""))) {
     const slug = slugs.get(t.videoId);

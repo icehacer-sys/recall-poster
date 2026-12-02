@@ -150,13 +150,33 @@ export class State {
    * every other category is kind "review". So a draft never swallows the owner-list item for the same comment
    * (a boundary line is both a reply and an owner item), and the same kind is still added only once.
    */
-  addReview(item: ReviewItem): void {
+  addReview(item: ReviewItem): boolean {
     const kind = (r: { category: string }) => (r.category === "proposed_reply" ? "draft" : "review");
-    if (this.review.some((r) => r.commentId === item.commentId && kind(r) === kind(item))) return;
     // Round 7: a self-harm comment is an owner item of kind "self_harm" and priority "urgent".
     if (item.category === "self_harm") item = { ...item, kind: "self_harm", priority: "urgent" };
+    const existing = this.review.find((r) => r.commentId === item.commentId && kind(r) === kind(item));
+    if (existing) {
+      // Round 9 (round 8 review, finding 4): an item listed earlier as anything else (uncertain, a held comment, a boundary line) is
+      // upgraded IN PLACE the moment a rule or the model sees self-harm. It becomes urgent, unresolved, and dated now (the owner's
+      // 48 hour list reads the date), and any reply drafted for the same comment is marked superseded so it is never sent.
+      if (item.category === "self_harm" && !(existing.kind === "self_harm" && existing.priority === "urgent")) {
+        Object.assign(existing, { at: item.at, category: "self_harm", kind: "self_harm", priority: "urgent", reason: `${item.reason} | upgraded from ${existing.category}`, resolved: false });
+        for (const r of this.review) {
+          if (r.commentId === item.commentId && r.category === "proposed_reply" && !r.resolved) Object.assign(r, { resolved: true, reason: `SUPERSEDED by an urgent self_harm item: do NOT send this reply. ${r.reason}` });
+        }
+        if (this.persist) writeFileSync(config.reviewFile, JSON.stringify(this.review, null, 2) + "\n");
+        return true;
+      }
+      return false;
+    }
     this.review.push(item);
+    if (item.category === "self_harm") {
+      for (const r of this.review) {
+        if (r !== item && r.commentId === item.commentId && r.category === "proposed_reply" && !r.resolved) Object.assign(r, { resolved: true, reason: `SUPERSEDED by an urgent self_harm item: do NOT send this reply. ${r.reason}` });
+      }
+    }
     if (this.persist) writeFileSync(config.reviewFile, JSON.stringify(this.review, null, 2) + "\n");
+    return true;
   }
 
   pendingReview(): ReviewItem[] {

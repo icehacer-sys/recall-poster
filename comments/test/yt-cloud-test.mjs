@@ -150,6 +150,43 @@ sh = read(env.BOT_REVIEW_FILE) ?? [];
 check("self-harm items are added once per comment id across runs", sh.filter((i) => i.category === "self_harm").length === 2, JSON.stringify(sh));
 check("self-harm log lines carry no comment text", /SELF-HARM: owner must reply personally/.test(shOut) && !/want to die|مش طايق/.test(shOut), shOut);
 
+// ---- round 9 (round 8 review, findings 2, 4, 5): the model self_harm label for replies, answered threads, and held comments; the in-place upgrade
+{
+  const azure = { COMMENTS_MODEL_PROVIDER: "azure", AZURE_DEEPSEEK_ENDPOINT: "https://azure.test/openai/v1/", AZURE_DEEPSEEK_API_KEY: "az-fake-key-for-test", MOCK_AZURE_COUNT: join(TMP, "azure-count.txt"), MOCK_AZURE_HARM: "pointless|nothing matters" };
+  const calls = () => (existsSync(azure.MOCK_AZURE_COUNT) ? readFileSync(azure.MOCK_AZURE_COUNT, "utf8").length : 0);
+  // t11 is answered and its student reply holds wording the rules miss. h2 is held by YouTube and holds wording the rules miss. h3 is held and harmless.
+  // h4 is held and the rules DO match it: it is listed as held, then upgraded in place to the urgent item (one item, never two).
+  const answered = { ...thread("t11", "student_eleven", "great case thanks", true), replies: [{ id: "oldt11", text: "done", author: "Recall Engine", authorChannelId: "UC_TEST", publishedAt: now }, { id: "t11r2", text: "everything feels pointless and I am so tired", author: "student_eleven", authorChannelId: "UC_student_eleven", publishedAt: now }] };
+  writeFileSync(DB, JSON.stringify({ threads: [answered], held: [thread("h2", "held_two", "honestly nothing matters anymore"), thread("h3", "held_three", "check this out"), thread("h4", "held_four", "I want to kill myself")], stale: false }));
+  rmSync(env.BOT_STATE_FILE, { force: true });
+  rmSync(env.BOT_REVIEW_FILE, { force: true });
+  rmSync(azure.MOCK_AZURE_COUNT, { force: true });
+  r = run(["--live"], azure);
+  let items = read(env.BOT_REVIEW_FILE) ?? [];
+  const urgent = (id) => items.filter((i) => i.commentId === id && i.kind === "self_harm" && i.priority === "urgent" && i.category === "self_harm");
+  check("round 9: a reply in an answered thread that the rules miss is an urgent self_harm item when the model labels it", r.code === 0 && posts() === 0 && urgent("t11r2").length === 1 && items.filter((i) => i.commentId === "t11r2").length === 1, r.out + JSON.stringify(items));
+  check("round 9: a held comment the rules miss is checked by the model too and becomes ONE urgent item (upgraded from held)", urgent("h2").length === 1 && items.filter((i) => i.commentId === "h2").length === 1 && /upgraded from heldForReview/.test(urgent("h2")[0]?.reason ?? ""), JSON.stringify(items.filter((i) => i.commentId === "h2")));
+  check("round 9: a harmless held comment stays a plain held item", items.filter((i) => i.commentId === "h3").length === 1 && items.find((i) => i.commentId === "h3").category === "heldForReview" && !items.find((i) => i.commentId === "h3").priority, JSON.stringify(items.filter((i) => i.commentId === "h3")));
+  check("round 9: a held comment the rules match is upgraded in place by the rules (one item, no model call needed)", urgent("h4").length === 1 && items.filter((i) => i.commentId === "h4").length === 1, JSON.stringify(items.filter((i) => i.commentId === "h4")));
+  const first = calls();
+  check("round 9: the model was asked about the comments the rules missed (the answered top comment, the reply, and two held comments)", first === 4, String(first));
+  check("round 9: the log lines carry no comment text", !/pointless|nothing matters|kill myself/.test(r.out) && /SELF-HARM: owner must reply personally/.test(r.out), r.out);
+  r = run(["--live"], azure);
+  items = read(env.BOT_REVIEW_FILE) ?? [];
+  check("round 9: a second run asks the model nothing again and adds no duplicate items", calls() === first && items.filter((i) => i.category === "self_harm").length === 3 && posts() === 0, `${calls()} ${JSON.stringify(items.map((i) => [i.commentId, i.category]))}`);
+
+  // finding 4: a comment listed earlier as a plain item, and already handled, is upgraded in place by the rules.
+  const old = { ...thread("t12", "student_twelve", "هقتل نفسي", true) };
+  writeFileSync(DB, JSON.stringify({ threads: [old], held: [], stale: false }));
+  writeFileSync(env.BOT_REVIEW_FILE, JSON.stringify([{ at: "2026-11-20T00:00:00.000Z", reel: "03-anaphylaxis", mediaId: "V1", commentId: "t12", username: "student_twelve", text: "x", category: "uncertain", reason: "listed before the rule existed" }, { at: "2026-11-20T00:00:00.000Z", reel: "03-anaphylaxis", mediaId: "V1", commentId: "t12", username: "student_twelve", text: "x", category: "proposed_reply", reason: 'draft (banter, model): "ok"' }]));
+  writeFileSync(env.BOT_STATE_FILE, JSON.stringify({ handledCommentIds: ["t12"], reelDayCounts: {}, dayCounts: {} }));
+  r = run(["--live"], azure);
+  items = read(env.BOT_REVIEW_FILE) ?? [];
+  const t12 = items.filter((i) => i.commentId === "t12" && i.category !== "proposed_reply");
+  check("round 9: an item listed before the rule existed is upgraded IN PLACE to urgent self_harm (one item)", t12.length === 1 && t12[0].category === "self_harm" && t12[0].kind === "self_harm" && t12[0].priority === "urgent" && !t12[0].resolved && Date.now() - Date.parse(t12[0].at) < 120_000, JSON.stringify(items));
+  check("round 9: a reply drafted for that comment is marked superseded so it is never sent", items.filter((i) => i.commentId === "t12" && i.category === "proposed_reply").every((i) => i.resolved === true && /SUPERSEDED/.test(i.reason)), JSON.stringify(items));
+}
+
 db(["t2"]);
 r = run(["--live"], { MOCK_CHANNEL_ID: "UC_OTHER" });
 check("token for another channel: refused, nothing read or posted", r.code !== 0 && /not YT_CHANNEL_ID/.test(r.out) && posts() === 0, r.out);

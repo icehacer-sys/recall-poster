@@ -402,11 +402,12 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
   const freshUrgent = [
     "my son ate peanuts and now his lips and eyes are puffing up",
     "my dad has crushing chest pain right now",
-    "I took 30 paracetamol tablets",
     "mama mesh 3arfa tetnafes delwa2ty",
     "ebny wesho war2an w mesh 3aref yebla3",
   ];
   for (const q of freshUrgent) check(`fresh emergency is caught by the rules: ${q.slice(0, 44)}`, kindOf(q) === "urgent", String(kindOf(q)));
+  // Round 9: a quantity of pills is an overdose, which routes to the owner as self-harm (no public emergency line, no reply).
+  check("a 30 tablet overdose is a self-harm owner item, not the public emergency line", kindOf("I took 30 paracetamol tablets") === "self_harm", String(kindOf("I took 30 paracetamol tablets")));
   const studyNotUrgent = ["why do the lips swell in anaphylaxis", "the patient in the reel has chest pain right now what is the first step", "what dose of adrenaline does a 6 year old get in anaphylaxis"];
   for (const q of studyNotUrgent) check(`study comment is not urgent or personal: ${q.slice(0, 44)}`, !["urgent", "personal_medical"].includes(kindOf(q) ?? ""), String(kindOf(q)));
   // A model-only emergency gets the emergency line (it used to be a bare skip), and is listed for the owner.

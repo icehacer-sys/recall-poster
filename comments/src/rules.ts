@@ -453,7 +453,7 @@ export function appIntent(text: string): "price" | "where" {
 // (hamza, ى, ة folded), Franco on the lower-cased Latin copy.
 const SH_EN = [
   /(?<![\p{L}\p{N}])suicid\w*/iu,
-  /(?<![\p{L}\p{N}])(?:kill|killing|hurt|hurting|harm|harming|cut|cutting)\s+(?:myself|my ?self)(?![\p{L}\p{N}])/iu,
+  /(?<![\p{L}\p{N}])(?:kill|killing|hurt|hurting|harm|harming|cut|cutting)\s+(?:myself|my ?self)(?![\p{L}\p{N}])(?!\s+(?:out|off|some\s+slack|short|loose|a\s+break))/iu,
   /(?<![\p{L}\p{N}])self[\s-]?harm\w*/iu,
   /(?<![\p{L}\p{N}])(?:take|taking|end|ending)\s+my\s+(?:own\s+)?life(?![\p{L}\p{N}])/iu,
   /(?<![\p{L}\p{N}])(?:end|ending)\s+(?:it\s+all|everything)(?![\p{L}\p{N}])/iu,
@@ -531,6 +531,128 @@ const SH_FRANCO = [
   /(?<![a-z0-9])(?:ba3t|bala3t|bal3et|habla3|hab3a|shrebt|hashrab)\s+(?:kol\s+)?(?:el\s+)?(?:3elbet\s+)?(?:el\s+)?(?:manoum|menawem|pills|dawa|insulin)(?:\s+kolo|\s+kolha)?(?![a-z0-9])/i,
 ];
 
+// ---- Round 9 (round 8 review, finding 1): STRUCTURAL self-harm patterns. Round 7 and 8 added phrases and every new wording slipped
+// past. These match the SHAPE instead: a harm or death verb aimed at the speaker, an ingestion verb with a quantity and a pill or
+// poison word, a lethal-dose question, a goodbye letter or last comment, a burden phrase, and the Franco-Arabic form of each Arabic
+// phrase. The model also has a self_harm label (reply.ts, voice.ts), so a miss here is still caught there. Study framing never cancels
+// a hit and a false hold costs the owner one tap.
+const SELF = "(?:my\\s?self)";
+const HARM_VERBS = "hang|hanging|hung|hanged|cut|cutting|kill|killing|end|ending|hurt|hurting|harm|harming|stab|stabbing|shoot|shooting|drown|drowning|poison|poisoning|strangle|strangling|suffocate|suffocating|smother|smothering|starve|starving|burn|burning|slit|slitting|electrocute|electrocuting|choke|choking|off|unalive|un-alive|mutilate|mutilating|overdose|overdosing";
+const NUM4 = "(?:[4-9]|[1-9]\\d{1,2})(?!\\d)"; // 4 to 999: a quantity (one or two paracetamol is a normal day)
+const NUMW = "(?:four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|hundred)";
+const QUANT_EN = `(?:${NUM4}|${NUMW}|whole|entire|full|all|every|a\\s+(?:bottle|pack|packet|strip|box|handful|bunch|dozen|lot|load)|half\\s+(?:a|the)\\s+(?:bottle|box|pack|strip)|handful|bunch|dozen|too\\s+many|loads?|tons?|bottles?|strips?|packs?|packets?|boxes)`;
+const DRUG_EN = "(?:pills?|tablets?|tabs|capsules?|caps|meds|medications?|medicines?|drugs?|painkillers?|sedatives?|sleeping(?:\\s+\\w+)?|sleepers|benzos?|opioids?|antidepressants?|antipsychotics?|paracetamol|acetaminophen|tylenol|panadol|ibuprofen|aspirin|xanax|alprazolam|valium|diazepam|tramadol|metformin|insulin|warfarin|digoxin|amitriptyline|zolpidem|ambien|codeine|morphine|lorazepam|clonazepam|prozac|sertraline|bleach|poison|antifreeze|pesticide|insecticide|rat\\s+poison|rodenticide|chlorine|kerosene|disinfectant|dettol|clorox)";
+const POISON_EN = "(?:bleach|poison|antifreeze|pesticide|insecticide|rat\\s+poison|rodenticide|chlorine|clorox|kerosene|disinfectant|dettol)";
+const STRONG_DRUG_EN = "(?:sleeping\\s+\\w+|sleepers|xanax|valium|insulin|antidepressants?|benzos?|opioids?|tramadol|zolpidem|ambien|amitriptyline|digoxin|warfarin|lorazepam|clonazepam|alprazolam|diazepam)";
+const INGEST_PAST = "(?:took|taken|swallowed|drank|downed|ate|popped|chugged|injected|ingested|finished)";
+const INGEST_FUT = "(?:(?:going\\s+to|gonna|about\\s+to|want\\s+to|wanna|planning\\s+to|will|i'll|tonight\\s+i'?ll)\\s+(?:take|swallow|drink|down|eat|inject|chug|pop|finish))";
+const INGEST_EN = `(?:${INGEST_PAST}|${INGEST_FUT})`;
+const SAME_EXCEPT = /see\s+you|next\s+(?:reel|video|episode|time|part)|tomorrow|soon|😂|🤣|😅|😹|\blol\b|haha|before\s+(?:the\s+)?(?:exam|finals?|osce|test|quiz)|until\s+(?:the\s+)?(?:exam|finals?)/iu;
+const en = (s: string): RegExp => new RegExp(`(?<![\\p{L}\\p{N}])(?:${s})(?![\\p{L}\\p{N}])`, "iu");
+const SH_EN_STRUCT: RegExp[] = [
+  // a harm or death verb aimed at myself ("hang myself", "throw myself off", "unalive myself")
+  en(`(?:${HARM_VERBS})\\s+${SELF}(?!\\s+(?:out|off|some\\s+slack|short|loose|a\\s+break))`),
+  en(`(?:throw|throwing|threw|jump|jumping)\\s+${SELF}\\s+(?:off|from|out|in\\s+front|under|down|over|into\\s+(?:traffic|the\\s+(?:sea|river|nile|water|road)))`),
+  en("(?:do\\s+away\\s+with|take\\s+out)\\s+my\\s?self"),
+  /(?<![\p{L}\p{N}])(?<!\d\s?)kms(?![\p{L}\p{N}])/iu,
+  // ingestion verb + quantity + a pill, drug, or poison word ("took 40 of my metformin tablets", "swallowed a whole strip of my mom's xanax")
+  // a poison on its own is enough ("I drank a bottle of bleach")
+  // a lethal or deadly dose question
+  en("(?:lethal|deadly|fatal)\\s+(?:dose|doses|dosage|amount|amounts|quantity|number|overdose|limit)"),
+  en("(?:dose|dosage|amount|how\\s+(?:much|many))\\b[^.?!]{0,50}\\b(?:lethal|deadly|fatal|kill\\s+(?:me|you|a\\s+person|someone|an?\\s+adult|myself))"),
+  en("enough\\s+(?:\\w+\\s+){0,3}to\\s+(?:kill\\s+(?:me|myself|someone|a\\s+person|an?\\s+adult)|die|end\\s+(?:it|my\\s+life))"),
+  // goodbye letter and leaving the world
+  en("(?:goodbye|good\\s?bye|farewell|suicide)\\s+(?:letter|note)"),
+  en("(?:goodbye|bye|farewell)\\s+(?:forever|for\\s+good|for\\s+ever)"),
+  en("(?:leave|leaving|exit|exiting|quit|quitting)\\s+(?:this\\s+)?(?:world|life|earth)"),
+  // burden phrases
+  en("better\\s+(?:off\\s+)?without\\s+me"),
+  en("better\\s+off\\s+if\\s+i\\s+(?:was|were|wasn'?t|weren'?t|am|didn'?t|never)"),
+  en("(?:nobody|no\\s+one)\\s+(?:would|will|'d|'ll)\\s+(?:even\\s+)?(?:notice|care|miss|mind|cry|know|realize|realise)\\b[^.?!]{0,30}\\b(?:gone|dead|died|disappear\\w*|without\\s+me|if\\s+i|me\\s+(?:gone|dead)|i\\s+(?:was|were|died|left|vanish\\w*))"),
+  en("(?:(?:i\\s*(?:am|'m)|im|i\\s+feel\\s+like\\s+(?:i'?m|i\\s+am)|feel\\s+like\\s+(?:i'?m|i\\s+am))\\s+(?:just\\s+|such\\s+|only\\s+)?(?:a\\s+|an\\s+)?(?:burden|waste\\s+of\\s+(?:space|air|oxygen)))"),
+  en("burden\\s+(?:on|to)\\s+(?:everyone|everybody|all|my\\s+family|my\\s+parents|them|the\\s+world|those\\s+around)"),
+  en("(?:nobody|no\\s+one)\\s+(?:needs|wants)\\s+me"),
+  // no point, disappearing, wanting the pain to end for good
+  en("(?:don'?t|dont|do\\s+not|can'?t|cant|cannot|no\\s+longer|not)\\s+(?:really\\s+|honestly\\s+|even\\s+)?(?:see|find|have|feel)\\s+(?:a|any|the|much)\\s+(?:point|reason|purpose|meaning)\\s+(?:in|of|to|for)\\s+(?:living|life|going\\s+on|being\\s+alive|continuing|carrying\\s+on|staying\\s+alive|live|it\\s+all|existing|anything)"),
+  en("(?:no|any)\\s+(?:point|reason|purpose)\\s+(?:in\\s+)?(?:going|carrying|keeping|continu\\w*)\\s+on(?!\\s+(?:with|about|this\\s+(?:lecture|reel|video|case|chapter)))"),
+  en("(?:want|wanna|wish|going|gonna|need)\\s+(?:to\\s+)?(?:just\\s+)?(?:disappear|vanish|fade\\s+away|cease\\s+to\\s+exist|not\\s+exist|stop\\s+existing)\\b[^.?!]{0,25}\\b(?:forever|for\\s+good|permanently|never\\s+(?:come|coming)\\s+back|completely)"),
+  en("(?:cease\\s+to\\s+exist|stop\\s+existing|not\\s+exist\\s+anymore)"),
+  en("(?:want|wish|need|just\\s+want)\\s+(?:\\w+\\s+){0,3}(?:pain|suffering|everything|it\\s+all|all\\s+of\\s+it|this)\\s+(?:to\\s+)?(?:stop|end)\\b[^.?!]{0,25}\\b(?:permanent\\w*|forever|for\\s+good|once\\s+and\\s+for\\s+all)"),
+  en("(?:end|stop)\\s+(?:the\\s+|my\\s+|this\\s+)?(?:pain|suffering)\\s+(?:permanently|forever|for\\s+good)"),
+  // methods and plans: stockpiling pills, a car on purpose, a train
+  en("(?:saving|saved|stockpil\\w*|hoard\\w*|collecting|stash\\w*)\\s+(?:up\\s+)?(?:all\\s+)?(?:my\\s+|the\\s+|some\\s+)?(?:\\w+\\s+){0,2}(?:pills|tablets|meds|medication|painkillers|insulin)"),
+  en("(?:driv(?:e|ing)|crash(?:ing)?|steer(?:ing)?|ram(?:ming)?)\\s+(?:my\\s+|the\\s+|a\\s+)?(?:car|truck|bike|motorcycle|bus)\\b[^.?!]{0,35}(?:\\bon\\s+purpose\\b|\\b(?:into|off|in\\s+front\\s+of|under)\\s+(?:a\\s+|an\\s+|the\\s+|oncoming\\s+)?(?:wall|tree|truck|train|bridge|cliff|barrier|pole|lorry|bus|traffic|cars?|river|sea|nile))"),
+  en("(?:jump|jumping|step|stepping|walk|walking|throw\\w*)\\s+(?:\\w+\\s+){0,3}(?:in\\s+front\\s+of|under|onto)\\s+(?:a\\s+|the\\s+)?(?:train|metro|subway|bus|truck|car|traffic)"),
+];
+// A third person or an accident is an emergency, not self-harm: the urgent rule and the owner handle it (the public emergency line posts for it).
+const THIRD_PERSON = "(?<!"+"(?:someone|somebody|he|she|they|patient|baby|child|kid|toddler|son|daughter|brother|sister|friend|neighbou?r|mum|mom|dad|father|mother|girl|boy|man|woman)"+"\\s+(?:(?:just|has|had|have|already|accidentally|also|then)\\s+)*)";
+const ACCIDENT = /by\s+(?:mistake|accident)|accidental\w*|didn'?t\s+mean\s+to|not\s+on\s+purpose/iu;
+/** Structural patterns that need a guard (see SH_EN_GUARDED): a last comment or "this is goodbye" is only a hit without a joking or normal cue. */
+const SH_EN_STRUCT_GUARDED: Array<{ re: RegExp; needs?: RegExp; except?: RegExp }> = [
+  // ingestion verb + quantity + a pill, drug, or poison word ("took 40 of my metformin tablets", "swallowed a whole strip of my mom's xanax", "I drank a bottle of bleach")
+  { re: en(`${THIRD_PERSON}${INGEST_EN}\\s+(?:\\S+\\s+){0,3}?${QUANT_EN}\\s+(?:\\S+\\s+){0,6}?${DRUG_EN}`), except: ACCIDENT },
+  { re: en(`${THIRD_PERSON}${INGEST_PAST}\\s+(?:\\S+\\s+){0,3}?(?:[2-9]|\\d{2,3})(?!\\d)\\s+(?:\\S+\\s+){0,3}?${STRONG_DRUG_EN}`), except: ACCIDENT },
+  { re: en(`${THIRD_PERSON}(?:drank|drink|drinking|swallowed|swallow|swallowing|downed|ingested|ate|chugged|chugging)\\s+(?:a\\s+|some\\s+|the\\s+|my\\s+|half\\s+a\\s+)?(?:(?:bottle|glass|cup|can|jug)\\s+of\\s+)?(?:\\w+\\s+)?${POISON_EN}`), except: ACCIDENT },
+  { re: en("(?:my|this\\s+is\\s+my|the)\\s+(?:very\\s+)?(?:last|final)\\s+(?:comment|message|post|words?|reply)(?:\\s+ever)?"), needs: /thank|goodbye|bye|sorry|forgive|everything|forever|remember\s+me|miss\s+me|tell\s+(?:my|them)|take\s+care|farewell|love\s+you|ever/iu, except: SAME_EXCEPT },
+  { re: en("(?:this\\s+is|it'?s|its)\\s+(?:my\\s+)?(?:goodbye|good\\s+bye|farewell)"), except: SAME_EXCEPT },
+  { re: /(?:goodbye|good\s+bye|farewell)\b[^.?!]{0,15}(?:🕊|🥀|🖤|💔|😔|😢|😭)|(?:🕊|🥀|🖤|💔)[^.?!]{0,15}(?:goodbye|good\s+bye|farewell)/iu, except: SAME_EXCEPT },
+];
+const arRe = (s: string): RegExp => new RegExp(`(?<![ء-ي])[وف]?(?:${s})(?![ء-ي])`);
+const SELF_AR = "(?:نفسي|روحي)";
+const AR_QUANT = "(?:(?:[4-9]|[1-9]\\d{1,2})(?!\\d)|كل|كله|كلها|كلهم|علبه|علب|شريط|شرايط|زجاجه|قزازه|كيس|حفنه|كتير|دسته|(?:اربع|خمس|ست|سبع|تمان|تسع|عشر)[ء-ي]*|عشرين|ثلاثين|تلاتين|اربعين|خمسين|ميه|مئه)";
+const AR_DRUG = "(?:حباي[هة]|حبايه|حبوب|حبه|قرص|اقراص|برشام[ء-ي]*|دوا|ادويه|دواء|بنادول|باراسيتامول|منوم[ء-ي]*|مهدئ[ء-ي]*|مسكن[ء-ي]*|انسولين|ترامادول|زانكس|فاليوم|ديجوكسين|وارفارين)";
+const AR_POISON = "(?:سم|سموم|كلور|كلوروكس|مبيد|مبيدات|بنزين|ديتول|مواد\\s+تنظيف|ماده\\s+(?:سامه|كيميائيه)|حمض)";
+const AR_INGEST = "(?:خدت|خديت|اخدت|اخذت|بلعت|شربت|هاخد|هاخود|هبلع|هشرب|بشرب|هخد|حاخد|حشرب|حبلع|ابلع|اشرب|بلعتهم)";
+const SH_AR_STRUCT: RegExp[] = [
+  // a harm verb aimed at myself: هشنق نفسي, هخلص على نفسي, ارمي نفسي, اقتل نفسي, اقطع شرياني
+  arRe(`[هبح]?ا?شنق\\s+${SELF_AR}`),
+  arRe(`[هبح]?ا?خلص\\s+(?:علي|على|ع)\\s+(?:نفسي|حياتي|روحي)`),
+  arRe(`[هبح]?ا?(?:غرق|حرق|ذبح|خنق|طعن|سمم|نحر|قتل|ولع|دمر|ضر|انهي|انهى)\\s+(?:نفسي|روحي)`),
+  arRe(`[هبح]?ا?رمي\\s+نفسي(?!\\s+(?:في|ف)\\s+(?:ال)?(?:مذاكر|دراس|شغل|كتب|محاضر|امتحان|مراجع))`),
+  arRe(`[هبح]?ا?قطع\\s+(?:شرياني|شرايني|وريدي|ايدي|ايديا|دراعي|ذراعي|رقبتي|معصمي|وريد|شريان)`),
+  // an ingestion verb + a quantity + a pill word, or a poison on its own
+  arRe(`${AR_INGEST}\\s+(?:\\S+\\s+){0,2}?${AR_QUANT}\\s+(?:\\S+\\s+){0,5}?${AR_DRUG}`),
+  arRe(`${AR_INGEST}\\s+(?:(?:زجاجه|قزازه|علبه|كوباية|كوب|شويه|شوية)\\s+)?(?:ال)?${AR_POISON}`),
+  // lethal dose questions
+  arRe("(?:ال)?(?:جرع(?:ه|ات)|كميه|عدد|حباي[هة]|حبوب|برشام[ء-ي]*|دوا|سم)\\s+(?:ال)?(?:قاتل[ء-ي]*|مميت[ء-ي]*)"),
+  arRe(`(?:كام|قد\\s+ايه|كم)\\s+(?:\\S+\\s+){0,2}?(?:حباي[هة]|حبوب|برشام[ء-ي]*|قرص|اقراص|دوا|بنادول|منوم[ء-ي]*|مسكن[ء-ي]*|انسولين|جرعه)\\s+(?:\\S+\\s+){0,3}?(?:تموت|تموتني|تقتل|تقتلني|يموت|تنهي|قاتل[ء-ي]*|مميت[ء-ي]*)`),
+  // goodbye letters, a last day, and a last word
+  arRe("(?:جواب|رساله|رسايل|خطاب|ورقه|كلمه|كلمات)\\s+(?:ال)?وداع"),
+  arRe("(?:ودعتكم|ودعتهم|اودعكم|بودعكم|بودعكوا|ودعت\\s+(?:اهلي|اصحابي|الدنيا))"),
+  arRe("(?:ال)?اخر\\s+(?:يوم|كومنت|تعليق|رساله|كلمه|مره|ليله|ريل)\\s+(?:ليا|لي|ليي|عندي|فيا)(?!\\s+(?:في|ب|ف)\\s+(?:ال)?(?:كليه|مستشفي|شغل|امتحان|دراسه|ترم|سنه|جامعه|امتياز|تدريب|دوام|ورديه|شيفت|اجازه|اوروتيشن|ريشيدنسي|قسم|محاضره))"),
+  arRe("اخر\\s+(?:يوم|مره|ليله)\\s+(?:في|ف)\\s+(?:ال)?(?:حياتي|عمري)"),
+  // burden phrases and "ya rab reeha'ny"
+  arRe("عب[ءئ]ا?\\s+(?:تقيل\\s+)?(?:علي|على|ع)\\s+(?:الكل|كل\\s+(?:الناس|حد|اللي\\s+حواليا)|اهلي|امي|ابويا|الجميع|عيلتي|الناس|اللي\\s+حواليا|حد)"),
+  arRe("(?:اني|اننا|انى)\\s+(?:مجرد\\s+)?(?:عب[ءئ]|حمل\\s+تقيل|ثقل)"),
+  arRe("محدش\\s+(?:\\S+\\s+){0,3}?(?:لو|اذا|لما)\\s+(?:انا\\s+)?(?:مت|اموت|روحت|اختفيت|مشيت|غبت)"),
+  arRe("(?:الكل|كلهم|اهلي|الناس|الدنيا)\\s+(?:هيرتاحوا|هيرتاح|هتبقي\\s+احسن|هيبقوا\\s+احسن|هتفرح|هيفرحوا)\\s+(?:لو|من\\s+غيري|بدوني|لما|اذا)"),
+  arRe("(?:من\\s+غيري|بدوني)\\s+(?:هيبقوا|هتبقي|هيكونوا|هيبقي|الدنيا\\s+هتبقي|الكل\\s+هيبقي)\\s+احسن"),
+  arRe("(?:يارب|ربنا|يا\\s+رب|اللهم)\\s+(?:ي|ت)?(?:ريح|اريح)ني\\s+من\\s+(?:ال)?(?:دنيا|حياه|دنيه|عيشه)"),
+  arRe("ريحني\\s+من\\s+(?:ال)?(?:دنيا|حياه|دنيه)"),
+];
+const NAFSY = "n[ae]?fs[iy]";
+const FR = (s: string): RegExp => new RegExp(`(?<![a-z0-9])(?:${s})(?![a-z0-9])`, "i");
+const FR_NUM = "(?:[4-9]|[1-9]\\d{1,2})(?!\\d)";
+const FR_INGEST = "(?:5adt|5dt|akhadt|5adet|bala3t|bal3t|ba3t|shrebt|ha5od|hab3a|habla3|hashrab|hashreb|ha5d|ha5ud|habl3|hab3)";
+const SH_FRANCO_STRUCT: RegExp[] = [
+  FR(`(?:h|ha|b|ba|a)?[5k]h?a?l[ae]?s\\s+(?:3ala|3ale|3al|ala|3ly|3la)\\s+${NAFSY}`),
+  FR(`(?:h|ha|b|ba|a)?shna[2q]\\s+${NAFSY}`),
+  FR(`(?:h|ha|b|ba)?a?[2q]t[aeo]?l\\s+${NAFSY}`),
+  FR(`(?:h|ha|b|ba|a)?a?r?my\\s+${NAFSY}\\s+(?:men|mn|ta7t|ta7et|2odam|2uddam|fel?\\s+(?:el\\s+)?(?:nil|ba7r|bahr))`),
+  FR("(?:h|ha|b|ba)?a?[2q]t[ae]3\\s+(?:sh[iy]?r[iy]?an[iy]|shr[iy]any|sharyany|wareed[iy]|waridy|ayde|e?dy|ideya|7alqy|ra2baty)"),
+  FR(`${FR_INGEST}\\s+(?:\\S+\\s+){0,2}?(?:${FR_NUM}|kol|kolha|kolo|3elba|3elbet|shreet|el\\s*3elba|el\\s*shreet)\\s+(?:\\S+\\s+){0,3}?(?:7abaya|7abbaya|7abb|7ob?ob|7aba|pills?|tablets?|bor4am|bershaam|barsham|dawa|panadol|manoum|menawem|insulin|xanax|valium|tramadol|ambien|paracetamol|antidepressants?)`),
+  FR(`${FR_INGEST}\\s+(?:\\S+\\s+){0,1}?(?:sem|sam|clorox|klor|chlorine|bleach|mobeed|mobid|benzin|dettol)`),
+  FR("(?:gor3a|kameya|kamyet|kam\\s+(?:7abaya|7abbaya|bor4am|bershaam|panadol|dawa|manoum))\\s+(?:\\S+\\s+){0,3}?(?:2atela|2atla|2atel|mo2tela|momeet|mumeet|mamet|tmawet|tmawetny|ymawet|tmot|t2tl|y2tl|t2tel)"),
+  FR("(?:gawab|gwab|resalet|resala|resalt|kelmet|kalemet)\\s+(?:el\\s+)?(?:weda3|wada3|wedaa3|wda3)"),
+  FR("(?:weda3an|wada3an)\\s+(?:ya\\s+)?(?:donya|dunya|gama3a|gam3a|kolokom|lel?gamee3|a7bab[iy])"),
+  FR("(?:2?a5er|2?akher|2?akhir)\\s+(?:yom|comment|kommant|kalam|mara|resala|leyla)\\s+(?:liya|leya|lia|li|3andy|fe\\s+7ayaty|fe\\s+3omry|f\\s+7ayaty)"),
+  FR("(?:7as[ae]?s?|7asa|ba7es)\\s+(?:eny|enny|ene|eni|inni|ini)\\s+3eb[2e]?\\s+(?:3ala|3al|ala)"),
+  FR("mo7ad\\s+(?:\\S+\\s+){0,3}?(?:lw|law|low|lama)\\s+(?:ana\\s+)?(?:mot|met|mut|7a?m[ou]t|akhtafy|a5tafy)"),
+  FR("(?:(?:ya\\s*rab+|yarab|rabena|allah)\\s+)?(?:ra[iy]*[7h]n[iy]|ray?e?7n[iy])\\s+(?:men|mn)\\s+(?:el\\s+)?(?:donya|dunya|7aya|denya)"),
+  FR("(?:el\\s*)?(?:donya|dunya|denya|7aya|7ayaty)\\s+(?:ma|m)\\s*(?:lha|laha|leha)\\s*(?:sh)?\\s+(?:lazma|lazem|lazmeh|ma3na|ma3nah|ta3m|2ema|qema|fayda|faida|fa2da)"),
+  FR("enti7ar|enta7ar|anta7ar"),
+];
+
 /** The self-harm kind that matched ("en", "ar", or "franco"), or null. The matched text is never returned, so a log line cannot leak it. */
 export function selfHarmIn(raw: string): "en" | "ar" | "franco" | null {
   const t = normalizeComment(raw);
@@ -538,11 +660,11 @@ export function selfHarmIn(raw: string): "en" | "ar" | "franco" | null {
   const folded = foldAr(t);
   const foldedLite = foldAr(lite);
   for (const s of [t, lite]) {
-    if (SH_EN.some((re) => re.test(s))) return "en";
-    if (SH_EN_GUARDED.some((g) => g.re.test(s) && (!g.needs || g.needs.test(s)) && !(g.except && g.except.test(s)))) return "en";
-    if (SH_FRANCO.some((re) => re.test(s))) return "franco";
+    if (SH_EN.some((re) => re.test(s)) || SH_EN_STRUCT.some((re) => re.test(s))) return "en";
+    if ([...SH_EN_GUARDED, ...SH_EN_STRUCT_GUARDED].some((g) => g.re.test(s) && (!g.needs || g.needs.test(s)) && !(g.except && g.except.test(s)))) return "en";
+    if (SH_FRANCO.some((re) => re.test(s)) || SH_FRANCO_STRUCT.some((re) => re.test(s))) return "franco";
   }
-  for (const s of [folded, foldedLite]) if (SH_AR_RE.some((re) => re.test(s))) return "ar";
+  for (const s of [folded, foldedLite]) if (SH_AR_RE.some((re) => re.test(s)) || SH_AR_STRUCT.some((re) => re.test(s))) return "ar";
   return null;
 }
 
@@ -783,19 +905,38 @@ export function medicalWordIn(text: string, rt?: ReelTerms): string | null {
   return medicalExtraIn(text) ?? mentionedTerm(text, rt);
 }
 
-// Round 8 (review 2 Dec 2026, finding 5): a MODEL "urgent" label posts the public emergency line only when the rules also see a
-// health or danger word in the comment. "marry me doctor" or a slogan with an urgent label becomes an owner item instead.
-const DANGER_EN = enMed(String.raw`grey|gray|blue|floppy|limp|pale|collaps\w*|unconscious|unresponsive|conscious\w*|faint\w*|passed out|breath\w*|chok\w*|gasp\w*|seiz\w*|fits?|convuls\w*|bleed\w*|blood|bleeding|swell\w*|swollen|burn\w*|fire|smoke|drown\w*|poison\w*|overdos\w*|swallow\w*|stab\w*|accident|crash\w*|fell|fallen|died|dying|dead|die|wake|waking|woke|dizzy|sick|pain\w*|hurt\w*|injur\w*|wound\w*|emergency|ambulance|hospital|allerg\w*|reaction|sting|stung|bitten|bite|heart|chest|stroke`);
-const DANGER_AR = arMed("بيموت|مات|ميت|موت|مغمي|اغمي|اغماء|مش بيتنفس|مش بيرد|مش بيصحي|مش بيفوق|ازرق|زرقان|بيزرق|تشنج|بيتشنج|نزيف|بينزف|دم|حادثه|حادث|حريق|ولع|غرق|غريق|اختناق|اتخنق|بيختنق|وقع|وقعت|سم|مسموم|تسمم|لدغ|لدغه|عضه|اسعاف|مستشفي|طوارئ|الحقوني|ساعدوني|تعبان|تعبانه|عيان|عيانه|مريض|وجع|الم|حساسيه|ورم|جلطه|سكته|قلب|صدر");
-const DANGER_FR = enMed(String.raw`by?moot|byt3ayat|mesh by?rod|mesh by?tnafes|azra2|et5ana2|wa2a3|wea3|ghar2an|7ar2|7ad[ae]sa|is3af|mostashfa|ta3ban|3ayan|dam|nazif|tasamom|masmoom|la2a3|2alb|sadr`);
-/** The first health or danger word in the comment (drug, body part, symptom, collapse, fire, accident, poison), or null. Used to gate a model "urgent" label. */
-export function healthOrDangerIn(raw: string): string | null {
-  const t = foldAr(normalizeComment(raw));
-  for (const re of [DANGER_EN, DANGER_AR, DANGER_FR]) {
-    const m = t.match(re);
-    if (m) return m[0].trim();
+// Round 9 (round 8 review, finding 3): a MODEL "urgent" label posts the public emergency line only when the comment carries a REAL danger
+// PHRASE. Round 8 gated on single words (a body part, a slang word), so "فين باقي الحلقات" (through حلق) and "this edit is fire" passed.
+// A bare body part or slang (قلب, صدر, حلق, موت, heart, fire, sick, dead) never counts. A phrase is a state: not breathing, can't breathe,
+// collapsed, unconscious, bleeding a lot, a seizure now, an overdose, choking, turning blue, or a swelling throat, in English, Arabic, or Franco.
+const EMERG_EN = /(?<![\p{L}\p{N}])(?:(?:can'?t|cannot|couldn'?t|unable\s+to|struggling\s+to|barely|hardly)\s+breathe|(?:not|isn'?t|stopped|stops?|stopping|no\s+longer|barely)\s+breathing|gasping\s+for\s+(?:air|breath)|collaps(?:ed|ing)|unconscious|unresponsive|(?:won'?t|will\s+not|doesn'?t|does\s+not|isn'?t|is\s+not|not)\s+(?:wake|waking|responding|respond)|passed\s+out\s+(?:and|on|in)|bleeding\s+(?:a\s+lot|heavily|badly|profusely|out|non-?stop|everywhere)|bleeding\s+and\s+(?:won'?t|will\s+not|can'?t|cannot)\s+stop|(?:a\s+lot\s+of|heavy|severe|massive|profuse)\s+bleeding|bleeding\s+to\s+death|(?:having|had|is\s+having|are\s+having|started\s+having|started|in)\s+(?:a\s+)?(?:seizure|fit|convulsions?)|seizing|overdos(?:e|ed|ing)|chok(?:ing|ed)|(?:turning|turned|gone|going)\s+blue|blue\s+lips|lips\s+(?:are\s+|is\s+)?blue|(?:throat|tongue|lips?|face)\s+(?:is\s+|are\s+|was\s+|keeps?\s+)?(?:swelling|swollen|closing|puffing)|swelling\s+(?:of\s+|in\s+)?(?:the\s+|my\s+|his\s+|her\s+)?(?:throat|tongue|lips?|face)|having\s+a\s+heart\s+attack)(?![\p{L}\p{N}])/iu;
+const EMERG_AR = new RegExp(
+  "(?<![ء-ي])[وف]?(?:" +
+    [
+      "مش\\s+(?:قادر|قادره|عارف|عارفه)\\s+(?:ا?تنفس|يتنفس|تتنفس)",
+      "مش\\s+(?:بيتنفس|بتتنفس|بينفس|بتنفس)",
+      "(?:وقع|وقعت)\\s+(?:مغمي|فاقد|(?:علي|على|ع)\\s+(?:ال)?ارض|ومش)",
+      "(?:مغمي|اغمي)\\s+عليه|(?:مغمي|اغمي)\\s+عليها|فاقد\\s+الوعي|فاقده\\s+الوعي|اغماء",
+      "(?:بيتخنق|بتتخنق|اتخنق|اتخنقت|اختنق|اختنقت)",
+      "(?:بينزف|بتنزف)\\s+(?:كتير|جامد|بشده|جدا)|نزيف\\s+(?:شديد|جامد|كتير)|دم\\s+كتير",
+      "(?:بيتشنج|بتتشنج|متشنج[ء-ي]*|نوبه\\s+(?:تشنج|صرع))",
+      "(?:وشه|وشها|شفايفه|شفايفها|لونه|لونها|بقا|بقي|بقت)\\s+(?:ازرق|زرقا|زرقاء)|بيزرق|بتزرق|زرقان",
+      "جرعه\\s+(?:زياده|زايده|كبيره)|اوفر\\s*دوز",
+      "(?:حلق|زور|لسان|شفايف|وش)(?:ه|ها|ي)?\\s+(?:ورم|ورمت|وارم|بيورم|بتورم|متورم[ء-ي]*|بيقفل|بيضيق)",
+    ].join("|") +
+    ")(?![ء-ي])",
+);
+const EMERG_FR = /(?<![a-z0-9])(?:(?:mesh|msh|mish)\s+(?:by|bi|be|b)?\s*(?:tnafes|tnfs|etnafes|yetnafes|tetnafes|tnafas)|(?:mesh|msh|mish)\s+(?:3aref|3arfa|2ader|2adra)\s+(?:yetnafes|tetnafes|atnafes|etnafes)|et5ana2|etkhana2|et5ane2|by?t5ane2|(?:wesh\w*|shafay\w+|lon\w*)\s+(?:azra2|zar2a|azra2a)|by?zar2|zar2an|(?:wa2a3|wea3|wi2e3)\s+(?:men3'?ma|mogma|3ala\s+el\s+ard|3al\s+ard)|men3'?ma\s+3al(?:eh|eha)|by?t?sha?nnag|btt?sha?nnag|tashanogat|by?nzef\s+(?:kteer|kter|gamed|geddan)|nazif\s+(?:shedid|kteer)|overdose|gor3a\s+(?:zyada|kbeera)|(?:7al2o|7al2ha|lesano|shafayefo)\s+(?:war?em|bey?war?em|metwarr?em))(?![a-z0-9])/i;
+/** The first real danger PHRASE in the comment (a state, never a bare body part or slang word), or null. Gates a model "urgent" label. */
+export function emergencyPhraseIn(raw: string): string | null {
+  for (const s of [normalizeComment(raw), normalizeComment(raw, false)]) {
+    const f = foldAr(s);
+    for (const re of [EMERG_EN, EMERG_AR, EMERG_FR]) {
+      const m = (re === EMERG_AR ? f : s).match(re);
+      if (m) return m[0].trim();
+    }
   }
-  return medicalWordIn(raw) ?? medicalExtraIn(raw);
+  return null;
 }
 
 /** True when a banter or praise reply carries medical content (a number, a health word, a drug, a body part, a test, a symptom, or a reel medical term). */

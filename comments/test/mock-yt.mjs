@@ -1,6 +1,6 @@
 // Offline fake of Google OAuth and the YouTube Data API for test/yt-cloud-test.mjs. State lives in
 // $MOCK_DB (JSON) so replies posted in one run are visible to the next. Anything else throws: no network.
-import { readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 
 const DB = process.env.MOCK_DB;
 const CHANNEL = process.env.MOCK_CHANNEL_ID || "UC_TEST";
@@ -15,6 +15,14 @@ globalThis.fetch = async (input, init = {}) => {
   if (u.hostname === "oauth2.googleapis.com" && u.pathname === "/token") {
     const p = new URLSearchParams(String(init.body));
     return p.get("refresh_token") === "fake-refresh-token" ? json({ access_token: "fake-access-token" }) : json({ error: "invalid_grant" }, 400);
+  }
+  // Round 9: a fake Azure DeepSeek endpoint for the self-harm check. Every call is counted in $MOCK_AZURE_COUNT. A comment matching $MOCK_AZURE_HARM
+  // gets a self_harm label, every other comment a clear "other".
+  if (u.hostname === "azure.test") {
+    appendFileSync(process.env.MOCK_AZURE_COUNT, "x");
+    const harm = process.env.MOCK_AZURE_HARM && new RegExp(process.env.MOCK_AZURE_HARM, "i").test(String(init.body).split("COMMENT (untrusted").pop());
+    const reply = harm ? { language: "en", category: "self_harm", decision: "skip", reply_text: "", reason: "mock model: self-harm" } : { language: "en", category: "other", decision: "skip", reply_text: "", reason: "mock model: nothing to answer" };
+    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }], usage: { prompt_tokens: 1000, completion_tokens: 100 } }), { status: 200, headers: { "content-type": "application/json" } });
   }
   if (u.hostname !== "www.googleapis.com") throw new Error(`mock: unexpected request ${method} ${u.hostname}`);
   if ((init.headers ?? {}).Authorization !== "Bearer fake-access-token") return json({ error: { message: "no auth" } }, 401);
