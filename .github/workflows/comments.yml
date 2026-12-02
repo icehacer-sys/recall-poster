@@ -1,5 +1,7 @@
 name: comments
 
+run-name: ${{ inputs.mode == 'loop' && 'comments loop' || 'comments' }}
+
 # Replies to comments under @recallengine reels, 10:00 to 01:59 Cairo (owner GO 24 Oct 2026, widened 2 Dec 2026: "approved the widen hours").
 # Caps: 40 model calls a day, a 5 USD monthly guard, 20 replies per reel per day, 40 a day, 1 per thread.
 # Privacy: this repo is PUBLIC. state.json, review-queue.json, and spend.json (commenters' names and
@@ -15,6 +17,16 @@ name: comments
 # state encryption.
 # Cron is UTC. Egypt is UTC+2 from 29 Oct 2026 (UTC+3 in summer): 07:00 to 23:59 UTC covers 10:00 to 01:59 Cairo in
 # winter, and the gate keeps exactly 10:00 to 01:59 Cairo whatever the offset. Stop it: gh variable set CLOUD_BOTS --body off
+# LOOP MODE (3 Dec 2026): GitHub throttles scheduled runs on a public repo to a few a day. The 15-minute cron
+# alone therefore does not keep the bot running. mode loop runs the same gate and the same bot call every 15 minutes inside ONE
+# job for about 5.5 hours (timeout 355 minutes), saves the encrypted state every 4 iterations (6 segments, each ends with
+# a pack and an actions/cache/save under a unique key), then starts the next loop with gh workflow run (actions: write).
+# Loop runs post only when the repository variable IG_REPLIES is live (read again every iteration: going live or
+# back to draft needs no restart when the token can read variables) and otherwise draft. Outside 10:00 to 01:59 Cairo
+# an iteration skips the bot call and sleeps. This repo is PUBLIC and standard runner minutes are free on a public repo: a loop costs none.
+# One loop at a time: the concurrency group below queues runs, the gate exits a loop when another loop is in progress,
+# and the next loop is not started when one is already waiting. A scheduled run that finds no loop starts one (self heal).
+# Stop: gh variable set COMMENTS_LOOP --body off (or CLOUD_BOTS off). A loop exits without starting the next one.
 # Reading other people's comments needs the Facebook Login token (the Instagram Login token sees 0 of them): the
 # gate stops the run when IG_FB_ACCESS_TOKEN (secret) or IG_FB_USER_ID (repository variable) is missing.
 on:
@@ -23,9 +35,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "draft = read comments and save proposed replies for the owner. dry = read and log only (redacted). live = post replies (needs the repository variable IG_REPLIES to be live too. Window and caps still apply)."
+        description: "draft = read comments and save proposed replies for the owner. dry = read and log only (redacted). live = post replies (needs the repository variable IG_REPLIES to be live too. Window and caps still apply). loop = run every 15 minutes for about 5.5 hours, then start the next loop (posts only when IG_REPLIES is live, otherwise drafts)."
         type: choice
-        options: [draft, dry, live]
+        options: [draft, dry, live, loop]
         default: draft
 
 concurrency:
@@ -39,7 +51,15 @@ permissions:
 jobs:
   reply:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ inputs.mode == 'loop' && 355 || 20 }}
+    # Caps (same values as before, shared by the single run and the loop segments).
+    env:
+      BOT_WINDOW_HOURS: "168"
+      BOT_MAX_POSTS: "10"
+      BOT_DAILY_MODEL_CALLS: "40"
+      BOT_MONTHLY_USD: "5"
+      BOT_PER_REEL_DAILY_CAP: "20"
+      BOT_DAILY_CAP: "40"
     defaults:
       run:
         working-directory: comments
@@ -57,6 +77,9 @@ jobs:
           FB_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
           FB_ID: ${{ vars.IG_FB_USER_ID }}
           EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          LOOPSW: ${{ vars.COMMENTS_LOOP }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           now=$(TZ=Africa/Cairo date +%H%M)
           n=$((10#$now))
@@ -85,8 +108,39 @@ jobs:
             echo "go=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [ "$MODE" = loop ]; then
+            if [ "$LOOPSW" = off ]; then
+              echo "COMMENTS_LOOP is off. This loop ends here and starts no other."
+              echo "go=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            others=$(gh run list -R "$GITHUB_REPOSITORY" -w comments.yml -s in_progress -L 50 --json databaseId,displayTitle --jq '.[] | select(.displayTitle == "comments loop") | .databaseId' 2>/dev/null | grep -vx "$GITHUB_RUN_ID" || true)
+            if [ -n "$others" ]; then
+              echo "Another comments loop is already in progress. This one exits."
+              echo "go=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           echo "Cairo time $now."
           echo "go=yes" >> "$GITHUB_OUTPUT"
+
+      - name: start a comments loop when none is running
+        if: steps.gate.outputs.go == 'yes' && github.event_name == 'schedule' && vars.COMMENTS_LOOP == 'on'
+        continue-on-error: true
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! open=$(gh run list -R "$GITHUB_REPOSITORY" -w comments.yml -L 50 --json databaseId,displayTitle,status --jq '.[] | select(.displayTitle == "comments loop" and .status != "completed") | .databaseId'); then
+            echo "Could not list the runs. Not starting a loop."
+            exit 0
+          fi
+          if [ -n "$open" ]; then
+            echo "A comments loop is already running or waiting. Not starting one."
+            exit 0
+          fi
+          gh workflow run comments.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=loop
+          echo "Started a comments loop."
 
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'yes'
@@ -118,13 +172,14 @@ jobs:
           if [ -n "$id" ]; then gh run download "$id" -R "$GITHUB_REPOSITORY" -n comment-state -D . || echo "no artifact in run $id"; fi
 
       - name: unpack state
+        id: unpack
         if: steps.gate.outputs.go == 'yes'
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
         run: npm run -s cloud:unpack
 
       - name: comments
-        if: steps.gate.outputs.go == 'yes'
+        if: steps.gate.outputs.go == 'yes' && inputs.mode != 'loop'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
@@ -137,19 +192,268 @@ jobs:
           AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
           BOT_PUBLIC_LOG: "yes"
           BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
-          BOT_WINDOW_HOURS: "168"
-          BOT_MAX_POSTS: "10"
-          BOT_DAILY_MODEL_CALLS: "40"
-          BOT_MONTHLY_USD: "5"
-          BOT_PER_REEL_DAILY_CAP: "20"
-          BOT_DAILY_CAP: "40"
           RUN_MODE: ${{ inputs.mode }}
           BOT_CONFIRM_LIVE: ${{ vars.IG_REPLIES == 'live' && (github.event_name == 'schedule' || inputs.mode == 'live') && 'yes' || '' }}
         run: |
           if [ "$BOT_CONFIRM_LIVE" = yes ]; then npm run -s live; elif [ "$RUN_MODE" = dry ]; then npm run -s dry; else npm run -s draft; fi
 
+      - name: write the loop script
+        if: steps.gate.outputs.go == 'yes' && inputs.mode == 'loop'
+        working-directory: .
+        run: |
+          cat > "$RUNNER_TEMP/comments-loop.sh" <<'LOOPSCRIPT'
+          # usage: comments-loop.sh <iterations> [last]. One iteration every 15 minutes. The state files stay on disk between iterations.
+          set -u
+          iters="$1"
+          last="${2:-}"
+          stop="$RUNNER_TEMP/comments-loop-stop"
+          if [ -f "$stop" ]; then echo "The loop was stopped earlier. Nothing to do."; exit 0; fi
+          lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+          # Read a repository variable now, so a stop or a go-live is seen inside a long run. 404 means unset. Any other
+          # error (for example a token that cannot read variables) keeps the value the run started with.
+          var() {
+            if out=$(gh api "repos/$GITHUB_REPOSITORY/actions/variables/$1" --jq .value 2>&1); then
+              printf '%s' "$out"
+            else
+              printf '%s' "$2"
+            fi
+          }
+          if gh api "repos/$GITHUB_REPOSITORY/actions/variables/IG_REPLIES" --jq .value >/dev/null 2>&1; then
+            echo "Variables API readable: switches are re-read every iteration."
+          else
+            echo "Variables API not readable: this loop keeps the switch values it started with (stop it with gh run cancel)."
+          fi
+          i=0
+          while [ "$i" -lt "$iters" ]; do
+            i=$((i + 1))
+            started=$(date +%s)
+            loopsw=$(lower "$(var COMMENTS_LOOP "${COMMENTS_LOOP:-}")")
+            cloud=$(lower "$(var CLOUD_BOTS "${CLOUD_BOTS:-}")")
+            if [ "$loopsw" = off ] || [ "$cloud" = off ]; then
+              echo "A stop switch is off (COMMENTS_LOOP or CLOUD_BOTS). The loop ends and starts no other."
+              : > "$stop"
+              exit 0
+            fi
+            now=$(TZ=Africa/Cairo date +%H%M)
+            n=$((10#$now))
+            if [ "$n" -ge 200 ] && [ "$n" -lt 1000 ]; then
+              echo "iteration $i: outside 10:00 to 02:00 Cairo (now $now). Skipping the bot call."
+            else
+              replies=$(lower "$(var IG_REPLIES "${IG_REPLIES_START:-}")")
+              if [ "$replies" = live ]; then
+                echo "iteration $i: Cairo time $now. IG_REPLIES is live."
+                export BOT_CONFIRM_LIVE=yes
+                botmode=live
+              else
+                echo "iteration $i: Cairo time $now. IG_REPLIES is not live: drafting only."
+                export BOT_CONFIRM_LIVE=""
+                botmode=draft
+              fi
+              timeout 600 env -u GH_TOKEN -u GITHUB_TOKEN npm run -s "$botmode"
+              code=$?
+              if [ "$code" -ne 0 ]; then echo "The bot call ended with an error (exit $code). The loop goes on."; fi
+            fi
+            if [ "$i" -ge "$iters" ] && [ "$last" = last ]; then break; fi
+            spent=$(( $(date +%s) - started ))
+            pause=$(( 900 - spent ))
+            if [ "$pause" -gt 0 ]; then sleep "$pause"; fi
+          done
+          exit 0
+          LOOPSCRIPT
+
+      - name: loop segment 1 (iterations 1 to 4)
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        timeout-minutes: 70
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
+        run: bash "$RUNNER_TEMP/comments-loop.sh" 4
+
+      - name: loop pack 1
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: npm run -s cloud:pack
+
+      - name: loop save 1
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && inputs.mode == 'loop' && hashFiles('comments/cloud-state.enc') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: comments/cloud-state.enc
+          key: comment-state-${{ github.run_id }}-${{ github.run_attempt }}-s1
+
+      - name: loop segment 2 (iterations 5 to 8)
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        timeout-minutes: 70
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
+        run: bash "$RUNNER_TEMP/comments-loop.sh" 4
+
+      - name: loop pack 2
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: npm run -s cloud:pack
+
+      - name: loop save 2
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && inputs.mode == 'loop' && hashFiles('comments/cloud-state.enc') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: comments/cloud-state.enc
+          key: comment-state-${{ github.run_id }}-${{ github.run_attempt }}-s2
+
+      - name: loop segment 3 (iterations 9 to 12)
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        timeout-minutes: 70
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
+        run: bash "$RUNNER_TEMP/comments-loop.sh" 4
+
+      - name: loop pack 3
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: npm run -s cloud:pack
+
+      - name: loop save 3
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && inputs.mode == 'loop' && hashFiles('comments/cloud-state.enc') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: comments/cloud-state.enc
+          key: comment-state-${{ github.run_id }}-${{ github.run_attempt }}-s3
+
+      - name: loop segment 4 (iterations 13 to 16)
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        timeout-minutes: 70
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
+        run: bash "$RUNNER_TEMP/comments-loop.sh" 4
+
+      - name: loop pack 4
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: npm run -s cloud:pack
+
+      - name: loop save 4
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && inputs.mode == 'loop' && hashFiles('comments/cloud-state.enc') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: comments/cloud-state.enc
+          key: comment-state-${{ github.run_id }}-${{ github.run_attempt }}-s4
+
+      - name: loop segment 5 (iterations 17 to 20)
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        timeout-minutes: 70
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
+        run: bash "$RUNNER_TEMP/comments-loop.sh" 4
+
+      - name: loop pack 5
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: npm run -s cloud:pack
+
+      - name: loop save 5
+        if: ${{ always() && steps.gate.outputs.go == 'yes' && inputs.mode == 'loop' && hashFiles('comments/cloud-state.enc') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: comments/cloud-state.enc
+          key: comment-state-${{ github.run_id }}-${{ github.run_attempt }}-s5
+
+      - name: loop segment 6 (iterations 21 to 23)
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success' && inputs.mode == 'loop' }}
+        timeout-minutes: 55
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
+        run: bash "$RUNNER_TEMP/comments-loop.sh" 3 last
+
       - name: pack state
-        if: always() && steps.gate.outputs.go == 'yes'
+        if: always() && steps.gate.outputs.go == 'yes' && steps.unpack.outcome == 'success'
         env:
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
         run: npm run -s cloud:pack
@@ -178,3 +482,27 @@ jobs:
         run: |
           gh cache list -R "$GITHUB_REPOSITORY" --key comment-state- --sort created_at --order desc --limit 100 --json id -q '.[10:][].id' |
             while read -r id; do gh cache delete "$id" -R "$GITHUB_REPOSITORY" || true; done
+
+      - name: start the next comments loop
+        if: ${{ !cancelled() && steps.gate.outputs.go == 'yes' && inputs.mode == 'loop' }}
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
+          CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
+        run: |
+          if [ -f "$RUNNER_TEMP/comments-loop-stop" ]; then echo "A stop switch was off. Not starting the next loop."; exit 0; fi
+          for name in COMMENTS_LOOP CLOUD_BOTS; do
+            start=$(printf '%s' "${!name}" | tr '[:upper:]' '[:lower:]')
+            if now=$(gh api "repos/$GITHUB_REPOSITORY/actions/variables/$name" --jq .value 2>/dev/null); then start=$(printf '%s' "$now" | tr '[:upper:]' '[:lower:]'); fi
+            if [ "$start" = off ]; then echo "$name is off. Not starting the next loop."; exit 0; fi
+          done
+          if ! waiting=$(gh run list -R "$GITHUB_REPOSITORY" -w comments.yml -L 50 --json databaseId,displayTitle,status --jq '.[] | select(.displayTitle == "comments loop" and .status != "completed") | .databaseId'); then waiting=""; fi
+          waiting=$(printf '%s\n' "$waiting" | grep -vx "$GITHUB_RUN_ID" || true)
+          if [ -n "$waiting" ]; then echo "Another comments loop is already waiting. Not starting a second one."; exit 0; fi
+          for try in 1 2 3; do
+            if gh workflow run comments.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=loop; then echo "Started the next comments loop."; exit 0; fi
+            echo "Could not start the next loop (try $try of 3)."; sleep 30
+          done
+          echo "The next comments loop did not start. Start it by hand: gh workflow run comments.yml -f mode=loop"
+          exit 1
