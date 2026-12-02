@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { config } from "./config";
 import { factLines, type ReelFacts } from "./reels";
-import { appIntent, detectLang, isPersonalStory, personalSignalWithoutStudy, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
+import { appIntent, detectLang, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
@@ -77,7 +77,8 @@ function boundaryReply(kind: "personal" | "scan" | "urgent", category: Category,
 export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
   const { reel } = who;
   const lang = detectLang(text);
-  const hit = ruleCheck(text);
+  const rt = reelTerms(reel);
+  const hit = ruleCheck(text, reel);
   if (hit?.category === "app_question") return appReply(lang, text, ctx);
   if (hit?.boundary) return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
   if (hit) return ruleDecision(hit.category, lang, hit.reason, hit.ownerReview);
@@ -101,14 +102,19 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   if (d.category === "urgent" && d.source === "model") {
     d = boundaryReply("urgent", "urgent", lang, who, `model: ${d.reason}`, ctx);
   }
-  // Review2 finding 1 (structural backstop): the word lists cannot reach every fresh phrasing, so a comment that shows ANY
-  // sign of being about a real person and has no clear study framing never gets a posted answer, whatever category the
-  // model chose. This holds the reply for the owner. It does NOT post a boundary line (that brought back false positives).
-  if (d.decision === "reply" && d.source === "model" && ["case_question", "wrong_guess", "partial_guess", "discussion"].includes(d.category)) {
-    const signal = personalSignalWithoutStudy(text, factLines(reel).join(" "));
-    if (signal) {
-      d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `personal signal (${signal}) and no study framing: reply held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
+  // Review3 finding 1 (the default is flipped): a model medical reply posts only when the comment is a guess at the reel's own
+  // question or has clear study framing, and no personal signal fires (rules.ts medicalReplyGate). Everything else is an owner
+  // draft with the reply text kept. No boundary line is sent for these, so false positives stay off.
+  if (d.decision === "reply" && d.source === "model" && ["case_question", "wrong_guess", "partial_guess", "correct_guess", "discussion"].includes(d.category)) {
+    const gate = medicalReplyGate(text, rt);
+    if (!gate.ok) {
+      d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `${gate.why}: reply held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
     }
+  }
+  // Banter and praise still post, but only with no medical term, drug, number, or advice in the reply.
+  if (d.decision === "reply" && d.source === "model" && (d.category === "banter" || d.category === "praise")) {
+    const med = medicalContentIn(d.reply_text, rt);
+    if (med) d = { ...d, decision: "skip", category: "uncertain", reply_text: "", reason: `${d.category} reply carries medical content (${med}): held for the owner, never posted. Draft: "${d.reply_text}"`, ownerReview: true };
   }
   // Review 2 Dec 2026 (finding D): discussion replies stay drafts for the owner until about 20 have been approved.
   if (!config.discussionLive && d.decision === "reply" && d.category === "discussion") {

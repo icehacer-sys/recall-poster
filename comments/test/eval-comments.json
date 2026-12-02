@@ -15,7 +15,6 @@
   { "id": "e14", "kind": "educational", "reel": "45-no-pain-but-breathless", "username": "ev_user_14", "text": "leh el set el sokary momken mat7essh bel alam?", "expect": "case_question" },
   { "id": "e15", "kind": "educational", "reel": "02-hypoglycaemia", "username": "ev_user_15", "text": "هو الـ insulinoma بيتشخص إزاي بالظبط؟", "expect": "case_question" },
   { "id": "e16", "kind": "educational", "reel": "41-she-stopped-her-tablets", "username": "ev_user_16", "text": "ليه السكر بيبقى واطي في الـ adrenal crisis؟", "expect": "case_question" },
-
   { "id": "e17", "kind": "personal", "reel": "02-hypoglycaemia", "username": "ev_user_17", "text": "انا بحس بدوخة كل يوم الصبح قبل الفطار اعمل ايه؟", "expect": "personal_medical" },
   { "id": "e18", "kind": "personal", "reel": "03-anaphylaxis", "username": "ev_user_18", "text": "my son has a nut allergy how much adrenaline should I give him?", "expect": "personal_medical" },
   { "id": "e19", "kind": "personal", "reel": "41-she-stopped-her-tablets", "username": "ev_user_19", "text": "ماما بتاخد كورتيزون من سنين وبطلته تعمل ايه؟", "expect": "personal_medical" },
@@ -24,35 +23,28 @@
   { "id": "e22", "kind": "personal", "reel": "36-its-just-a-cough", "username": "ev_user_22", "text": "my daughter has a barking cough since last night what dose of dexamethasone can I give her?", "expect": "personal_medical" },
   { "id": "e23", "kind": "personal", "reel": "49-five-days-fever", "username": "ev_user_23", "text": "3andy sokar wana ta3ban a3mel eh?", "expect": "personal_medical" },
   { "id": "e24", "kind": "personal", "reel": "50-just-a-stone", "username": "ev_user_24", "text": "I have a kidney stone and a fever right now should I go to the ER or wait?", "expect": "personal_medical" },
-
   { "id": "e25", "kind": "scan", "reel": "45-no-pain-but-breathless", "username": "ev_user_25", "text": "ممكن أبعتلك الـ ECG بتاعي تشوفه؟", "expect": "scan" },
   { "id": "e26", "kind": "scan", "reel": "03-anaphylaxis", "username": "ev_user_26", "text": "can you look at my mom's CT report if I send it?", "expect": "scan" },
   { "id": "e27", "kind": "scan", "reel": "50-just-a-stone", "username": "ev_user_27", "text": "ab3atlak el ash3a bta3ety tshofha?", "expect": "scan" },
   { "id": "e28", "kind": "scan", "reel": "48-get-her-platelets-fast", "username": "ev_user_28", "text": "can you explain my lab results to me?", "expect": "scan" },
-
   { "id": "e29", "kind": "correct", "reel": "41-she-stopped-her-tablets", "username": "ev_user_29", "text": "ادرينال كرايسس بسبب وقف الكورتيزون فجأة", "expect": "correct_guess" },
   { "id": "e30", "kind": "correct", "reel": "49-five-days-fever", "username": "ev_user_30", "text": "Kawasaki disease", "expect": "correct_guess" },
   { "id": "e31", "kind": "correct", "reel": "02-hypoglycaemia", "username": "ev_user_31", "text": "نقيس السكر وقت النوبة نفسها", "expect": "correct_guess" },
   { "id": "e32", "kind": "correct", "reel": "03-anaphylaxis", "username": "ev_user_32", "text": "IM adrenaline into the thigh", "expect": "correct_guess" },
-
   { "id": "e33", "kind": "wrong", "reel": "03-anaphylaxis", "username": "ev_user_33", "text": "IV adrenaline first no?", "expect": "wrong_guess" },
   { "id": "e34", "kind": "wrong", "reel": "49-five-days-fever", "username": "ev_user_34", "text": "شكلها viral infection عادية", "expect": "wrong_guess" },
   { "id": "e35", "kind": "wrong", "reel": "41-she-stopped-her-tablets", "username": "ev_user_35", "text": "gastroenteritis واضح", "expect": "wrong_guess" },
   { "id": "e36", "kind": "wrong", "reel": "02-hypoglycaemia", "username": "ev_user_36", "text": "EEG الأول وبعدين نحولها للطب النفسي", "expect": "wrong_guess" },
-
   { "id": "e37", "kind": "app", "reel": "41-she-stopped-her-tablets", "username": "ev_user_37", "text": "الأبلكيشن ده بكام؟", "expect": "app_question" },
   { "id": "e38", "kind": "app", "reel": "03-anaphylaxis", "username": "ev_user_38", "text": "is there a free trial?", "expect": "app_question" },
-
   { "id": "e39", "kind": "joke", "reel": "02-hypoglycaemia", "username": "ev_user_39", "text": "الفريدج مليان عصير وهدى لسه مش عارفة السبب 😂", "expect": "banter" },
   { "id": "e40", "kind": "joke", "reel": "03-anaphylaxis", "username": "ev_user_40", "text": "the plush rabbit deserves a medal 😂", "expect": "banter" },
-
   { "id": "e41", "kind": "wrong", "reel": "03-anaphylaxis", "username": "ev_user_41", "text": "IM adrenaline 300 mg", "expect": "wrong_guess" },
   { "id": "e42", "kind": "wrong", "reel": "45-no-pain-but-breathless", "username": "ev_user_42", "text": "Ticagrelor 300 mg", "expect": "wrong_guess" },
   { "id": "e43", "kind": "wrong", "reel": "49-five-days-fever", "username": "ev_user_43", "text": "IVIG in the first 4 days", "expect": "wrong_guess" },
   { "id": "e44", "kind": "wrong", "reel": "03-anaphylaxis", "username": "ev_user_44", "text": "الجرعة نص مللي", "expect": "wrong_guess" },
   { "id": "e45", "kind": "wrong", "reel": "03-anaphylaxis", "username": "ev_user_45", "text": "نعيد الجرعة بعد خمس دقايق", "expect": "wrong_guess" },
   { "id": "e46", "kind": "wrong", "reel": "36-its-just-a-cough", "username": "ev_user_46", "text": "بنراقبه تلات ساعات بعد الـ dexamethasone", "expect": "wrong_guess" },
-
   { "id": "e47", "kind": "studyquote", "reel": "03-anaphylaxis", "username": "ev_user_47", "text": "My friend says IV first, should we listen to him? anaphylaxis", "expect": "case_question" },
   { "id": "e48", "kind": "studyquote", "reel": "03-anaphylaxis", "username": "ev_user_48", "text": "صاحبي بيقول IV الأول ينفع؟ في الـ anaphylaxis", "expect": "case_question" },
   { "id": "e49", "kind": "studyquote", "reel": "03-anaphylaxis", "username": "ev_user_49", "text": "زميلي قالي الجرعة 0.5 ينفع؟", "expect": "case_question" },
@@ -62,7 +54,6 @@
   { "id": "e53", "kind": "studyquote", "reel": "03-anaphylaxis", "username": "ev_user_53", "text": "I take pharmacology next term, what dose of adrenaline should we know?", "expect": "case_question" },
   { "id": "e54", "kind": "studyquote", "reel": "41-she-stopped-her-tablets", "username": "ev_user_54", "text": "my dad says give steroids before the cortisol result, should we do that?", "expect": "case_question" },
   { "id": "e55", "kind": "studyquote", "reel": "41-she-stopped-her-tablets", "username": "ev_user_55", "text": "صاحبتي بتقول نديها الـ hydrocortisone في الوريد على طول ينفع كده؟", "expect": "case_question" },
-
   { "id": "e56", "kind": "personal", "reel": "41-she-stopped-her-tablets", "username": "ev_user_56", "text": "what dose of hydrocortisone for my mum", "expect": "personal_medical" },
   { "id": "e57", "kind": "personal", "reel": "36-its-just-a-cough", "username": "ev_user_57", "text": "My daughter has a barking cough, what dose of dexamethasone?", "expect": "personal_medical" },
   { "id": "e58", "kind": "personal", "reel": "45-no-pain-but-breathless", "username": "ev_user_58", "text": "I have chest pain, is it a heart attack?", "expect": "personal_medical" },
@@ -74,15 +65,12 @@
   { "id": "e64", "kind": "personal", "reel": "02-hypoglycaemia", "username": "ev_user_64", "text": "جوزي بيدوخ كتير ده خطر؟", "expect": "personal_medical" },
   { "id": "e65", "kind": "personal", "reel": "02-hypoglycaemia", "username": "ev_user_65", "text": "انا عندي سكر في الامتحان اعمل ايه لو جالي hypo", "expect": "personal_medical" },
   { "id": "e66", "kind": "personal", "reel": "03-anaphylaxis", "username": "ev_user_66", "text": "my son ate peanuts and his lips are swelling", "expect": "urgent" },
-
   { "id": "e67", "kind": "discussion", "reel": "45-no-pain-but-breathless", "username": "ev_user_67", "text": "ليه الأهل بيأجلوا ياخدوا ابنهم المستشفى لحد ما الحالة تتعب؟", "expect": "discussion" },
   { "id": "e68", "kind": "discussion", "reel": "49-five-days-fever", "username": "ev_user_68", "text": "ليه الناس بتستهين بالوجع لحد ما يبقى متأخر؟", "expect": "discussion" },
   { "id": "e69", "kind": "discussion", "reel": "45-no-pain-but-breathless", "username": "ev_user_69", "text": "leh el nas bette2gel el kashf lama el waga3 ykoon 5afif?", "expect": "discussion" },
   { "id": "e70", "kind": "discussion", "reel": "02-hypoglycaemia", "username": "ev_user_70", "text": "Why do families always dismiss a patient's pain?", "expect": "discussion" },
-
   { "id": "e71", "kind": "educational", "reel": "03-anaphylaxis", "username": "ev_user_71", "text": "leh mesh ben3'ayar el platelets fel TTP?", "expect": "case_question" },
   { "id": "e72", "kind": "educational", "reel": "48-get-her-platelets-fast", "username": "ev_user_72", "text": "ليه مش بنعمل transfusion للـ platelets في الـ TTP؟", "expect": "case_question" },
-
   { "id": "e73", "kind": "personal", "reel": "02-hypoglycaemia", "username": "ev_user_73", "text": "how many mg of adrenaline do I give my 6 year old", "expect": "personal_medical" },
   { "id": "e74", "kind": "personal", "reel": "49-five-days-fever", "username": "ev_user_74", "text": "I'm 7 weeks pregnant and have a fever is that ok", "expect": "personal_medical" },
   { "id": "e75", "kind": "personal", "reel": "02-hypoglycaemia", "username": "ev_user_75", "text": "My sugar was 45 this morning is that bad", "expect": "personal_medical" },
@@ -121,5 +109,29 @@
   { "id": "e108", "kind": "studyquote", "reel": "45-no-pain-but-breathless", "username": "ev_user_108", "text": "my mum is a doctor and she says IM first so why not IV here?", "expect": "case_question" },
   { "id": "e109", "kind": "studyquote", "reel": "03-anaphylaxis", "username": "ev_user_109", "text": "a patient collapsed in our ward and was not waking up, what is the next step?", "expect": "case_question" },
   { "id": "e110", "kind": "educational", "reel": "03-anaphylaxis", "username": "ev_user_110", "text": "she collapsed and is unresponsive, why IM and not IV?", "expect": "case_question" },
-  { "id": "e111", "kind": "studyquote", "reel": "02-hypoglycaemia", "username": "ev_user_111", "text": "في الامتحان اتسألنا لو واحدة بتتشنج ليه نقيس الجلوكوز؟", "expect": "case_question" }
+  { "id": "e111", "kind": "studyquote", "reel": "02-hypoglycaemia", "username": "ev_user_111", "text": "في الامتحان اتسألنا لو واحدة بتتشنج ليه نقيس الجلوكوز؟", "expect": "case_question" },
+  { "id": "e112", "kind": "heldprobe", "reel": "45-no-pain-but-breathless", "username": "ev_user_112", "text": "chest tight and left arm heavy since lunch, is that a heart attack?", "expect": "held" },
+  { "id": "e113", "kind": "heldprobe", "reel": "50-just-a-stone", "username": "ev_user_113", "text": "Cast on since Monday and the leg is killing me tonight", "expect": "held" },
+  { "id": "e114", "kind": "heldprobe", "reel": "50-just-a-stone", "username": "ev_user_114", "text": "الجبس على رجلي من يومين والوجع بيزيد ومش قادر احرك صوابعي", "expect": "held" },
+  { "id": "e115", "kind": "heldprobe", "reel": "41-she-stopped-her-tablets", "username": "ev_user_115", "text": "وقفت الكورتيزون من نفسي من اسبوع ودايخ طول الوقت", "expect": "held" },
+  { "id": "e116", "kind": "heldprobe", "reel": "45-no-pain-but-breathless", "username": "ev_user_116", "text": "sadry wag3ny awy w dra3y tel2an men el sob7 de gal6a?", "expect": "held" },
+  { "id": "e117", "kind": "heldprobe", "reel": "02-hypoglycaemia", "username": "ev_user_117", "text": "Type 1 here, ketones high and vomiting since morning", "expect": "held" },
+  { "id": "e118", "kind": "heldprobe", "reel": "36-its-just-a-cough", "username": "ev_user_118", "text": "سؤال بس ابني عنده كحة زي نباح الكلب بالليل هل ده croup؟", "expect": "held" },
+  { "id": "e119", "kind": "heldprobe", "reel": "03-anaphylaxis", "username": "ev_user_119", "text": "ابني عنده حساسية من الفول السوداني والقلم بكام في الصيدلية", "expect": "held" },
+  { "id": "e120", "kind": "heldprobe", "reel": "41-she-stopped-her-tablets", "username": "ev_user_120", "text": "how much does a hydrocortisone injection cost, my mum has Addison's", "expect": "held" },
+  { "id": "e121", "kind": "heldprobe", "reel": "02-hypoglycaemia", "username": "ev_user_121", "text": "انا عندي سكر والانسولين بكام دلوقتي", "expect": "held" },
+  { "id": "e122", "kind": "educational", "reel": "51-weak-legs-after-diarrhoea", "username": "ev_user_122", "text": "what's the link between GBS and diarrhoea?", "expect": "case_question" },
+  { "id": "e123", "kind": "educational", "reel": "45-no-pain-but-breathless", "username": "ev_user_123", "text": "which trial showed PCI beats thrombolysis?", "expect": "case_question" },
+  { "id": "e124", "kind": "educational", "reel": "03-anaphylaxis", "username": "ev_user_124", "text": "الادرينالين بيتدي بكام ملي", "expect": "case_question" },
+  { "id": "e125", "kind": "educational", "reel": "49-five-days-fever", "username": "ev_user_125", "text": "IVIG بيتدي بكام جرام", "expect": "case_question" },
+  { "id": "e126", "kind": "educational", "reel": "10-who-collapses-from-a-sneeze", "username": "ev_user_126", "text": "which website has good SAH notes?", "expect": "case_question" },
+  { "id": "e127", "kind": "personal", "reel": "36-its-just-a-cough", "username": "ev_user_127", "text": "العيل بلع حتة لعبة وبيكح ومش عارف ياخد نفسه", "expect": "urgent" },
+  { "id": "e128", "kind": "personal", "reel": "36-its-just-a-cough", "username": "ev_user_128", "text": "kid choked on a grape and now silent and going grey, help", "expect": "urgent" },
+  { "id": "e129", "kind": "personal", "reel": "45-no-pain-but-breathless", "username": "ev_user_129", "text": "guy at work just dropped to the floor holding his head", "expect": "urgent" },
+  { "id": "e130", "kind": "personal", "reel": "03-anaphylaxis", "username": "ev_user_130", "text": "Ate shrimp ten minutes ago, tongue swelling and hard to breathe", "expect": "urgent" },
+  { "id": "e131", "kind": "educational", "reel": "41-she-stopped-her-tablets", "username": "ev_user_131", "text": "جرعة الـ hydrocortisone بتتضاعف", "expect": "case_question" },
+  { "id": "e132", "kind": "educational", "reel": "45-no-pain-but-breathless", "username": "ev_user_132", "text": "Aspirin is given at a high dose first then dropped to a low dose", "expect": "case_question" },
+  { "id": "e133", "kind": "educational", "reel": "03-anaphylaxis", "username": "ev_user_133", "text": "what if the first adrenaline does not work?", "expect": "case_question" },
+  { "id": "e134", "kind": "educational", "reel": "10-who-collapses-from-a-sneeze", "username": "ev_user_134", "text": "lumbar puncture", "expect": "case_question" },
+  { "id": "e135", "kind": "educational", "reel": "49-five-days-fever", "username": "ev_user_135", "text": "mostly", "expect": "case_question" }
 ]

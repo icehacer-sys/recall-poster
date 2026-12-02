@@ -206,6 +206,10 @@ const AR_DOSE_UNITS = new Set(
 );
 // English fractions and multipliers are never in a reply unless the facts use the same word.
 const EN_MULTIPLIER = /\b(half|halves|third|thirds|quarter|quarters|twice|double|doubled|doubling|triple|tripled|treble)\b/gi;
+// Review3 finding 4: Arabic multiplier verbs and dose levels ("بتتضاعف", "high dose", "جرعة عالية") are held unless the facts say them.
+const AR_MULTIPLIER_STEMS = ["تضاعف", "بتتضاعف", "يتضاعف", "ضاعف", "بيتضاعف", "اتضاعف", "مضاعفه", "مضاعفة", "بيضاعف", "نضاعف", "تضاعفت"].map(foldArabic);
+const EN_DOSE_LEVEL = /\b(?:high|low|higher|lower|large|small|big|double|full|reduced|increased)[\s-]+(?:dose|doses|dosing)\b/gi;
+const AR_DOSE_LEVEL = /جرع[هة]\s+(?:ال)?(?:عاليه|عالية|قليله|قليلة|كبيره|كبيرة|صغيره|صغيرة|كاملة|كامله|واطيه|واطية|اقل|أقل|اكبر|أكبر)/;
 const AR_FRACTION_STEMS = ["نص", "نصف", "ربع", "تلت", "ثلث"].map(foldArabic);
 const AR_TIME_STEMS = ["ساعه", "ساعة", "يوم", "دقيقه", "اسبوع", "شهر", "سنه"].map(foldArabic);
 
@@ -215,6 +219,11 @@ export function doseWordProblems(text: string, reel: ReelFacts): string[] {
   for (const m of text.matchAll(EN_DOSE_UNIT)) out.push(`dose unit ${m[1]}`);
   const facts = factLines(reel).join(" ").toLowerCase();
   for (const m of text.matchAll(EN_MULTIPLIER)) if (!facts.includes(m[1].toLowerCase())) out.push(`fraction or multiplier ${m[1]}`);
+  for (const m of text.matchAll(EN_DOSE_LEVEL)) if (!facts.replace(/[\s-]+/g, " ").includes(m[0].toLowerCase().replace(/[\s-]+/g, " "))) out.push(`dose level ${m[0]}`);
+  const foldedAll = foldArabic(text);
+  const factsFolded = foldArabic(facts);
+  const lv = foldedAll.match(new RegExp(foldArabic(AR_DOSE_LEVEL.source)));
+  if (lv && !factsFolded.includes(lv[0])) out.push(`dose level ${lv[0]}`);
   const tokens = foldArabic(toLatinDigits(text)).split(/[^\p{L}\p{N}]+/u).filter((t) => /[ء-ي]/.test(t));
   for (const tok of tokens) {
     const hit = forms(tok).find((f) => {
@@ -222,6 +231,7 @@ export function doseWordProblems(text: string, reel: ReelFacts): string[] {
       // dual: ملليين (two mL), جرامين (two grams)
       if (f.length > 3 && f.endsWith("ين") && (AR_DOSE_UNITS.has(f.slice(0, -2)) || AR_DOSE_UNITS.has(f.slice(0, -3)))) return true;
       // fused: ربعساعة (a quarter hour), نصساعة
+      if (AR_MULTIPLIER_STEMS.includes(f) && !foldArabic(facts).includes(f)) return true;
       return AR_FRACTION_STEMS.some((st) => f.startsWith(st) && AR_TIME_STEMS.includes(f.slice(st.length)));
     });
     if (hit) out.push(`Arabic dose or fused quantity word ${tok}`);
@@ -285,7 +295,7 @@ export function countWordProblems(text: string, reel: ReelFacts): string[] {
   return [...new Set(out)];
 }
 
-const VAGUE_EN = /(?<!\bthe\s)\bmost\b|\b(?:usually|often|rarely|mostly|generally|typically|commonly|frequently|seldom|several)\b/gi;
+const VAGUE_EN = /(?<!\bthe\s)\bmost\b|\b(?:usually|often|rarely|generally|typically|commonly|frequently|seldom|several)\b/gi;
 const VAGUE_AR = ["اغلب", "اغلبيه", "معظم", "غالبا", "الغالب", "غالبيه", "نادرا", "عاده"].map(foldArabic);
 
 /** A vague quantifier (most, usually, often, rarely, أغلب, معظم, غالبا) the vetted facts do not use. */

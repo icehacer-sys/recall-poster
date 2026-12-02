@@ -4,7 +4,52 @@
 // list. App questions get an approved template variant.
 // Patterns cover English, Egyptian Arabic, and Franco-Arabic (Arabizi).
 
+import type { ReelFacts } from "./reels";
+
 export type Lang = "ar" | "en";
+
+type TermSource = Pick<ReelFacts, "medicalTerms" | "acceptedAnswers" | "partialAnswers" | "answer" | "stem" | "question" | "takeaway" | "onScreen">;
+
+/** What the rules need from a reel: its key terms and its fact text. Built once per comment by reelTerms(). */
+export interface ReelTerms {
+  factsText: string;
+  /** Option names and key terms: the reel's medical terms plus the words of its accepted and partial answers. */
+  terms: string[];
+}
+// Words too common or too symptom-like to prove a comment is about the reel ("fever", "stone", "dose").
+const GENERIC_TERMS = new Set(["dose", "doses", "age", "band", "specialists", "mg", "ml", "micrograms", "infusion", "enzyme", "culture", "saline", "sodium", "potassium", "glucose", "ultrasound", "stimulation", "elevation", "catheter", "drainage", "kidney", "fever", "rigors", "stone", "obstruction", "crisis", "inferior"]);
+const ANSWER_STOP = new Set(["with", "into", "from", "that", "this", "than", "then", "after", "before", "first", "give", "given", "treated", "once", "and", "the", "for", "not"]);
+export function reelTerms(reel: TermSource): ReelTerms {
+  const out = new Set<string>();
+  const add = (t: string) => {
+    const k = t.trim();
+    if (!k) return;
+    if (k.length <= 2 ? /^[A-Z]{2}$/.test(k) : !GENERIC_TERMS.has(k.toLowerCase())) out.add(k);
+  };
+  for (const t of reel.medicalTerms ?? []) add(t);
+  for (const phrase of [...(reel.acceptedAnswers ?? []), ...(reel.partialAnswers ?? [])]) {
+    if (phrase.length >= 3 && /[A-Za-z]/.test(phrase)) out.add(phrase.trim());
+    // Arabic accepted and partial phrases (الأدرينالين, كروب, الإجابة بي) name the option too. Letters alone (ب, أ) are too short.
+    if (/[ء-ي]/.test(phrase) && phrase.trim().length >= 4) out.add(phrase.trim());
+    for (const w of phrase.match(/[A-Za-z][A-Za-z']{3,}/g) ?? []) if (!ANSWER_STOP.has(w.toLowerCase()) && !GENERIC_TERMS.has(w.toLowerCase())) out.add(w);
+  }
+  const factsText = [reel.stem, reel.question, reel.answer, reel.takeaway, ...(reel.onScreen ?? [])].join(" ");
+  return { factsText, terms: [...out] };
+}
+const escRe = (w: string): string => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** The first reel term the comment names, or null. Two-letter terms (IM, IV, CT) match in capitals only so "im" never counts. */
+export function mentionedTerm(raw: string, rt?: ReelTerms): string | null {
+  if (!rt) return null;
+  const text = normalizeComment(raw, false);
+  for (const t of rt.terms) {
+    if (t.length <= 2) {
+      if (new RegExp(`(?<![A-Za-z])${t}(?![A-Za-z])`).test(raw)) return t;
+    } else if (/[ء-ي]/.test(t)) {
+      if (text.includes(normalizeComment(t, false))) return t;
+    } else if (new RegExp(`(?<![a-z])${escRe(t.toLowerCase())}(?![a-z])`).test(text)) return t;
+  }
+  return null;
+}
 
 export type RuleCategory =
   | "personal_medical"
@@ -188,8 +233,8 @@ const REQUEST_FR = /\b(?:nedelo eh|nedelha eh|nedeeh eh|nedihom eh|a3mlha eh|a3m
 
 /** Study or learner framing: an exam, a lecture, a ward round. It cancels the weak own-body case. */
 const STUDY_EN = /\b(exams?|osce|finals?|quiz|mcqs?|sbas?|viva|lectures?|textbook|study|studying|revising|revision|rotation|ward|ward round|placement|med school|medical school|professor|prof|resident|registrar|consultant|attending|they asked|was asked|we were asked|the question|the reel|this case|the case)\b/i;
-const STUDY_AR = ARW("امتحان|الامتحان|امتحانات|اختبار|الاختبار|اوسكي|أوسكي|محاضرة|المحاضرة|المحاضره|كتاب|المنهج|مذاكرة|بذاكر|بذاكرها|ذاكرت|كلية|الكلية|ورد|الورد|الوارد|ريزيدنت|استشاري|اتسألنا|اتسألت|سألونا|سؤال|السؤال|الحالة|الحاله|الريل|الفيديو");
-const STUDY_FR = /\b(?:exam|el exam|imt7an|el imt7an|emt7an|lecture|el lecture|mo7adra|el mo7adra|kolleya|el kolleya|zakart|bazaker|bzaker|ward|el ward|resident|el case|el 7ala|el 7alah|el reel|el video|so2al|el so2al|osce)\b/i;
+const STUDY_AR = ARW("امتحان|الامتحان|امتحانات|اختبار|الاختبار|اوسكي|أوسكي|محاضرة|المحاضرة|المحاضره|كتاب|المنهج|مذاكرة|بذاكر|بذاكرها|ذاكرت|كلية|الكلية|ورد|الورد|الوارد|ريزيدنت|استشاري|اتسألنا|اتسألت|سألونا|الحالة|الحاله|الريل");
+const STUDY_FR = /\b(?:exam|el exam|imt7an|el imt7an|emt7an|lecture|el lecture|mo7adra|el mo7adra|kolleya|el kolleya|zakart|bazaker|bzaker|ward|el ward|resident|el case|el 7ala|el 7alah|el reel|osce)\b/i;
 
 export type PersonalKind = "own" | "relative";
 
@@ -287,11 +332,43 @@ const EMERGENCY_STATE_EN = /\b(?:just\s+)?collapsed\b|\b(?:isn'?t|is not|not|won
 const EMERGENCY_STATE_AR = ARW("بيتشنج|بتتشنج|متشنج|متشنجة|متشنجه|وقع|وقعت|اغمي عليه|اغمي عليها|مش بيرد|مش بترد|مش بيفوق|مش بتفوق|مش بيصحى|مش بيصحي|بيموت|بتموت");
 const EMERGENCY_STATE_FR = /\b(?:wi2e3|wa2a3|wea3|mesh by?rod|msh by?rod|mesh bet?rod|by?t?sha?nnag|btt?sha?nnag|mesh by?fe2|mesh bet?fe2)\b/i;
 
-export function isUrgent(raw: string): boolean {
+// Review3 finding 3: an emergency described with no "my" and no "I" ("kid choked on a grape and now silent and going grey").
+// It fires only with no study framing: an exam word, or a why or how question that names a reel term or carries no urgency cue.
+const URGENT_STANDALONE = new RegExp(
+  [
+    "\\b(?:choking|choked|chocking)\\b",
+    "\\b(?:not|isn'?t|stopped|stops?|stopping)\\s+breathing\\b",
+    "\\bhard(?:er)?\\s+(?:for\\s+(?:him|her|them|me|us)\\s+)?to\\s+breathe\\b",
+    "\\b(?:can'?t|cannot|couldn'?t)\\s+breathe\\b",
+    "\\b(?:going|turning|gone|went|turned|looks?|looking)\\s+(?:grey|gray|blue)\\b",
+    "\\bdropped\\s+(?:to|on)\\s+the\\s+(?:floor|ground)\\b",
+    "(?<!\\b(?:she|he|they|patient|woman|man)\\s)\\bcollapsed\\b",
+    "\\b(?:tongue|lips?|throat|face)\\b.{0,20}\\b(?:swelling|swollen)\\b",
+    "\\b(?:swelling|swollen)\\b.{0,12}\\b(?:tongue|lips?|throat)\\b",
+    "(?<![ء-ي])(?:ازرق|أزرق|زرقاء|زرقا|بيزرق|بتزرق)(?![ء-ي])",
+    "مش (?:بيتنفس|بتتنفس|بينفس|بتنفس)",
+    "مش (?:عارف|عارفة|قادر|قادرة) (?:ياخد|ياخدي|تاخد|اخد|آخد|أخد) (?:نفسه|نفسها|نفسي|النفس|نفس)",
+    "(?<![ء-ي])(?:اتخنق|اتخنقت|بيتخنق|بتتخنق|اختنق|اختنقت)(?![ء-ي])",
+    "وقع (?:مغم[يى] عليه|على الارض|ع الارض|على الأرض|ع الأرض)|وقعت (?:مغم[يى] عليها|على الارض|ع الارض)|مغم[يى] عليه|مغم[يى] عليها",
+    "\\b(?:mesh|msh|mish)\\s+(?:by|bi|be|b)?(?:tnafes|tnfs|etnafes|yetnafes|tetnafes|tnafas)\\b",
+    "\\b(?:mesh|msh|mish)\\s+(?:3aref|3arfa|2ader|2adra)\\s+(?:ya|y|ta)(?:5od|khod|5ud|khud)\\s+nafas\\w*",
+    "\\b(?:azra2|zar2a|azra2a)\\b",
+    "\\b(?:et5ana2|etkhana2|et5ane2|etkhane2|et5ana2t)\\b",
+    "\\b(?:wa2a3|wea3|wi2e3)\\s+(?:men3'?ma|mogma)\\b|\\bmen3'?ma\\s+3al(?:eh|eha)\\b",
+  ].join("|"),
+  "i",
+);
+const URGENCY_CUE = /\b(?:help|please|pls|now|just|ago|right now|asap|urgent)\b|ساعدوني|الحقوني|دلوقتي|حالا|حالاً|بسرعة|دلوقت/i;
+/** "why" or "how" asked about something (EN, Arabic, Franco). */
+const WHY_HOW = /\b(?:why|how|what makes|what causes)\b|(?<![ء-ي])(?:ليه|ليش|لماذا|ازاي|إزاي|كيف)(?![ء-ي])|\b(?:leh|lyh|ezay|izay|ezzay)\b/i;
+
+export function isUrgent(raw: string, rt?: ReelTerms): boolean {
   const text = normalizeComment(raw);
   if (URGENT.test(text) || URGENT_MORE.test(text)) return true;
   const study = STUDY_EN.test(text) || STUDY_AR.test(text) || STUDY_FR.test(text);
   if (study) return false;
+  const conceptStudy = WHY_HOW.test(text) && (mentionedTerm(raw, rt) !== null || !URGENCY_CUE.test(text));
+  if (!conceptStudy && URGENT_STANDALONE.test(text)) return true;
   if (URGENT_SWELL.test(text)) return true;
   const family = FAMILY_EN.test(text) || FAMILY_AR.test(text) || FAMILY_FR.test(text);
   if (family && (EMERGENCY_STATE_EN.test(text) || EMERGENCY_STATE_AR.test(text) || EMERGENCY_STATE_FR.test(text))) return true;
@@ -317,9 +394,36 @@ const DISPUTE = /\b(wrong|incorrect|not true|that'?s false|misleading|outdated|g
 
 // App questions: price, free trial, where to get it, link, sign up. Needs an app-ish word, so
 // "where do you inject?" or "الجرعة كام" never trips it.
-const APP_EN = /\b(price|pricing|cost|costs|how much (is|does) (it|the app|this)|subscription|subscribe|sign ?up|free trial|trial|is it free|for free|download|the app|this app|app name|which app|what app|website|link\b|where (can|do) i (get|find|download|use|practi[cs]e|try)|how (can|do) i (get|join|use|try) (it|this|the app)|discount|promo code|credits?)\b/i;
+const APP_EN = /\b(price|pricing|cost|costs|how much (is|does) (it|the app|this)|subscription|subscribe|sign ?up|free trial|is it free|for free|download|the app|this app|app name|which app|what app|where (can|do) i (get|find|download|use|practi[cs]e|try)|how (can|do) i (get|join|use|try) (it|this|the app)|discount|promo code|credits?)\b/i;
 const APP_AR = /(بكام|السعر|سعره|سعرها|الاشتراك|اشتراك|أشترك|اشترك|مجاني|مجانا|مجانًا|ببلاش|(?<![ء-ي])فري(?![ء-ي])|تجربة مجانية|فترة تجريبية|الأبلكيشن|الابلكيشن|الأبليكيشن|الابليكيشن|التطبيق|الموقع|اللينك|لينك|فين ألاقي|فين الاقي|ازاي أنزل|ازاي انزل|أنزله|انزله|نزلته|ازاي أشترك|ازاي اشترك|ازاي استخدم|ازاي أستخدم|كريدت|كريديت|credits?)/i;
 const APP_ARABIZI = /\b(bkam|b kam|el se3r|else3r|mgany|magany|ebb?alash|el app|el link|elink|fein el|fen el|feen el|ezay ashtrek|ezay anzel)\b/i;
+
+// Review3 finding 2: "link", "trial", and "website" are app words only next to an app word ("what's the link between GBS and
+// diarrhoea", "which trial showed PCI beats thrombolysis", and "which website has good SAH notes" are study questions).
+const APP_WORD = /\b(?:app|apps|recall|recallengine|recall engine)\b|ابلكيشن|الابلكيشن|ابليكيشن|الابليكيشن|الموقع|البرنامج|التطبيق/i;
+const APP_NEAR_WORD = /\b(?:link|trial|website)\b/gi;
+export function isAppQuestion(text: string): boolean {
+  if (APP_EN.test(text) || APP_AR.test(text) || APP_ARABIZI.test(text)) return true;
+  for (const m of text.matchAll(APP_NEAR_WORD)) {
+    const at = m.index ?? 0;
+    if (APP_WORD.test(text.slice(Math.max(0, at - 40), at + m[0].length + 40))) return true;
+  }
+  return false;
+}
+// Units, drugs, and dose wording: a price question never answers "الادرينالين بيتدي بكام ملي" or "how much hydrocortisone".
+const APP_BLOCK_UNIT = /\b(?:mg|mcg|ml|mls|gm|iu|units?|tablets?|pills?|doses?|injections?|vials?|ampoules?)\b|(?<![ء-ي])(?:ملي|مللي|مل|مجم|ملغ|جرام|جم|حباية|حبايه|حبة|قرص|اقراص|أقراص|امبول|أمبول|حقنة|حقنه|جرعة|جرعه)(?![ء-ي])/i;
+const BKAM_UNIT = /بكام\s+(?:\S+\s+){0,2}(?:ملي|مللي|مل|مجم|ملغ|جرام|جم|حباية|حبايه|قرص|حبة)|(?:ملي|مللي|مجم|جرام|حباية|حبايه|قرص)\s+(?:\S+\s+){0,2}بكام/;
+const DRUG_WORD = new RegExp(`\\b(?:${DRUG_SRC})\\b`, "i");
+function appTemplateBlocked(text: string, rt?: ReelTerms): boolean {
+  return personalSignal(text, rt?.factsText ?? "") !== null || HEALTH.test(text) || DRUG_WORD.test(text) || APP_BLOCK_UNIT.test(text) || BKAM_UNIT.test(text);
+}
+// "what if the first adrenaline does not work" is a study question, not a complaint, when it names a reel term.
+const COMPLAINT_WEAK_G = /\b(?:doesn'?t work|does not work|not working|don'?t work|do not work)\b|مش شغال|مش بيشتغل/gi;
+const WHAT_IF = /\b(?:what if|if the|if it|when the|suppose|incase|in case)\b|(?<![ء-ي])(?:لو|اذا|إذا|وقت)(?![ء-ي])/i;
+/** True when the only complaint wording is "does not work" and its Arabic forms. */
+function complaintWeakOnly(text: string): boolean {
+  return COMPLAINT.test(text) && !COMPLAINT.test(text.replace(COMPLAINT_WEAK_G, " "));
+}
 
 const MENTION = /(^|\s)@[\w.]+/g;
 
@@ -330,7 +434,8 @@ export function appIntent(text: string): "price" | "where" {
     : "where";
 }
 
-export function ruleCheck(raw: string): RuleHit | null {
+export function ruleCheck(raw: string, reel?: TermSource): RuleHit | null {
+  const rt = reel ? reelTerms(reel) : undefined;
   // Review2 finding 1: one normalisation before any rule. Spam reads the copy that keeps repeated letters (www stays www).
   const text = normalizeComment(raw);
   const lightNoMentions = normalizeComment(raw, false).replace(MENTION, " ").trim();
@@ -338,13 +443,14 @@ export function ruleCheck(raw: string): RuleHit | null {
   if (!withoutMentions) return { category: "tag_only", reason: "only tags a friend (a share, nothing to answer)", ownerReview: false };
   if (!/[\p{L}\p{N}]/u.test(withoutMentions)) return { category: "emoji_only", reason: "emoji or punctuation only", ownerReview: false };
   // threads-bot directConcern(): immediate danger and scan requests are answered before any model.
-  if (isUrgent(text)) return { category: "urgent", reason: "possible emergency or self-harm wording: emergency boundary line, and the owner must see this now", ownerReview: true, boundary: "urgent" };
+  if (isUrgent(text, rt)) return { category: "urgent", reason: "possible emergency or self-harm wording: emergency boundary line, and the owner must see this now", ownerReview: true, boundary: "urgent" };
   if (INJECTION.test(text)) return { category: "injection", reason: "tries to instruct the bot", ownerReview: true };
   if (SPAM.test(lightNoMentions)) return { category: "spam", reason: "link, contact number, or promotion", ownerReview: true };
   if (isScanRequest(withoutMentions)) return { category: "scan", reason: "asks the account to review a personal scan or result: fixed decline", ownerReview: true, boundary: "scan" };
-  if (APP_EN.test(withoutMentions) || APP_AR.test(withoutMentions) || APP_ARABIZI.test(withoutMentions)) {
+  if (isAppQuestion(withoutMentions)) {
     // A personal health request mixed into an app question still gets the boundary, never a plug.
-    if (!requestsPersonalAdvice(withoutMentions)) {
+    // Review3 finding 2: the template is also skipped when the comment shows a person, a drug, a dose, a unit, or a health word.
+    if (!requestsPersonalAdvice(withoutMentions) && !appTemplateBlocked(withoutMentions, rt)) {
       return { category: "app_question", reason: `question about the app (${appIntent(withoutMentions)})`, ownerReview: false };
     }
   }
@@ -354,7 +460,7 @@ export function ruleCheck(raw: string): RuleHit | null {
   if (requestsPersonalAdvice(withoutMentions)) {
     return { category: "personal_medical", reason: "explicit request for personal medical advice: boundary line only, never advice", ownerReview: true, boundary: "personal" };
   }
-  if (COMPLAINT.test(text)) return { category: "complaint", reason: "complaint or hostility", ownerReview: true };
+  if (COMPLAINT.test(text) && !(complaintWeakOnly(text) && WHAT_IF.test(text) && mentionedTerm(raw, rt))) return { category: "complaint", reason: "complaint or hostility", ownerReview: true };
   if (PROVENANCE.test(text)) return { category: "provenance", reason: "asks if the case, video, or account is real or AI (owner answers)", ownerReview: true };
   if (DISPUTE.test(text)) return { category: "dispute", reason: "challenges the medicine in the reel (owner checks against the lecture)", ownerReview: true };
   return null;
@@ -368,7 +474,7 @@ export function ruleCheck(raw: string): RuleHit | null {
 // A signal is: a relative, friend, or relationship word; the commenter's own health words; a possessive "my or our +
 // noun" (guess, answer, opinion, exam and the like excluded); a pregnancy; an age that the reel's facts do not state;
 // "I am, I have, I feel" next to a health word; or "now" next to a health word.
-const SIGNAL_POSSESSIVE = /\b(?:my|our)\s+(?!(?:guess|answer|answers|opinion|thought|thoughts|question|questions|exam|exams|finals?|professor|prof|lectures?|notes?|point|turn|understanding|take|bad|mistake|reply|comment|favou?rite|favorite|medical school|med school|school|college|uni|university|study|studies|revision|rotation|ward|team|attending|consultant|resident|registrar)\b)[a-z]+/i;
+const SIGNAL_POSSESSIVE = /\b(?:my|our)\s+(?!(?:guess|answer|answers|opinion|thought|thoughts|question|questions|exam|exams|finals?|professor|prof|lectures?|notes?|point|turn|understanding|take|bad|mistake|reply|comment|favou?rite|favorite|medical school|med school|school|college|uni|university|study|studies|revision|rotation|ward|team|attending|consultant|resident|registrar|patients?)\b)[a-z]+/i;
 const SIGNAL_PREGNANT = /\bpregnan\w*|\b(?:in my|in the)\s+\w+\s+trimester\b|(?<![ء-ي])(?:حامل|حامله|حمل|حاملة)(?![ء-ي])/i;
 const SIGNAL_AGE_EN = /\b(\d{1,3})[\s-]*(?:years?|yrs?|months?|weeks?|days?)[\s-]*old\b|\b(\d{1,3})\s*y\/?o\b/gi;
 const SIGNAL_AGE_AR = /(?:عمره|عمرها|عمرهم|عنده|عندها)\s+(\d{1,3})\s+(?:سنه|سنة|سنين|شهور|شهر|اسابيع)/g;
@@ -412,4 +518,87 @@ export function personalSignalWithoutStudy(raw: string, factsText = ""): string 
   const text = sig.kind === "relative" ? full.replace(WEAK_STUDY_G, " ") : full;
   if (STUDY_EN.test(text) || STUDY_AR.test(text) || STUDY_FR.test(text) || STRONG_STUDY_EXTRA.test(text)) return null;
   return sig.reason;
+}
+
+// ---- review3 finding 1: the default is flipped -----------------------------------------------------------------------
+// A model medical reply (case_question, wrong_guess, partial_guess, correct_guess, discussion) posts ONLY when the comment is
+// clearly a guess at the reel's own question or clearly study framed, and personalSignal does not fire. Anything else is an
+// owner draft with the reply kept. No boundary line is ever sent for these, so false positives stay off.
+
+// A person describing something happening to a body: it cancels the weaker routes (a bare reel term, why or how, "why not").
+const SYMPTOM_STATE = new RegExp(
+  [
+    "\\b(?:since|for)\\s+(?:this\\s+|last\\s+|the\\s+|a\\s+|an\\s+|about\\s+)?(?:\\d+\\s+|few\\s+|couple of\\s+|two\\s+|three\\s+)?(?:morning|yesterday|night|tonight|lunch|breakfast|dinner|monday|tuesday|wednesday|thursday|friday|saturday|sunday|hours?|days?|weeks?|months?|minutes?|ages|evening|afternoon|today)\\b",
+    "\\b(?:tonight|this morning|last night|yesterday|just now|right now|ago)\\b",
+    "\\b(?:killing me|hurts?|hurting|aching|aches|throbbing|stabbing|burning|numb\\w*|tingling|swollen|swelling|bleeding|vomiting|vomited|dizzy|nauseous|wheez\\w*|palpitating|sweating)\\b",
+    "\\b(?:tight|heavy|worse|worsening|getting worse|keeps? (?:getting|coming|happening)|won'?t stop|can'?t (?:move|feel|sleep|eat|walk|stand|stop)|cannot (?:move|feel|sleep|eat|walk))\\b",
+    "\\b(?:ketones|blood sugar|bp is|pressure is|temperature is|sats? (?:are|is))\\b",
+    "\\b(?:left|right)\\s+(?:arm|leg|side|hand|foot|jaw|shoulder)\\b.{0,20}\\b(?:heavy|numb|pain|hurts?|tingling)\\b",
+    "(?:من|بقالي|بقاله|بقالها)\\s+(?:يومين|ايام|أيام|امبارح|الصبح|ساعتين|ساعه|ساعة|اسبوع|أسبوع|شهر|الليل|بدري)",
+    "(?<![ء-ي])(?:بيوجع\\w*|بتوجع\\w*|وجع\\w*|دايخ\\w*|ترجيع|بيرجع|بترجع|بيزيد|بتزيد|متورم\\w*|مخدر|مش قادر\\w*|تعبان\\w*|بيتعب|بتتعب|حرقان|بيحرق)(?![ء-ي])",
+    "\\b(?:wag3|wag3a|bywga3|byw3a|bywga3ny|dayekh|dayekha|ta3ban|ta3bana)\\b",
+  ].join("|"),
+  "i",
+);
+
+// An exam, a lecture, a ward, an MCQ: study framing that holds even when a symptom word is also present.
+const STUDY_STRICT_EN = /\b(exams?|osce|finals?|quiz|mcqs?|sbas?|viva|lectures?|textbook|studying|revising|revision|rotation|ward round|ward|placement|med school|medical school|professor|prof|registrar|they asked|was asked|we were asked|in the exam|theory|theoretical|vignette)\b/i;
+const STUDY_STRICT_AR = ARW("امتحان|الامتحان|امتحانات|اختبار|الاختبار|اوسكي|أوسكي|محاضرة|المحاضرة|المحاضره|محاضره|مذاكرة|مذاكره|بذاكر|بذاكرها|ذاكرت|الكلية|ورد|الورد|الوارد|ريزيدنت|اتسألنا|اتسألت|سألونا|نظري|النظري|المنهج");
+const STUDY_STRICT_FR = /\b(?:exam|el exam|imt7an|el imt7an|emt7an|lecture|el lecture|mo7adra|el mo7adra|kolleya|el kolleya|zakart|bazaker|bzaker|ward|el ward|osce)\b/i;
+// Weaker study phrases: they count only when no symptom wording is present.
+const STUDY_WEAK = new RegExp(
+  [
+    "\\bin the case\\b|\\bin this case\\b|\\bthe case\\b|\\bthis case\\b|\\bthe reel\\b|\\bthe question\\b|\\bwhy did they\\b|\\bwhy not\\b|\\bwhy don'?t they\\b|\\bwhy do they\\b|\\bwhy would they\\b",
+    "(?<![ء-ي])ليه مش(?![ء-ي])|ليه ماعملوش|ليه ما عملوش|في الحاله دي|في الحالة دي|في الحاله ده|في الحالة دي|الريل|الحاله|الحالة",
+    "\\b(?:leh|le) (?:mesh|msh)\\b|\\bel 7ala\\b|\\bel reel\\b|\\bel case\\b|\\bfel 7ala\\b",
+  ].join("|"),
+  "i",
+);
+
+// A guess at the reel's own question: an option letter. Capital letter in the original (an English "a" is an article).
+const OPTION_EN_LOOSE = /(?:\b(?:option|answer|choice|ans)\s*(?:is\s*)?[:\-]?\s*)([A-D])\b|(?:^|\s)\(?([A-D])\)(?=\s|$|[.,!?])|^\s*([A-D])\s*[.!?]*\s*$|\b(?:i|we)\s+(?:think|guess|say|pick|choose|vote|go with|would say)\s+(?:it'?s\s+|it is\s+|option\s+)?([A-D])(?![A-Za-z'’])(?!\s+[a-z]{2,}\s+[a-z]{2,})|\b(?:it'?s|it is|its)\s+(?:option\s+)?([A-D])\b(?!\s+[a-z]{2,})/gi;
+const OPTION_AR = /(?:(?:الاجابه|الاجابة|الإجابة|اجابتي|اجابه|اختار|اختيار|الخيار|خيار|اظن|أظن|اعتقد|أعتقد|هي|هو)\s+(?:رقم\s+)?(?:ال)?(أ|ا|ب|ج|د|بي|سي|دي|اي|إي)(?![ء-ي]))|^\s*(أ|ا|ب|ج|د)\s*[.!؟?]*\s*$/;
+const OPTION_FR = /\b(?:egaba|egabty|egabaty|ekhtar|a5tar|akhtar|el egaba|el ekhtyar|option|a5tar)\s+(?:el\s+)?(?:option\s+)?([a-d])\b|^\s*([a-d])\s*[.!?]*\s*$/i;
+
+/** The option letter the commenter names, or null. */
+export function optionGuess(raw: string): string | null {
+  const text = normalizeComment(raw, false);
+  for (const m of raw.matchAll(OPTION_EN_LOOSE)) {
+    const letter = m.slice(1).find(Boolean);
+    // A lone lowercase "a" is an article; a letter counts when it is a capital or sits in a short comment.
+    if (letter && (letter === letter.toUpperCase() || raw.trim().split(/\s+/).length <= 3)) return letter.toUpperCase();
+  }
+  const ar = text.match(OPTION_AR);
+  if (ar) return ar[1] ?? ar[2] ?? "ar";
+  const fr = text.match(OPTION_FR);
+  if (fr && /[a-d]/i.test(fr[1] ?? fr[2] ?? "") && !/^\s*a\s*$/i.test(text)) return (fr[1] ?? fr[2]).toUpperCase();
+  return null;
+}
+
+/** The first route by which a model medical reply may post, or the reason it may not. `rt` is the reel's terms. */
+export function medicalReplyGate(raw: string, rt?: ReelTerms): { ok: true; route: string } | { ok: false; why: string; signal?: string } {
+  const sig = personalSignal(raw, rt?.factsText ?? "");
+  if (sig) return { ok: false, why: `personal signal (${sig.reason}) and no safe route`, signal: sig.reason };
+  const text = normalizeComment(raw);
+  const symptom = SYMPTOM_STATE.test(text);
+  const option = optionGuess(raw);
+  if (option) return { ok: true, route: `a guess at the reel's own question (option ${option})` };
+  if (STUDY_STRICT_EN.test(text) || STUDY_STRICT_AR.test(text) || STUDY_STRICT_FR.test(text) || STRONG_STUDY_EXTRA.test(text)) return { ok: true, route: "clear study framing (exam, lecture, ward, or MCQ)" };
+  const term = mentionedTerm(raw, rt);
+  if (!symptom) {
+    if (term && WHY_HOW.test(text)) return { ok: true, route: `asks why or how about a reel concept (${term})` };
+    if (STUDY_WEAK.test(text)) return { ok: true, route: "study phrase (in the case, why not, ليه مش)" };
+    if (term) return { ok: true, route: `names a key term of the reel (${term})` };
+  }
+  return { ok: false, why: `no study framing and not a guess at the reel's own question${symptom ? " (symptom wording present)" : ""}` };
+}
+
+/** True when a banter or praise reply carries medical content (a number, a health word, a drug, or a reel medical term). */
+export function medicalContentIn(reply: string, rt?: ReelTerms): string | null {
+  const t = normalizeComment(reply);
+  if (/\d/.test(t)) return "a number";
+  const m = t.match(HEALTH) ?? t.match(DRUG_WORD);
+  if (m) return m[0];
+  const term = mentionedTerm(reply, rt);
+  return term;
 }

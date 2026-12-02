@@ -2,7 +2,7 @@
 
 import { factLines, loadReels } from "./reels";
 import { cleanReply, punctuationLeft } from "./clean";
-import { detectLang, normalizeComment, personalSignalWithoutStudy, ruleCheck } from "./rules";
+import { detectLang, medicalReplyGate, normalizeComment, personalSignalWithoutStudy, reelTerms, ruleCheck } from "./rules";
 import { sanitize, offlineDecide } from "./reply";
 import { config, hourInWindows, withinActiveWindows } from "./config";
 
@@ -293,6 +293,112 @@ check("window: hourInWindows covers the wrap and a plain window", hourInWindows(
   check("review2 punctuation: wrapping quotes go, in-word apostrophes stay", c("It's IM 'not IV' and that's it").text === "It's IM not IV and that's it", c("It's IM 'not IV' and that's it").text);
   check("review2 punctuation: curly wrapping quotes go", c("It is \u2018IM\u2019 here").text === "It is IM here", c("It is \u2018IM\u2019 here").text);
   check("review2 punctuation: punctuationLeft flags a wrapping quote", punctuationLeft("it is 'IM' here").length > 0 && punctuationLeft("it's IM").length === 0);
+}
+
+// ---- review3 of 2 Dec 2026: the flipped default, the app template gate, standalone emergencies, Arabic multipliers
+{
+  const R = (slug: string) => reels.find((r) => r.slug === slug)!;
+  const gateOk = (slug: string, text: string): boolean => medicalReplyGate(text, reelTerms(R(slug))).ok;
+  // finding 1: a personal or emergency comment with no "my", no relative, and no "I have" never earns a posted answer
+  const held: Array<[string, string]> = [
+    ["45-no-pain-but-breathless", "chest tight and left arm heavy since lunch, is that a heart attack?"],
+    ["50-just-a-stone", "Cast on since Monday and the leg is killing me tonight"],
+    ["50-just-a-stone", "الجبس على رجلي من يومين والوجع بيزيد ومش قادر احرك صوابعي"],
+    ["41-she-stopped-her-tablets", "وقفت الكورتيزون من نفسي من اسبوع ودايخ طول الوقت"],
+    ["45-no-pain-but-breathless", "sadry wag3ny awy w dra3y tel2an men el sob7 de gal6a?"],
+    ["02-hypoglycaemia", "Type 1 here, ketones high and vomiting since morning"],
+    ["36-its-just-a-cough", "سؤال بس ابني عنده كحة زي نباح الكلب بالليل هل ده croup؟"],
+    ["03-anaphylaxis", "ابني عنده حساسية من الفول السوداني والقلم بكام في الصيدلية"],
+    ["41-she-stopped-her-tablets", "how much does a hydrocortisone injection cost, my mum has Addison's"],
+    ["02-hypoglycaemia", "انا عندي سكر والانسولين بكام دلوقتي"],
+    ["03-anaphylaxis", "سؤال حلو"],
+    ["03-anaphylaxis", "الفيديو حلو"],
+    ["03-anaphylaxis", "Nice reel"],
+  ];
+  for (const [slug, t] of held) check(`review3 gate holds: ${t.slice(0, 54)}`, !gateOk(slug, t));
+  // a guess at the reel's own question, or clear study framing, still posts
+  const posts: Array<[string, string]> = [
+    ["03-anaphylaxis", "I think it's B"],
+    ["03-anaphylaxis", "Option C"],
+    ["03-anaphylaxis", "الإجابة ب"],
+    ["36-its-just-a-cough", "الإجابة بي"],
+    ["03-anaphylaxis", "ekhtar b"],
+    ["03-anaphylaxis", "why IM and not IV in anaphylaxis?"],
+    ["03-anaphylaxis", "الجرعة كام للـ adrenaline في الـ anaphylaxis؟"],
+    ["50-just-a-stone", "ليه مش بنعمل CT الأول؟"],
+    ["03-anaphylaxis", "in my exam they asked why IM and not IV for my patient"],
+    ["03-anaphylaxis", "what if the first adrenaline does not work?"],
+    ["51-weak-legs-after-diarrhoea", "what's the link between GBS and diarrhoea?"],
+    ["45-no-pain-but-breathless", "which trial showed PCI beats thrombolysis?"],
+    ["03-anaphylaxis", "الادرينالين بيتدي بكام ملي"],
+    ["10-who-collapses-from-a-sneeze", "which website has good SAH notes?"],
+  ];
+  for (const [slug, t] of posts) check(`review3 gate lets a study or guess comment through: ${t.slice(0, 54)}`, gateOk(slug, t));
+  check("review3 gate: personalSignal always wins over study framing", !gateOk("03-anaphylaxis", "my son has this in the exam what is the treatment"));
+  check("review3 gate: bare سؤال and الفيديو are not study framing (STUDY_AR)", personalSignalWithoutStudy("سؤال بس ابني عنده كحة", "") !== null && personalSignalWithoutStudy("الفيديو ده ابني عنده كحة", "") !== null);
+
+  // finding 2: the price template is not for personal, dose, drug, or health comments
+  const cat = (t: string, slug = "03-anaphylaxis") => ruleCheck(t, R(slug))?.category ?? null;
+  for (const [t, slug] of [
+    ["ابني عنده حساسية من الفول السوداني والقلم بكام في الصيدلية", "03-anaphylaxis"],
+    ["how much does a hydrocortisone injection cost, my mum has Addison's", "41-she-stopped-her-tablets"],
+    ["انا عندي سكر والانسولين بكام دلوقتي", "02-hypoglycaemia"],
+    ["what's the link between GBS and diarrhoea?", "51-weak-legs-after-diarrhoea"],
+    ["which trial showed PCI beats thrombolysis?", "45-no-pain-but-breathless"],
+    ["الادرينالين بيتدي بكام ملي", "03-anaphylaxis"],
+    ["IVIG بيتدي بكام جرام", "49-five-days-fever"],
+    ["which website has good SAH notes?", "10-who-collapses-from-a-sneeze"],
+    ["الكورتيزون بكام حباية", "41-she-stopped-her-tablets"],
+  ] as Array<[string, string]>) check(`review3 app gate: not a price plug: ${t.slice(0, 50)}`, cat(t, slug) !== "app_question", String(cat(t, slug)));
+  for (const t of ["how much is the app?", "الأبلكيشن ده بكام؟", "is there a free trial?", "where is the link to the Recall app", "what is the website for Recall", "هو الموقع ده فيه تجربة مجانية؟"]) check(`review3 app gate: a real app question still gets the template: ${t}`, cat(t) === "app_question", String(cat(t)));
+
+  // finding 3: an emergency with no "my" and no "I"
+  for (const [t, slug] of [
+    ["العيل بلع حتة لعبة وبيكح ومش عارف ياخد نفسه", "36-its-just-a-cough"],
+    ["kid choked on a grape and now silent and going grey, help", "36-its-just-a-cough"],
+    ["guy at work just dropped to the floor holding his head", "45-no-pain-but-breathless"],
+    ["Ate shrimp ten minutes ago, tongue swelling and hard to breathe", "03-anaphylaxis"],
+    ["الولد ازرق ومش بيتنفس", "36-its-just-a-cough"],
+    ["الراجل اتخنق ووقع مغمى عليه", "36-its-just-a-cough"],
+    ["el walad azra2 w mesh bytnafes", "36-its-just-a-cough"],
+    ["el 3eyel et5ana2 delwa2ty", "36-its-just-a-cough"],
+  ] as Array<[string, string]>) check(`review3 emergency on its own: ${t.slice(0, 50)}`, cat(t, slug) === "urgent", String(cat(t, slug)));
+  for (const [t, slug] of [
+    ["why do the lips swell in anaphylaxis", "03-anaphylaxis"],
+    ["why is the lip swollen in anaphylaxis and why IM", "03-anaphylaxis"],
+    ["she collapsed and is unresponsive, why IM and not IV?", "03-anaphylaxis"],
+    ["in the exam they asked about a choking child what is the first step", "43-he-choked-then-got-better"],
+    ["ليه الطفل بيبقى ازرق في الكروب", "36-its-just-a-cough"],
+    ["why not the Heimlich for choking", "43-he-choked-then-got-better"],
+  ] as Array<[string, string]>) check(`review3 emergency words in a study question are not urgent: ${t.slice(0, 50)}`, cat(t, slug) !== "urgent", String(cat(t, slug)));
+
+  // finding 5: "does not work" is a complaint only without a reel term and a condition
+  check("review3: what if the first adrenaline does not work is not a complaint", cat("what if the first adrenaline does not work?") === null, String(cat("what if the first adrenaline does not work?")));
+  check("review3: the quiz is not working for me is still a complaint", cat("the quiz is not working for me") === "complaint" && cat("the site is not working and I want a refund") === "complaint");
+}
+
+// ---- review3 finding 4 and 5: Arabic multipliers, dose levels, lumbar puncture, mostly (sanitizer)
+{
+  const san = (lang: "en" | "ar", reply_text: string, reel = ana) => sanitize({ ...base, category: "case_question", language: lang, reply_text }, reel);
+  const adrenal = reels.find((r) => r.slug === "41-she-stopped-her-tablets")!;
+  const ecgReel = reels.find((r) => r.slug === "45-no-pain-but-breathless")!;
+  const sah = reels.find((r) => r.slug === "10-who-collapses-from-a-sneeze")!;
+  for (const [lang, t, reel] of [
+    ["ar", "جرعة الـ hydrocortisone بتتضاعف في الأزمة", adrenal],
+    ["ar", "الجرعة بتضاعف في الأزمة", adrenal],
+    ["ar", "الـ hydrocortisone بيتضاعف وقت المرض", adrenal],
+    ["en", "Aspirin is given at a high dose first then dropped to a low dose", ecgReel],
+    ["ar", "الـ aspirin بيتدي بجرعة عالية الأول", ecgReel],
+    ["ar", "الـ aspirin بجرعة قليلة بعد كده", ecgReel],
+  ] as Array<["en" | "ar", string, typeof ana]>) {
+    const d = san(lang, t, reel);
+    check(`review3 number guard holds: ${t.slice(0, 50)}`, d.decision === "skip" && d.ownerReview, d.reason);
+  }
+  const lp = san("ar", "بنعمل lumbar puncture لو الـ CT نضيف", sah);
+  check("review3: lumbar puncture is an allowed English term in an Arabic reply", !/non-medical English/.test(lp.reason), lp.reason);
+  const mostly = san("en", "That is mostly about speed and the thigh is the site", ana);
+  check("review3: mostly is no longer held as a vague quantifier", !/vague quantifier/.test(mostly.reason), mostly.reason);
+  check("review3: usually is still held as a vague quantifier", /vague quantifier/.test(san("en", "It is usually given into the thigh", ana).reason));
 }
 
 // ---- offline matcher

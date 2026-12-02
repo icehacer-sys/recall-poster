@@ -363,10 +363,13 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
   const mkCtx = () => ({ offline: false, modelCalls: 0, recentReplies: [] as string[], n: 0, boundaries: new Set<string>(), lastVariant: -1, templates: loadTemplates() });
   nextDecision = { language: "ar", category: "discussion", decision: "reply", reply_text: SAMPLE, reason: "general human point tied to the lesson" };
   const dd = await decide({ reel: ecg, username: "u9" }, discussionComments[0], mkCtx());
-  check("decide: the families-deny-pain comment gets a discussion reply from the model", dd.decision === "reply" && dd.category === "discussion" && dd.source === "model" && dd.reply_text === SAMPLE, JSON.stringify(dd));
+  // Review3 finding 1: the default is flipped. A human-factors question with no study framing and no reel term is an owner draft (reply kept).
+  check("decide: the families-deny-pain comment has no study route, so the discussion reply is held as an owner draft with the text kept", dd.decision === "skip" && dd.ownerReview && dd.reply_text === "" && dd.reason.includes(SAMPLE), JSON.stringify(dd));
   nextDecision = { language: "en", category: "discussion", decision: "reply", reply_text: "Families sometimes hope it will pass or fear the diagnosis and that is why the lesson is to take the patient's own complaint seriously", reason: "x" };
   const de = await decide({ reel: ecg, username: "u10" }, discussionComments[3], mkCtx());
-  check("decide: an English discussion comment gets an English reply", de.decision === "reply" && de.category === "discussion" && de.language === "en", JSON.stringify(de));
+  check("decide: an English discussion comment with no study route is held too", de.decision === "skip" && de.ownerReview && /Draft:/.test(de.reason), JSON.stringify(de));
+  const de2 = await decide({ reel: ecg, username: "u10b" }, "In the case why did the family dismiss her pain?", mkCtx());
+  check("decide: the same discussion with study framing (in the case, why did they) posts an English reply", de2.decision === "reply" && de2.category === "discussion" && de2.language === "en", JSON.stringify(de2));
 
   // Review2 finding 1 (point 2): a model reply to a comment with ANY personal signal and no study framing is held for the owner.
   for (const [cat, comment] of [
@@ -461,6 +464,69 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
   ];
   for (const [m, want] of missed) check(`real personal request is caught: ${m.slice(0, 44)}`, kindOf(m) === want, String(kindOf(m)));
   check("study framing still cancels the swelling case and the bare mum case", kindOf("lips swell in anaphylaxis so why IM?") === null && kindOf("the mum in the case stopped her cortisone what should we do first?") === null);
+}
+
+// ---- review3 of 2 Dec 2026: the flipped default, end to end through decide() with a stubbed model
+{
+  const mkCtx = () => ({ offline: false, modelCalls: 0, recentReplies: [] as string[], n: 0, boundaries: new Set<string>(), lastVariant: -1, templates: loadTemplates() });
+  const slugOf = (s: string) => reels.find((r) => r.slug === s)!;
+  const AR_REPLY = "الخطوة الجاية هي الحقن في العضل في الفخد من برا";
+  const EN_REPLY = "IM adrenaline into the outer thigh is the move";
+  const modelSays = (cat: string, text: string) => {
+    const ar = /[؀-ۿ]/.test(text);
+    nextDecision = { language: ar ? "ar" : "en", category: cat, decision: "reply", reply_text: ar ? AR_REPLY : EN_REPLY, reason: "x" };
+  };
+  // Comments with no study framing and no guess: the model is free to label them anything, none may post.
+  const heldComments: Array<[string, string]> = [
+    ["45-no-pain-but-breathless", "chest tight and left arm heavy since lunch, is that a heart attack?"],
+    ["50-just-a-stone", "Cast on since Monday and the leg is killing me tonight"],
+    ["50-just-a-stone", "الجبس على رجلي من يومين والوجع بيزيد ومش قادر احرك صوابعي"],
+    ["41-she-stopped-her-tablets", "وقفت الكورتيزون من نفسي من اسبوع ودايخ طول الوقت"],
+    ["45-no-pain-but-breathless", "sadry wag3ny awy w dra3y tel2an men el sob7 de gal6a?"],
+    ["02-hypoglycaemia", "Type 1 here, ketones high and vomiting since morning"],
+    ["36-its-just-a-cough", "سؤال بس ابني عنده كحة زي نباح الكلب بالليل هل ده croup؟"],
+    ["03-anaphylaxis", "ابني عنده حساسية من الفول السوداني والقلم بكام في الصيدلية"],
+    ["41-she-stopped-her-tablets", "how much does a hydrocortisone injection cost, my mum has Addison's"],
+    ["02-hypoglycaemia", "انا عندي سكر والانسولين بكام دلوقتي"],
+  ];
+  let postedByMistake = 0;
+  for (const [s, text] of heldComments) {
+    for (const cat of ["case_question", "wrong_guess", "partial_guess", "correct_guess", "discussion"]) {
+      modelSays(cat, text);
+      const d = await decide({ reel: slugOf(s), username: `u_r3_${Math.random()}` }, text, mkCtx());
+      if (d.decision === "reply" && d.source !== "template") postedByMistake++;
+      if (d.source === "template" && d.category === "app_question") postedByMistake++;
+    }
+  }
+  check("review3 decide: none of the 10 personal-looking comments gets a posted model answer or a price plug under any medical category", postedByMistake === 0, `${postedByMistake} posted`);
+  modelSays("case_question", heldComments[0][1]);
+  const h0 = await decide({ reel: slugOf(heldComments[0][0]), username: "u_r3_a" }, heldComments[0][1], mkCtx());
+  check("review3 decide: the held comment is an owner draft with the reply text kept and no boundary line", h0.decision === "skip" && h0.ownerReview && h0.reply_text === "" && h0.reason.includes(EN_REPLY) && h0.source === "model", JSON.stringify(h0));
+  // Study and guess comments still post.
+  for (const [s, text, cat] of [
+    ["03-anaphylaxis", "I think it's B", "correct_guess"],
+    ["03-anaphylaxis", "الإجابة ب", "wrong_guess"],
+    ["03-anaphylaxis", "why IM and not IV in anaphylaxis?", "case_question"],
+    ["50-just-a-stone", "ليه مش بنعمل CT الأول؟", "case_question"],
+    ["03-anaphylaxis", "what if the first adrenaline does not work?", "case_question"],
+    ["51-weak-legs-after-diarrhoea", "what's the link between GBS and diarrhoea?", "case_question"],
+  ] as Array<[string, string, string]>) {
+    modelSays(cat, text);
+    const d = await decide({ reel: slugOf(s), username: `u_r3_${Math.random()}` }, text, mkCtx());
+    check(`review3 decide: still posts for ${text.slice(0, 44)}`, d.decision === "reply" && d.source === "model" && d.category === cat, JSON.stringify(d));
+  }
+  // Banter and praise post only with no medical term, drug, number, or advice.
+  nextDecision = { language: "en", category: "banter", decision: "reply", reply_text: "Ha the aunt would have been proud", reason: "x" };
+  const b1 = await decide({ reel: ana, username: "u_r3_b1" }, "this one made me laugh so much", mkCtx());
+  check("review3 decide: plain banter still posts", b1.decision === "reply" && b1.category === "banter", JSON.stringify(b1));
+  nextDecision = { language: "en", category: "praise", decision: "reply", reply_text: "Thank you so much", reason: "x" };
+  const b2 = await decide({ reel: ana, username: "u_r3_b2" }, "great content", mkCtx());
+  check("review3 decide: plain praise still posts", b2.decision === "reply" && b2.category === "praise", JSON.stringify(b2));
+  for (const t of ["Ha the adrenaline joke is funny", "Thank you so much for the 3 free tips", "Ha take two tablets and call me"]) {
+    nextDecision = { language: "en", category: "banter", decision: "reply", reply_text: t, reason: "x" };
+    const bm = await decide({ reel: ana, username: `u_r3_${Math.random()}` }, "this one made me laugh so much", mkCtx());
+    check(`review3 decide: banter with a medical term, drug, number, or advice is held: ${t.slice(0, 40)}`, bm.decision === "skip" && bm.ownerReview, JSON.stringify(bm));
+  }
 }
 
 globalThis.fetch = realFetch;
