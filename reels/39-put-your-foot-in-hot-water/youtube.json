@@ -9,8 +9,8 @@
     "medical student",
     "clinical case"
   ],
-  "publishAt": "2026-12-11T17:00:00.000Z",
-  "publishAtCairo": "Fri 11 Dec 2026 19:00 Africa/Cairo",
+  "publishAt": "2026-12-07T17:00:00.000Z",
+  "publishAtCairo": "Mon 7 Dec 2026 19:00 Africa/Cairo",
   "categoryId": "27",
   "defaultLanguage": "ar",
   "defaultAudioLanguage": "ar",
@@ -24,6 +24,16 @@
   "height": 1920,
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case39-limb-ischaemia-v10/out/reel-case-39-semi-yt.mp4"
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case39-limb-ischaemia-v10/out/reel-case-39-semi-yt.mp4",
+    "bytes": 51349437,
+    "sha256": "95e33b106929be7871d7e8d9ca790c38c997fc94b3f057c830496d8022e4f474",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/39-put-your-foot-in-hot-water/20261202T125541-reel-case-39-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/39-put-your-foot-in-hot-water/20261202T125541-reel-case-39-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzktcHV0LXlvdXItZm9vdC1pbi1ob3Qtd2F0ZXIvMjAyNjEyMDJUMTI1NTQxLXJlZWwtY2FzZS0zOS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTYyMTYxNjUsImV4cCI6MTc5NjgyMDk2NX0.x9msiaThToRweZYWuDm0uqjh9zvWSR6h0dRfU8np7do",
+      "videoBytes": 51349437,
+      "uploadedAt": "2026-12-02T12:56:03.405Z",
+      "expiresAt": "2026-12-09T12:55:03.405Z"
+    }
   }
 }
