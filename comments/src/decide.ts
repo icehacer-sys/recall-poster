@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { config } from "./config";
 import { factLines, type ReelFacts } from "./reels";
-import { appIntent, detectLang, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
+import { appIntent, detectLang, healthOrDangerIn, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
@@ -108,8 +108,12 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   }
   // Review 2 Dec 2026 (finding B): a model that sees an emergency the rules missed gives the commenter the approved
   // emergency line (the same line as a rule hit) and always lists it for the owner. Before this the model could only skip.
+  // Round 8 (review 2 Dec 2026, finding 5): the line posts only when the rules also see a health or danger word in the comment.
+  // A model label on an insult, a slogan, or flirting becomes an owner item and nothing posts.
   if (d.category === "urgent" && d.source === "model") {
-    d = boundaryReply("urgent", "urgent", lang, who, `model: ${d.reason}`, ctx);
+    d = healthOrDangerIn(text)
+      ? boundaryReply("urgent", "urgent", lang, who, `model: ${d.reason}`, ctx)
+      : { ...ruleDecision("urgent", lang, `model labelled this urgent but the rules see no health or danger word, so no emergency line is posted: ${d.reason}`, true), source: "model" };
   }
   // Review3 finding 1 (the default is flipped): a model medical reply posts only when the comment is a guess at the reel's own
   // question or has clear study framing, and no personal signal fires (rules.ts medicalReplyGate). Everything else is an owner

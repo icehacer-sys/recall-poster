@@ -95,6 +95,11 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    of any kind (no emergency line, no personal line, no template). It becomes an owner-list item of kind `self_harm` and priority
    `urgent`, listed first by `npm run review`, and the log prints `SELF-HARM: owner must reply personally` with no comment text.
    Study framing does not cancel it. Idioms such as "this exam is killing me" do not match.
+   Round 8 (2 Dec 2026): it runs on EVERY new comment, including replies inside threads the bot already answered (Instagram and
+   YouTube), before any thread or cap skip, and adds one urgent owner item per comment id. It also covers "wanna", planning to end it,
+   "how many pills to end it", sleeping pills and insulin, never waking up, done with life, a sad goodbye, Franco e-vowel spellings, and
+   Arabic wording such as «بجرح نفسي» and «ربنا ياخدني». A hit wins over the urgent rule. Laughing idioms («نفسي اموت من الضحك») do not match.
+   A model `urgent` label posts the emergency line only when the rules also see a health or danger word (`healthOrDangerIn`). Otherwise it is an owner item.
 
 ## Claude key and spend
 

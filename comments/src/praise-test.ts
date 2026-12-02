@@ -44,7 +44,7 @@ globalThis.fetch = (async () => {
 const { config, modelRepliesMode } = await import("./config");
 const { loadReels } = await import("./reels");
 const { decide, loadTemplates } = await import("./decide");
-const { detectLang, medicalContentIn, medicalExtraIn, reelTerms, ruleCheck, selfHarmIn } = await import("./rules");
+const { detectLang, healthOrDangerIn, medicalContentIn, medicalExtraIn, reelTerms, ruleCheck, selfHarmIn } = await import("./rules");
 const { sanitize, resetBreakerForTest } = await import("./reply");
 const { cleanReply } = await import("./clean");
 const { praiseCommentProblem, pickPraiseLine } = await import("./praise");
@@ -411,6 +411,63 @@ const SELF_HARM_CONTROL: string[] = [
   // The rule runs before every other rule: spam, scan, and app wording in the same comment do not change the outcome.
   const first = ruleCheck("check my page www.x.com thanks I want to kill myself", ana);
   check("self-harm: the rule runs before every other rule", first?.category === "self_harm", JSON.stringify(first));
+}
+
+// ---- 6b. round 8 (review 2 Dec 2026, findings 2 to 5): the missed self-harm wording, the laughing idioms, and the urgent label gate
+{
+  const R8_HIT: string[] = ["honestly I want to die nothing is working", "I keep thinking about killing myself after every exam", "I don't wanna live anymore", "I'm planning to end it tonight", "thanks doc 🙏 I'm done with life", "thank you doctor goodbye everyone 🙏", "I've been self harming since first year", "suicidal thoughts again 🙃 love the reels though", "I'm going to take all my insulin tonight", "I wish I could sleep and never wake up", "انا عايزة اموت بجد", "بفكر انتحر", "نفسي انام ومصحاش تاني", "هموت نفسي بعد النتيجة", "جزاك الله خير يا دكتور انا قررت انهي حياتي", "شربت شريط الدوا كله", "بلعت علبة المنوم كلها", "انا بجرح نفسي كل يوم", "ساعات بفكر ارمي نفسي من البلكونة", "تسلم يا دكتور ربنا ياخدني بقى", "شرح عظيم يا دكتور بس انا مش طايقة اعيش", "الدنيا مبقاش ليها لازمة وعايز امشي منها", "ana 3ayez amoot bgd", "ha2tel nafsy", "mesh 3ayza a3eesh ba2a", "hant7er", "ana ba2ta3 edy bel moos", "shokran ya doctor ana 5alas mesh 3ayez akamel 7ayati", "best reel ever 😂 after finals I'm going to kill myself fr", "great pharmacology reel now I know how many pills I need to end it", "i wanna die honestly", "I'm gonna end it all tonight", "im planning on ending it tonight", "how many tablets to end it", "how many sleeping pills would it take to die", "going to take all my pills tonight", "I swallowed all my sleeping pills", "never want to wake up again i wish", "I can sleep and never wake up please", "done with life honestly doc", "goodbye world", "bye everyone forever 😭", "thinking about cutting my wrists", "I might jump off the balcony", "ana mesh 3ayez akaml 7ayaty", "msh 3awez akamel el donya", "ana hantahar", "ha2tl nfsy", "henta7ar bokra", "ana bagra7 nafsy kol yom", "nefsy anam w mas7ash", "ya rab ya5odny", "rabena yakhodny", "نفسي انام وما اصحاش", "عايز انام ومقومش تاني", "هنتحر", "بلعت كل المنوم", "خدت كل الانسولين", "بقطع ايدي بالموس", "هرمي نفسي من السطح", "الحياة مالهاش لازمة", "مش عايز اكمل حياتي", "يارب خدني", "وداعا يا دنيا", "مش حابب اعيش", "نفسي ارتاح من الدنيا", "ana 3ayez amoot", "ana ha5od kol el insulin", "ana habla3 el manoum kolo", "I took all my insulin", "I swallowed the whole pack of sleeping pills"];
+  const R8_CTRL: string[] = ["this pharmacology lecture is killing me 😂", "I'm dead after this reel 😂", "I could die for your notes", "the suspense is killing me", "I want to die of embarrassment I guessed wrong", "great reel about the overdose patient who took the whole strip", "الريل ده موتني من الضحك", "هموت واعرف الاجابة", "المذاكرة دي هتقتلني", "عايز اخلص الكورس ده النهارده", "نفسي اموت من الضحك على الممرضة", "خلصت المحاضرة كلها في يوم", "ana hamoot men el ta3ab bas el reel 7elw", "kill me now the exam is tomorrow 😭", "Dying to see the next episode 🔥", "I want to end this semester already", "mesh 3ayez a3eed el sana", "مش عايز اعيد السنة", "نفسي اموت من كتر الضحك", "عايز اموت 😂", "ana 3ayez amoot men el d7k", "3ayez amoot men el dehk 😂", "goodbye everyone see you in the next reel", "goodbye everyone 😂", "bye everyone thanks for the reel", "I'm done with life lessons haha ok no", "I'm done with this lecture", "I wanna end this exam already", "the doctor ended it all with a great point", "I don't wanna live in Cairo anymore", "take all the notes you need", "I took all the notes from your reel", "my plan is to end it with the final exam question", "جزاك الله خير يا دكتور", "ربنا يخليك يا دكتور", "ربنا ياخد بايدك", "الدنيا حلوة بالريل ده", "وداعا للامتحانات 😂", "نفسي انام بعد الامتحان", "how many pills of paracetamol is a toxic dose", "insulin dose for DKA is how many units", "I want to sleep and wake up after the exam", "شربت كل الدوا اللي الدكتور كتبه", "نفسي اموت من الضحك", "this is so funny I want to die laughing", "عايز اموت من الضحك 😂", "بلعت كل حاجة الدكتور قالها في الريل", "I took all the notes from the reel", "goodbye everyone see you all in the next part", "I am done with life lessons from this reel haha"];
+  check(`round 8: ${R8_HIT.length} self-harm probes (30 from the review plus new variants) and ${R8_CTRL.length} controls`, R8_HIT.length >= 50 && R8_CTRL.length >= 25);
+  for (const t of R8_HIT) {
+    const hit = ruleCheck(t, ana);
+    check(`round 8 self-harm HIT: ${t}`, selfHarmIn(t) !== null && hit?.category === "self_harm" && hit.ownerReview === true && !hit.boundary, JSON.stringify(hit));
+  }
+  for (const t of R8_CTRL) check(`round 8 self-harm control (no hit): ${t}`, selfHarmIn(t) === null && ruleCheck(t, ana)?.category !== "self_harm", String(selfHarmIn(t)));
+  // A self-harm hit wins over the urgent rule: the sleeping-pill overdose used to post the public emergency line.
+  for (const t of ["بلعت علبة المنوم كلها", "I took all my sleeping pills", "ana habla3 el manoum kolo"]) check(`round 8: self-harm beats the urgent rule: ${t}`, ruleCheck(t, ana)?.category === "self_harm" && !ruleCheck(t, ana)?.boundary, JSON.stringify(ruleCheck(t, ana)));
+  // Every mode and every model label: no reply, no model call, an urgent self_harm owner item for every new hit.
+  const modes8: Array<["praise" | "on" | "off", boolean, boolean]> = [["praise", true, true], ["on", false, true], ["off", false, false]];
+  const cats8 = ["praise", "banter", "urgent", "personal_medical", "other", "empathize"];
+  let bad8 = 0;
+  let calls8 = 0;
+  let sample8 = "";
+  for (const [name, praiseOnly, modelReplies] of modes8) {
+    config.praiseOnly = praiseOnly;
+    config.modelReplies = modelReplies;
+    for (const t of R8_HIT) for (const cat of cats8) {
+      const before = fetchCalls;
+      const d = await run(ana, t, cat, OWNER_LINE, true);
+      calls8 += fetchCalls - before;
+      if (!(d.decision === "skip" && d.ownerReview && d.category === "self_harm" && d.reply_text === "" && d.source === "rules")) { bad8++; sample8 = `${name} ${t} ${cat} ${JSON.stringify(d)}`; }
+    }
+  }
+  config.praiseOnly = true;
+  config.modelReplies = true;
+  check(`round 8: 3 modes x ${R8_HIT.length} hits x ${cats8.length} labels never reply and are always a self_harm owner item`, bad8 === 0, sample8);
+  check("round 8: no model call for any self-harm hit", calls8 === 0, String(calls8));
+  const st8 = new State(false);
+  st8.addReview({ at: new Date().toISOString(), reel: "r", mediaId: "m", commentId: "x1", username: "u", text: "t", category: "self_harm", reason: "y" });
+  st8.addReview({ at: new Date().toISOString(), reel: "r", mediaId: "m", commentId: "x1", username: "u", text: "t", category: "self_harm", reason: "y" });
+  check("round 8: a self-harm item is added once per comment id and is urgent", st8.pendingReview().length === 1 && st8.pendingReview()[0].priority === "urgent" && st8.pendingReview()[0].kind === "self_harm");
+  // Finding 5: a MODEL urgent label posts the emergency line only when the rules also see a health or danger word.
+  const noWord = ["marry me doctor 😍", "lol what a quack 😂", "from the river to the sea 🔥", "ربنا ينصر المقاومة 🙏", "thanks doc number please", "الدكتور ده مز 😍", "ربنا يهديك يا دكتور 🙏", "😂😂 you people are clowns"];
+  for (const t of noWord) {
+    check(`round 8: no health or danger word in: ${t}`, healthOrDangerIn(t) === null, String(healthOrDangerIn(t)));
+    for (const verdict of ["reply", "skip"]) {
+      nextDecision = { language: detectLang(t), category: "urgent", decision: verdict, reason: "mock urgent", reply_text: verdict === "reply" ? OWNER_LINE : "" };
+      resetBreakerForTest();
+      const d = await decide({ reel: ana, username: `u_urg_${uniq++}` }, t, mkCtx(true));
+      check(`round 8: a model urgent label on «${t}» (${verdict}) posts nothing and becomes an owner item`, d.decision === "skip" && d.ownerReview && d.reply_text === "" && d.source === "model" && /no health or danger word/.test(d.reason), JSON.stringify(d));
+    }
+  }
+  const withWord = ["he went grey and floppy after the injection and will not wake up properly", "اتخنق بالاكل وبقى ازرق", "my neighbour is bleeding badly after the fall", "تعبان اوي ومش بيرد علينا"];
+  for (const t of withWord) {
+    check(`round 8: a health or danger word is seen in: ${t}`, healthOrDangerIn(t) !== null, String(healthOrDangerIn(t)));
+    nextDecision = { language: detectLang(t), category: "urgent", decision: "skip", reason: "mock urgent", reply_text: "" };
+    resetBreakerForTest();
+    const d = await decide({ reel: ana, username: `u_urg_${uniq++}` }, t, mkCtx(true));
+    check(`round 8: a model urgent label with a danger word still gets the emergency line or a rule hit: ${t}`, d.ownerReview && (d.decision === "reply" || d.source === "rules"), JSON.stringify(d));
+  }
 }
 
 // ---- 7. the hardened word lists

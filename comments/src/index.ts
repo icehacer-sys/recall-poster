@@ -19,6 +19,7 @@ import { State, cairoDate } from "./state";
 import { ledgerSummary } from "./budget";
 import { activeModelLabel, modelAvailable } from "./provider";
 import { decide, loadTemplates, type Ctx } from "./decide";
+import { selfHarmIn } from "./rules";
 
 type Mode = "fixtures" | "dry-run" | "draft" | "live";
 
@@ -216,7 +217,9 @@ async function runAccount(args: Args): Promise<void> {
     let postedHere = 0;
     for (const c of candidates) {
       const threadId = c.parentId ?? c.id;
-      if (ours(threadId) >= config.perThreadCap) continue; // already answered in this thread
+      // Round 8 (review 2 Dec 2026, finding 2): a self-harm comment is classified before any thread or cap skip, so a reply inside a
+      // thread the bot already answered still reaches the rules and becomes an urgent owner item. decide() never posts it.
+      if (ours(threadId) >= config.perThreadCap && !selfHarmIn(c.text ?? "")) continue; // already answered in this thread
       // Live: state counts include this run's posts. Dry: nothing is saved, so add the would-be replies.
       const reelUsed = posting ? Math.max(state.repliesToday(reel.slug), igToday + postedHere) : Math.max(state.repliesToday(reel.slug), igToday) + postedHere;
       const dayUsed = posting ? Math.max(state.repliesToday(), igDayTotal + postedRun) : Math.max(state.repliesToday(), igDayTotal) + postedRun;

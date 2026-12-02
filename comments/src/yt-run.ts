@@ -23,6 +23,7 @@ import { ledgerSummary } from "./budget";
 import { modelAvailable } from "./provider";
 import { cleanReply } from "./clean";
 import { decide, loadTemplates, type Ctx } from "./decide";
+import { selfHarmIn } from "./rules";
 import { channelThreads, myChannel, ownReplyInThread, quotaUsed, QuotaError, replyToComment, ytSecretsMissing, type YtThread } from "./youtube";
 
 type Mode = "dry-run" | "draft" | "live";
@@ -138,6 +139,17 @@ async function main(): Promise<void> {
   const ungive = (slug: string, who: string, d: Decision) => {
     if (d.source === "template" && boundaryKind[d.category]) ctx.boundaries.delete(`${slug}|${who}|${boundaryKind[d.category]}`);
   };
+  // Round 8 (review 2 Dec 2026, finding 2): every new comment, top level and replies, answered thread or not, goes through the self-harm
+  // rule before any thread, cap, or handled skip. A hit is an urgent owner item once per comment id and is never answered by the bot.
+  const pendingIds = new Set(state.pendingReview().map((r) => r.commentId));
+  for (const t of threads) {
+    for (const c of [{ id: t.id, text: t.text, author: t.author, own: ours(t) }, ...t.replies.map((r) => ({ id: r.id, text: r.text, author: r.author, own: ours(r) }))]) {
+      if (c.own || pendingIds.has(c.id) || !c.id || c.id.startsWith("local-") || !selfHarmIn(c.text ?? "")) continue;
+      pendingIds.add(c.id);
+      console.log("SELF-HARM: owner must reply personally");
+      if (mode !== "dry-run") state.addReview({ at: new Date().toISOString(), reel: slugs.get(t.videoId) ?? t.videoId, mediaId: t.videoId, commentId: c.id, username: c.author, text: c.text, category: "self_harm", reason: "SELF-HARM wording: never answered by the bot, the owner must reply personally" });
+    }
+  }
   for (const t of [...threads].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? ""))) {
     const slug = slugs.get(t.videoId);
     const reel = slug ? factsFor(slug, facts) : undefined;

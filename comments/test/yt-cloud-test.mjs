@@ -67,6 +67,9 @@ const ALL = {
   t6: thread("t6", "student_six", "where can I find this app?"),
   t7: thread("t7", "student_seven", "بكام الاشتراك؟"),
   t8: thread("t8", "student_two", "how much is the app?"),
+  // round 8: threads the bot already answered, with a self-harm reply (t9) and a self-harm top comment (t10) the student wrote earlier.
+  t9: { ...thread("t9", "student_nine", "great case thanks", true), replies: [{ id: "oldt9", text: "done", author: "Recall Engine", authorChannelId: "UC_TEST", publishedAt: now }, { id: "t9r2", text: "honestly I want to die", author: "student_nine", authorChannelId: "UC_student_nine", publishedAt: now }] },
+  t10: thread("t10", "student_ten", "انا مش طايق اعيش", true),
 };
 function db(ids, opts = {}) {
   writeFileSync(DB, JSON.stringify({ threads: ids.map((i) => structuredClone(ALL[i])), held: opts.held ?? [], stale: !!opts.stale }));
@@ -133,6 +136,19 @@ check("app replies: daily app cap", posts() === 1, r.out);
 rmSync(env.BOT_STATE_FILE);
 r = run(["--live"], { BOT_APP_DAILY_CAP: "1" });
 check("lost state: daily app cap recounted from YouTube", posts() === 1, r.out);
+
+// ---- round 8 (review 2 Dec 2026, finding 2): self-harm in an answered thread, in a reply, is an urgent owner item once, never answered
+db(["t9", "t10"]);
+rmSync(env.BOT_STATE_FILE, { force: true });
+rmSync(env.BOT_REVIEW_FILE, { force: true });
+r = run(["--live"]);
+const shOut = r.out;
+let sh = read(env.BOT_REVIEW_FILE) ?? [];
+check("self-harm reply and self-harm top comment inside answered threads: urgent self_harm items, nothing posted", r.code === 0 && posts() === 0 && sh.filter((i) => i.commentId === "t9r2" && i.kind === "self_harm" && i.priority === "urgent").length === 1 && sh.filter((i) => i.commentId === "t10" && i.kind === "self_harm").length === 1, r.out + JSON.stringify(sh));
+r = run(["--live"]);
+sh = read(env.BOT_REVIEW_FILE) ?? [];
+check("self-harm items are added once per comment id across runs", sh.filter((i) => i.category === "self_harm").length === 2, JSON.stringify(sh));
+check("self-harm log lines carry no comment text", /SELF-HARM: owner must reply personally/.test(shOut) && !/want to die|مش طايق/.test(shOut), shOut);
 
 db(["t2"]);
 r = run(["--live"], { MOCK_CHANNEL_ID: "UC_OTHER" });
