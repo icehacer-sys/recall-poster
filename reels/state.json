@@ -307,5 +307,15 @@
     "recordedFrom": "published",
     "firstCommentId": "18482167312142974",
     "firstCommentAt": "2026-12-01T17:00:08.444Z"
+  },
+  "reel:36-its-just-a-cough": {
+    "reelContainerId": "18110709380121077",
+    "api": "fb",
+    "reelContainerCreatedAt": "2026-12-02T18:52:01.360Z",
+    "postedAt": "2026-12-02T19:00:12.540Z",
+    "igMediaId": "18154633948517677",
+    "recordedFrom": "published",
+    "firstCommentId": "17936040168164740",
+    "firstCommentAt": "2026-12-02T19:00:14.332Z"
   }
 }
