@@ -72,6 +72,15 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    skipped and left unhandled so a later run answers them.
 5. **Live latch**: nothing is posted unless `BOT_CONFIRM_LIVE=yes`, and only inside
    `BOT_ACTIVE_WINDOWS` (10:00 to 01:59 Cairo, owner order 2 Dec 2026).
+6. **Medical reply gate** (`medicalReplyGate` in `src/rules.ts`, round 5, 2 Dec 2026): a model medical reply posts
+   only for an option guess, clear study framing with no symptom wording, or a reel term that is guess shaped
+   (6 words or fewer and no care cue) or a concept question (a concept word and no care cue). A personal signal
+   (a relative with or without "my", a child, the commenter's own body) always holds it as an owner draft.
+7. **Templates only switch**: `BOT_MODEL_REPLIES` (default `on`). Set the repository variable `BOT_MODEL_REPLIES` to
+   `off` and every reply whose source is the model (every category, including correct guess, partial guess,
+   banter, and praise) is held as an owner draft with its text kept. Rule lines and approved templates
+   (the boundary, scan, emergency, and app lines) still post. It is wired in `comments.yml` as
+   `${{ vars.BOT_MODEL_REPLIES || 'on' }}` and in `youtube-comments.yml` the same way.
 
 ## Claude key and spend
 

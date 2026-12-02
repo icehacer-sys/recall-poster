@@ -136,6 +136,7 @@ jobs:
           AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
           AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
           BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
           BOT_WINDOW_HOURS: "168"
           BOT_MAX_POSTS: "10"
           BOT_DAILY_MODEL_CALLS: "40"

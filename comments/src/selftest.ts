@@ -401,6 +401,33 @@ check("window: hourInWindows covers the wrap and a plain window", hourInWindows(
   check("review3: usually is still held as a vague quantifier", /vague quantifier/.test(san("en", "It is usually given into the thigh", ana).reason));
 }
 
+// ---- round 5 of 2 Dec 2026: a bare reel term no longer passes the gate by itself
+{
+  const R = (slug: string) => reels.find((r) => r.slug === slug)!;
+  const gate = (slug: string, text: string) => medicalReplyGate(text, reelTerms(R(slug)));
+  // finding 1: care questions that only name a reel term are held
+  for (const [slug, text] of [
+    ["39-put-your-foot-in-hot-water", "on warfarin and aspirin together is that safe?"],
+    ["03-anaphylaxis", "adrenaline pen expired last year, still ok to use?"],
+    ["41-she-stopped-her-tablets", "Ran out of hydrocortisone, ok to skip a few days?"],
+    ["13-the-family-group-agreed", "طفح مش بيروح بالكوباية وسخونية ندي penicillin قبل المستشفى؟"],
+    ["41-she-stopped-her-tablets", "الهيدروكورتيزون خلص ينفع يتوقف كام يوم لحد ما نجيب؟"],
+  ] as Array<[string, string]>) check(`round5 gate holds a care question with a bare term: ${text.slice(0, 46)}`, !gate(slug, text).ok, JSON.stringify(gate(slug, text)));
+  // guess-shaped (6 words or fewer, no care cue) and concept questions still pass
+  check("round5 gate: a one word guess naming a term passes", gate("03-anaphylaxis", "adrenaline").ok);
+  check("round5 gate: Franco kam is a concept word", gate("03-anaphylaxis", "el gor3a kam fel adrenaline lel atfal?").ok);
+  check("round5 gate: a long term-only comment with a care cue is held", !gate("03-anaphylaxis", "adrenaline pen is what we keep at home so should we start it early").ok);
+  // finding 3: a symptom match cancels the strict study route, bare relatives count as a personal signal
+  check("round5 gate: exam framing does not cancel a symptom report", !gate("45-no-pain-but-breathless", "exam tomorrow but been having chest tightness since lunch, heart attack?").ok);
+  for (const t of ["Revision break. wife's ankle is swollen since the fall, fracture or sprain?", "Theory question: grandad gets breathless walking upstairs, is it his heart?", "the little one has a barking cough at night, croup?", "العيل عنده كحة بالليل ده croup؟", "el 3eyel 3ando ka7a belel de croup?"]) {
+    check(`round5 gate: a bare relative is a personal signal: ${t.slice(0, 44)}`, !gate("36-its-just-a-cough", t).ok, JSON.stringify(gate("36-its-just-a-cough", t)));
+  }
+  check("round5 gate: a reel whose facts use the word keeps its study questions", gate("43-he-choked-then-got-better", "kid choked on a peanut then seemed fine, why still bronchoscopy?").ok);
+  // finding 6: mild wording is not a symptom state in a study question with a term and a concept word
+  check("round5 gate: worse with passive stretch in a concept question passes", gate("46-the-pulse-is-there", "Why does the pain get worse with passive stretch in compartment syndrome?").ok);
+  check("round5 gate: worse with no concept question is still a symptom", !gate("46-the-pulse-is-there", "my pain is getting worse in the cast").ok);
+}
+
 // ---- offline matcher
 const o1 = offlineDecide(hypo, "plasma glucose during an episode", "en", 0);
 check("offline: exact answer gets a fixed confirmation", o1.decision === "reply", o1.reply_text);

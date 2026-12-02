@@ -66,6 +66,8 @@ for (const [name, src] of [["comments.yml", ig], ["youtube-comments.yml", yt]]) 
   }
   check(`${name}: CLAUDE_API_KEY is still passed (it keys the state encryption)`, /CLAUDE_API_KEY: \$\{\{ secrets\.CLAUDE_API_KEY \}\}/.test(step));
   check(`${name}: the public log stays redacted`, /BOT_PUBLIC_LOG: "yes"/.test(step));
+  // Round 5 finding 2: the templates-only switch is wired to the repository variable and defaults to on.
+  check(`${name}: BOT_MODEL_REPLIES comes from the repository variable and defaults to on`, /BOT_MODEL_REPLIES: \$\{\{ vars\.BOT_MODEL_REPLIES \|\| 'on' \}\}/.test(step));
   check(`${name}: the gate stops an azure run without the Azure pair`, /COMMENTS_MODEL_PROVIDER is azure but AZURE_DEEPSEEK_ENDPOINT or AZURE_DEEPSEEK_API_KEY is missing/.test(src));
   check(`${name}: no secret is echoed`, !/echo[^\n]*(secrets\.[A-Z]|\$AZ_KEY|\$AZ_ENDPOINT|AZURE_DEEPSEEK_API_KEY\b)/.test(src.replace(/echo "COMMENTS_MODEL_PROVIDER is azure but[^\n]*/g, "")));
 }

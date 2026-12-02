@@ -346,7 +346,7 @@ const MAX_REPLY_CHARS = 220;
 const AR_OPENS_BECAUSE = /^(?:و|ف)?لان(?:ه|ها|هم|ك|ي|نا)?(?=\s|$)/;
 
 // Units, routes, and common investigations that can appear in any study answer (an educational reply may need them).
-const GLOBAL_TERMS = ["mg", "ml", "mL", "IM", "IV", "CT", "MRI", "ECG", "EKG", "ABG", "CBC", "INR", "PCI", "ICU", "ER", "BP", "SpO2", "ACTH", "echo", "ultrasound", "lumbar", "puncture"];
+const GLOBAL_TERMS = ["mg", "ml", "mL", "IM", "IV", "CT", "MRI", "ECG", "EKG", "ABG", "CBC", "INR", "PCI", "ICU", "ER", "BP", "SpO2", "ACTH", "ITP", "echo", "ultrasound", "lumbar", "puncture"];
 
 function arabicDigitsToLatin(s: string): string {
   return s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
@@ -450,7 +450,8 @@ export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: bool
 
   if (lang === "ar") {
     const allowed = new Set([...reel.medicalTerms, ...GLOBAL_TERMS].map((w) => w.toLowerCase()));
-    const latin = text.match(/[A-Za-z][A-Za-z₀-₉0-9]*/g) ?? [];
+    // Round 5 finding 6: "X ray" and "X-ray" are one allowed term (never the two words X and ray).
+    const latin = text.replace(/(?<![A-Za-z])x[ -]?ray(?![A-Za-z])/gi, " ").match(/[A-Za-z][A-Za-z₀-₉0-9]*/g) ?? [];
     const stray = latin.filter((w) => !allowed.has(w.toLowerCase()));
     if (stray.length) return guard(`non-medical English in an Arabic reply: ${stray.join(", ")}`);
     const placement = englishPlacementProblems(text);

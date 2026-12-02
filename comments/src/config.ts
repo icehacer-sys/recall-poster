@@ -77,6 +77,8 @@ export const config = {
   caseQuestions: onOff("BOT_CASE_QUESTIONS", true),
   /** Review 2 Dec 2026 (finding D): discussion replies are drafts only until the owner has approved about 20. Set BOT_DISCUSSION=on to post them. */
   discussionLive: onOff("BOT_DISCUSSION", false),
+  /** Round 5 finding 2: BOT_MODEL_REPLIES=off holds EVERY reply whose source is the model (all categories) as an owner draft. Only rule and template lines post. */
+  modelReplies: onOff("BOT_MODEL_REPLIES", true),
 };
 
 /** True when `hour` (0 to 23) falls in one of the [start, end) windows. A window with end before start wraps past midnight. */

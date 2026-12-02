@@ -165,9 +165,19 @@ const AR_PREFIXES = ["و", "ب", "ل", "ف", "ك"];
 /** The number-word forms of a token: itself, without one prefix letter, without ال, and both. */
 function forms(token: string): string[] {
   const out = new Set([token]);
+  // Round 5 finding 6: لوحده, لوحدها, لوحدي mean "alone". Stripping the ل would read them as the dose unit وحده.
+  if (token.startsWith("لوحد")) return [token];
   for (const p of AR_PREFIXES) if (token.startsWith(p) && token.length > 2) out.add(token.slice(1));
   for (const f of [...out]) if (f.startsWith("ال") && f.length > 3) out.add(f.slice(2));
   return [...out];
+}
+
+// Round 5 finding 6: ضعف alone is "weakness" (ضعف في العضلات). It is a multiplier only as الضعف or بالضعف, or when a dose, a unit, or a digit follows or precedes it.
+const AR_DOSE_NEXT = new Set(["جرعه", "الجرعه", "الدوا", "دوا", "الدواء", "دواء", "الكميه", "كميه"].map(foldArabic));
+function isWeaknessWord(tokens: string[], i: number): boolean {
+  if (!["ضعف", "وضعف", "فضعف"].includes(tokens[i])) return false;
+  const near = [tokens[i - 1], tokens[i + 1]].filter(Boolean) as string[];
+  return !near.some((n) => /^\d/.test(n) || AR_DOSE_NEXT.has(n) || forms(n).some((f) => AR_DOSE_UNITS.has(f) || AR_BARE_UNITS.has(f)));
 }
 
 /** Arabic number words and bare quantity units in a reply (each one is a reason to skip to the owner). */
@@ -177,6 +187,7 @@ export function arabicQuantityWords(text: string): string[] {
   tokens.forEach((tok, i) => {
     if (!/[ء-ي]/.test(tok)) return;
     const word = forms(tok).find((f) => AR_NUMBER_WORDS.has(f));
+    if (word && isWeaknessWord(tokens, i)) return;
     if (word) return void out.push(`Arabic number word ${tok}`);
     // An exact singular time word or dose unit. A digit right before it is checked as a number and unit pair instead.
     if (AR_BARE_UNITS.has(tok) && !/^\d/.test(tokens[i - 1] ?? "")) out.push(`Arabic unit word ${tok}`);

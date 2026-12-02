@@ -126,6 +126,11 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   if (!config.caseQuestions && d.decision === "reply" && d.category === "case_question") {
     d = { ...d, decision: "skip", reply_text: "", reason: `case question held for the owner (BOT_CASE_QUESTIONS=off). Draft: "${d.reply_text}"`, ownerReview: true };
   }
+  // Round 5 finding 2: the templates-only switch. Every model reply (case_question, wrong_guess, partial_guess, correct_guess, discussion, banter, praise,
+  // and the rest) becomes an owner draft with its text kept. Rule lines and approved templates still post.
+  if (!config.modelReplies && d.decision === "reply" && d.source === "model") {
+    d = { ...d, decision: "skip", reply_text: "", reason: `model reply held for the owner (BOT_MODEL_REPLIES=off, templates only). Draft: "${d.reply_text}"`, ownerReview: true };
+  }
   if (d.decision === "reply" && d.source === "model") ctx.recentReplies.push(d.reply_text);
   return d;
 }

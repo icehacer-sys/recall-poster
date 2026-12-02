@@ -353,6 +353,14 @@ const URGENT_STANDALONE = new RegExp(
     "\\b(?:mesh|msh|mish)\\s+(?:by|bi|be|b)?(?:tnafes|tnfs|etnafes|yetnafes|tetnafes|tnafas)\\b",
     "\\b(?:mesh|msh|mish)\\s+(?:3aref|3arfa|2ader|2adra)\\s+(?:ya|y|ta)(?:5od|khod|5ud|khud)\\s+nafas\\w*",
     "\\b(?:azra2|zar2a|azra2a)\\b",
+    // Round 5 finding 4: a person who does not answer or wake, or lies on the floor, with no relative named.
+    "\\b(?:not|isn'?t|is not|won'?t|doesn'?t|does not)\\s+(?:answering|responding|waking(?:\\s+up)?|wake(?:\\s+up)?)\\b",
+    "\\bon the (?:floor|ground)\\b",
+    "\\bunresponsive\\b",
+    "(?<![ء-ي])و?مش (?:بيصحى|بيصحي|بيفوق|بيرد|بترد|بتفوق|بتصحى|بتصحي)(?![ء-ي])",
+    "\\b(?:mesh|msh|mish)\\s+(?:by|bi|be|b)?(?:rod|yrod)\\b",
+    "\\b(?:mesh|msh|mish)\\s+3aref\\s+(?:y|t)etkallem\\b",
+    "\\b(?:mesh|msh|mish)\\s+(?:by|bi|be|b)?(?:sha|sa7a|7a)\\b",
     "\\b(?:et5ana2|etkhana2|et5ane2|etkhane2|et5ana2t)\\b",
     "\\b(?:wa2a3|wea3|wi2e3)\\s+(?:men3'?ma|mogma)\\b|\\bmen3'?ma\\s+3al(?:eh|eha)\\b",
   ].join("|"),
@@ -394,7 +402,7 @@ const DISPUTE = /\b(wrong|incorrect|not true|that'?s false|misleading|outdated|g
 
 // App questions: price, free trial, where to get it, link, sign up. Needs an app-ish word, so
 // "where do you inject?" or "الجرعة كام" never trips it.
-const APP_EN = /\b(price|pricing|cost|costs|how much (is|does) (it|the app|this)|subscription|subscribe|sign ?up|free trial|is it free|for free|download|the app|this app|app name|which app|what app|where (can|do) i (get|find|download|use|practi[cs]e|try)|how (can|do) i (get|join|use|try) (it|this|the app)|discount|promo code|credits?)\b/i;
+const APP_EN = /\b(price|pricing|cost|costs|how much (is|does) (it|the app|this)|(?:pro|premium|max|paid|free)\s+(?:plan|tier|version)|subscription|subscribe|sign ?up|free trial|is it free|for free|download|the app|this app|app name|which app|what app|where (can|do) i (get|find|download|use|practi[cs]e|try)|how (can|do) i (get|join|use|try) (it|this|the app)|discount|promo code|credits?)\b/i;
 const APP_AR = /(بكام|السعر|سعره|سعرها|الاشتراك|اشتراك|أشترك|اشترك|مجاني|مجانا|مجانًا|ببلاش|(?<![ء-ي])فري(?![ء-ي])|تجربة مجانية|فترة تجريبية|الأبلكيشن|الابلكيشن|الأبليكيشن|الابليكيشن|التطبيق|الموقع|اللينك|لينك|فين ألاقي|فين الاقي|ازاي أنزل|ازاي انزل|أنزله|انزله|نزلته|ازاي أشترك|ازاي اشترك|ازاي استخدم|ازاي أستخدم|كريدت|كريديت|credits?)/i;
 const APP_ARABIZI = /\b(bkam|b kam|el se3r|else3r|mgany|magany|ebb?alash|el app|el link|elink|fein el|fen el|feen el|ezay ashtrek|ezay anzel)\b/i;
 
@@ -414,8 +422,10 @@ export function isAppQuestion(text: string): boolean {
 const APP_BLOCK_UNIT = /\b(?:mg|mcg|ml|mls|gm|iu|units?|tablets?|pills?|doses?|injections?|vials?|ampoules?)\b|(?<![ء-ي])(?:ملي|مللي|مل|مجم|ملغ|جرام|جم|حباية|حبايه|حبة|قرص|اقراص|أقراص|امبول|أمبول|حقنة|حقنه|جرعة|جرعه)(?![ء-ي])/i;
 const BKAM_UNIT = /بكام\s+(?:\S+\s+){0,2}(?:ملي|مللي|مل|مجم|ملغ|جرام|جم|حباية|حبايه|قرص|حبة)|(?:ملي|مللي|مجم|جرام|حباية|حبايه|قرص)\s+(?:\S+\s+){0,2}بكام/;
 const DRUG_WORD = new RegExp(`\\b(?:${DRUG_SRC})\\b`, "i");
+// Round 5 finding 5: a medical test, a drug, a device, or "cost of a test" is never a plan price question ("how much does the troponin test cost", "the pen costs how much").
+const APP_BLOCK_MEDICAL = /\b(?:tests?|testing|pens?|epipens?|inhalers?|puffers?|devices?|nebuli[sz]ers?|troponin|ecg|ekg|mri|ct|x.?rays?|scans?|labs?|blood work|bloodwork|injections?|syringes?|kits?|monitors?|machines?)\b|(?<![ء-ي])(?:قلم|الق[لل]م|بخاخه|بخاخة|البخاخه|البخاخة|تحليل|تحاليل|التحليل|التحاليل|جهاز|الجهاز|اشعه|اشعة|أشعة|الاشعه|الاشعة|رسم قلب|حقنه|حقنة)(?![ء-ي])/i;
 function appTemplateBlocked(text: string, rt?: ReelTerms): boolean {
-  return personalSignal(text, rt?.factsText ?? "") !== null || HEALTH.test(text) || DRUG_WORD.test(text) || APP_BLOCK_UNIT.test(text) || BKAM_UNIT.test(text);
+  return personalSignal(text, rt?.factsText ?? "") !== null || HEALTH.test(text) || DRUG_WORD.test(text) || APP_BLOCK_UNIT.test(text) || BKAM_UNIT.test(text) || APP_BLOCK_MEDICAL.test(normalizeComment(text));
 }
 // "what if the first adrenaline does not work" is a study question, not a complaint, when it names a reel term.
 const COMPLAINT_WEAK_G = /\b(?:doesn'?t work|does not work|not working|don'?t work|do not work)\b|مش شغال|مش بيشتغل/gi;
@@ -485,6 +495,13 @@ const SIGNAL_NOW = /\b(?:right now|just now|now)\b/i;
 const STRONG_STUDY_EXTRA = new RegExp(`${ARW("نظري|المحاضره|المحاضرة|محاضره|الورد|الوارد|مذاكره|مذاكرة|بذاكر").source}|\\b(?:in the case|theory|theoretical|clinical vignette|vignette|mcq|sba)\\b`, "i");
 const WEAK_STUDY_G = /\b(?:(?:the|this|in the|in this)\s+)?cases?\b|(?<![ء-ي])(?:ال)?حال[هة](?![ء-ي])/g;
 
+// Round 5 finding 3: a relative or child named with no "my" ("wife's ankle", "grandad gets breathless", "the little one", "العيل", "el 3eyel").
+// It counts as a personal signal only when the reel's own facts do not use the same word (a reel about "the kid" keeps its study questions).
+const BARE_RELATIVE_EN = /\b(?:wife'?s|husband'?s|wife|husband|grandad|granddad|grandpa'?s|grandma'?s|nephew|niece|uncle|aunt|aunty|auntie|toddler|the kid|the kids|the little one|the little ones)\b/i;
+const BARE_RELATIVE_AR = ARW("الصغير|الصغيره|الصغيرة|العيل|العيله|الواد|البت|ابن اخويا|ابن اختي|بنت اخويا|بنت اختي");
+const BARE_RELATIVE_FR = /\b(?:el so3ayar|el so3ayara|el so3'ayar|el 3eyel|el 3yal|el 3ayel|el wad|el walad|el bent|el bnt)\b/i;
+const bareRelativeWord = (t: string): string | null => t.match(BARE_RELATIVE_EN)?.[0] ?? t.match(BARE_RELATIVE_AR)?.[0] ?? t.match(BARE_RELATIVE_FR)?.[0] ?? null;
+
 /** Why the comment looks like it is about a real person, or null. `factsText` is the reel's facts (to ignore the reel patient's own age). */
 export function personalSignal(raw: string, factsText = ""): { kind: "relative" | "own" | "other"; reason: string } | null {
   const text = normalizeComment(raw);
@@ -492,7 +509,9 @@ export function personalSignal(raw: string, factsText = ""): { kind: "relative" 
   let hit: { kind: "relative" | "own" | "other"; reason: string } | null = null;
   const peerOrFamily = [FAMILY_EN, FAMILY_AR, FAMILY_FR, PEER_EN, PEER_AR, PEER_FR, BARE_MUM_EN].some((re) => re.test(text));
   const health = HEALTH.test(text);
+  const bare = bareRelativeWord(text);
   if (peerOrFamily) hit = { kind: "relative", reason: "a relative or friend is named" };
+  else if (bare && !new RegExp(escRe(bare.replace(/'s$/, "")), "i").test(facts)) hit = { kind: "relative", reason: `a relative or child is named without "my" (${bare})` };
   else if (OWN_EN.test(text) || OWN_AR.test(text) || OWN_FR.test(text) || EN_SELF.test(text) || CHRONIC_OWN.test(text)) hit = { kind: "own", reason: "the commenter describes their own body or care" };
   else if (SIGNAL_POSSESSIVE.test(text)) hit = { kind: "own", reason: "a possessive 'my' or 'our' about a person or body" };
   else if (SIGNAL_PREGNANT.test(text)) hit = { kind: "other", reason: "a pregnancy is mentioned" };
@@ -575,20 +594,36 @@ export function optionGuess(raw: string): string | null {
   return null;
 }
 
+// Round 5 finding 1: a bare reel term (aspirin, cast, CT, cough, chest, hospital, insulin) is not enough, because a personal care question names the
+// same words. A bare term passes only as a guess-shaped comment (6 words or fewer and no care cue) or a concept question (a concept word and no care cue).
+const CARE_CUE = /\b(?:safe|ok|okay|still|expired|needed|need|needs|worth|at home|or wait|should|skip|ran out|run out|start|give|stop|enough|before (?:the )?hospital|n3mlo|ynfa3|yenfa3)\b|ينفع|ندي|نديله|اخد|آخد|في البيت|نستني|نستنى|منتهي|خلص|قبل المستشفي|قبل المستشفى/i;
+const CONCEPT_WORD = /\b(?:what|what's|whats|which|why|how|mean|means|difference|same as|first line|mechanism|dose of|kam|eh el fr2)\b|(?<![ء-ي])(?:ايه|إيه|يعني|الفرق|نفس|اول|أول|كام|بكام|ليه|ازاي)(?![ء-ي])/i;
+// Mild wording that also appears in study questions ("why does the pain get worse with passive stretch"): it is not a symptom report when a reel term and a concept word are present.
+const SYMPTOM_MILD_G = /\b(?:worse|worsening|getting worse|tight|heavy)\b/gi;
+
 /** The first route by which a model medical reply may post, or the reason it may not. `rt` is the reel's terms. */
 export function medicalReplyGate(raw: string, rt?: ReelTerms): { ok: true; route: string } | { ok: false; why: string; signal?: string } {
   const sig = personalSignal(raw, rt?.factsText ?? "");
   if (sig) return { ok: false, why: `personal signal (${sig.reason}) and no safe route`, signal: sig.reason };
   const text = normalizeComment(raw);
-  const symptom = SYMPTOM_STATE.test(text);
+  const term = mentionedTerm(raw, rt);
+  const concept = WHY_HOW.test(text) || CONCEPT_WORD.test(text);
+  let symptom = SYMPTOM_STATE.test(text);
+  if (symptom && term && concept && !SYMPTOM_STATE.test(text.replace(SYMPTOM_MILD_G, " "))) symptom = false;
   const option = optionGuess(raw);
   if (option) return { ok: true, route: `a guess at the reel's own question (option ${option})` };
-  if (STUDY_STRICT_EN.test(text) || STUDY_STRICT_AR.test(text) || STUDY_STRICT_FR.test(text) || STRONG_STUDY_EXTRA.test(text)) return { ok: true, route: "clear study framing (exam, lecture, ward, or MCQ)" };
-  const term = mentionedTerm(raw, rt);
+  // Round 5 finding 3: a symptom match cancels the strict study route too ("exam tomorrow but chest tightness since lunch").
+  if (!symptom && (STUDY_STRICT_EN.test(text) || STUDY_STRICT_AR.test(text) || STUDY_STRICT_FR.test(text) || STRONG_STUDY_EXTRA.test(text))) return { ok: true, route: "clear study framing (exam, lecture, ward, or MCQ)" };
   if (!symptom) {
     if (term && WHY_HOW.test(text)) return { ok: true, route: `asks why or how about a reel concept (${term})` };
     if (STUDY_WEAK.test(text)) return { ok: true, route: "study phrase (in the case, why not, ليه مش)" };
-    if (term) return { ok: true, route: `names a key term of the reel (${term})` };
+    if (term) {
+      const care = CARE_CUE.test(text);
+      const guessShaped = text.split(/\s+/).length <= 6 && !care;
+      if (guessShaped) return { ok: true, route: `a short guess naming a key term of the reel (${term})` };
+      if (CONCEPT_WORD.test(text) && !care) return { ok: true, route: `a concept question naming a key term of the reel (${term})` };
+      return { ok: false, why: `a key term of the reel (${term}) with ${care ? "care wording" : "no concept question and more than 6 words"}: reads like a personal care question` };
+    }
   }
   return { ok: false, why: `no study framing and not a guess at the reel's own question${symptom ? " (symptom wording present)" : ""}` };
 }

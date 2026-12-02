@@ -154,6 +154,7 @@ jobs:
           BOT_ACTIVE_WINDOWS: "20-2"
           BOT_YT_STATE: ../reels/youtube-state.json
           BOT_PUBLIC_LOG: "yes"
+          BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
           BOT_WINDOW_HOURS: "72"
           BOT_MAX_REPLIES_PER_RUN: "5"
           BOT_MAX_MODEL_CALLS: "20"
