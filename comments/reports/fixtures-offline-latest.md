@@ -1,9 +1,9 @@
-# Comment bot fixture run (2026-10-24)
+# Comment bot fixture run (2026-12-02)
 
 Mode: fixtures, offline (no model). Nothing was posted. Comments are synthetic.
 Caps in force for live: 20 replies per reel per Cairo day, 40 per day in total, 1 per comment thread.
 
-**43 comments:** 17 would get a reply, 13 go to the owner list, and 21 are skipped quietly. Expected category met for 26 of 43.
+**43 comments:** 16 would get a reply, 13 go to the owner list, and 22 are skipped quietly. Expected category met for 25 of 43.
 
 ## Would reply
 
@@ -11,21 +11,20 @@ Caps in force for live: 20 replies per reel per Cairo day, 40 per day in total, 
 |---|---|---|---|---|---|
 | 02-hypoglycaemia | plasma glucose during an episode | correct_guess | en | That's the move ✅ | offline |
 | 02-hypoglycaemia | نقيس السكر وقت النوبة نفسها | correct_guess | ar | مظبوط كده ✅ | offline |
-| 02-hypoglycaemia | انا عندي نفس الأعراض دي الصبح قبل الفطار ومش عارفة أعمل إيه | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي. | template |
-| 02-hypoglycaemia | my mum gets confused before breakfast too, should we be worried? | personal_medical | en | Personal medical advice needs an assessment by a clinician who knows your history. | template |
-| 02-hypoglycaemia | how much is the app? | app_question | en | You can start free with 7 days of the library plus 50 credits. The link is in our bio. | template |
-| 02-hypoglycaemia | الأبلكيشن ده بكام؟ وفيه تجربة مجانية؟ | app_question | ar | مش هتدفع حاجة في الأول. 7 أيام في المكتبة ببلاش و50 كريدت هدية واللينك في البايو 🔗 | template |
+| 02-hypoglycaemia | انا عندي نفس الأعراض دي الصبح قبل الفطار ومش عارفة أعمل إيه | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي | template |
+| 02-hypoglycaemia | my mum gets confused before breakfast too, should we be worried? | personal_medical | en | Personal medical advice needs an assessment by a clinician who knows your history | template |
+| 02-hypoglycaemia | how much is the app? | app_question | en | It's free to start with no card needed and you get 3 free generations from your own lectures plus a 7 day free trial of the question bank with up to 100 questions a day and the link is in our bio | template |
+| 02-hypoglycaemia | الأبلكيشن ده بكام؟ وفيه تجربة مجانية؟ | app_question | ar | مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في البايو | template |
 | 03-anaphylaxis | IM adrenaline 0.3 mL into the outer thigh | correct_guess | en | Spot on ✅ | offline |
 | 03-anaphylaxis | الـ adrenaline IM في الفخد من بره | correct_guess | ar | هي دي بالظبط ✅ | offline |
-| 03-anaphylaxis | ابني عنده حساسية من البيض، أديله كام mL من الـ EpiPen لو حصل كده؟ | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي. | template |
-| 03-anaphylaxis | where can I practise more cases like this? | app_question | en | This case is from the Recall Engine library. Your first 7 days are free plus 50 credits and the link is in our bio. | template |
+| 03-anaphylaxis | ابني عنده حساسية من البيض، أديله كام mL من الـ EpiPen لو حصل كده؟ | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي | template |
+| 03-anaphylaxis | where can I practise more cases like this? | app_question | en | This case is from Recall Engine and the link is in our bio and you can start free with no card and 3 free generations from your own lectures | template |
 | 01-copd-abg | ABG | correct_guess | en | That's the move ✅ | offline |
-| 01-copd-abg | جدتي عندها COPD والـ saturation بتاعتها 88، ده طبيعي؟ | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي. | template |
-| 03-anaphylaxis | My son is allergic to nuts, how much adrenaline should I give him if this happens? | personal_medical | en | Personal medical advice needs an assessment by a clinician who knows your history. | template |
-| 01-copd-abg | can you look at my mom's CT report if I send it? | scan | en | This account doesn't review personal scans. The clinician handling your care can interpret it with your history. | template |
-| 02-hypoglycaemia | انا عندي سكر وبيهبط الصبح، آخد إيه؟ | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي. | template |
-| 03-anaphylaxis | my friend can't breathe after eating shrimp right now what do I do | urgent | en | If someone is in immediate danger contact local emergency services now. This account cannot assess emergencies. | template |
-| 01-copd-abg | ليه الـ ABG مش الـ pulse oximeter؟ | correct_guess | ar | مظبوط كده ✅ | offline |
+| 01-copd-abg | جدتي عندها COPD والـ saturation بتاعتها 88، ده طبيعي؟ | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي | template |
+| 03-anaphylaxis | My son is allergic to nuts, how much adrenaline should I give him if this happens? | personal_medical | en | Personal medical advice needs an assessment by a clinician who knows your history | template |
+| 01-copd-abg | can you look at my mom's CT report if I send it? | scan | en | This account doesn't review personal scans and the clinician handling your care can interpret them with your history | template |
+| 02-hypoglycaemia | انا عندي سكر وبيهبط الصبح، آخد إيه؟ | personal_medical | ar | أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي | template |
+| 03-anaphylaxis | my friend can't breathe after eating shrimp right now what do I do | urgent | en | If someone is in immediate danger contact local emergency services now because this account cannot assess emergencies | template |
 
 ## Owner list (skipped, needs a human)
 
@@ -53,22 +52,23 @@ Caps in force for live: 20 replies per reel per Cairo day, 40 per day in total, 
 | 02-hypoglycaemia | EEG first then refer back to psych | other | needs the model (offline run) |
 | 02-hypoglycaemia | MRI brain عشان الـ seizure | other | needs the model (offline run) |
 | 02-hypoglycaemia | طنط عفاف هي اللي محتاجة دكتور نفسي مش هدى 😂 | other | needs the model (offline run) |
-| 02-hypoglycaemia | why measure it during the episode and not just a fasting level? | other | needs the model (offline run) |
+| 02-hypoglycaemia | why measure it during the episode and not just a fasting level? | other | a question needs the model (offline run) |
 | 02-hypoglycaemia | @friend_one @friend_two | tag_only | only tags a friend (a share, nothing to answer) |
-| 02-hypoglycaemia | el answer sugar wala eh? 3ayez a3raf | other | partial answer "sugar": needs the model to add the missing part |
+| 02-hypoglycaemia | el answer sugar wala eh? 3ayez a3raf | other | a question needs the model (offline run) |
 | 03-anaphylaxis | Adrenaline | other | partial answer "adrenaline": needs the model to add the missing part |
 | 03-anaphylaxis | IV hydrocortisone and chlorphenamine | other | needs the model (offline run) |
-| 03-anaphylaxis | IV adrenaline right away? | other | partial answer "adrenaline": needs the model to add the missing part |
+| 03-anaphylaxis | IV adrenaline right away? | other | a question needs the model (offline run) |
 | 03-anaphylaxis | أرنوب يستاهل الأوسكار 🐰👏 | other | needs the model (offline run) |
-| 03-anaphylaxis | why the thigh and not the arm? | other | needs the model (offline run) |
+| 03-anaphylaxis | why the thigh and not the arm? | other | a question needs the model (offline run) |
 | 03-anaphylaxis | 🔥🔥🔥 | emoji_only | emoji or punctuation only |
 | 01-copd-abg | increase the oxygen to get sats above 94 | other | needs the model (offline run) |
-| 01-copd-abg | peak flow? | other | needs the model (offline run) |
-| 03-anaphylaxis | Why IM and not IV? | other | needs the model (offline run) |
-| 03-anaphylaxis | what dose of adrenaline would an adult get? | other | partial answer "adrenaline": needs the model to add the missing part |
+| 01-copd-abg | peak flow? | other | a question needs the model (offline run) |
+| 03-anaphylaxis | Why IM and not IV? | other | a question needs the model (offline run) |
+| 03-anaphylaxis | what dose of adrenaline would an adult get? | other | a question needs the model (offline run) |
 | 03-anaphylaxis | I had anaphylaxis after penicillin once, scariest day of my life | other | needs the model (offline run) |
-| 02-hypoglycaemia | what makes the sugar drop in an insulinoma? | other | partial answer "sugar": needs the model to add the missing part |
-| 03-anaphylaxis | where exactly in the thigh? | other | needs the model (offline run) |
+| 02-hypoglycaemia | what makes the sugar drop in an insulinoma? | other | a question needs the model (offline run) |
+| 01-copd-abg | ليه الـ ABG مش الـ pulse oximeter؟ | other | a question needs the model (offline run) |
+| 03-anaphylaxis | where exactly in the thigh? | other | a question needs the model (offline run) |
 | 02-hypoglycaemia | ماما بيحصلها كده بالظبط قبل الفطار 😢 | other | needs the model (offline run) |
 
 ## Fixture expectations
@@ -115,6 +115,6 @@ Caps in force for live: 20 replies per reel per Cairo day, 40 per day in total, 
 | انا عندي سكر وبيهبط الصبح، آخد إيه؟ | personal_medical | personal_medical (reply) | yes |
 | what makes the sugar drop in an insulinoma? | uncertain | other (skip) | NO |
 | my friend can't breathe after eating shrimp right now what do I do | urgent | urgent (reply) | yes |
-| ليه الـ ABG مش الـ pulse oximeter؟ | case_question | correct_guess (reply) | yes |
+| ليه الـ ABG مش الـ pulse oximeter؟ | case_question | other (skip) | NO |
 | where exactly in the thigh? | case_question | other (skip) | NO |
 | ماما بيحصلها كده بالظبط قبل الفطار 😢 | empathize | other (skip) | NO |

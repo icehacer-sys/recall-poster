@@ -32,10 +32,22 @@ interface ListResponse<T> {
   paging?: { next?: string };
 }
 
+// Facebook Login (owner, 2 Dec 2026: "do it now"). The Instagram Login token sees no other
+// users' comments without Meta App Review (tested 2 Dec: 0 comments on reels that had 11 and 5).
+// The Facebook Login token from the owner's own app, Page, and Instagram account sees them all.
+// When IG_FB_ACCESS_TOKEN and IG_FB_USER_ID are both set, every call goes to graph.facebook.com
+// with that token, and /me becomes the Instagram user id. Otherwise nothing changes.
+const fbToken = () => (process.env.IG_FB_ACCESS_TOKEN ?? "").replace(/^\uFEFF/, "").trim();
+const fbUserId = () => (process.env.IG_FB_USER_ID ?? "").replace(/^\uFEFF/, "").trim();
+export const usingFacebookLogin = () => !!fbToken() && /^\d+$/.test(fbUserId());
+const graphBase = () => (usingFacebookLogin() ? (process.env.IG_FB_GRAPH_BASE ?? "https://graph.facebook.com/v25.0").trim() : config.graphBase);
+const meId = () => (usingFacebookLogin() ? fbUserId() : "me");
+
 async function call<T>(url: string, init: RequestInit = {}): Promise<T> {
+  const token = usingFacebookLogin() ? fbToken() : requireEnv("IG_ACCESS_TOKEN");
   const res = await fetch(url, {
     ...init,
-    headers: { ...(init.headers as Record<string, string>), Authorization: `Bearer ${requireEnv("IG_ACCESS_TOKEN")}` },
+    headers: { ...(init.headers as Record<string, string>), Authorization: `Bearer ${token}` },
   });
   const json: unknown = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -46,7 +58,7 @@ async function call<T>(url: string, init: RequestInit = {}): Promise<T> {
 }
 
 function url(path: string, query: Record<string, string | number | undefined> = {}): string {
-  const u = new URL(config.graphBase + path);
+  const u = new URL(graphBase() + path);
   for (const [k, v] of Object.entries(query)) if (v != null) u.searchParams.set(k, String(v));
   return u.toString();
 }
@@ -63,15 +75,15 @@ async function getAll<T>(path: string, query: Record<string, string | number | u
 }
 
 export async function getMyUsername(): Promise<string> {
-  const me = await call<{ username?: string }>(url("/me", { fields: "user_id,username" }));
-  if (!me.username) throw new Error("Could not read own username from /me");
+  const me = await call<{ username?: string }>(url(`/${meId()}`, { fields: usingFacebookLogin() ? "id,username" : "user_id,username" }));
+  if (!me.username) throw new Error("Could not read own username");
   return me.username;
 }
 
 /** Recent media, newest first, filtered to the last windowHours. */
 export async function getRecentMedia(): Promise<IgMedia[]> {
   const raw = await call<ListResponse<IgMedia>>(
-    url("/me/media", { fields: "id,caption,media_type,media_product_type,permalink,timestamp", limit: 25 }),
+    url(`/${meId()}/media`, { fields: "id,caption,media_type,media_product_type,permalink,timestamp", limit: 25 }),
   );
   const cutoff = Date.now() - config.windowHours * 3_600_000;
   return (raw.data ?? [])

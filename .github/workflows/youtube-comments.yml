@@ -14,6 +14,9 @@ name: youtube-comments
 # never committed. Comment data older than 30 days is deleted at every run (YouTube API policy). They travel as one AES-256-GCM file in the Actions cache with a 7-day artifact backup,
 # and the run log hides names and texts (BOT_PUBLIC_LOG). Lost state is safe: before every reply the bot
 # asks YouTube whether the channel already replied in that thread, and today's counts come from YouTube.
+# Model: the repository variable COMMENTS_MODEL_PROVIDER ("azure" = Azure DeepSeek V4.1 Flash through the
+# AZURE_DEEPSEEK_* secrets, owner order 2 Dec 2026; anything else = Claude). CLAUDE_API_KEY stays: it also
+# keys the state encryption.
 # Cron is UTC. Egypt is UTC+2 from 29 Oct 2026: the cron covers both offsets and the gate keeps 20:00 to 02:00.
 on:
   schedule:
@@ -62,6 +65,9 @@ jobs:
           CHANNEL: ${{ vars.YT_CHANNEL_ID }}
           SWITCH: ${{ vars.YT_BOTS }}
           ALL_BOTS: ${{ vars.CLOUD_BOTS }}
+          PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZ_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZ_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
           EVENT: ${{ github.event_name }}
         run: |
           if [ "$SWITCH" != on ]; then
@@ -76,6 +82,11 @@ jobs:
           fi
           if [ -z "$CLIENT_ID" ] || [ -z "$CLIENT_SECRET" ] || [ -z "$REFRESH" ] || [ -z "$CHANNEL" ] || [ -z "$CLAUDE" ]; then
             echo "YouTube secrets, YT_CHANNEL_ID, or CLAUDE_API_KEY missing. Nothing done."
+            echo "go=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$(printf '%s' "$PROVIDER" | tr '[:upper:]' '[:lower:]')" = azure ] && { [ -z "$AZ_ENDPOINT" ] || [ -z "$AZ_KEY" ]; }; then
+            echo "COMMENTS_MODEL_PROVIDER is azure but AZURE_DEEPSEEK_ENDPOINT or AZURE_DEEPSEEK_API_KEY is missing. Nothing done."
             echo "go=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -135,6 +146,12 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
+          # YouTube keeps 20:00 to 02:00 Cairo. Only Instagram moved to 10:00 to 02:00 (owner, 2 Dec 2026).
+          BOT_ACTIVE_WINDOWS: "20-2"
           BOT_YT_STATE: ../reels/youtube-state.json
           BOT_PUBLIC_LOG: "yes"
           BOT_WINDOW_HOURS: "72"

@@ -1,9 +1,9 @@
-// Orchestrator + CLI for the @recallin.app reel comment bot.
+// Orchestrator + CLI for the @recallengine reel comment bot.
 //
 //   npm run demo      Fixture comments through the full pipeline (rules, template, model). No
 //                     Instagram access, nothing posted. Writes a markdown report with --report.
 //   npm run offline   Same, but no model calls at all (rules, template, and exact-answer matching).
-//   npm run dry       Reads the REAL comments under recent @recallin.app reels (read-only) and prints
+//   npm run dry       Reads the REAL comments under recent @recallengine reels (read-only) and prints
 //                     what it would do. Nothing posted, no state written.
 //   npm run live      Posts replies. Requires BOT_CONFIRM_LIVE=yes. Only inside BOT_ACTIVE_WINDOWS.
 //
@@ -11,15 +11,16 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { config, ROOT } from "./config";
+import { config, ROOT, withinActiveWindows } from "./config";
 import { getComments, getMyUsername, getRecentMedia, ownReplyInThread, replyToComment, type IgComment } from "./instagram";
 import { loadReels, reelForMedia, type ReelFacts } from "./reels";
 import type { Decision } from "./reply";
 import { State, cairoDate } from "./state";
-import { claudeKey, ledgerSummary } from "./budget";
+import { ledgerSummary } from "./budget";
+import { activeModelLabel, modelAvailable } from "./provider";
 import { decide, loadTemplates, type Ctx } from "./decide";
 
-type Mode = "fixtures" | "dry-run" | "live";
+type Mode = "fixtures" | "dry-run" | "draft" | "live";
 
 interface Args {
   mode: Mode;
@@ -28,9 +29,9 @@ interface Args {
 }
 
 function parseArgs(argv: string[]): Args {
-  const mode: Mode = argv.includes("--live") ? "live" : argv.includes("--dry-run") ? "dry-run" : "fixtures";
+  const mode: Mode = argv.includes("--live") ? "live" : argv.includes("--draft") ? "draft" : argv.includes("--dry-run") ? "dry-run" : "fixtures";
   const i = argv.indexOf("--report");
-  return { mode, offline: argv.includes("--offline") || !claudeKey(), report: i >= 0 ? argv[i + 1] : undefined };
+  return { mode, offline: argv.includes("--offline") || !modelAvailable(), report: i >= 0 ? argv[i + 1] : undefined };
 }
 
 const templates = loadTemplates();
@@ -124,7 +125,7 @@ async function runFixtures(args: Args): Promise<void> {
   const reels = loadReels().reels;
   const fixtures = JSON.parse(readFileSync(join(ROOT, "data", "fixtures", "comments.json"), "utf8")) as Fixture[];
   const ctx: Ctx = { offline: args.offline, modelCalls: 0, recentReplies: [], n: 0, boundaries: new Set<string>(), lastVariant: -1, templates };
-  console.log(`\nFIXTURES: ${fixtures.length} synthetic comments, ${args.offline ? "OFFLINE (no model)" : `model ${config.model}, cap ${config.maxModelCalls} calls`}. Nothing is posted.\n`);
+  console.log(`\nFIXTURES: ${fixtures.length} synthetic comments, ${args.offline ? "OFFLINE (no model)" : `model ${activeModelLabel(config.model)}, cap ${config.maxModelCalls} calls`}. Nothing is posted.\n`);
   const rows: Row[] = [];
   for (const f of fixtures) {
     const reel = reels.find((r) => r.slug === f.reel);
@@ -138,7 +139,7 @@ async function runFixtures(args: Args): Promise<void> {
   console.log(`\nDone. ${rows.filter((r) => r.d.decision === "reply").length} would reply, ${rows.filter((r) => r.d.ownerReview).length} for the owner. Expectations met ${met}/${rows.length}. Model calls: ${ctx.modelCalls}. Budget: ${ledgerSummary()}.`);
   if (args.report) {
     writeReport(args.report, `Comment bot fixture run (${cairoDate()})`, rows, [
-      `Mode: fixtures, ${args.offline ? "offline (no model)" : `model ${config.model}`}. Nothing was posted. Comments are synthetic.`,
+      `Mode: fixtures, ${args.offline ? "offline (no model)" : `model ${activeModelLabel(config.model)}`}. Nothing was posted. Comments are synthetic.`,
       `Caps in force for live: ${config.perReelDailyCap} replies per reel per Cairo day, ${config.dailyCap} per day in total, ${config.perThreadCap} per comment thread.`,
     ]);
   }
@@ -147,19 +148,21 @@ async function runFixtures(args: Args): Promise<void> {
 // ---------------------------------------------------------------- dry run + live
 
 function withinActiveHours(): boolean {
-  const hh = Number(new Intl.DateTimeFormat("en-US", { hour: "2-digit", hour12: false, timeZone: config.activeTz }).format(new Date())) % 24;
-  return config.activeWindows.some(([a, b]) => (a <= b ? hh >= a && hh < b : hh >= a || hh < b));
+  return withinActiveWindows();
 }
 
 async function runAccount(args: Args): Promise<void> {
   const posting = args.mode === "live";
+  // Draft (the cloud default until IG_REPLIES is "live"): decisions and drafted replies are saved in the
+  // state for the owner (npm run review). Nothing is posted and no comment is marked handled.
+  const drafting = args.mode === "draft";
   if (posting && !config.confirmLive) {
     console.error("LIVE refused: set BOT_CONFIRM_LIVE=yes to allow replies.");
     process.exitCode = 1;
     return;
   }
   if (posting && args.offline) {
-    console.error("LIVE refused: live replies need the model (CLAUDE_API_KEY not found, or --offline was given).");
+    console.error("LIVE refused: live replies need the model (no model key found for the active provider, or --offline was given).");
     process.exitCode = 1;
     return;
   }
@@ -168,7 +171,7 @@ async function runAccount(args: Args): Promise<void> {
     return;
   }
 
-  const state = new State(posting);
+  const state = new State(posting || drafting);
   const reels = loadReels().reels;
   const me = await getMyUsername();
   const media = await getRecentMedia();
@@ -179,7 +182,7 @@ async function runAccount(args: Args): Promise<void> {
   const ungive = (slug: string, user: string, d: Decision) => {
     if (d.source === "template" && boundaryKind[d.category]) ctx.boundaries.delete(`${slug}|${user}|${boundaryKind[d.category]}`);
   };
-  console.log(`\n${posting ? "LIVE" : "DRY-RUN (read-only)"}: @${me}, ${media.length} recent media. Caps: ${config.perReelDailyCap}/reel/day, ${config.dailyCap}/day, ${config.perThreadCap}/thread. Today so far: ${state.repliesToday()}.\n`);
+  console.log(`\n${posting ? "LIVE" : drafting ? "DRAFT (nothing posted, drafts saved for the owner)" : "DRY-RUN (read-only)"}: @${me}, ${media.length} recent media. Caps: ${config.perReelDailyCap}/reel/day, ${config.dailyCap}/day, ${config.perThreadCap}/thread. Today so far: ${state.repliesToday()}.\n`);
 
   // Read every known reel's comments first. Our own replies posted today (Cairo) are counted from
   // Instagram too, so the caps hold even if the state file was lost.
@@ -206,7 +209,7 @@ async function runAccount(args: Args): Promise<void> {
     ctx.recentReplies = convo.filter((c) => c.username === me && c.text).map((c) => c.text as string).slice(-20);
     const ours = (threadId: string) => convo.filter((c) => c.username === me && c.parentId === threadId).length;
     const candidates = convo
-      .filter((c) => c.username && c.username !== me && !c.hidden && !state.handled(c.id))
+      .filter((c) => c.username && c.username !== me && !c.hidden && !state.handled(c.id) && !(drafting && state.drafted(c.id)))
       .sort((a, b) => (a.timestamp ?? "").localeCompare(b.timestamp ?? "")); // oldest first: fair order
     console.log(`Reel ${reel.slug} (${m.permalink ?? m.id}): ${candidates.length} new comment(s), ${state.repliesToday(reel.slug)}/${config.perReelDailyCap} replies today.`);
 
@@ -235,9 +238,11 @@ async function runAccount(args: Args): Promise<void> {
       }
       if (!posting) {
         if (d.decision === "reply") {
+          if (drafting) state.addReview({ at: new Date().toISOString(), reel: reel.slug, mediaId: m.id, commentId: c.id, username: c.username ?? "", text: c.text ?? "", category: "proposed_reply", reason: `draft (${d.category}, ${d.source}): "${d.reply_text}"` });
           postedHere++;
           postedRun++;
         }
+        if (drafting && !d.retry) state.markDrafted(c.id);
         continue;
       }
       if (d.decision === "reply") {
@@ -275,8 +280,8 @@ async function runAccount(args: Args): Promise<void> {
   }
 
   const owner = rows.filter((r) => r.d.ownerReview);
-  console.log(`\nDone. ${posting ? "Posted" : "Would post"} ${rows.filter((r) => r.d.decision === "reply").length} replies. Owner list: ${owner.length} new, ${state.pendingReview().length} pending in ${config.reviewFile}. Model calls: ${ctx.modelCalls}. Budget: ${ledgerSummary()}.`);
-  if (args.report) writeReport(args.report, `Comment bot ${posting ? "live" : "dry"} run (${cairoDate()})`, rows, [`Account @${me}. ${posting ? "LIVE" : "Read-only dry run, nothing posted."}`]);
+  console.log(`\nDone. ${posting ? "Posted" : drafting ? "Drafted" : "Would post"} ${rows.filter((r) => r.d.decision === "reply").length} replies. Owner list: ${owner.length} new, ${state.pendingReview().length} pending in ${config.reviewFile}. Model calls: ${ctx.modelCalls}. Budget: ${ledgerSummary()}.`);
+  if (args.report) writeReport(args.report, `Comment bot ${posting ? "live" : drafting ? "draft" : "dry"} run (${cairoDate()})`, rows, [`Account @${me}. ${posting ? "LIVE" : drafting ? "DRAFT, nothing posted." : "Read-only dry run, nothing posted."}`]);
 }
 
 async function main(): Promise<void> {

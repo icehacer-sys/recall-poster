@@ -31,6 +31,10 @@ export const MONTHLY_USD = num("BOT_MONTHLY_USD", 5);
 const PRICES: Record<string, { in: number; out: number }> = {
   "claude-sonnet-5-5": { in: 2, out: 10 },
   "claude-haiku-5-5": { in: 0.1, out: 0.5 },
+  // Azure DeepSeek V4.1 Flash (COMMENTS_MODEL_PROVIDER=azure): $0.30 input, $1.20 output. ESTIMATE, from
+  // recall-engine lib/ai-cost.ts (DeepSeek's own rates). Azure's price for the deployment was not verified.
+  // Every prompt token is priced as input (no cache discount), which slightly overstates the cost.
+  "DeepSeek-V4.1-Flash": { in: 0.3, out: 1.2 },
 };
 
 let cachedKey: string | null | undefined;

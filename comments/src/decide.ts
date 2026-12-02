@@ -8,6 +8,7 @@ import type { ReelFacts } from "./reels";
 import { appIntent, detectLang, isPersonalStory, requestsPersonalAdvice, ruleCheck, type Lang } from "./rules";
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
+import { cleanReply } from "./clean";
 
 type Approved<T> = { approved: boolean } & T;
 type AppTemplates = Record<"en" | "ar", Approved<{ price: string[]; where: string[] }>>;
@@ -48,10 +49,13 @@ function appReply(lang: Lang, text: string, ctx: Ctx): Decision {
   if (!t?.approved) return ruleDecision("app_question", lang, `app question: the ${ctx.platform === "youtube" ? "YouTube " : ""}template for this language is not approved yet`, true);
   const intent = appIntent(text);
   const pool = t[intent];
+  // Owner order 2 Dec 2026: template lines obey the same punctuation rules as model replies (cleaned again here).
+  const texts = pool.map((x) => cleanReply(x));
+  if (texts.some((x) => !x.ok)) return ruleDecision("app_question", lang, "app question: a template line cannot be written without punctuation", true);
   let i = [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % pool.length;
   if (pool.length > 1 && i === ctx.lastVariant) i = (i + 1) % pool.length;
   ctx.lastVariant = i;
-  return { decision: "reply", category: "app_question", language: lang, reply_text: pool[i], reason: `approved app reply (${intent}, variant ${i + 1})`, source: "template", ownerReview: false };
+  return { decision: "reply", category: "app_question", language: lang, reply_text: texts[i].text, reason: `approved app reply (${intent}, variant ${i + 1})`, source: "template", ownerReview: false };
 }
 
 /**
@@ -64,8 +68,10 @@ function boundaryReply(kind: "personal" | "scan" | "urgent", category: Category,
   const line = ctx.templates.boundary[kind][lang];
   if (ctx.boundaries.has(key)) return ruleDecision(category, lang, `${reason} | boundary already given to this commenter on this reel`, true);
   if (!line?.approved) return ruleDecision(category, lang, `${reason} | ${lang === "ar" ? "Arabic" : "this"} boundary line awaits owner approval: "${line?.text ?? ""}"`, true);
+  const cleaned = cleanReply(line.text);
+  if (!cleaned.ok) return ruleDecision(category, lang, `${reason} | boundary line cannot be written without punctuation (${cleaned.why})`, true);
   ctx.boundaries.add(key);
-  return { decision: "reply", category, language: lang, reply_text: line.text, reason: `${reason} | approved boundary line`, source: "template", ownerReview: true };
+  return { decision: "reply", category, language: lang, reply_text: cleaned.text, reason: `${reason} | approved boundary line`, source: "template", ownerReview: true };
 }
 
 export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
@@ -87,9 +93,19 @@ export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: {
   if (d.category === "personal_medical") {
     d = requestsPersonalAdvice(text)
       ? boundaryReply("personal", "personal_medical", lang, who, `model: ${d.reason}`, ctx)
-      : ruleDecision("personal_medical", lang, `no explicit advice request, never a boundary or advice: ${d.reason}`, true);
+      // Review 2 Dec 2026 (finding F): the MODEL held this one, so the report must not blame the rules.
+      : { ...ruleDecision("personal_medical", lang, `no explicit advice request, never a boundary or advice: ${d.reason}`, true), source: "model" };
   }
-  if (!config.educational && d.decision === "reply" && (d.category === "wrong_guess" || d.category === "case_question")) {
+  // Review 2 Dec 2026 (finding B): a model that sees an emergency the rules missed gives the commenter the approved
+  // emergency line (the same line as a rule hit) and always lists it for the owner. Before this the model could only skip.
+  if (d.category === "urgent" && d.source === "model") {
+    d = boundaryReply("urgent", "urgent", lang, who, `model: ${d.reason}`, ctx);
+  }
+  // Review 2 Dec 2026 (finding D): discussion replies stay drafts for the owner until about 20 have been approved.
+  if (!config.discussionLive && d.decision === "reply" && d.category === "discussion") {
+    d = { ...d, decision: "skip", reply_text: "", reason: `discussion reply held for the owner (BOT_DISCUSSION=off until about 20 are approved). Draft: "${d.reply_text}"`, ownerReview: true };
+  }
+  if (!config.educational && d.decision === "reply" && (d.category === "wrong_guess" || d.category === "case_question" || d.category === "discussion")) {
     d = { ...d, decision: "skip", reply_text: "", reason: `${d.reason} | educational replies off`, ownerReview: true };
   }
   if (!config.caseQuestions && d.decision === "reply" && d.category === "case_question") {

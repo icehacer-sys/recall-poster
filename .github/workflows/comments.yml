@@ -1,25 +1,32 @@
 name: comments
 
-# Replies to comments under @recallin.app reels, 20:00 to 02:00 Cairo (owner GO, 24 Oct 2026).
+# Replies to comments under @recallengine reels, 10:00 to 01:59 Cairo (owner GO 24 Oct 2026, widened 2 Dec 2026: "approved the widen hours").
 # Caps: 40 model calls a day, a 5 USD monthly guard, 20 replies per reel per day, 40 a day, 1 per thread.
 # Privacy: this repo is PUBLIC. state.json, review-queue.json, and spend.json (commenters' names and
 # texts) are never committed. They travel as one AES-256-GCM file (key derived from CLAUDE_API_KEY) in
 # the Actions cache, with a 7-day artifact as backup. The run log hides names and texts (BOT_PUBLIC_LOG).
-# Lost state is safe: before every reply the bot asks Instagram whether @recallin.app already replied
+# Lost state is safe: before every reply the bot asks Instagram whether @recallengine already replied
 # in that thread, and today's reply counts are recounted from Instagram.
 # Owner list on the laptop: cd comments, then npm run review
-# Cron is UTC. Egypt is UTC+3 until 29 Oct 2026, then UTC+2: the cron covers both and the gate keeps
-# 20:00 to 02:00 Cairo. Stop it: gh variable set CLOUD_BOTS --body off
+# DRAFT FIRST (owner order, 2 Dec 2026): scheduled runs only DRAFT (replies are written to the encrypted state
+# for the owner, nothing is posted) until the repository variable IG_REPLIES is "live". A manual run with
+# mode live posts only when IG_REPLIES is live too (same latch as YouTube). Model: the repository variable COMMENTS_MODEL_PROVIDER ("azure" = Azure DeepSeek V4.1
+# Flash through the AZURE_DEEPSEEK_* secrets; anything else = Claude). CLAUDE_API_KEY stays: it also keys the
+# state encryption.
+# Cron is UTC. Egypt is UTC+2 from 29 Oct 2026 (UTC+3 in summer): 07:00 to 23:59 UTC covers 10:00 to 01:59 Cairo in
+# winter, and the gate keeps exactly 10:00 to 01:59 Cairo whatever the offset. Stop it: gh variable set CLOUD_BOTS --body off
+# Reading other people's comments needs the Facebook Login token (the Instagram Login token sees 0 of them): the
+# gate stops the run when IG_FB_ACCESS_TOKEN (secret) or IG_FB_USER_ID (repository variable) is missing.
 on:
   schedule:
-    - cron: "7-59/15 16-23 * * *"
+    - cron: "7-59/15 7-23 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry = read comments and log decisions (redacted). live = post replies (window and caps still apply)."
+        description: "draft = read comments and save proposed replies for the owner. dry = read and log only (redacted). live = post replies (needs the repository variable IG_REPLIES to be live too. Window and caps still apply)."
         type: choice
-        options: [dry, live]
-        default: dry
+        options: [draft, dry, live]
+        default: draft
 
 concurrency:
   group: recall-comments
@@ -44,12 +51,17 @@ jobs:
           IG: ${{ secrets.IG_ACCESS_TOKEN }}
           CLAUDE: ${{ secrets.CLAUDE_API_KEY }}
           SWITCH: ${{ vars.CLOUD_BOTS }}
+          PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZ_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZ_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          FB_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          FB_ID: ${{ vars.IG_FB_USER_ID }}
           EVENT: ${{ github.event_name }}
         run: |
           now=$(TZ=Africa/Cairo date +%H%M)
           n=$((10#$now))
-          if [ "$EVENT" = schedule ] && [ "$n" -lt 2000 ] && [ "$n" -ge 200 ]; then
-            echo "outside 20:00 to 02:00 Cairo (now $now). Nothing to do."
+          if [ "$EVENT" = schedule ] && [ "$n" -ge 200 ] && [ "$n" -lt 1000 ]; then
+            echo "outside 10:00 to 02:00 Cairo (now $now). Nothing to do."
             echo "go=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -58,8 +70,18 @@ jobs:
             echo "go=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [ -z "$FB_TOKEN" ] || [ -z "$FB_ID" ]; then
+            echo "IG_FB_ACCESS_TOKEN (secret) or IG_FB_USER_ID (repository variable) is missing: the Instagram Login token cannot read other people's comments. Nothing posted."
+            echo "go=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$SWITCH" = off ]; then
             echo "CLOUD_BOTS is off. Nothing posted."
+            echo "go=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$(printf '%s' "$PROVIDER" | tr '[:upper:]' '[:lower:]')" = azure ] && { [ -z "$AZ_ENDPOINT" ] || [ -z "$AZ_KEY" ]; }; then
+            echo "COMMENTS_MODEL_PROVIDER is azure but AZURE_DEEPSEEK_ENDPOINT or AZURE_DEEPSEEK_API_KEY is missing. Nothing posted."
             echo "go=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -105,7 +127,14 @@ jobs:
         if: steps.gate.outputs.go == 'yes'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FB_ACCESS_TOKEN: ${{ secrets.IG_FB_ACCESS_TOKEN }}
+          IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
+          IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          COMMENTS_MODEL_PROVIDER: ${{ vars.COMMENTS_MODEL_PROVIDER }}
+          AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
+          AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
+          AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
           BOT_PUBLIC_LOG: "yes"
           BOT_WINDOW_HOURS: "168"
           BOT_MAX_POSTS: "10"
@@ -113,9 +142,10 @@ jobs:
           BOT_MONTHLY_USD: "5"
           BOT_PER_REEL_DAILY_CAP: "20"
           BOT_DAILY_CAP: "40"
-          BOT_CONFIRM_LIVE: ${{ (github.event_name == 'schedule' || inputs.mode == 'live') && 'yes' || '' }}
+          RUN_MODE: ${{ inputs.mode }}
+          BOT_CONFIRM_LIVE: ${{ vars.IG_REPLIES == 'live' && (github.event_name == 'schedule' || inputs.mode == 'live') && 'yes' || '' }}
         run: |
-          if [ "$BOT_CONFIRM_LIVE" = yes ]; then npm run -s live; else npm run -s dry; fi
+          if [ "$BOT_CONFIRM_LIVE" = yes ]; then npm run -s live; elif [ "$RUN_MODE" = dry ]; then npm run -s dry; else npm run -s draft; fi
 
       - name: pack state
         if: always() && steps.gate.outputs.go == 'yes'

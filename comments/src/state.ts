@@ -141,8 +141,14 @@ export class State {
     this.save();
   }
 
+  /**
+   * Add an owner-list item. Deduped by comment AND kind: a drafted reply ("proposed_reply") is kind "draft",
+   * every other category is kind "review". So a draft never swallows the owner-list item for the same comment
+   * (a boundary line is both a reply and an owner item), and the same kind is still added only once.
+   */
   addReview(item: ReviewItem): void {
-    if (this.review.some((r) => r.commentId === item.commentId)) return;
+    const kind = (r: { category: string }) => (r.category === "proposed_reply" ? "draft" : "review");
+    if (this.review.some((r) => r.commentId === item.commentId && kind(r) === kind(item))) return;
     this.review.push(item);
     if (this.persist) writeFileSync(config.reviewFile, JSON.stringify(this.review, null, 2) + "\n");
   }

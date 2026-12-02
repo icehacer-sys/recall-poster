@@ -72,7 +72,7 @@ function dressing(md: string): string {
 
 function firstLine(path: string): string {
   if (!existsSync(path)) return "";
-  const txt = readFileSync(path, "utf8").replace(/^﻿/, "");
+  const txt = readFileSync(path, "utf8").replace(/^\uFEFF/, "");
   return txt.split(/\r?\n/).map((l) => l.trim()).find(Boolean) ?? "";
 }
 

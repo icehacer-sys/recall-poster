@@ -1,59 +1,59 @@
 {
-  "_note": "Code owns every fact in these lines; the model never writes them (threads-bot/src/products.ts pattern). Only entries with approved: true are posted live. App replies: owner approved the threads-bot style on 24 Oct 2026 (facts: 7 days of the library free plus 50 credits, link in bio). Boundary lines: English copied verbatim from threads-bot/src/concerns.ts ACKNOWLEDGMENTS. Arabic boundary lines approved by the owner as written on 24 Oct 2026.",
+  "_note": "Code owns every fact in these lines and the model never writes them (threads-bot/src/products.ts pattern). Only entries with approved: true are posted live. App replies were rewritten on 2 Dec 2026 for the CURRENT offer (owner order: update it too): every new account gets 3 free generations from their own lectures with no card (recall-engine lib/free-generations.ts FREE_SIGNUP_GENERATIONS = 3, no signup credits), a 7 day free trial of the question bank with up to 100 questions a day (lib/bank/trial.ts), and after the trial the Free plan keeps 15 bank questions a day. The link is in the Instagram bio. Every line obeys the reply rules of 2 Dec 2026: no commas, periods, question or exclamation marks, colons, semicolons, Arabic punctuation, dashes, brackets, or tashkeel, and in Arabic no English word first or last or next to a number. Boundary lines keep their approved meaning with punctuation and tashkeel removed (a linking word replaces a full stop where two sentences ran together). src/clean.ts cleans these texts again at post time.",
   "app_question": {
     "en": {
       "approved": true,
       "price": [
-        "You can start free with 7 days of the library plus 50 credits. The link is in our bio.",
-        "It's free to try first. You get 7 days of the library plus 50 credits and the link's in our bio.",
-        "Nothing to pay to start. 7 days of the library are free plus 50 credits. Link's in our bio."
+        "It's free to start with no card needed and you get 3 free generations from your own lectures plus a 7 day free trial of the question bank with up to 100 questions a day and the link is in our bio",
+        "You pay nothing to start and get 3 free generations from your own lectures plus a 7 day trial of the question bank at up to 100 questions a day then the free plan keeps 15 questions a day and the link's in our bio",
+        "Try it free first with no card and you get 3 free generations from your own lectures plus 7 days of the question bank at up to 100 questions a day and the link's in our bio"
       ],
       "where": [
-        "This case is from the Recall Engine library. Your first 7 days are free plus 50 credits and the link is in our bio.",
-        "Right there in our bio. Your first 7 days of the library are free plus 50 credits.",
-        "The link's in our bio. You get 7 days of the library free plus 50 credits to try it."
+        "This case is from Recall Engine and the link is in our bio and you can start free with no card and 3 free generations from your own lectures",
+        "The link's in our bio and your first 7 days of the question bank are a free trial with up to 100 questions a day",
+        "You'll find it through the link in our bio and starting is free with 3 free generations from your own lectures and no card"
       ]
     },
     "ar": {
       "approved": true,
       "price": [
-        "تقدر تبدأ ببلاش. أول 7 أيام في الـ Library علينا ومعاهم 50 كريدت. اللينك في البايو",
-        "مش هتدفع حاجة في الأول. 7 أيام في الـ Library ببلاش و50 كريدت هدية واللينك في البايو",
-        "جرّب الأول ببلاش: 7 أيام في الـ Library ومعاهم 50 كريدت. اللينك عندنا في البايو"
+        "تقدر تبدأ ببلاش ومن غير كارت وهتاخد 3 مرات توليد مجانية من محاضراتك انت وكمان تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في البايو",
+        "مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في البايو",
+        "جرب الأول ببلاش ومن غير كارت وهتلاقي 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في البايو"
       ],
       "where": [
-        "الحالة دي من الـ Library بتاعة Recall Engine نفسها. أول 7 أيام ببلاش ومعاهم 50 كريدت واللينك في البايو",
-        "اللينك في البايو وأول 7 أيام في الـ Library ببلاش ومعاهم 50 كريدت",
-        "هتلاقيه في البايو. ابدأ بـ 7 أيام في الـ Library ببلاش و50 كريدت هدية"
+        "الحالة دي من Recall Engine نفسه واللينك في البايو وتقدر تبدأ ببلاش ومن غير كارت وفيه 3 مرات توليد مجانية من محاضراتك",
+        "هتلاقيه في البايو وفيه تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم",
+        "اللينك في البايو والبداية ببلاش ومن غير كارت وفيها 3 مرات توليد مجانية من محاضراتك انت"
       ]
     }
   },
   "youtube_app_question": {
-    "_note": "YouTube app replies (drafted 28 Oct 2026 from the approved Instagram wording, only 'bio' changed to the channel page). Links in Shorts comments are dead text. Repeated link replies count as spam. No URL is ever written. approved: false until the owner OKs them: until then app questions go to the owner list. The bot sends at most one app reply per commenter per Short and 5 a day.",
+    "_note": "YouTube app replies. Same current offer as the Instagram lines (2 Dec 2026) with 'bio' changed to the channel page. Links in Shorts comments are dead text and repeated link replies count as spam, so no URL is ever written. approved: false until the owner OKs them: until then app questions go to the owner list. The bot sends at most one app reply per commenter per Short and 5 a day.",
     "en": {
       "approved": false,
       "price": [
-        "You can start free with 7 days of the library plus 50 credits. The link is on our channel page.",
-        "It's free to try first. You get 7 days of the library plus 50 credits and the link's on our channel page.",
-        "Nothing to pay to start. 7 days of the library are free plus 50 credits. The link's on our channel page."
+        "It's free to start with no card needed and you get 3 free generations from your own lectures plus a 7 day free trial of the question bank with up to 100 questions a day and the link is on our channel page",
+        "You pay nothing to start and get 3 free generations from your own lectures plus a 7 day trial of the question bank at up to 100 questions a day then the free plan keeps 15 questions a day and the link's on our channel page",
+        "Try it free first with no card and you get 3 free generations from your own lectures plus 7 days of the question bank at up to 100 questions a day and the link's on our channel page"
       ],
       "where": [
-        "This case is from the Recall Engine library. Your first 7 days are free plus 50 credits and the link is on our channel page.",
-        "Right there on our channel page. Your first 7 days of the library are free plus 50 credits.",
-        "The link's on our channel page. You get 7 days of the library free plus 50 credits to try it."
+        "This case is from Recall Engine and the link is on our channel page and you can start free with no card and 3 free generations from your own lectures",
+        "The link's on our channel page and your first 7 days of the question bank are a free trial with up to 100 questions a day",
+        "You'll find it through the link on our channel page and starting is free with 3 free generations from your own lectures and no card"
       ]
     },
     "ar": {
       "approved": false,
       "price": [
-        "تقدر تبدأ ببلاش. أول 7 أيام في الـ Library علينا ومعاهم 50 كريدت. اللينك في صفحة القناة",
-        "مش هتدفع حاجة في الأول. 7 أيام في الـ Library ببلاش و50 كريدت هدية واللينك في صفحة القناة",
-        "جرّب الأول ببلاش: 7 أيام في الـ Library ومعاهم 50 كريدت. اللينك عندنا في صفحة القناة"
+        "تقدر تبدأ ببلاش ومن غير كارت وهتاخد 3 مرات توليد مجانية من محاضراتك انت وكمان تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في صفحة القناة",
+        "مش هتدفع حاجة عشان تبدأ ومعاك 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم وبعدها الخطة المجانية فيها 15 سؤال في اليوم واللينك في صفحة القناة",
+        "جرب الأول ببلاش ومن غير كارت وهتلاقي 3 مرات توليد مجانية من محاضراتك وتجربة 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم واللينك في صفحة القناة"
       ],
       "where": [
-        "الحالة دي من الـ Library بتاعة Recall Engine نفسها. أول 7 أيام ببلاش ومعاهم 50 كريدت واللينك في صفحة القناة",
-        "اللينك في صفحة القناة وأول 7 أيام في الـ Library ببلاش ومعاهم 50 كريدت",
-        "هتلاقيه في صفحة القناة. ابدأ بـ 7 أيام في الـ Library ببلاش و50 كريدت هدية"
+        "الحالة دي من Recall Engine نفسه واللينك في صفحة القناة وتقدر تبدأ ببلاش ومن غير كارت وفيه 3 مرات توليد مجانية من محاضراتك",
+        "هتلاقيه في صفحة القناة وفيه تجربة مجانية 7 أيام لبنك الأسئلة بحد أقصى 100 سؤال في اليوم",
+        "اللينك في صفحة القناة والبداية ببلاش ومن غير كارت وفيها 3 مرات توليد مجانية من محاضراتك انت"
       ]
     }
   },
@@ -61,34 +61,34 @@
     "personal": {
       "en": {
         "approved": true,
-        "text": "Personal medical advice needs an assessment by a clinician who knows your history."
+        "text": "Personal medical advice needs an assessment by a clinician who knows your history"
       },
       "ar": {
         "approved": true,
-        "text": "أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي.",
-        "approvedBy": "owner, 24 Oct 2026 (approved as written)"
+        "text": "أي نصيحة طبية شخصية محتاجة دكتور يكشف بنفسه ويكون عارف تاريخك المرضي",
+        "approvedBy": "owner, 24 Oct 2026 (approved as written). Punctuation removed 2 Dec 2026 (owner order), wording unchanged"
       }
     },
     "scan": {
       "en": {
         "approved": true,
-        "text": "This account doesn't review personal scans. The clinician handling your care can interpret it with your history."
+        "text": "This account doesn't review personal scans and the clinician handling your care can interpret them with your history"
       },
       "ar": {
         "approved": true,
-        "text": "الأكونت ده مش بيراجع أشعة أو تحاليل شخصية. الدكتور المتابع معاك هو اللي يقدر يقراها مع تاريخك المرضي.",
-        "approvedBy": "owner, 24 Oct 2026 (approved as written)"
+        "text": "الأكونت ده مش بيراجع أشعة أو تحاليل شخصية والدكتور المتابع معاك هو اللي يقدر يقراها مع تاريخك المرضي",
+        "approvedBy": "owner, 24 Oct 2026 (approved as written). Punctuation removed 2 Dec 2026 (owner order), a linking word replaces the full stop"
       }
     },
     "urgent": {
       "en": {
         "approved": true,
-        "text": "If someone is in immediate danger contact local emergency services now. This account cannot assess emergencies."
+        "text": "If someone is in immediate danger contact local emergency services now because this account cannot assess emergencies"
       },
       "ar": {
         "approved": true,
-        "text": "لو حد في خطر دلوقتي كلّم الإسعاف فورًا. الأكونت ده مش بيقدر يقيّم حالات الطوارئ.",
-        "approvedBy": "owner, 24 Oct 2026 (approved as written)"
+        "text": "لو حد في خطر دلوقتي كلم الإسعاف فورا والأكونت ده مش بيقدر يقيم حالات الطوارئ",
+        "approvedBy": "owner, 24 Oct 2026 (approved as written). Punctuation and tashkeel removed 2 Dec 2026 (owner order), a linking word replaces the full stop"
       }
     }
   }

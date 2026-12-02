@@ -1,4 +1,4 @@
-// Central configuration for the @recallin.app reel comment bot. Tunables come from env vars
+// Central configuration for the @recallengine reel comment bot. Tunables come from env vars
 // with deliberately LOW defaults (owner order 24 Oct: start very low). Secrets are read lazily
 // via requireEnv() so the offline fixture run needs no keys at all.
 
@@ -22,9 +22,10 @@ function onOff(name: string, fallback: boolean): boolean {
   return ["1", "on", "yes", "true"].includes(raw);
 }
 
-// Active windows as [startHour, endHour) pairs in activeTz, e.g. "19-2" (wraps past midnight).
+// Active windows as [startHour, endHour) pairs in activeTz, e.g. "10-2" (wraps past midnight). Owner order
+// 2 Dec 2026 ("approved the widen hours"): replies go out from 10:00 to 01:59 Cairo time, so the default is 10-2.
 function parseActiveWindows(): Array<[number, number]> {
-  const raw = (process.env.BOT_ACTIVE_WINDOWS ?? "19-2").trim();
+  const raw = (process.env.BOT_ACTIVE_WINDOWS ?? "10-2").trim();
   const out: Array<[number, number]> = [];
   for (const part of raw.split(",")) {
     const m = part.trim().match(/^(\d{1,2})\s*-\s*(\d{1,2})$/);
@@ -74,7 +75,24 @@ export const config = {
   // from the supplied facts, skip for the owner when they do not cover it). Off = every drafted
   // answer goes to the owner list instead.
   caseQuestions: onOff("BOT_CASE_QUESTIONS", true),
+  /** Review 2 Dec 2026 (finding D): discussion replies are drafts only until the owner has approved about 20. Set BOT_DISCUSSION=on to post them. */
+  discussionLive: onOff("BOT_DISCUSSION", false),
 };
+
+/** True when `hour` (0 to 23) falls in one of the [start, end) windows. A window with end before start wraps past midnight. */
+export function hourInWindows(hour: number, windows: Array<[number, number]>): boolean {
+  return windows.some(([a, b]) => (a <= b ? hour >= a && hour < b : hour >= a || hour < b));
+}
+
+/** The hour (0 to 23) in the active time zone for `date`. Some engines print midnight as 24, hence the modulo. */
+export function activeHour(date: Date = new Date(), tz: string = config.activeTz): number {
+  return Number(new Intl.DateTimeFormat("en-US", { hour: "2-digit", hour12: false, timeZone: tz }).format(date)) % 24;
+}
+
+/** Is `date` inside the active windows (default 10:00 to 01:59 Cairo)? Live replies only go out when it is. */
+export function withinActiveWindows(date: Date = new Date(), windows: Array<[number, number]> = config.activeWindows, tz: string = config.activeTz): boolean {
+  return hourInWindows(activeHour(date, tz), windows);
+}
 
 export function requireEnv(name: string): string {
   const v = process.env[name];

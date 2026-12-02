@@ -15,11 +15,13 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { config, ROOT } from "./config";
+import { config, ROOT, withinActiveWindows } from "./config";
 import { loadReels, type ReelFacts } from "./reels";
 import type { Decision } from "./reply";
 import { State, cairoDate } from "./state";
-import { claudeKey, ledgerSummary } from "./budget";
+import { ledgerSummary } from "./budget";
+import { modelAvailable } from "./provider";
+import { cleanReply } from "./clean";
 import { decide, loadTemplates, type Ctx } from "./decide";
 import { channelThreads, myChannel, ownReplyInThread, quotaUsed, QuotaError, replyToComment, ytSecretsMissing, type YtThread } from "./youtube";
 
@@ -56,8 +58,7 @@ function factsFor(slug: string, facts: ReelFacts[]): ReelFacts | undefined {
 }
 
 function withinActiveHours(): boolean {
-  const hh = Number(new Intl.DateTimeFormat("en-US", { hour: "2-digit", hour12: false, timeZone: config.activeTz }).format(new Date())) % 24;
-  return config.activeWindows.some(([a, b]) => (a <= b ? hh >= a && hh < b : hh >= a || hh < b));
+  return withinActiveWindows();
 }
 
 function oneLine(s: string): string {
@@ -78,10 +79,10 @@ function printRow(slug: string, t: YtThread, d: Decision): void {
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
   const mode: Mode = argv.includes("--live") ? "live" : argv.includes("--draft") ? "draft" : "dry-run";
-  const offline = argv.includes("--offline") || !claudeKey();
+  const offline = argv.includes("--offline") || !modelAvailable();
   const channelId = (process.env.YT_CHANNEL_ID ?? "").trim();
   if (mode === "live" && !config.confirmLive) throw new Error("LIVE refused: set BOT_CONFIRM_LIVE=yes to allow replies (the workflow does this only with YT_REPLIES=live).");
-  if (mode === "live" && offline) throw new Error("LIVE refused: live replies need the model (CLAUDE_API_KEY not found, or --offline was given).");
+  if (mode === "live" && offline) throw new Error("LIVE refused: live replies need the model (no model key found for the active provider, or --offline was given).");
   if (ytSecretsMissing().length) throw new Error(`missing ${ytSecretsMissing().join(", ")}: the owner runs node scripts/youtube-auth.mjs. Nothing read.`);
   if (!channelId) throw new Error("YT_CHANNEL_ID is not set. Nothing read.");
   if (mode === "live" && !withinActiveHours()) {
@@ -101,7 +102,7 @@ async function main(): Promise<void> {
   const appLines = new Set(
     (["en", "ar"] as const).flatMap((l) => {
       const t = templates.youtube_app_question?.[l];
-      return t ? [...t.price, ...t.where].map(unwrap) : [];
+      return t ? [...t.price, ...t.where].map((x) => unwrap(cleanReply(x).text)) : [];
     }),
   );
 

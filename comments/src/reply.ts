@@ -5,15 +5,22 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { config } from "./config";
 import { claudeKey, recordCall } from "./budget";
+import { AZURE_MODEL, azureChat, azureConfig, commentsProvider } from "./provider";
 import { systemPrompt } from "./voice";
 import { factLines, type ReelFacts } from "./reels";
 import type { Lang } from "./rules";
+import { cleanReply, englishPlacementProblems } from "./clean";
+import { foldArabic, spelledNumbersNotInFacts, unknownNumbers } from "./numbers";
+
+// The number guard lives in numbers.ts. Re-exported here because the tests and the eval import it from this file.
+export { spelledNumbersNotInFacts, unknownNumbers };
 
 export type Category =
   | "correct_guess"
   | "partial_guess"
   | "wrong_guess"
   | "case_question"
+  | "discussion"
   | "banter"
   | "praise"
   | "empathize"
@@ -68,7 +75,7 @@ const SCHEMA = {
     language: { type: "string", enum: ["ar", "en"] },
     category: {
       type: "string",
-      enum: ["correct_guess", "partial_guess", "wrong_guess", "case_question", "banter", "praise", "empathize", "app_question", "personal_medical", "complaint", "dispute", "provenance", "spam", "uncertain", "other"],
+      enum: ["correct_guess", "partial_guess", "wrong_guess", "case_question", "discussion", "banter", "praise", "empathize", "app_question", "personal_medical", "urgent", "complaint", "dispute", "provenance", "spam", "uncertain", "other"],
     },
     decision: { type: "string", enum: ["reply", "skip"] },
     reply_text: { type: "string" },
@@ -123,6 +130,10 @@ export async function modelDecide(input: DraftInput): Promise<Decision> {
     .filter(Boolean)
     .join("\n\n");
 
+  // COMMENTS_MODEL_PROVIDER=azure (owner order, 2 Dec 2026): same prompt and the same decision schema on
+  // Azure DeepSeek. Any other value never reaches this branch: the Claude path below is unchanged.
+  if (commentsProvider() === "azure") return azureDecide(userText, systemPrompt(platform), lang, reel);
+
   let recorded = false;
   try {
     // Structured outputs (output_config.format) give schema-valid JSON. Forced tool_choice is a
@@ -159,6 +170,74 @@ export async function modelDecide(input: DraftInput): Promise<Decision> {
 /** Set after a billing or auth failure. index.ts stops making model calls once this is set. */
 export let modelBroken: string | null = null;
 
+/**
+ * Non-filter HTTP 400s in a row on the Azure path. One comment's own content can cause a 400 (review 2 Dec 2026,
+ * finding 5: two Franco-Arabic study comments got one), so a single 400 only skips that comment. A configuration
+ * error fails every call, so the second 400 in a row trips the breaker. Any answer that is not a 400 resets it.
+ */
+let consecutive400 = 0;
+
+/** Test hook: clear the model breaker and the 400 count between cases. */
+export function resetBreakerForTest(): void {
+  modelBroken = null;
+  consecutive400 = 0;
+}
+
+// ---------------------------------------------------------------- Azure DeepSeek path
+
+/** Azure JSON mode does not enforce a schema, so the shape is stated in the prompt and checked below. */
+function azureJsonNote(): string {
+  const cats = (SCHEMA.properties.category.enum as readonly string[]).join(", ");
+  return `
+
+OUTPUT FORMAT (JSON only, no other text): {"language": "ar" or "en", "category": one of ${cats}, "decision": "reply" or "skip", "reply_text": string (empty when skipping), "reason": string}. All five keys are required.`;
+}
+
+type ModelJson = { language: Lang; category: Category; decision: "reply" | "skip"; reply_text: string; reason: string };
+
+/** The decision object when it matches the SCHEMA exactly (the five keys, the enums, strings), else null. */
+export function validateModelJson(v: unknown): ModelJson | null {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const o = v as Record<string, unknown>;
+  if (Object.keys(o).sort().join() !== [...SCHEMA.required].sort().join()) return null;
+  if (!SCHEMA.properties.language.enum.includes(o.language as "ar" | "en")) return null;
+  if (!(SCHEMA.properties.category.enum as readonly string[]).includes(o.category as string)) return null;
+  if (o.decision !== "reply" && o.decision !== "skip") return null;
+  if (typeof o.reply_text !== "string" || typeof o.reason !== "string") return null;
+  return o as unknown as ModelJson;
+}
+
+async function azureDecide(userText: string, system: string, lang: Lang, reel: ReelFacts): Promise<Decision> {
+  const cfg = azureConfig();
+  if (!cfg) return skip("uncertain", lang, "azure settings missing", "model"); // unreachable: commentsProvider() checked
+  const fullSystem = system + azureJsonNote();
+  const r = await azureChat(cfg, fullSystem, userText);
+  // Every call counts toward the daily cap, and the spend guard prices it at the estimated Azure rate.
+  // A 200 that carries no usage is priced conservatively (input chars / 3, output 2000) so it is never free.
+  recordCall(AZURE_MODEL, r.kind === "ok" ? r.usage ?? { input_tokens: Math.ceil((fullSystem.length + userText.length) / 3), output_tokens: 2000 } : undefined);
+  if (!(r.kind === "error" && r.status === 400)) consecutive400 = 0;
+  if (r.kind === "filtered") return skip("uncertain", lang, `azure content filter (${r.code}): skipped, never posted`, "model");
+  if (r.kind === "error") {
+    // Auth, deployment, or billing failure (401 to 404): stop calling the model for the rest of this run (breaker).
+    // A 400 that is not a content-filter block (that is kind "filtered" above) trips it only on the second in a row.
+    if (r.status === 400) {
+      consecutive400++;
+      if (consecutive400 >= 2) modelBroken = r.code;
+    } else if (r.status !== null && r.status >= 401 && r.status <= 404) modelBroken = r.code;
+    return skip("uncertain", lang, `model error: ${r.code}`, "model");
+  }
+  if (r.finish === "length" || r.finish === "content_filter") return skip("uncertain", lang, `model stopped early (${r.finish})`, "model");
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(r.text);
+  } catch {
+    return skip("uncertain", lang, "model returned unparseable output", "model");
+  }
+  const d = validateModelJson(parsed);
+  if (!d) return skip("uncertain", lang, "model returned JSON that does not match the decision schema", "model");
+  return sanitize({ ...d, source: "model", ownerReview: false }, reel);
+}
+
 // ---------------------------------------------------------------- offline fallback (no model)
 
 function normalize(s: string): string {
@@ -183,7 +262,7 @@ function mentions(text: string, phrases: string[]): string | undefined {
 
 const OFFLINE_CONFIRM: Record<Lang, string[]> = {
   en: ["That's the move ✅", "Exactly that ✅", "Spot on ✅"],
-  ar: ["هي دي بالظبط ✅", "مظبوط كده ✅", "دي خطوتك الجاية فعلًا ✅"],
+  ar: ["هي دي بالظبط ✅", "مظبوط كده ✅", "دي خطوتك الجاية فعلا ✅"],
 };
 
 /**
@@ -194,9 +273,11 @@ const OFFLINE_CONFIRM: Record<Lang, string[]> = {
 export function offlineDecide(reel: ReelFacts, comment: string, lang: Lang, n: number): Decision {
   const words = normalize(comment).split(" ").length;
   const hit = mentions(comment, reel.acceptedAnswers);
+  // A question that merely contains the answer words is a study question, not a guess: the model answers it.
+  if (/[?؟]/.test(comment)) return skip("other", lang, "a question needs the model (offline run)", "offline", false);
   if (hit && words <= 12) {
     const pool = OFFLINE_CONFIRM[lang];
-    return { decision: "reply", category: "correct_guess", language: lang, reply_text: pool[n % pool.length], reason: `matches accepted answer "${hit}"`, source: "offline", ownerReview: false };
+    return { decision: "reply", category: "correct_guess", language: lang, reply_text: cleanReply(pool[n % pool.length]).text, reason: `matches accepted answer "${hit}"`, source: "offline", ownerReview: false };
   }
   const partial = mentions(comment, reel.partialAnswers);
   return skip("other", lang, partial ? `partial answer "${partial}": needs the model to add the missing part` : "needs the model (offline run)", "offline", false);
@@ -214,33 +295,55 @@ const EMOJI_FOR_CATEGORY: Record<string, string[]> = { correct_guess: ["✅", "�
 const EMOJI_SEQ = /\p{Extended_Pictographic}(?:️|[\u{1F3FB}-\u{1F3FF}]|‍\p{Extended_Pictographic}️?)*/gu;
 
 const ADVICE_EN =
-  /\b(you should|you need to|i (would |really )?recommend|see (a|your) (doctor|physician|gp|specialist)|get (it|that|this|yourself) (checked|tested|looked at|scanned)|consult|seek (medical|help)|go to (the )?(er|a&e|hospital|emergency)|your (child|son|daughter|mom|mum|dad|baby)|in your case|you (might|may|could) have|sounds like you)\b/i;
+  /\b(you should|you need to|i (would |really )?recommend|see (a|your) (doctor|physician|gp|specialist)|get (it|that|this|yourself) (checked|tested|looked at|scanned)|consult|seek (medical|help)|go to (the )?(er|a&e|hospital|emergency)|your (child|son|daughter|mom|mum|dad|baby)|in your case|you (might|may|could) have|sounds like you|(she|he|they) should|get (\w+ )?(checked|seen)|get to (the )?(er|emergency|hospital|a&e)|needs?\b.{0,40}\b(today|now|straight away|right away))\b/i;
 // Arabic has no \b in JS regex, so single words are bounded by start, end, or whitespace.
 const ADVICE_AR = /(^|\s)(روح لدكتور|روحي لدكتور|روح للدكتور|اكشف|اكشفي|لازم تكشف|لازم تروح|روح الطوارئ|روحي الطوارئ|روح المستشفى|استشير|استشيري|خد|خدي|اعمل تحليل|اعملي تحليل|في حالتك|ابنك|بنتك|مامتك|باباك)(?=$|[\s.،؟!])/;
+// Review 2 Dec 2026 (finding B): an instruction to a person in Arabic ("فلازم ECG على طول") is advice even when no doctor is named.
+const ADVICE_AR2 = /(?:^|\s)(?:ف|و)?لازم(?:\s+(?:تروح|يروح|تعمل\S*|يعمل\S*|تكشف|يكشف|ECG))|(?:^|\s)(?:ف|و)?لازم\s+(?:\S+\s+){0,3}(?:على طول|دلوقتي|حالا|النهارده)(?=$|\s)/;
 const PLUG = /\b(free|trial|credits?|price|subscribe|sign ?up|link|bio|download|app)\b|(ببلاش|مجاني|كريدت|اشتراك|اللينك|لينك|البايو|صفحتنا|الأبلكيشن|التطبيق)/i;
 // A bare web address is still a link even when it is not clickable (evil.com, t.me/x, wa.me/123,
 // bit.ly/x, and "dot com"). The last label must be letters. Decimals such as "0.3 mL" never match.
 const DOMAIN = /(^|[^\p{L}\p{N}@])(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|app|io|me|ly|co|gg|xyz|link|eg|info|biz|tv|to|gl|gd|sh|so|site|online|store|shop|top|ru|cc|ai|dev)(?![\p{L}\p{N}])/iu;
 const DOT_COM = /\bdot\s*(?:com|net|org|app|me)\b|دوت\s*كوم/i;
 
-const GLOBAL_TERMS = ["mg", "ml", "mL", "IM", "IV", "CT"];
+/** A reply longer than this is skipped to the owner, never cut. */
+const MAX_REPLY_CHARS = 220;
+// The prompt bans opening with لأن (formal Arabic). Folded: لأن and لان, optionally with a pronoun ending.
+const AR_OPENS_BECAUSE = /^(?:و|ف)?لان(?:ه|ها|هم|ك|ي|نا)?(?=\s|$)/;
+
+// Units, routes, and common investigations that can appear in any study answer (an educational reply may need them).
+const GLOBAL_TERMS = ["mg", "ml", "mL", "IM", "IV", "CT", "MRI", "ECG", "EKG", "ABG", "CBC", "INR", "PCI", "ICU", "ER", "BP", "SpO2", "ACTH", "echo", "ultrasound"];
 
 function arabicDigitsToLatin(s: string): string {
   return s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 }
 
-function firstSentences(s: string, n: number, maxChars = 220): string {
-  // Split only where a terminator is followed by a space or the end, so "0.3 mL" stays whole.
-  const parts = s.split(/(?<=[.!?؟])\s+/).filter(Boolean).map((p) => p + " ");
-  if (!parts.length) return s;
-  let out = "";
-  let count = 0;
-  for (const p of parts) {
-    if (count >= n || (out && out.length + p.length > maxChars)) break;
-    out += p;
-    count++;
-  }
-  return (out || parts[0]).trim();
+// ---- discussion replies (review 2 Dec 2026, finding D): only the prompt kept these safe, now the code does too.
+// A sweeping claim about a group, a nationality, religion, or place, "don't trust" wording, and an invented individual
+// relative or death are never posted without the owner. A generic group word (families, الأهل) is fine on its own.
+const DISC_ABSOLUTE_EN = /\b(?:always|never|all|every|everyone|everybody|nobody|no one|none|ever)\b/i;
+const DISC_ABSOLUTE_AR = /(?:^|\s)(?:دايما|دائما|ابدا|كلهم|كلها|كل|محدش|مفيش حد|اي حد|أي حد|ولا حد)(?=$|\s)/;
+const DISC_GROUP_EN = /\b(?:egypt\w*|arab\w*|muslims?|islam\w*|christian\w*|copt\w*|jew\w*|hindu\w*|african\w*|asian\w*|western\w*|saudi\w*|gulf|americans?|british|indians?|religio\w*|culture|cultural|shame|honou?r|poor|rich|villages?|rural|upper egypt)\b/i;
+const DISC_GROUP_AR = /(?:^|\s)(?:ال)?(?:مصر|مصري\w*|عرب\w*|مسلم\w*|مسيحي\w*|قبط\w*|اسلام\w*|إسلام\w*|دين|الدين|ريف|الريف|الصعيد|صعيد\w*|القاهره|القاهرة|السعودي\w*|الخليج|اجانب|الأجانب|فقرا|الفقرا|اغنيا|الأغنيا|عيب|العيب|فضيحه|فضيحة)(?=$|\s)/;
+const DISC_DISTRUST = /\b(?:don'?t|do not|never|not)\s+trust\b|\bcan'?t be trusted\b|(?:^|\s)(?:متصدق\w*|ماتصدق\w*|متثق\w*|ماتثق\w*|مش تصدق\w*|لا تصدق\w*|لا تثق\w*)(?=$|\s)/i;
+const DISC_RELATIVE_EN = /\b(?:mother|mom|mum|father|dad|brother|sister|son|daughter|wife|husband|grandma|grandmother|grandpa|grandfather|aunt|uncle|cousin|his family|her family)\b/i;
+const DISC_RELATIVE_AR = /(?:^|\s)(?:ماما|مامته|مامتها|امه|أمه|امها|أمها|ابوه|أبوه|ابوها|أبوها|بابا|اخوه|أخوه|اخوها|أخوها|اخته|أخته|ابنه|ابنها|بنته|جوزها|مراته|جدته|جدها|عمه|خاله|عمته|خالته)(?=$|\s)/;
+const DISC_DEATH_EN = /\b(?:died|dead|death|dies|passed away|funeral|killed)\b/i;
+const DISC_DEATH_AR = /(?:^|\s)(?:ف|و)?(?:مات|ماتت|ماتوا|وفاة|توفي|توفى|توفت|جنازه|جنازة|اتوفى)(?=$|\s)/;
+
+/** Reasons a discussion reply must go to the owner, or an empty list. */
+export function discussionProblems(text: string, reel: ReelFacts): string[] {
+  const out: string[] = [];
+  const folded = foldArabic(text);
+  const sourceText = `${factLines(reel).join(" ")} ${reel.storyDressing ?? ""}`;
+  const sourceFolded = foldArabic(sourceText);
+  const inSource = (re: RegExp): boolean => re.test(sourceText) || re.test(sourceFolded);
+  if (DISC_ABSOLUTE_EN.test(text) || DISC_ABSOLUTE_AR.test(folded)) out.push("a sweeping always, never, all, or every claim about a group");
+  if ((DISC_GROUP_EN.test(text) && !inSource(DISC_GROUP_EN)) || (DISC_GROUP_AR.test(folded) && !inSource(DISC_GROUP_AR))) out.push("a nationality, religion, or place word");
+  if (DISC_DISTRUST.test(text) || DISC_DISTRUST.test(folded)) out.push("don't trust wording");
+  if ((DISC_RELATIVE_EN.test(text) && !inSource(DISC_RELATIVE_EN)) || (DISC_RELATIVE_AR.test(folded) && !inSource(DISC_RELATIVE_AR))) out.push("a family member that is not in the facts or the story");
+  if ((DISC_DEATH_EN.test(text) && !inSource(DISC_DEATH_EN)) || (DISC_DEATH_AR.test(folded) && !inSource(DISC_DEATH_AR))) out.push("a death that is not in the facts or the story");
+  return out;
 }
 
 export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: boolean }, reel: ReelFacts): Decision {
@@ -258,15 +361,7 @@ export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: bool
     .replace(/<\/?[a-zA-Z][^>]*>/g, "")
     .replace(/#[\p{L}\p{N}_]+/gu, "")
     .replace(/https?:\/\/\S+/gi, "")
-    .replace(/(^|\s)@[\p{L}\p{N}_.]+/gu, "$1")
-    .replace(/\s*[—–]\s*/g, ". ")
-    // No comma before a joining word (house rule). A list's Oxford comma before "and" is kept
-    // when the clause before it already holds another comma (a list of three or more).
-    .replace(/,\s+(and)(?=\s)/gi, (m: string, w: string, at: number, all: string) => {
-      const sentence = all.slice(Math.max(all.lastIndexOf(". ", at), all.lastIndexOf("! ", at), all.lastIndexOf("? ", at), 0), at);
-      return sentence.includes(",") ? m : ` ${w}`;
-    })
-    .replace(/[,،]\s+(but|so|or|then|with|which|before|since|because|بس|عشان|وبعدين|قبل|لأن|لان|لكن)(?=\s|$)/gi, " $1");
+    .replace(/(^|\s)@[\p{L}\p{N}_.]+/gu, "$1");
   // Internal wording and praise openers the prompt forbids but the model sometimes adds.
   text = text
     .replace(/\bkeyed (move|answer)\b/gi, "$1")
@@ -275,14 +370,23 @@ export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: bool
   let emojiKept = 0;
   const emojiOk = EMOJI_FOR_CATEGORY[d.category] ?? [];
   text = text.replace(EMOJI_SEQ, (m) => (ALLOWED_EMOJI.has([...m][0]) && emojiOk.includes([...m][0]) && emojiKept++ === 0 ? m : ""));
-  text = firstSentences(text.replace(/\s+/g, " ").trim(), 2);
-  if (text.length > 220) text = text.slice(0, 220).replace(/\s\S*$/, "").trim();
+  text = text.replace(/\s+/g, " ").trim();
 
   const guard = (why: string, cat: Category = "uncertain") => skip(cat, lang, `${d.reason} | guard: ${why}`, d.source, true);
   if (!text) return skip("other", lang, `${d.reason} | empty after cleanup`, d.source, false);
-  if (ADVICE_EN.test(text) || ADVICE_AR.test(text)) return guard("reads like personal medical advice", "personal_medical");
-  if (PLUG.test(text)) return guard("product, price, or link wording in a non-template reply");
+  // Review 2 Dec 2026 (finding 2): a reply is never cut to fit. Too long goes to the owner (the cleaner below also
+  // refuses a reply whose clauses are separated by . ! ? ; or :, so a reply never loses its answer to a cut).
+  if (text.length > MAX_REPLY_CHARS) return guard(`reply is ${text.length} characters (limit ${MAX_REPLY_CHARS}): never cut, the owner decides`);
+  // A bare web address is checked BEFORE the punctuation cleanup: removing its dots would hide it.
   if (DOMAIN.test(text) || DOT_COM.test(text)) return guard("a web address in the reply");
+  // Owner order 2 Dec 2026: no commas, periods, question or exclamation marks, colons, semicolons, Arabic
+  // punctuation, dashes, brackets, or tashkeel. Enforced in the prompt and again here. A reply that is empty
+  // or loses its meaning after the cleanup (under 2 words, or a decimal number) goes to the owner list.
+  const cleaned = cleanReply(text);
+  if (!cleaned.ok) return guard(`punctuation cleanup: ${cleaned.why}`);
+  text = cleaned.text;
+  if (ADVICE_EN.test(text) || ADVICE_AR.test(text) || ADVICE_AR2.test(text)) return guard("reads like personal medical advice", "personal_medical");
+  if (PLUG.test(text)) return guard("product, price, or link wording in a non-template reply");
   // threads-bot/src/concerns.ts isRetiredMedicalBoundary(): stock lines the owner retired.
   if (/that sounds worrying|a comment (?:can['’]?t|cannot) establish (?:what['’]?s|what is) causing it|a clinician can assess your symptoms/i.test(text)) {
     return guard("retired stock boundary wording");
@@ -303,13 +407,19 @@ export function sanitize(d: Omit<Decision, "ownerReview"> & { ownerReview?: bool
     const latin = text.match(/[A-Za-z][A-Za-z₀-₉0-9]*/g) ?? [];
     const stray = latin.filter((w) => !allowed.has(w.toLowerCase()));
     if (stray.length) return guard(`non-medical English in an Arabic reply: ${stray.join(", ")}`);
+    const placement = englishPlacementProblems(text);
+    if (placement.length) return guard(`English term placement in an Arabic reply: ${placement.join("; ")}`);
+    if (AR_OPENS_BECAUSE.test(foldArabic(text.replace(/^\s*\p{Extended_Pictographic}\uFE0F?\s*/u, "")))) return guard("an Arabic reply opens with لأن (formal Arabic the prompt bans): the owner can reword it");
   }
 
   // Every number in a reply must already be in the vetted facts (no invented doses or values).
-  const factsText = arabicDigitsToLatin(factLines(reel).join(" ")).replace(/,/g, "");
-  const numbers = arabicDigitsToLatin(text).match(/\d+(?:\.\d+)?/g) ?? [];
-  const unknown = numbers.filter((n) => !new RegExp(`(^|[^\\d.])${n.replace(".", "\\.")}([^\\d]|$)`).test(factsText));
+  const unknown = unknownNumbers(text, reel);
   if (unknown.length) return guard(`number not in the vetted facts: ${unknown.join(", ")}`);
+
+  if (d.category === "discussion") {
+    const why = discussionProblems(text, reel);
+    if (why.length) return guard(`discussion reply needs the owner: ${why.join("; ")}`);
+  }
 
   return { decision: "reply", category: d.category, language: lang, reply_text: text, reason: d.reason, source: d.source, ownerReview: false };
 }

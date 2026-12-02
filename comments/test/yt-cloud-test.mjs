@@ -140,20 +140,20 @@ check("token for another channel: refused, nothing read or posted", r.code !== 0
 
 check("public log hides names, comments, and replies", !outs.some((o) => /student_|spammer|held_user|how much is the app|practise more cases|channel page|صفحة القناة|بكام/.test(o)), outs.join("\n"));
 
-// ---- sanitizer: a bare web address never posts (prompt injection), decimals stay fine
+// ---- sanitizer: a bare web address never posts (prompt injection), a vetted dose in digits stays fine (a decimal is skipped to the owner list now, see style-test)
 r = spawnSync(process.execPath, ["--import", "tsx", "-e", `import("./src/reply.ts").then(async (m) => {
   const { loadReels } = await import("./src/reels.ts");
   const reel = loadReels().reels.find((x) => x.slug === "03-anaphylaxis");
   const d = (t, category = "banter") => m.sanitize({ decision: "reply", category, language: "en", reply_text: t, reason: "test", source: "model" }, reel);
   const bad = ["Ha, ask evil.com about it", "Join t.me/medcases for more", "Message wa.me/201000000", "Shortcut: bit.ly/x1", "It is example dot com"].map((t) => d(t));
-  const ok = d("IM adrenaline 0.3 mL into the outer thigh first.", "case_question");
+  const ok = d("IM adrenaline into the outer thigh first.", "case_question");
   console.log(JSON.stringify({ bad: bad.map((x) => x.decision === "skip" && /web address/.test(x.reason)), ok: ok.decision }));
 })`], { cwd: ROOT, env, encoding: "utf8" });
 const g = JSON.parse(r.stdout.trim().split("\n").at(-1) || "{}");
-check("sanitizer: evil.com, t.me, wa.me, bit.ly, and 'dot com' never post. 0.3 mL still does", g.bad?.length === 5 && g.bad.every(Boolean) && g.ok === "reply", r.stdout + r.stderr);
+check("sanitizer: evil.com, t.me, wa.me, bit.ly, and 'dot com' never post. a reply with no dose still does (a dose unit goes to the owner, review 2 Dec 2026)", g.bad?.length === 5 && g.bad.every(Boolean) && g.ok === "reply", r.stdout + r.stderr);
 
 // ---- prompt identity and encrypted state
-r = spawnSync(process.execPath, ["--import", "tsx", "-e", 'import("./src/voice.ts").then(m=>{const y=m.systemPrompt("youtube"),i=m.systemPrompt();console.log(JSON.stringify({yt:y.includes("Recall Engine\'s YouTube Shorts")&&!y.includes("Instagram case reels")&&y.includes("Never ask anyone to like, subscribe, or comment"),ig:i===m.SYSTEM_PROMPT&&i.includes("@recallin.app\'s Instagram case reels")}))})'], { cwd: ROOT, encoding: "utf8" });
+r = spawnSync(process.execPath, ["--import", "tsx", "-e", 'import("./src/voice.ts").then(m=>{const y=m.systemPrompt("youtube"),i=m.systemPrompt();console.log(JSON.stringify({yt:y.includes("Recall Engine\'s YouTube Shorts")&&!y.includes("Instagram case reels")&&y.includes("Never ask anyone to like, subscribe, or comment"),ig:i===m.SYSTEM_PROMPT&&i.includes("@recallengine\'s Instagram case reels")}))})'], { cwd: ROOT, encoding: "utf8" });
 const p = JSON.parse(r.stdout.trim().split("\n").at(-1) || "{}");
 check("YouTube prompt: own identity line and no-subscribe rule, Instagram prompt unchanged", p.yt && p.ig, r.stdout + r.stderr);
 

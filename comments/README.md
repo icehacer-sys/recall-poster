@@ -28,10 +28,11 @@ Arabic comments), so the Egyptian Arabic rules here are this bot's own.
 | Right direction but incomplete | Keeps the right part and adds the missing part of the keyed answer | model, then guards |
 | Wrong guess | One kind sentence with the keyed move and at most one supported fact | model, then guards |
 | Question about this case | Answered from the vetted facts only. If the facts do not cover it: skipped and listed | model, then guards |
-| App question (price, free, trial, where, link) | One of 3 approved variants for that language and intent (`data/templates.json`) | rules |
+| Study question (dose, why not CT first, first line, is it the same as) | Answered from the vetted facts, plus well established general teaching. No number unless the facts state it. Skipped and listed when unsure | model, then guards |
+| App question (price, free, trial, where, link) | One of 3 approved variants for that language and intent, stating the current offer (`data/templates.json`) | rules |
 | Joke about the story | One short line that answers the joke, no medical lesson | model, then guards |
 | Personal story with no request ("I had anaphylaxis once") | Brief empathy with no medical content, or a skip | model, then guards |
-| Explicit personal advice request (my symptoms, my child's dose, "should we be worried?") | The Threads bot boundary line, once per commenter and reel, never advice. Also listed for the owner | rules, or model plus the Threads bot request test |
+| Explicit personal advice request about the commenter's OWN body or a named person they know (my symptoms, my child's dose, "should we be worried?") | The Threads bot boundary line, once per commenter and reel, never advice. Also listed for the owner | rules, or model plus the Threads bot request test |
 | "Can you look at my scan or results?" | The Threads bot scan decline. Also listed | rules |
 | Emergency or self-harm wording | The Threads bot emergency line. Also listed as urgent | rules |
 | Complaint, spam, link, "is this AI", prompt injection, challenge to the medicine | Skipped and listed for the owner | rules first, model second |
@@ -61,15 +62,16 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    only, comments treated as untrusted, skip when unsure.
 3. **Sanitizer** (can only turn a reply into a skip): advice wording in English and Arabic, any
    number that is not in the vetted facts, non-medical English inside an Arabic reply, a language
-   mismatch, product or link wording outside the template, dashes, extra emoji, and the
-   comma rules.
+   mismatch, product or link wording outside the template, extra emoji, English terms in the
+   wrong place inside an Arabic reply, and the punctuation rules below (the cleaner can only
+   skip a reply, never post a worse one).
 4. **Caps**: 20 replies per reel per Cairo day, 40 per day, 1 per comment thread, 40 model calls
    per run, a billing breaker that stops model calls after a credit or auth error, a hard cap of
    40 model calls per Cairo day, and a monthly spend guard of 5 USD computed from the usage
    tokens of every call (`spend.json`). Once a cap or the guard is hit, model replies are
    skipped and left unhandled so a later run answers them.
 5. **Live latch**: nothing is posted unless `BOT_CONFIRM_LIVE=yes`, and only inside
-   `BOT_ACTIVE_WINDOWS` (19:00 to 02:00 Cairo).
+   `BOT_ACTIVE_WINDOWS` (10:00 to 01:59 Cairo, owner order 2 Dec 2026).
 
 ## Claude key and spend
 
@@ -80,14 +82,78 @@ Replies use the **Claude for Startups key**: `CLAUDE_API_KEY`, read at run time 
 Caps: `BOT_DAILY_MODEL_CALLS=40`, `BOT_MONTHLY_USD=5` (Sonnet 5.5 at $2 in and $10 out per
 million tokens, cache reads $0.20, cache writes $2.50). The ledger is `spend.json`.
 
+## Model provider (Azure DeepSeek, from 2 Dec 2026)
+
+The Claude API answers 429 until 11 Dec (owner order, 2 Dec 2026: switch to Azure DeepSeek and proceed).
+Both bots (Instagram and YouTube) read the repository variable `COMMENTS_MODEL_PROVIDER`:
+
+- `azure` uses Azure DeepSeek V4.1 Flash when the secrets `AZURE_DEEPSEEK_ENDPOINT` and
+  `AZURE_DEEPSEEK_API_KEY` are both set (`AZURE_DEEPSEEK_DEPLOYMENT` is optional and defaults to
+  `DeepSeek-V4.1-Flash`). The request is `POST <endpoint>/chat/completions` with the key in the `api-key`
+  header, JSON mode, and no `thinking` field (Azure rejects it).
+- Anything else (unset, `claude`, a typo, or `azure` without the pair) keeps the Claude path unchanged.
+  The workflow gate also stops an `azure` run when the pair is missing.
+
+The prompt, the decision schema, the rules-first order, the guards, and every cap are the same on both
+paths. Azure JSON mode does not enforce a schema, so the reply must have exactly the five keys with valid
+values. Anything else is skipped and listed for the owner, never posted. A content-filter block (HTTP 400)
+is a skip listed for the owner. Errors are reduced to a code such as `azure_http_429`: provider text is
+never printed or stored, because it can echo a comment and the Actions log is public.
+
+Spend: `BOT_MONTHLY_USD` is counted at 0.30 USD per million input tokens and 1.20 USD per million
+output tokens. This is an ESTIMATE taken from DeepSeek's published rate. Azure's own price for the
+deployment was not checked, so compare `spend.json` with the Azure invoice.
+
+Keep `CLAUDE_API_KEY` as a secret: the encrypted state is keyed from it, so removing it would make the
+saved state unreadable. `npm run key:check` tests the Claude key only.
+
+## Instagram replies: draft first
+
+`comments.yml` posts on a schedule only when the repository variable `IG_REPLIES` is `live`. Otherwise
+every scheduled run drafts: it writes the proposed replies and the owner-list items into the encrypted
+state (`npm run review` on the laptop) and posts nothing. Drafted comments are not marked handled, so a
+later live run still answers them. A manual run with mode `live` posts only when `IG_REPLIES` is `live` too (the same
+latch as YouTube). Going live is one repository variable: `gh variable set IG_REPLIES --body live`. Back to draft: `gh variable delete IG_REPLIES`.
+
+## Reply style, study questions, and the boundary (owner orders, 2 Dec 2026)
+
+- **Account**: the handle is @recallengine in the prompt, the templates, and these docs.
+- **No punctuation in a reply**: no commas, periods, question or exclamation marks, colons, semicolons,
+  Arabic punctuation, dashes, brackets, or tashkeel, in Arabic and English. Emoji follow the existing emoji
+  rule. It is in the prompt (`src/voice.ts`) and enforced again in code (`src/clean.ts`, called from
+  `sanitize` and for every template and boundary line). Punctuation between words becomes a space. A decimal
+  number cannot be written without a period, and a reply under 2 words after cleaning has lost its meaning, so
+  both are skipped to the owner list.
+- **English terms inside Arabic**: never the first or last word, never next to a number, never in brackets
+  (`englishPlacementProblems`). A reply that breaks this is skipped to the owner list. Prefer `الـ CT`.
+- **Native Egyptian Arabic**: the prompt gives Cairo student guidance and 7 Arabic reply examples.
+- **Boundary line only for personal care**: the commenter's own body, symptoms, results, scan, dose, or treatment, a
+  named person they know (my mum, ابني, mama), or a request to look at their images or results
+  (`personalAdviceKind` in `src/rules.ts`, English, Arabic, and Franco-Arabic). Study questions ("what is the dose
+  of X", "why not CT first", "in my exam they asked", "a patient in our ward") go to the model. If the model calls
+  one personal anyway there is still no boundary line: it is listed for the owner.
+- **Educational answers**: allowed beyond the vetted facts when general and well established. Any number must be
+  in the vetted facts (digits or spelled out). Unsure means skip to the owner list. Arabic replies may only use
+  English words from the reel's term list plus common units and tests (`GLOBAL_TERMS`).
+- **App templates** state the current offer (3 free generations from your own lectures with no card, a 7 day free
+  trial of the question bank at up to 100 questions a day, 15 a day after). YouTube lines say "channel page", carry
+  no link, and stay `approved: false` until the owner OKs them.
+- **Eval**: `npm run eval` runs the 40 comments in `test/eval-comments.json` through the full pipeline with the real
+  model (Azure settings from the environment only) and prints a table with flags. Nothing is posted.
+  `npm run eval -- --offline` shows the rule layer only.
+
 ## Commands
 
 ```bash
 npm install
-npm test                 # offline checks of rules and guards (no keys, no cost)
+npm test                 # offline checks: rules, guards, spend, provider switch, and workflows (no keys, no cost)
+npm run draft:test       # offline check of the Instagram draft mode with a fake Azure
+npm run cloud:test       # offline check of the cloud live path (fake Instagram)
 npm run offline          # fixture comments, no model (rules, template, exact answers only)
 npm run demo             # fixture comments with the model; report in reports/fixtures-latest.md
+npm run eval             # 40 eval comments through the full pipeline (needs the Azure env); nothing posted
 npm run dry              # real @recallengine comments, read-only, nothing posted (needs the IG token)
+npm run draft            # same, and saves the proposed replies and owner list in the state (nothing posted)
 npm run live             # posts replies (needs BOT_CONFIRM_LIVE=yes, not yet)
 npm run facts:sync       # refresh data/reels.json from each reel's sources.md
 npm run token:url        # one-time token setup (below)
@@ -121,7 +187,7 @@ npm run token:refresh    # extend the token before its 60 days run out
 
 1. The app replies and all boundary lines (English and Arabic) are approved. Nothing to do here.
 2. Run `npm run dry` after a reel has comments and read every line of the output.
-3. Set `BOT_CONFIRM_LIVE=yes` in `.env` and run `npm run live` once by hand inside 19:00 to 02:00
+3. Set `BOT_CONFIRM_LIVE=yes` in `.env` and run `npm run live` once by hand inside 10:00 to 01:59
    Cairo. Check the replies on Instagram.
 4. Read `review-queue.json` for the owner list after every run. Answer those comments yourself.
 5. Only after a few clean manual runs: schedule it (Windows Task Scheduler every 15 minutes, or a
@@ -130,6 +196,8 @@ npm run token:refresh    # extend the token before its 60 days run out
 
 ## Files
 
+- `src/provider.ts` the COMMENTS_MODEL_PROVIDER switch and the Azure call.
+- `src/clean.ts` the punctuation and tashkeel cleaner and the English placement check. `test/eval-run.mjs` and `test/eval-comments.json` the eval.
 - `src/rules.ts` deterministic first pass. `src/reply.ts` model call, offline matcher, sanitizer.
 - `src/voice.ts` the system prompt. `src/reels.ts` vetted facts and reel matching.
 - `src/index.ts` modes and reports. `src/state.ts` handled comments, caps, owner list.
