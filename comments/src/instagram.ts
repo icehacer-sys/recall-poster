@@ -137,7 +137,10 @@ export async function replyToComment(commentId: string, text: string): Promise<s
   const res = await call<{ id: string }>(url(`/${commentId}/replies`), {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ message: rtlWrap(text) }).toString(),
+    // Sent as written. The invisible RLE ... PDF wrapper (rtlWrap) made the Instagram app show the reply without
+    // spaces (owner, 2 Dec 2026: "the answer on comments had no spaces"). Arabic replies already never start or
+    // end with an English word (clean.ts placement rule), so they lay out right to left on their own.
+    body: new URLSearchParams({ message: text.replace(/[‪-‮⁦-⁩]/g, "") }).toString(),
   });
   return res.id;
 }
