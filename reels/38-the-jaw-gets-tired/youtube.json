@@ -25,15 +25,15 @@
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case38-gca-v10/out/reel-case-38-semi-yt.mp4",
-    "bytes": 54922873,
-    "sha256": "77fbbaceb67abf108096a0235cc1373f6763834942fe3689832bf11c031e1e19",
+    "bytes": 54920760,
+    "sha256": "109d9f6eedf69c20ac8a88184b16add4b9f8ac43bf594a8edd097dab93050472",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/38-the-jaw-gets-tired/20261202T125517-reel-case-38-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/38-the-jaw-gets-tired/20261202T125517-reel-case-38-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzgtdGhlLWphdy1nZXRzLXRpcmVkLzIwMjYxMjAyVDEyNTUxNy1yZWVsLWNhc2UtMzgtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MjE2MTQyLCJleHAiOjE3OTY4MjA5NDJ9.slV8GFXJyXXB4gvpGt18_r7t-Yu2l_KTG0Gc-IzT6S0",
-      "videoBytes": 54922873,
-      "uploadedAt": "2026-12-02T12:55:41.024Z",
-      "expiresAt": "2026-12-09T12:54:41.024Z"
+      "videoPath": "youtube/38-the-jaw-gets-tired/20261203T133746-reel-case-38-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/38-the-jaw-gets-tired/20261203T133746-reel-case-38-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzgtdGhlLWphdy1nZXRzLXRpcmVkLzIwMjYxMjAzVDEzMzc0Ni1yZWVsLWNhc2UtMzgtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MzA1MTAxLCJleHAiOjE3OTY5MDk5MDF9.2_7v7bRnK6b8zdM6-_hyjqzqqZG6FWKXkuFAIGbv2CE",
+      "videoBytes": 54920760,
+      "uploadedAt": "2026-12-03T13:38:18.602Z",
+      "expiresAt": "2026-12-10T13:37:18.602Z"
     }
   }
 }

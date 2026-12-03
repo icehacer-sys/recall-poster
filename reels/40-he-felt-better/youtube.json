@@ -26,7 +26,15 @@
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case40-boerhaave-v11/out/reel-case-40-semi-yt.mp4",
-    "bytes": 51071555,
-    "sha256": "28efb1ef5f83ee4e04eb5fbd9facb52b7bf7ece13b944730b3d868667c9fb637"
+    "bytes": 51072093,
+    "sha256": "c9efc2f050952dff8fd41b69c55071514c862e64f753807ef998df61b9b7a9f6",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/40-he-felt-better/20261203T134116-reel-case-40-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/40-he-felt-better/20261203T134116-reel-case-40-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDAtaGUtZmVsdC1iZXR0ZXIvMjAyNjEyMDNUMTM0MTE2LXJlZWwtY2FzZS00MC1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTYzMDUzMDYsImV4cCI6MTc5NjkxMDEwNn0.pYAo4I0xBoMR86E9g1VTs1YJpkFc_8YG4il9O4W07nE",
+      "videoBytes": 51072093,
+      "uploadedAt": "2026-12-03T13:41:43.483Z",
+      "expiresAt": "2026-12-10T13:40:43.483Z"
+    }
   }
 }

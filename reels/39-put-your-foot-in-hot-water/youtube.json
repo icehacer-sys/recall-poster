@@ -25,15 +25,15 @@
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case39-limb-ischaemia-v10/out/reel-case-39-semi-yt.mp4",
-    "bytes": 51349437,
-    "sha256": "95e33b106929be7871d7e8d9ca790c38c997fc94b3f057c830496d8022e4f474",
+    "bytes": 51347418,
+    "sha256": "c06026dc7a299fa34c163416cdcbc46f01ecd20d8bb56e05ac026e099f6aa88b",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/39-put-your-foot-in-hot-water/20261202T125541-reel-case-39-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/39-put-your-foot-in-hot-water/20261202T125541-reel-case-39-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzktcHV0LXlvdXItZm9vdC1pbi1ob3Qtd2F0ZXIvMjAyNjEyMDJUMTI1NTQxLXJlZWwtY2FzZS0zOS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTYyMTYxNjUsImV4cCI6MTc5NjgyMDk2NX0.x9msiaThToRweZYWuDm0uqjh9zvWSR6h0dRfU8np7do",
-      "videoBytes": 51349437,
-      "uploadedAt": "2026-12-02T12:56:03.405Z",
-      "expiresAt": "2026-12-09T12:55:03.405Z"
+      "videoPath": "youtube/39-put-your-foot-in-hot-water/20261203T133818-reel-case-39-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/39-put-your-foot-in-hot-water/20261203T133818-reel-case-39-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzktcHV0LXlvdXItZm9vdC1pbi1ob3Qtd2F0ZXIvMjAyNjEyMDNUMTMzODE4LXJlZWwtY2FzZS0zOS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTYzMDUxMjgsImV4cCI6MTc5NjkwOTkyOH0.P-kiBfyI0MCNLGpsV4w4hBNYEkCOrCN6RRpC_dG7Cx4",
+      "videoBytes": 51347418,
+      "uploadedAt": "2026-12-03T13:38:45.042Z",
+      "expiresAt": "2026-12-10T13:37:45.042Z"
     }
   }
 }
