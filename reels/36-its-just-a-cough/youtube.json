@@ -25,15 +25,15 @@
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case36-croup-v10/out/reel-case-36-semi-yt.mp4",
-    "bytes": 53807485,
-    "sha256": "9552ddc5372c687a38b937b0885caf8a5ceebfbc06e0913c6675ed1751dfb830",
+    "bytes": 53804550,
+    "sha256": "918c661d397bcff2fe84dde1723850a0b27aa5d08289a0464c90e1bdcd09b2b2",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/36-its-just-a-cough/20261202T125422-reel-case-36-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/36-its-just-a-cough/20261202T125422-reel-case-36-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzYtaXRzLWp1c3QtYS1jb3VnaC8yMDI2MTIwMlQxMjU0MjItcmVlbC1jYXNlLTM2LXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjIxNjA5NCwiZXhwIjoxNzk2ODIwODk0fQ.w9LYYhWzLkTAsIfQuToMfnWGUunmTPEVoPq_S6mk18Q",
-      "videoBytes": 53807485,
-      "uploadedAt": "2026-12-02T12:54:53.202Z",
-      "expiresAt": "2026-12-09T12:53:53.202Z"
+      "videoPath": "youtube/36-its-just-a-cough/20261203T133127-reel-case-36-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/36-its-just-a-cough/20261203T133127-reel-case-36-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvMzYtaXRzLWp1c3QtYS1jb3VnaC8yMDI2MTIwM1QxMzMxMjctcmVlbC1jYXNlLTM2LXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjMwNDcxNCwiZXhwIjoxNzk2OTA5NTE0fQ.ivsvQV7dJu3reqGMIvqb9yFklg8GW1LPX_BanhO8n90",
+      "videoBytes": 53804550,
+      "uploadedAt": "2026-12-03T13:31:51.151Z",
+      "expiresAt": "2026-12-10T13:30:51.151Z"
     }
   }
 }
