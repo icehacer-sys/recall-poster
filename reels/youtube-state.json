@@ -1,8 +1,8 @@
 {
   "_quota": {
-    "day": "2026-12-02",
-    "units": 8,
-    "uploads": 2
+    "day": "2026-12-03",
+    "units": 4,
+    "uploads": 1
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -504,6 +504,18 @@
     "publishAtSent": "2026-12-03T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-03T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:36-its-just-a-cough": {
+    "videoId": "06juwgZCXk4",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-03T17:04:58.125Z",
+    "slotAt": "2026-12-04T17:00:00.000Z",
+    "titleSent": "حالة 36: \"ما تكبريش الموضوع، دي كحة\"… | Paediatrics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-04T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-04T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
