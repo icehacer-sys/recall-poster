@@ -169,7 +169,11 @@ const FIRST_COMMENT_FILE = "pinned-comment.txt";
 const MAX_FIRST_COMMENT = 2200; // Instagram's comment limit, in characters
 // Owner 30 Nov 2026: auto first comment for case reels from 35 on only (folders "35-..." to "89-...").
 // Founder reels ("00-..."), tributes ("9x-..."), and older cases keep their manual comment.
+// Owner 4 Dec 2026, about 9:10 PM Cairo: "also stop this comment on case reel asnwer thing".
+// The auto answer comment is OFF: no reel posts a first comment until this is set back to true.
+const AUTO_FIRST_COMMENT = false;
 const firstCommentScope = (folder: string): boolean => {
+  if (!AUTO_FIRST_COMMENT) return false;
   const m = /^(\d{2})-/.exec(folder);
   return !!m && Number(m[1]) >= 35 && Number(m[1]) <= 89;
 };
@@ -540,7 +544,7 @@ async function runDry(checkUrls: boolean): Promise<void> {
     for (const e of check.errors) console.log(`  ERROR: ${e}`);
     for (const w of check.warnings) console.log(`  warn: ${w}`);
     if (!check.errors.length) console.log("  preflight: OK");
-    if (r.firstComment) {
+    if (AUTO_FIRST_COMMENT && r.firstComment) {
       console.log(`then (after a successful publish): POST /<media-id>/comments {message}  slug ${r.slug}, ${[...r.firstComment].length} chars, starts "${[...r.firstComment].slice(0, 40).join("").replace(/\n/g, " ")}"`);
     }
     console.log("--- caption ---");
@@ -623,6 +627,7 @@ function mediaClaimedByOthers(reels: Reel[], state: State, slug: string): Set<st
 async function postFirstComment(r: Reel, state: State, mediaId: string): Promise<void> {
   const key = stateKey(r.slug);
   const s = state.get(key);
+  if (!AUTO_FIRST_COMMENT) return;
   if (!r.firstComment || !r.firstComment.trim() || s.firstCommentId || s.firstCommentError) return;
   const chars = [...r.firstComment].length;
   let lastErr = "";
