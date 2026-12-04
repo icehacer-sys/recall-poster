@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-03",
+    "day": "2026-12-04",
     "units": 4,
     "uploads": 1
   },
@@ -516,6 +516,18 @@
     "publishAtSent": "2026-12-04T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-04T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:37-its-just-constipation": {
+    "videoId": "ISICZs9Wg1E",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-04T17:04:57.885Z",
+    "slotAt": "2026-12-05T17:00:00.000Z",
+    "titleSent": "حالة 37: \"يا بابا ده إمساك بس\"… | Surgery | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-05T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-05T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
