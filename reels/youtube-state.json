@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-04",
+    "day": "2026-12-05",
     "units": 4,
     "uploads": 1
   },
@@ -528,6 +528,18 @@
     "publishAtSent": "2026-12-05T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-05T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:38-the-jaw-gets-tired": {
+    "videoId": "0bFjE0jUgmM",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-05T17:04:46.458Z",
+    "slotAt": "2026-12-06T17:00:00.000Z",
+    "titleSent": "حالة 38: \"يا بنتي الفك بيتعب من الأكل\"… | Rheumatology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-06T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-06T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
