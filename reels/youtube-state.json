@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-05",
+    "day": "2026-12-06",
     "units": 4,
     "uploads": 1
   },
@@ -540,6 +540,18 @@
     "publishAtSent": "2026-12-06T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-06T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:39-put-your-foot-in-hot-water": {
+    "videoId": "GTOrM2hC2Cw",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-06T17:04:49.594Z",
+    "slotAt": "2026-12-07T17:00:00.000Z",
+    "titleSent": "حالة 39: \"يا ماما حطي رجلك في المية السخنة\"… | Vascular surgery | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-07T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-07T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
