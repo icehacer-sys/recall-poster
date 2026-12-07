@@ -354,5 +354,13 @@
     "igMediaId": "18122345842799163",
     "recordedFrom": "published",
     "captionAddOnStatus": "POLL_CREATION_FAILURE"
+  },
+  "reel:40-he-felt-better": {
+    "reelContainerId": "18111179600121077",
+    "api": "fb",
+    "reelContainerCreatedAt": "2026-12-07T18:52:01.730Z",
+    "postedAt": "2026-12-07T19:00:11.569Z",
+    "igMediaId": "17938525275421251",
+    "recordedFrom": "published"
   }
 }
