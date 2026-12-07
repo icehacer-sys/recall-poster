@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-06",
+    "day": "2026-12-07",
     "units": 4,
     "uploads": 1
   },
@@ -552,6 +552,18 @@
     "publishAtSent": "2026-12-07T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-07T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:48-get-her-platelets-fast": {
+    "videoId": "ctgYxLOniJ0",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-07T17:04:58.689Z",
+    "slotAt": "2026-12-08T17:00:00.000Z",
+    "titleSent": "حالة 48: \"صفايحها 18 ألف! جيبولها صفايح بسرعة\"… | Haematology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-08T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-08T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
