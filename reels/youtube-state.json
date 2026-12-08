@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-07",
+    "day": "2026-12-08",
     "units": 4,
     "uploads": 1
   },
@@ -564,6 +564,18 @@
     "publishAtSent": "2026-12-08T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-08T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:40-he-felt-better": {
+    "videoId": "l02m58NEzOw",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-08T17:04:46.421Z",
+    "slotAt": "2026-12-09T17:00:00.000Z",
+    "titleSent": "حالة 40: \"رجع الأكل كله وقال ارتحت. طب ليه صدره بيوجعه جامد\"… | Surgery | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-09T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-09T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
