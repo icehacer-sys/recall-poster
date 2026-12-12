@@ -1,0 +1,49 @@
+name: queue-check
+
+# Fails, so GitHub emails the owner, when the Instagram or YouTube reel queue holds fewer than 3 days in a
+# row from tomorrow (Cairo), or when a queued reel's signed media link expires before it is used (owner,
+# 12 Dec 2026: the YouTube queue had run dry for three days with every run green). Under 7 days is a warning
+# on the run page only. Reads the repository files only: no secrets, nothing is posted.
+on:
+  schedule:
+    - cron: "41 6 * * *" # 8:41 AM Cairo
+  push:
+    branches: [main]
+    paths: ["reels/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recall-queue-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: gate
+        id: gate
+        env:
+          ALL_BOTS: ${{ vars.CLOUD_BOTS }}
+        run: |
+          if [ "$ALL_BOTS" = off ]; then
+            echo "CLOUD_BOTS is off. Nothing checked."
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.go == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.go == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.gate.outputs.go == 'yes'
+        run: npm ci --no-audit --no-fund
+      - name: queue runway
+        if: steps.gate.outputs.go == 'yes'
+        run: npm run -s queue:check

@@ -33,7 +33,9 @@
     "yt:unschedule": "tsx src/youtube/upload.ts --unschedule",
     "yt:auth": "node scripts/youtube-auth.mjs",
     "yt:test": "node test/yt-test.mjs",
-    "yt:assets": "node scripts/render-youtube-assets.mjs"
+    "yt:assets": "node scripts/render-youtube-assets.mjs",
+    "queue:check": "tsx src/queue-check.ts",
+    "queue:test": "node test/queue-check-test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",

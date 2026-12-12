@@ -43,6 +43,8 @@ jobs:
         run: npm run -s reels:test
       - name: youtube uploader offline test (faked Google, YouTube, Supabase, and gh)
         run: npm run -s yt:test
+      - name: queue runway check offline test
+        run: npm run -s queue:test
       - name: comments rules and budget tests
         run: npm test
         working-directory: comments
