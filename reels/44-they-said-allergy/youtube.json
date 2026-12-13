@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "44",
   "approved": true,
-  "durationSec": 68,
+  "durationSec": 73,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case44-orbital-cellulitis-v11/out/reel-case-44-semi-yt.mp4",
-    "bytes": 31291766,
-    "sha256": "26897d4edac5f98c32cd6567dd2c6f7c86db837f768ec8e30216fc6e81666aa5",
+    "bytes": 33787573,
+    "sha256": "4d47aceab5d963676a90a91e11b136477391dd78adee1430b185a949ec22a69d",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/44-they-said-allergy/20261212T184655-reel-case-44-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/44-they-said-allergy/20261212T184655-reel-case-44-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDQtdGhleS1zYWlkLWFsbGVyZ3kvMjAyNjEyMTJUMTg0NjU1LXJlZWwtY2FzZS00NC1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDEyMzEsImV4cCI6MTc5ODEzODAzMX0.dbwcXG9wCsd-xMm_oYFq1XWXfUQbkji8r7sFwsio5Ks",
-      "videoBytes": 31291766,
-      "uploadedAt": "2026-12-12T18:47:10.322Z",
-      "expiresAt": "2026-12-24T18:46:10.322Z"
+      "videoPath": "youtube/44-they-said-allergy/20261213T004209-reel-case-44-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/44-they-said-allergy/20261213T004209-reel-case-44-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDQtdGhleS1zYWlkLWFsbGVyZ3kvMjAyNjEyMTNUMDA0MjA5LXJlZWwtY2FzZS00NC1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjI1NTUsImV4cCI6MTc5OTE5NjE1NX0.3qPTTz8S7KrSSJvhzzwfYDGaRx1sfJW3FaDGm0X2nlY",
+      "videoBytes": 33787573,
+      "uploadedAt": "2026-12-13T00:42:33.991Z",
+      "expiresAt": "2027-01-06T00:41:33.991Z"
     }
   }
 }

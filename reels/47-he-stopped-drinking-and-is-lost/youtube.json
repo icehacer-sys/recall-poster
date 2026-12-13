@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "47",
   "approved": true,
-  "durationSec": 61,
+  "durationSec": 63,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case47-wernicke-v11/out/reel-case-47-semi-yt.mp4",
-    "bytes": 27438814,
-    "sha256": "3344e14c96f6562e727f190ad936ab92b52a5d377f2ee6002b45815b73234550",
+    "bytes": 28290654,
+    "sha256": "8231670f50b87a4669c8546ebc5976938ad62a63aeae62c48cb059e29b93bd41",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/47-he-stopped-drinking-and-is-lost/20261212T184750-reel-case-47-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/47-he-stopped-drinking-and-is-lost/20261212T184750-reel-case-47-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDctaGUtc3RvcHBlZC1kcmlua2luZy1hbmQtaXMtbG9zdC8yMDI2MTIxMlQxODQ3NTAtcmVlbC1jYXNlLTQ3LXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEwMTI4NCwiZXhwIjoxNzk4MTM4MDg0fQ.swgV485nkBrIMN3yj9nq1miieTbcvllNZgHD82KF0Xk",
-      "videoBytes": 27438814,
-      "uploadedAt": "2026-12-12T18:48:02.913Z",
-      "expiresAt": "2026-12-24T18:47:02.913Z"
+      "videoPath": "youtube/47-he-stopped-drinking-and-is-lost/20261213T004252-reel-case-47-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/47-he-stopped-drinking-and-is-lost/20261213T004252-reel-case-47-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDctaGUtc3RvcHBlZC1kcmlua2luZy1hbmQtaXMtbG9zdC8yMDI2MTIxM1QwMDQyNTItcmVlbC1jYXNlLTQ3LXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMjU5MSwiZXhwIjoxNzk5MTk2MTkxfQ.SZx9NCrq782QyVIzVumuSo5lnmpYnSEdUbP_xxuDdC8",
+      "videoBytes": 28290654,
+      "uploadedAt": "2026-12-13T00:43:10.143Z",
+      "expiresAt": "2027-01-06T00:42:10.143Z"
     }
   }
 }

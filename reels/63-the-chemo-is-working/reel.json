@@ -9,8 +9,8 @@
   "postAtCairo": "Tue 29 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 47638434,
-  "videoSha256": "8eaab14df4598803",
+  "videoBytes": 37209651,
+  "videoSha256": "9e529f6f3fffc444",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "63-the-chemo-is-working/20261212T200140-reel-case-63-v11.mp4",
-    "coverPath": "63-the-chemo-is-working/20261212T200140-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261212T200140-reel-case-63-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjEyVDIwMDE0MC1yZWVsLWNhc2UtNjMtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU3MjcsImV4cCI6MTc5ODkyMDEyN30.MAhj_ZiVif23eqsl3GD-pe0scGX3gyRqhLadL8cu0o0",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261212T200140-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjEyVDIwMDE0MC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTA1NzI4LCJleHAiOjE3OTg5MjAxMjh9.hNA3qZyh9z6YcmeGu06-bLT7gWsHmTzaptO8_CleaHY",
-    "videoBytes": 47638434,
-    "uploadedAt": "2026-12-12T20:02:07.218Z",
-    "expiresAt": "2027-01-02T20:01:07.218Z"
+    "videoPath": "63-the-chemo-is-working/20261213T004041-reel-case-63-v11.mp4",
+    "coverPath": "63-the-chemo-is-working/20261213T004041-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261213T004041-reel-case-63-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjEzVDAwNDA0MS1yZWVsLWNhc2UtNjMtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjI0NjAsImV4cCI6MTc5ODg1MDQ2MH0.szRjyQk51zJy8ftnUMjMidzPSY21Xkc9AVNHvgrim3Y",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261213T004041-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjEzVDAwNDA0MS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIyNDYxLCJleHAiOjE3OTg4NTA0NjF9.3ToiPfvJCE1PvhD4rMBb_Ghto2W0dflddFAdGRXqtEA",
+    "videoBytes": 37209651,
+    "uploadedAt": "2026-12-13T00:41:00.881Z",
+    "expiresAt": "2027-01-02T00:40:00.881Z"
   }
 }

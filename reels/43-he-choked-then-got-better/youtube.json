@@ -22,7 +22,7 @@
   "durationSec": 61,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case43-foreign-body-v11/out/reel-case-43-semi-yt.mp4",
@@ -30,11 +30,11 @@
     "sha256": "2ebd2177437811935d42edd626e99e95c8a79662736a3912ed89f9b6724a2d98",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/43-he-choked-then-got-better/20261212T184642-reel-case-43-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/43-he-choked-then-got-better/20261212T184642-reel-case-43-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDMtaGUtY2hva2VkLXRoZW4tZ290LWJldHRlci8yMDI2MTIxMlQxODQ2NDItcmVlbC1jYXNlLTQzLXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEwMTIxNiwiZXhwIjoxNzk4MTM4MDE2fQ.j2Z7W-FRUBY8h-E59bULFR2gT8069cLgktwUrzcZLNM",
+      "videoPath": "youtube/43-he-choked-then-got-better/20261213T004148-reel-case-43-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/43-he-choked-then-got-better/20261213T004148-reel-case-43-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDMtaGUtY2hva2VkLXRoZW4tZ290LWJldHRlci8yMDI2MTIxM1QwMDQxNDgtcmVlbC1jYXNlLTQzLXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMjUzMCwiZXhwIjoxNzk5MTk2MTMwfQ.gKqWa_5evgoBTW_MIwICjbAysuVxyU1I65KdkUqyl5A",
       "videoBytes": 27447918,
-      "uploadedAt": "2026-12-12T18:46:55.019Z",
-      "expiresAt": "2026-12-24T18:45:55.019Z"
+      "uploadedAt": "2026-12-13T00:42:09.090Z",
+      "expiresAt": "2027-01-06T00:41:09.090Z"
     }
   }
 }

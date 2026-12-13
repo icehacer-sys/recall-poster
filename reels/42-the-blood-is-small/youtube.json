@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "42",
   "approved": true,
-  "durationSec": 93,
+  "durationSec": 75,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case42-abruption-v11/out/reel-case-42-semi-yt.mp4",
-    "bytes": 43659942,
-    "sha256": "77880725d7a1a33ee3e2ae482eb0595a6c4aff581767b7b9a46fd13212ac5536",
+    "bytes": 33728405,
+    "sha256": "18df2276bff66cd9c0d541cf764477a883808233596807ec2f8d0021751b141b",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/42-the-blood-is-small/20261212T184622-reel-case-42-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/42-the-blood-is-small/20261212T184622-reel-case-42-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDItdGhlLWJsb29kLWlzLXNtYWxsLzIwMjYxMjEyVDE4NDYyMi1yZWVsLWNhc2UtNDItc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTAxMjAzLCJleHAiOjE3OTgxMzgwMDN9.q9GC1TLh8mhe1EzCWRN_zSk-NwYb6-iEYOB75F0G3Fg",
-      "videoBytes": 43659942,
-      "uploadedAt": "2026-12-12T18:46:42.528Z",
-      "expiresAt": "2026-12-24T18:45:42.528Z"
+      "videoPath": "youtube/42-the-blood-is-small/20261213T004119-reel-case-42-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/42-the-blood-is-small/20261213T004119-reel-case-42-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDItdGhlLWJsb29kLWlzLXNtYWxsLzIwMjYxMjEzVDAwNDExOS1yZWVsLWNhc2UtNDItc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIyNTA4LCJleHAiOjE3OTkxOTYxMDh9.Z7WGTkP97VAArX582XnL2aq8ZjsbCDIrS5BKznhVglE",
+      "videoBytes": 33728405,
+      "uploadedAt": "2026-12-13T00:41:47.740Z",
+      "expiresAt": "2027-01-06T00:40:47.749Z"
     }
   }
 }
