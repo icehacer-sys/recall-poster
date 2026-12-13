@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "50",
   "approved": true,
-  "durationSec": 87,
+  "durationSec": 74,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case50-infected-kidney-v11/out/reel-case-50-semi-yt.mp4",
-    "bytes": 40439534,
-    "sha256": "ceb89c519961fd08e09fb016cf27d05c393c2d27ebf73f00b62a5304319c7a2d",
+    "bytes": 30015571,
+    "sha256": "b86f9c71bdde0c1947ec1e5da1f0748dd0556974cd8971625af89cda3132fa46",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/50-just-a-stone/20261212T184823-reel-case-50-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/50-just-a-stone/20261212T184823-reel-case-50-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTAtanVzdC1hLXN0b25lLzIwMjYxMjEyVDE4NDgyMy1yZWVsLWNhc2UtNTAtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTAxMzIzLCJleHAiOjE3OTgxMzgxMjN9.4FBSyegnKK4QCiWLjyqrPfeCATWQ7PqWxajU17XW3FY",
-      "videoBytes": 40439534,
-      "uploadedAt": "2026-12-12T18:48:41.494Z",
-      "expiresAt": "2026-12-24T18:47:41.494Z"
+      "videoPath": "youtube/50-just-a-stone/20261213T010214-reel-case-50-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/50-just-a-stone/20261213T010214-reel-case-50-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTAtanVzdC1hLXN0b25lLzIwMjYxMjEzVDAxMDIxNC1yZWVsLWNhc2UtNTAtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzNzU3LCJleHAiOjE3OTkxOTczNTd9.PMGiaMrpJUth3cVdO--50j99bVxvUVjUEUzprBaYGl4",
+      "videoBytes": 30015571,
+      "uploadedAt": "2026-12-13T01:02:36.332Z",
+      "expiresAt": "2027-01-06T01:01:36.332Z"
     }
   }
 }

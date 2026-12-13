@@ -9,8 +9,8 @@
   "postAtCairo": "Thu 24 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 44717313,
-  "videoSha256": "706336dfe3dcd539",
+  "videoBytes": 31834748,
+  "videoSha256": "9ac4517824043682",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "58-a-curtain-over-his-eye/20261212T195932-reel-case-58-v11.mp4",
-    "coverPath": "58-a-curtain-over-his-eye/20261212T195932-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261212T195932-reel-case-58-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMTJUMTk1OTMyLXJlZWwtY2FzZS01OC12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEwNTYwNiwiZXhwIjoxNzk4OTIwMDA2fQ.f9TXwKN7gkEVf0_cYnIBTmYVoUl9-4K7S07gWvQoue4",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261212T195932-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMTJUMTk1OTMyLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU2MDcsImV4cCI6MTc5ODkyMDAwN30.shsDE8ZTxoxlQ8CPuAkOnFXI8t_bcxp0TzDYxkZlzrI",
-    "videoBytes": 44717313,
-    "uploadedAt": "2026-12-12T20:00:06.639Z",
-    "expiresAt": "2027-01-02T19:59:06.639Z"
+    "videoPath": "58-a-curtain-over-his-eye/20261213T010057-reel-case-58-v11.mp4",
+    "coverPath": "58-a-curtain-over-his-eye/20261213T010057-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261213T010057-reel-case-58-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMTNUMDEwMDU3LXJlZWwtY2FzZS01OC12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMzY5MiwiZXhwIjoxNzk4ODUxNjkyfQ.edfeIG35Od0ERwaBTllzUfGs4MJbXUgaF5pJWvfl2tU",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261213T010057-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMTNUMDEwMDU3LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjM2OTMsImV4cCI6MTc5ODg1MTY5M30.suzDH5y8rJZwcLqyWxM2sPWpNU9CsS-hlvW_ai5elRQ",
+    "videoBytes": 31834748,
+    "uploadedAt": "2026-12-13T01:01:31.784Z",
+    "expiresAt": "2027-01-02T01:00:31.784Z"
   }
 }
