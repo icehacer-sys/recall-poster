@@ -1,8 +1,8 @@
 {
   "_quota": {
     "day": "2026-12-13",
-    "units": 4,
-    "uploads": 1
+    "units": 8,
+    "uploads": 2
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -588,6 +588,18 @@
     "publishAtSent": "2026-12-13T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-13T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:42-the-blood-is-small": {
+    "videoId": "HFbhqOCMbKI",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-13T17:04:54.538Z",
+    "slotAt": "2026-12-14T17:00:00.000Z",
+    "titleSent": "حالة 42: \"الدم شوية يا دكتور! ليه بتتألم كده\"… | Obstetrics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-14T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-14T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
