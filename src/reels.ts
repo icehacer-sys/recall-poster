@@ -172,7 +172,9 @@ const MAX_FIRST_COMMENT = 2200; // Instagram's comment limit, in characters
 // Founder reels ("00-..."), tributes ("9x-..."), and older cases keep their manual comment.
 // Owner 4 Dec 2026, about 9:10 PM Cairo: "also stop this comment on case reel asnwer thing".
 // The auto answer comment is OFF: no reel posts a first comment until this is set back to true.
-const AUTO_FIRST_COMMENT = false;
+// 13 Dec 2026: the offline test turns it on with REELS_AUTO_FIRST_COMMENT=1 to keep the comment path tested. Nothing in the
+// workflows sets it, so posting stays off.
+const AUTO_FIRST_COMMENT = process.env.REELS_AUTO_FIRST_COMMENT === "1";
 const firstCommentScope = (folder: string): boolean => {
   if (!AUTO_FIRST_COMMENT) return false;
   const m = /^(\d{2})-/.exec(folder);

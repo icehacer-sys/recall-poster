@@ -103,6 +103,7 @@ let bad=0;for(const [n,ok] of checks){console.log((ok?"ok   ":"FAIL ")+n);if(!ok
 process.exit(bad?1:0);' "$TMP" "$EXP"
 echo "--- first comment: posted once after publish, failure is recorded and never fails the publish, rerun never reposts"
 export REELS_COMMENT_RETRY_MS=0
+export REELS_AUTO_FIRST_COMMENT=1   # off in production (owner, 4 Dec 2026); the test turns it on to keep the comment path covered
 FC_TEXT="Pin this: the one rule to remember. Secret-marker-1234"
 setup_fc() { # $1 = with | without
   rm -f "$TMP/state.json"
@@ -143,12 +144,22 @@ const checks=[
 let b=0;for(const [m,o] of checks){console.log((o?"ok   ":"FAIL ")+m);if(!o)b++;}
 if(b){for(const n of ["f1","f3"])console.log("----- "+n+"\n"+rd(n+".txt"));}
 process.exit(b?1:0);' "$TMP" "$F3"
+echo "--- first comment stays off by default (production setting)"
+unset REELS_AUTO_FIRST_COMMENT
+setup_fc with
+$LIVE > "$TMP/f7.txt" 2>&1
+node -e '
+const t=require("fs").readFileSync(process.argv[1]+"/f7.txt","utf8");
+const ok=!/\/comments/.test(t) && /published as/.test(t);
+console.log((ok?"ok   ":"FAIL ")+"with the switch unset a published reel posts no first comment");
+process.exit(ok?0:1);' "$TMP"
 echo "--- secret guard: BOM stripped, hidden characters refused without printing the value"
 npx tsx test/env-guard-test.ts
 echo "--- poll rules (validation, caption, route choice)"
 npx tsx test/poll-test.ts
 echo "--- exact-minute posting (fake clock, signed media, no real waiting)"
 export REELS_TEST_CLOCK=fake REELS_EXACT=yes
+export REELS_AUTO_FIRST_COMMENT=1   # E1 checks the comment that follows an exact publish (the path is off in production)
 setup_exact() { # $1 = minutes from now for the reel's postAt, $2 = with | without a first comment
   rm -f "$TMP/state.json"; rm -rf "$TMP/reels/04-second"
   node -e '
