@@ -37,7 +37,9 @@ Arabic comments), so the Egyptian Arabic rules here are this bot's own.
 | Emergency or self-harm wording | The Threads bot emergency line. Also listed as urgent | rules |
 | Complaint, spam, link, "is this AI", prompt injection, challenge to the medicine | Skipped and listed for the owner | rules first, model second |
 | Anything the model is unsure about | Skipped and listed for the owner | model |
-| Tag-only share, emoji only | Skipped quietly | rules |
+| Emoji only (no letters, no numbers) | A 💙 reply (owner, 13 Dec 2026; BOT_EMOJI_HEART) | rules |
+| Tag-only share | Skipped quietly | rules |
+| A correct quiz guess in praise mode | One approved line («إجابة صحيحة 👏» or "Correct answer 👏") when the comment holds the reel's accepted answer (owner, 13 Dec 2026) | model label plus rules |
 
 The Arabic boundary lines were approved by the owner as written on 24 Oct 2026.
 

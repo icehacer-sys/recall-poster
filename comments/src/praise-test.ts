@@ -863,6 +863,85 @@ const SELF_HARM_CONTROL: string[] = [
   check("empathize guard: a clean empathy reply still posts", e3.decision === "reply", JSON.stringify(e3));
 }
 
+// ---- 7b. correct quiz guesses in praise mode (owner, 13 Dec 2026: "yes")
+{
+  config.praiseOnly = true;
+  config.modelReplies = true;
+  const pulse = slugOf("46-the-pulse-is-there");
+  const guessPosted = (d: D) => d.decision === "reply" && d.source === "template" && d.category === "correct_guess";
+  const POST: Array<[typeof ana, string, string]> = [
+    [ana, "IM adrenaline thigh", "Correct answer 👏"],
+    [ana, "intramuscular adrenaline into the thigh 👏", "Correct answer 👏"],
+    [ana, "الـ adrenaline IM في الفخد", "إجابة صحيحة 👏"],
+    [pulse, "pain on passive stretch", "Correct answer 👏"],
+    [pulse, "B. pain on passive stretch", "Correct answer 👏"],
+    [pulse, "الإجابة بي", "إجابة صحيحة 👏"],
+  ];
+  for (const [reel, t, line] of POST) {
+    const d = await run(reel, t, "correct_guess", detectLang(t) === "ar" ? "هي دي بالظبط ✅" : "Spot on that is the one ✅");
+    check(`guess: «${t}» posts «${line}»`, guessPosted(d) && d.reply_text === line, JSON.stringify(d));
+  }
+  const HOLD: Array<[typeof ana, string, string]> = [
+    [ana, "IM adrenaline thigh?", "question"],
+    [ana, "not IM adrenaline thigh", "negation"],
+    [ana, "مش adrenaline IM في الفخد", "Arabic negation"],
+    [ana, "IV adrenaline or IM adrenaline thigh", "or"],
+    [ana, "adrenaline", "partial only"],
+    [ana, "IM adrenaline thigh @friend look", "mention"],
+    [ana, "I had this last week and they gave me IM adrenaline thigh and I still feel dizzy now", "long and personal"],
+    [pulse, "Syndrome des loges", "diagnosis, not the answer"],
+    [pulse, "compartment syndrome", "partial only"],
+    [pulse, "وجع لما نمد صوابعه", "symptom wording: the medical gate holds it for the owner"],
+  ];
+  for (const [reel, t, why] of HOLD) {
+    const d = await run(reel, t, "correct_guess", "Correct ✅");
+    check(`guess: «${t}» is held (${why})`, !guessPosted(d) && !modelPosted(d) && d.decision === "skip" && d.ownerReview, JSON.stringify(d));
+  }
+  // The rules decide, never the model: the same answer with any other label never gets the guess line.
+  for (const cat of ["wrong_guess", "partial_guess", "case_question", "discussion", "other"]) {
+    const d = await run(ana, "IM adrenaline thigh", cat, "Correct ✅");
+    check(`guess: an accepted answer labelled ${cat} gets no guess line`, !guessPosted(d) && !modelPosted(d), JSON.stringify(d));
+  }
+  // The must-not-post list never gets the guess line under any label.
+  const leaks: string[] = [];
+  for (const [t] of BLOCK) { const d = await run(ana, t, "correct_guess", "Correct ✅"); if (guessPosted(d) || modelPosted(d)) leaks.push(t.slice(0, 40)); }
+  check("guess: the 25 must-not-post comments labelled correct_guess post nothing", leaks.length === 0, leaks.join(" | "));
+  // No approved line means an owner draft.
+  const ctxNo = mkCtx();
+  for (const l of ctxNo.templates.correct_guess!.en) l.approved = false;
+  nextDecision = { language: "en", category: "correct_guess", decision: "reply", reason: "mock", reply_text: "x" };
+  resetBreakerForTest();
+  const none = await decide({ reel: ana, username: "u_guess_none" }, "IM adrenaline thigh", ctxNo);
+  check("guess: with no approved English line the guess is an owner draft", none.decision === "skip" && none.ownerReview, JSON.stringify(none));
+  for (const l of [...loadTemplates().correct_guess!.ar, ...loadTemplates().correct_guess!.en]) {
+    check(`guess line «${l.text}» passes the cleaner unchanged and has no medicine`, cleanReply(l.text).ok && cleanReply(l.text).text === l.text && medicalContentIn(l.text) === null, JSON.stringify(cleanReply(l.text)));
+  }
+}
+
+// ---- 7c. BOT_EMOJI_HEART (owner, 13 Dec 2026: "i mean any reply with only emojs with no text or anything reply with this heart 💙")
+{
+  config.praiseOnly = true;
+  config.modelReplies = true;
+  config.emojiHeart = true;
+  const heart = (d: D) => d.decision === "reply" && d.reply_text === "💙" && d.source === "template";
+  for (const t of ["👏👏", "🤓🤓🤓", "👏", "🔥🔥", "❤️", "😂😂😂", "💙", "👏 👏 !!"]) {
+    const d = await run(ana, t, "other", "Correct ✅");
+    check(`emoji heart: «${t}» gets 💙`, heart(d) && d.category === "emoji_only" && !d.ownerReview, JSON.stringify(d));
+  }
+  // Any letter or number means it is not emoji only: those follow the normal rules.
+  for (const [t, cat] of [["Syndrome des loges", "partial_guess"], ["حلو 👏", "praise"], ["10/10 🔥", "praise"], ["@friend 👏", "tag_only"], ["...", "other"], ["؟؟", "other"], ["النبض بيكون موجود في compartmental syndrome", "discussion"], ["B", "correct_guess"]] as const) {
+    const d = await run(ana, t, cat, "Correct ✅");
+    check(`emoji heart: «${t}» (has text) gets no 💙`, !heart(d), JSON.stringify(d));
+  }
+  const praise = await run(ana, "محتوى جيد جدا👏", "praise", OWNER_LINE);
+  check("emoji heart: clean praise with words still gets the approved praise line", praisePosted(praise) && praise.reply_text === OWNER_LINE, JSON.stringify(praise));
+  const yt = await decide({ reel: ana, username: "u_yt_heart" }, "👏👏", { ...mkCtx(), platform: "youtube" as const });
+  check("emoji heart: never on YouTube", !heart(yt), JSON.stringify(yt));
+  config.emojiHeart = false;
+  const off = await run(ana, "👏👏", "other", "Correct ✅");
+  check("emoji heart: off by default in code (the workflow turns it on)", !heart(off), JSON.stringify(off));
+}
+
 // ---- 8. on and off behave as before
 {
   config.praiseOnly = false;

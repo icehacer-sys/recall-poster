@@ -89,6 +89,9 @@ export const config = {
   modelReplies: modelRepliesMode() !== "off",
   /** Round 6: BOT_MODEL_REPLIES=praise lets a model reply post ONLY when src/praise.ts passes it (a clean praise or banter comment and reply). Everything else is an owner draft. */
   praiseOnly: modelRepliesMode() === "praise",
+  /** Owner, 13 Dec 2026: "any reply with only emojs with no text or anything reply with this heart 💙". BOT_EMOJI_HEART=on gives an
+   *  emoji-only Instagram comment a 💙 reply. Off by default in code, on in the workflow. */
+  emojiHeart: onOff("BOT_EMOJI_HEART", false),
 };
 
 /** True when `hour` (0 to 23) falls in one of the [start, end) windows. A window with end before start wraps past midnight. */

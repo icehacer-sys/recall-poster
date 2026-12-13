@@ -9,7 +9,7 @@ import { appIntent, clearStudyFraming, detectLang, emergencyPhraseIn, harmWordIn
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
-import { praiseModeOutcome, type PraisePools } from "./praise";
+import { guessModeOutcome, praiseModeOutcome, type PraisePools } from "./praise";
 
 type Approved<T> = { approved: boolean } & T;
 type AppTemplates = Record<"en" | "ar", Approved<{ price: string[]; where: string[] }>>;
@@ -20,6 +20,8 @@ export interface Templates {
   boundary: Record<"personal" | "scan" | "urgent", Record<"en" | "ar", Approved<{ text: string }>>>;
   /** Round 7: praise-mode thanks lines. Each line has its own approved flag and only approved lines post. */
   praise?: PraisePools;
+  /** Owner 13 Dec 2026: the fixed line for a correct quiz guess in praise mode. Only approved lines post. */
+  correct_guess?: PraisePools;
 }
 
 export function loadTemplates(): Templates {
@@ -149,7 +151,20 @@ export async function selfHarmCheck(text: string, ctx: Ctx): Promise<Decision> {
  * comment that shows ANY risk cue and did not come back self_harm gets ONE more self-harm look by the model (one extra call, counted in the
  * call cap and the spend guard). A self_harm result there wins. If that look cannot run (cap, budget, error) the first decision stands.
  */
+/** Owner, 13 Dec 2026: "i mean any reply with only emojs with no text or anything reply with this heart 💙". */
+export const HEART_LINE = "💙";
+/** BOT_EMOJI_HEART=on: an emoji-only comment (no letter, no number, no mention) gets a 💙 reply instead of a quiet skip. Instagram only. */
+export function heartFallback(d: Decision, text: string, ctx: Ctx): Decision {
+  if (!config.emojiHeart || ctx.platform === "youtube" || d.decision !== "skip" || d.category !== "emoji_only") return d;
+  if (/[\p{L}\p{N}@]/u.test(text) || !/\p{Extended_Pictographic}/u.test(text)) return d;
+  return { ...d, decision: "reply", reply_text: HEART_LINE, source: "template", ownerReview: false, reason: `emoji-only comment gets 💙 (BOT_EMOJI_HEART): ${d.reason}` };
+}
+
 export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
+  return heartFallback(await decideSafe(who, text, ctx, priorExchange), text, ctx);
+}
+
+async function decideSafe(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
   const d = await decideFirst(who, text, ctx, priorExchange);
   if (d.category === "self_harm" || d.retry || ctx.offline || ctx.platform === "youtube" || !selfHarmRiskCueIn(text)) return d;
   const second = await selfHarmCheck(text, ctx);
@@ -260,9 +275,11 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
   // comment that passes the allow list (src/praise.ts) the bot posts one owner-approved line from templates.praise in the comment's
   // language. Anything else is held exactly as in "off": an owner draft with the model's draft kept in the reason.
   if (config.praiseOnly && d.decision === "reply" && d.source === "model") {
-    const out = praiseModeOutcome(d.category, text, ctx.templates.praise, ctx.recentReplies, rt);
+    const out = d.category === "correct_guess"
+      ? guessModeOutcome(d.category, text, reel.acceptedAnswers ?? [], ctx.templates.correct_guess, ctx.recentReplies, rt, medicalReplyGate(text, rt).ok)
+      : praiseModeOutcome(d.category, text, ctx.templates.praise, ctx.recentReplies, rt);
     d = out.post
-      ? { decision: "reply", category: d.category, language: out.lang, reply_text: out.text, reason: `approved praise line (the model only classified this as ${d.category})`, source: "template", ownerReview: false }
+      ? { decision: "reply", category: d.category, language: out.lang, reply_text: out.text, reason: d.category === "correct_guess" ? "approved correct-guess line (the comment has the reel's accepted answer)" : `approved praise line (the model only classified this as ${d.category})`, source: "template", ownerReview: false }
       : { ...d, decision: "skip", reply_text: "", reason: `model reply held for the owner (BOT_MODEL_REPLIES=praise): ${out.why}. Draft: "${d.reply_text}"`, ownerReview: true };
     if (d.decision === "reply") ctx.recentReplies.push(d.reply_text);
   }

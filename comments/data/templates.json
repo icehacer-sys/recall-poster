@@ -127,5 +127,22 @@
         "approved": false
       }
     ]
+  },
+  "correct_guess": {
+    "_note": "Owner, 13 Dec 2026: in praise mode a correct quiz guess gets ONE approved line below. It posts only when the comment holds one of the reel's accepted answers (src/praise.ts guessModeOutcome). No medicine, no number, gender neutral.",
+    "ar": [
+      {
+        "text": "إجابة صحيحة 👏",
+        "approved": true,
+        "approvedBy": "owner, 13 Dec 2026 (yes)"
+      }
+    ],
+    "en": [
+      {
+        "text": "Correct answer 👏",
+        "approved": true,
+        "approvedBy": "owner, 13 Dec 2026 (yes, English twin of the Arabic line)"
+      }
+    ]
   }
 }

@@ -264,7 +264,7 @@ function normalize(s: string): string {
     .trim();
 }
 
-function mentions(text: string, phrases: string[]): string | undefined {
+export function mentions(text: string, phrases: string[]): string | undefined {
   const t = ` ${normalize(text)} `;
   return phrases.find((p) => {
     const n = normalize(p);

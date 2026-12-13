@@ -8,6 +8,7 @@
 // on a hidden medical ask or a self-harm comment costs far more, and word lists of banned things can never be finished.
 
 import { cleanReply } from "./clean";
+import { mentions } from "./reply";
 import { foldArabic } from "./numbers";
 import {
   detectLang,
@@ -205,5 +206,31 @@ export function praiseModeOutcome(category: string, comment: string, pools: Prai
   const lang = detectLang(comment);
   const text = pickPraiseLine(pools, lang, comment, recent);
   if (!text) return { post: false, why: `praise mode: no approved praise line in ${lang === "ar" ? "Arabic" : "English"} yet` };
+  return { post: true, text, lang };
+}
+
+/**
+ * Owner, 13 Dec 2026 ("yes" to: the bot answers correct quiz guesses itself in praise mode with one fixed approved line).
+ * A correct guess posts a line from templates.correct_guess only when ALL of these hold: the model labelled it correct_guess, the
+ * comment contains one of the reel's own accepted answers (the reel facts, never the model's opinion), it is short (12 words or
+ * fewer), it has no question mark, no "or" between options, no negation, no link, no mention of another account's handle, and the
+ * medical reply gate finds no personal signal. Anything else is an owner draft as before. The model's reply text is never read.
+ */
+const GUESS_NEGATION = /(?<![\p{L}\p{N}])(?:not|no|isn'?t|never|wrong|مش|مو|ليس|لا|مب|غلط)(?![\p{L}\p{N}])/iu;
+const GUESS_OR = /(?<![\p{L}\p{N}])(?:or|ولا|او|أو)(?![\p{L}\p{N}])/iu;
+export function guessModeOutcome(category: string, comment: string, accepted: string[], pools: PraisePools | undefined, recent: string[], rt: ReelTerms, gateOk: boolean): PraiseOutcome {
+  if (category !== "correct_guess") return { post: false, why: `not a correct guess (the model said ${category})` };
+  const hit = mentions(comment, accepted);
+  if (!hit) return { post: false, why: "the model called it a correct guess but it has none of the reel's accepted answers" };
+  if (wordCount(comment) > 12) return { post: false, why: "a correct guess longer than 12 words needs the owner" };
+  if (/[?؟]/.test(comment)) return { post: false, why: "a question that contains the answer is a study question" };
+  if (GUESS_OR.test(comment)) return { post: false, why: "a guess between options (or) is not a clean answer" };
+  if (GUESS_NEGATION.test(comment)) return { post: false, why: "a negation next to the answer can mean the opposite" };
+  if (/https?:|www\.|@\w/i.test(comment)) return { post: false, why: "a link or a mention" };
+  if (!gateOk) return { post: false, why: "the medical reply gate found a personal signal" };
+  void rt;
+  const lang = detectLang(comment);
+  const text = pickPraiseLine(pools, lang, comment, recent);
+  if (!text) return { post: false, why: `no approved correct-guess line in ${lang === "ar" ? "Arabic" : "English"} yet` };
   return { post: true, text, lang };
 }

@@ -60,6 +60,8 @@ jobs:
       BOT_MONTHLY_USD: "5"
       BOT_PER_REEL_DAILY_CAP: "20"
       BOT_DAILY_CAP: "40"
+      # Owner, 13 Dec 2026: an emoji-only comment gets a 💙 reply (src/decide.ts heartFallback).
+      BOT_EMOJI_HEART: "on"
     defaults:
       run:
         working-directory: comments
