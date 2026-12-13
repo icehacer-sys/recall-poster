@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "46",
   "approved": true,
-  "durationSec": 98,
+  "durationSec": 75,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case46-compartment-syndrome-v11/out/reel-case-46-semi-yt.mp4",
-    "bytes": 45658877,
-    "sha256": "b3556a494c978041092b55bcd731c5070b7a8aeb6001a58a00d1b8fc162c4029",
+    "bytes": 33653505,
+    "sha256": "5f5ac131bf2015515766c53908d33f01157ff1d02f983976bb06cb32ea6386ee",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/46-the-pulse-is-there/20261212T184732-reel-case-46-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/46-the-pulse-is-there/20261212T184732-reel-case-46-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDYtdGhlLXB1bHNlLWlzLXRoZXJlLzIwMjYxMjEyVDE4NDczMi1yZWVsLWNhc2UtNDYtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTAxMjcyLCJleHAiOjE3OTgxMzgwNzJ9.w-6f33sqKJZWpaGZNiFQSUqWcpNaPZl9EXcrVNsmIGU",
-      "videoBytes": 45658877,
-      "uploadedAt": "2026-12-12T18:47:50.749Z",
-      "expiresAt": "2026-12-24T18:46:50.749Z"
+      "videoPath": "youtube/46-the-pulse-is-there/20261213T003022-reel-case-46-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/46-the-pulse-is-there/20261213T003022-reel-case-46-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNDYtdGhlLXB1bHNlLWlzLXRoZXJlLzIwMjYxMjEzVDAwMzAyMi1yZWVsLWNhc2UtNDYtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIxODUxLCJleHAiOjE3OTc3MjY2NTF9.J9kR_DOYY77QWGOI23w5j0faQGA5Y_HPjIQEnE-2uvo",
+      "videoBytes": 33653505,
+      "uploadedAt": "2026-12-13T00:30:49.684Z",
+      "expiresAt": "2026-12-20T00:29:49.684Z"
     }
   }
 }

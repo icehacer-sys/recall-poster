@@ -10,20 +10,10 @@
   "postAtCairo": "Sun 13 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 48695542,
-  "videoSha256": "c08212e461f0dd71",
+  "videoBytes": 36831684,
+  "videoSha256": "76d27eb19f929538",
   "draft": false,
   "note": "2 Dec 2026: queued (owner: yes queu). First comment written short by hand from the vetted pinned-comment.txt: no tashkeel, no study line. Pin it by hand.",
-  "media": {
-    "bucket": "ig-reel-media",
-    "videoPath": "46-the-pulse-is-there/20261202T142506-reel-case-46-v11.mp4",
-    "coverPath": "46-the-pulse-is-there/20261202T142506-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/46-the-pulse-is-there/20261202T142506-reel-case-46-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ2LXRoZS1wdWxzZS1pcy10aGVyZS8yMDI2MTIwMlQxNDI1MDYtcmVlbC1jYXNlLTQ2LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MjIxNTM0LCJleHAiOjE3OTc2OTAzMzR9.f6_zroHeed30C9x9GGDfq1-fJpHO0e2PLCINjI0Ymfk",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/46-the-pulse-is-there/20261202T142506-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ2LXRoZS1wdWxzZS1pcy10aGVyZS8yMDI2MTIwMlQxNDI1MDYtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjIyMTUzNCwiZXhwIjoxNzk3NjkwMzM0fQ.NizcA5rye-asIlKqVyD3gf4RVflKHpnUCa1qzMN7680",
-    "videoBytes": 48695542,
-    "uploadedAt": "2026-12-02T14:25:33.487Z",
-    "expiresAt": "2026-12-19T14:24:33.487Z"
-  },
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
     "options": [
@@ -32,5 +22,15 @@
       "أول مرة أشوفها 🤯"
     ],
     "extended": true
+  },
+  "media": {
+    "bucket": "ig-reel-media",
+    "videoPath": "46-the-pulse-is-there/20261213T002955-reel-case-46-v11.mp4",
+    "coverPath": "46-the-pulse-is-there/20261213T002955-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/46-the-pulse-is-there/20261213T002955-reel-case-46-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ2LXRoZS1wdWxzZS1pcy10aGVyZS8yMDI2MTIxM1QwMDI5NTUtcmVlbC1jYXNlLTQ2LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIxODE2LCJleHAiOjE3OTczODEwMTZ9.V48rlRpAG-XWRsQdLP1ARKPpJPQcXdPPgvRCNc5Tlno",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/46-the-pulse-is-there/20261213T002955-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ2LXRoZS1wdWxzZS1pcy10aGVyZS8yMDI2MTIxM1QwMDI5NTUtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMTgxNywiZXhwIjoxNzk3MzgxMDE3fQ.9XGyAQmKb0NRrnIcSQbaYH36Wat8sfWLx1LPRuWn9lc",
+    "videoBytes": 36831684,
+    "uploadedAt": "2026-12-13T00:30:15.990Z",
+    "expiresAt": "2026-12-16T00:29:15.990Z"
   }
 }
