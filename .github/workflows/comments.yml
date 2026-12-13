@@ -249,6 +249,15 @@ jobs:
                 export BOT_CONFIRM_LIVE=""
                 botmode=draft
               fi
+              # 13 Dec 2026: a loop lives 5.5 hours, so refresh the poster's posted-reel ids and the reel facts from main before every
+              # call. A reel posted during the loop was "not a known reel" until the next loop (poll captions all open the same way).
+              for f in reels/state.json comments/data/reels.json; do
+                if curl -fsS --max-time 30 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME/$f" -o "$RUNNER_TEMP/fresh.json" && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$RUNNER_TEMP/fresh.json"; then
+                  cp "$RUNNER_TEMP/fresh.json" "$GITHUB_WORKSPACE/$f"
+                else
+                  echo "iteration $i: could not refresh $f, using the copy from the start of the loop."
+                fi
+              done
               timeout 600 env -u GH_TOKEN -u GITHUB_TOKEN npm run -s "$botmode"
               code=$?
               if [ "$code" -ne 0 ]; then echo "The bot call ended with an error (exit $code). The loop goes on."; fi
