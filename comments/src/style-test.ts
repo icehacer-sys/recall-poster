@@ -33,7 +33,7 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async () =>
   new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(nextDecision) }, finish_reason: "stop" }], usage: { prompt_tokens: 100, completion_tokens: 20 } }), { status: 200, headers: { "content-type": "application/json" } })) as typeof fetch;
 
-const { cleanReply, englishPlacementProblems, punctuationLeft, hasTashkeel } = await import("./clean");
+const { cleanReply, englishPlacementProblems, punctuationLeft, hasTashkeel, neutralAddress } = await import("./clean");
 const { loadReels } = await import("./reels");
 const { sanitize, unknownNumbers } = await import("./reply");
 const { personalAdviceKind, ruleCheck } = await import("./rules");
@@ -52,6 +52,18 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
 
 // ---- 1. the cleaner
 {
+  // Owner 13 Dec 2026: no gendered address or thanks in an Arabic reply (the bot cannot know the commenter's gender).
+  const NEUTRAL: [string, string][] = [
+    ["تسلم يا دكتور ربنا يخليك", "شكرا ربنا يخليك"],
+    ["تسلمي يا دكتورة ربنا يكرمك", "شكرا ربنا يكرمك"],
+    ["تسلم ايدك يا باشا", "شكرا جدا"],
+    ["ربنا يبارك فيك يا حبيبي", "ربنا يبارك فيك"],
+    ["شكرا جدا ربنا يكرمك", "شكرا جدا ربنا يكرمك"],
+    ["Thank you doctor", "Thank you doctor"],
+  ];
+  for (const [inp, out] of NEUTRAL) check(`neutral address: «${inp}» becomes «${out}»`, neutralAddress(inp) === out, neutralAddress(inp));
+  check("neutral address: the cleaner applies it", cleanReply("تسلم يا دكتور ربنا يخليك").text === "شكرا ربنا يخليك", cleanReply("تسلم يا دكتور ربنا يخليك").text);
+  check("neutral address: a reply left with one word goes to the owner", !cleanReply("تسلم يا دكتور").ok, JSON.stringify(cleanReply("تسلم يا دكتور")));
   const c = cleanReply("That's it for this one really, and the glucose during the episode, fast and not later (really)!");
   check("cleaner: commas, brackets, and one closing mark go, the apostrophe stays", c.ok && c.text === "That's it for this one really and the glucose during the episode fast and not later really", c.text);
   const a = cleanReply("الخطوة الصح في الحالة دي يا صديقي، هي الـ glucose فعلا.");

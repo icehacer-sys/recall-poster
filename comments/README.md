@@ -84,7 +84,7 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    A third value, `praise`, never posts model text (`src/praise.ts`). The model only classifies the comment. When the category is
    praise or banter and the comment passes the allow list, the bot posts ONE approved line from `data/templates.json` (`praise`, one
    `approved` flag per line) in the comment's language. No approved line in that language means an owner draft. Only the owner's
-   line «تسلم يا دكتور ربنا يخليك» is approved. The 3 other Arabic lines and the 3 English lines are proposals until the owner OKs
+   line «شكرا جدا ربنا يكرمك» is approved (gender neutral since 13 Dec 2026; it was «تسلم يا دكتور ربنا يخليك»). The 3 other Arabic lines and the 3 English lines are proposals until the owner OKs
    them. The allow list strips praise, thanks, blessing, address, intensifier, laughter, and emoji words and holds the comment when
    more than 2 words remain. It also holds a question mark, a digit (a rating such as 10/10 is fine), a mention, a link, a turn
    with but or also or بس, hostile or sexual wording, a leftover medical word, a personal signal, and a self-harm hit. A connector

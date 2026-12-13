@@ -70,7 +70,7 @@ const mkCtx = (en = false) => {
 };
 let uniq = 0;
 const captured: string[] = [];
-const OWNER_LINE = "تسلم يا دكتور ربنا يخليك";
+const OWNER_LINE = "شكرا جدا ربنا يكرمك"; // owner pair, gender neutral since 13 Dec 2026 (was «تسلم يا دكتور ربنا يخليك»)
 const EN_LINES = loadTemplates().praise!.en.map((l) => l.text);
 const LONG_AR = "ده شبه اللي في الريل ومش محتاج حاجة دلوقتي وهتبقى كويس";
 const LONG_EN = "That pattern matches the reel so it is fine to wait and see how it goes";
@@ -116,7 +116,7 @@ const leaked = (d: D) => modelPosted(d) || praisePosted(d);
 {
   const owner = "محتوى جيد جدا👏";
   const d = await run(ana, owner, "praise", LONG_AR);
-  check("owner pair: «محتوى جيد جدا👏» gets «تسلم يا دكتور ربنا يخليك»", praisePosted(d) && d.reply_text === OWNER_LINE, JSON.stringify(d));
+  check("owner pair: «محتوى جيد جدا👏» gets «شكرا جدا ربنا يكرمك»", praisePosted(d) && d.reply_text === OWNER_LINE, JSON.stringify(d));
   check("owner pair: the posted text is the pool line, never the model's text", d.reply_text !== LONG_AR && d.source === "template");
   const dm = await run(ana, owner, "praise", OWNER_LINE);
   check("owner pair: even when the model writes the same line it is the template that posts", dm.source === "template" && dm.reply_text === OWNER_LINE);
@@ -149,7 +149,7 @@ const leaked = (d: D) => modelPosted(d) || praisePosted(d);
     const r = await decide({ reel: ana, username: `u_two_${i}` }, `محتوى جيد جدا${"👏".repeat(1 + (i % 3))}${"ا".repeat(i % 2)}`, ctx2);
     if (r.decision === "reply") seen.add(r.reply_text);
   }
-  check("pool: with two approved lines only those two are ever used", seen.size >= 1 && [...seen].every((x) => x === OWNER_LINE || x === "تسلم ربنا يخليك"), [...seen].join(" | "));
+  check("pool: with two approved lines only those two are ever used", seen.size >= 1 && [...seen].every((x) => x === OWNER_LINE || x === "شكرا ربنا يخليك"), [...seen].join(" | "));
   check("pool: pickPraiseLine returns null for an unapproved pool and for a missing pool", pickPraiseLine({ ar: [{ text: "ربنا يكرمك", approved: false }], en: [] }, "ar", "x", []) === null && pickPraiseLine(undefined, "ar", "x", []) === null);
   // Off mode never posts the pool: only praise mode does.
   config.modelReplies = false;

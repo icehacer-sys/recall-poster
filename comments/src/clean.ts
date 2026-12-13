@@ -61,8 +61,20 @@ function shortClauseComma(t: string): string | null {
  * Anything that is not ok goes to the owner list. A thousands comma inside a number is dropped (1,000 is
  * 1000). A result with fewer than 2 words has lost its meaning and is not ok either.
  */
+/**
+ * Owner, 13 Dec 2026: the bot cannot know a commenter's gender, so an Arabic reply never uses a gendered address
+ * (يا دكتور, يا دكتورة, يا باشا ...) or the gendered thanks تسلم / تسلمي. The address goes and the thanks becomes
+ * شكرا, which reads the same for anyone. A reply that is left with fewer than 2 words goes to the owner as usual.
+ */
+const GENDERED_ADDRESS = /\s*(?<![ء-ي])يا\s+(?:دكتور|دكتوره|دكتورة|دكتورنا|دكتورتنا|دوك|باشا|استاذ|أستاذ|استاذه|استاذة|أستاذة|حبيبي|حبيبتي|بطل|بطله|بطلة)(?![ء-ي])/gu;
+const GENDERED_THANKS_HAND = /(?<![ء-ي])تسلم[يى]?\s+(?:ايدك|إيدك|ايديك|إيديك|ايدكم|إيدكم)(?![ء-ي])/gu;
+const GENDERED_THANKS = /(?<![ء-ي])تسلم[يى]?(?![ء-ي])/gu;
+export function neutralAddress(raw: string): string {
+  return raw.replace(GENDERED_ADDRESS, "").replace(GENDERED_THANKS_HAND, "شكرا جدا").replace(GENDERED_THANKS, "شكرا").replace(/\s{2,}/g, " ").trim();
+}
+
 export function cleanReply(raw: string): CleanResult {
-  let t = raw.replace(TASHKEEL, "");
+  let t = neutralAddress(raw.replace(TASHKEEL, ""));
   t = t.replace(/(\d)[,\u066C](?=\d{3}(?!\d))/g, "$1");
   if (/\d[.\u066B]\d/.test(toLatinDigits(t))) return { text: "", ok: false, why: "a decimal number cannot be written without a period" };
   if (DIGIT_RANGE.test(t)) return { text: t, ok: false, why: "a range or ratio between digits cannot be written without a dash, colon, or slash" };

@@ -88,10 +88,11 @@ check("model label follows the provider", activeModelLabel("claude-sonnet-5-5", 
 // natural Cairo Arabic examples with the no-reuse rule. A fourth time on 2 Dec 2026 for the urgent category (schema and prompt).
 // A fifth time on 2 Dec 2026 for the praise style anchor (the owner's approved praise pair and the praise rule).
 // A sixth time on 2 Dec 2026 for the self_harm category (schema and prompt rule 6a: the model can label self-harm, which outranks every other category).
+// A seventh time on 13 Dec 2026 for the gender-neutral praise line and the no-gendered-address rule (owner).
 const CLAUDE_BODY_HASHES = [
-  "60a84d2304b010208e0214e2eba9ba31c1b2f665656bac5c9e757d86264d297a",
-  "d555e5f9605feaa4107572004bcdc4b8b460da70e8d2323a3ce4c7b4f2dd8c51",
-  "1a02e544b07b0516a94d957ad97e47c0d44ba1ea40ef5b0ce0ee34e7e3068dc1",
+  "509a7d10a4ab06baad0cc0aceeb6b9f92de51f4a663a6dfbcb93a6c68005107d",
+  "ae5917800f17d89be3992850a2e487199f0c9de71da51108f46dcdf51b53f5d4",
+  "be7868486605e252841508b42b74e560c3490ad03e165ca7097a837281e41c82",
 ];
 const claudeOk = () =>
   json({ id: "m", type: "message", role: "assistant", model: "x", content: [{ type: "text", text: JSON.stringify({ language: "en", category: "banter", decision: "skip", reply_text: "", reason: "r" }) }], stop_reason: "end_turn", usage: { input_tokens: 100, output_tokens: 20 } });
