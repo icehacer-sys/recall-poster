@@ -1,0 +1,40 @@
+{
+  "title": "حالة 73: \"لقيته نايم جنب علبة دوا جدته\"… | Toxicology | Recall Engine",
+  "description": "لقيته نايم جنب علبة دوا جدته وقلبه بيدق بسرعة 🩺\nRecall Engine | Toxicology | حالة لطلبة الطب\n\nيوسف عنده سنتين ومامته بتقول هو بس نعسان\n\nالدوا اللي في العلبة tricyclic antidepressant ورسم القلب فيه QRS عريض إيه اللي يحمي قلبه؟\n\nاحفظها للامتحان عشان QRS عريض في طفل نعسان عمره ما يبقى صدفة\n\nابعتها لصاحبك اللي عنده امتحان أطفال وفاكر إن أي طفل نعسان يروح البيت عادي 🩺\n\nاللينك في القناة 🔗\n\n#طلبة_طب #طب_الأطفال",
+  "tags": [
+    "medstudent",
+    "toxicology",
+    "طلبة طب",
+    "Recall Engine",
+    "medical student",
+    "clinical case"
+  ],
+  "publishAt": "2027-01-13T17:00:00.000Z",
+  "publishAtCairo": "Wed 13 Jan 2027 19:00 Africa/Cairo",
+  "categoryId": "27",
+  "defaultLanguage": "ar",
+  "defaultAudioLanguage": "ar",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "notifySubscribers": true,
+  "caseNumber": "73",
+  "approved": true,
+  "durationSec": 60,
+  "width": 1080,
+  "height": 1920,
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "musicCleared": true,
+  "video": {
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case73-tricyclic-poisoning-v11/out/reel-case-73-semi-yt.mp4",
+    "bytes": 27652870,
+    "sha256": "7d67c42ebf09554f2f05480789e25a76c61a543e7f5599fa978d75c1b66cd230",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/73-asleep-by-the-box/20261213T000323-reel-case-73-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/73-asleep-by-the-box/20261213T000323-reel-case-73-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzMtYXNsZWVwLWJ5LXRoZS1ib3gvMjAyNjEyMTNUMDAwMzIzLXJlZWwtY2FzZS03My1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjAyMzIsImV4cCI6MTc5OTg4NTAzMn0.U6mQ4S7bQK979ptfqI8Fz8IKJjzRR7xfarKZJiHyiFs",
+      "videoBytes": 27652870,
+      "uploadedAt": "2026-12-13T00:03:51.134Z",
+      "expiresAt": "2027-01-14T00:02:51.134Z"
+    }
+  }
+}

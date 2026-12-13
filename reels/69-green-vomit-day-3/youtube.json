@@ -1,0 +1,40 @@
+{
+  "title": "حالة 69: \"كان بيرضع كويس! ليه بيرجع أخضر\"… | Paediatric surgery | Recall Engine",
+  "description": "كان بيرضع كويس من يوم ما اتولد وفجأة رجع أخضر 🩺\nRecall Engine | Paediatric surgery | حالة لطلبة الطب\n\nيوسف عنده 3 أيام\n\nالنهارده رجع مرتين والترجيع لونه أخضر وجدته بتقول ده عادي بعد الرضعة تفتكر عنده إيه؟\n\nاحفظها للامتحان عشان الترجيع الأخضر في مولود عمره ما يبقى ترجيع عادي\n\nابعتها لصاحبك اللي عنده امتحان أطفال وفاكر إن أي ترجيع بعد الرضعة يبقى عادي 🩺\n\nاللينك في القناة 🔗\n\n#طلبة_طب #جراحة_أطفال",
+  "tags": [
+    "medstudent",
+    "paediatric surgery",
+    "طلبة طب",
+    "Recall Engine",
+    "medical student",
+    "clinical case"
+  ],
+  "publishAt": "2027-01-09T17:00:00.000Z",
+  "publishAtCairo": "Sat 9 Jan 2027 19:00 Africa/Cairo",
+  "categoryId": "27",
+  "defaultLanguage": "ar",
+  "defaultAudioLanguage": "ar",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "notifySubscribers": true,
+  "caseNumber": "69",
+  "approved": true,
+  "durationSec": 64,
+  "width": 1080,
+  "height": 1920,
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "musicCleared": true,
+  "video": {
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case69-malrotation-volvulus-v11/out/reel-case-69-semi-yt.mp4",
+    "bytes": 25805112,
+    "sha256": "9257a652945b19cac4daa3bde4f7103dd43142e913449ce5678d4454ab22125a",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/69-green-vomit-day-3/20261213T000215-reel-case-69-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/69-green-vomit-day-3/20261213T000215-reel-case-69-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjktZ3JlZW4tdm9taXQtZGF5LTMvMjAyNjEyMTNUMDAwMjE1LXJlZWwtY2FzZS02OS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjAxNTcsImV4cCI6MTc5OTg4NDk1N30.4onbRgMwufqWwxSRk5HZ7NZ__VhqrKfl5dBBp1nIr9Q",
+      "videoBytes": 25805112,
+      "uploadedAt": "2026-12-13T00:02:37.102Z",
+      "expiresAt": "2027-01-14T00:01:37.102Z"
+    }
+  }
+}

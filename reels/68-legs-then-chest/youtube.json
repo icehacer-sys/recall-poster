@@ -1,0 +1,40 @@
+{
+  "title": "حالة 68: \"جه عشان رجليه! ودلوقتي نفسه مقطوع\"… | Haematology | Recall Engine",
+  "description": "جه عشان وجع رجليه وبعد يوم بقى نفسه مقطوع 🩺\nRecall Engine | Haematology | حالة لطلبة الطب\n\nمازن عنده sickle cell ودخل بأزمة وجع في رجليه وخد مسكن قوي في الوريد\n\nتاني يوم سخن ونفسه سريع والأكسجين نازل على هوا الأوضة وأشعة الصدر فيها بقعة بيضا جديدة تفتكر عنده إيه؟\n\nاحفظها للامتحان عشان أشعة الصدر ممكن تتأخر لحد 12 ساعة وقياس الأكسجين على هوا الأوضة بيلحقك قبلها\n\nابعتها لصاحبك اللي عنده امتحان أمراض دم واللي فاكر إن أي نهجان بعد المسكن القوي سببه المسكن وبس 🩺\n\nاللينك في القناة 🔗\n\n#طلبة_طب #أمراض_دم",
+  "tags": [
+    "medstudent",
+    "haematology",
+    "طلبة طب",
+    "Recall Engine",
+    "medical student",
+    "clinical case"
+  ],
+  "publishAt": "2027-01-08T17:00:00.000Z",
+  "publishAtCairo": "Fri 8 Jan 2027 19:00 Africa/Cairo",
+  "categoryId": "27",
+  "defaultLanguage": "ar",
+  "defaultAudioLanguage": "ar",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "notifySubscribers": true,
+  "caseNumber": "68",
+  "approved": true,
+  "durationSec": 64,
+  "width": 1080,
+  "height": 1920,
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "musicCleared": true,
+  "video": {
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case68-acute-chest-syndrome-v11/out/reel-case-68-semi-yt.mp4",
+    "bytes": 24525956,
+    "sha256": "b5f62cf1dec29a7027d25d302fd35d49f423239bd0958b205c41ba7a0fd71884",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/68-legs-then-chest/20261213T000145-reel-case-68-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/68-legs-then-chest/20261213T000145-reel-case-68-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjgtbGVncy10aGVuLWNoZXN0LzIwMjYxMjEzVDAwMDE0NS1yZWVsLWNhc2UtNjgtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIwMTM2LCJleHAiOjE3OTk4ODQ5MzZ9.AslTGidgD1evDp6wjWT_g9ntxVprLajZ-6g1ErnrMkA",
+      "videoBytes": 24525956,
+      "uploadedAt": "2026-12-13T00:02:15.372Z",
+      "expiresAt": "2027-01-14T00:01:15.372Z"
+    }
+  }
+}
