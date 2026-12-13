@@ -9,8 +9,8 @@
   "postAtCairo": "Fri 25 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 43835559,
-  "videoSha256": "9b3354859ebf15be",
+  "videoBytes": 36049510,
+  "videoSha256": "50536b4fd01193c9",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "59-the-wrong-pressure-drug/20261212T200006-reel-case-59-v11.mp4",
-    "coverPath": "59-the-wrong-pressure-drug/20261212T200006-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261212T200006-reel-case-59-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjEyVDIwMDAwNi1yZWVsLWNhc2UtNTktdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU2MzIsImV4cCI6MTc5ODkyMDAzMn0.iZPxd59N0Z-0C7MgODR67DfT_HvC32mBa08o0o3UeSI",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261212T200006-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjEyVDIwMDAwNi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTA1NjMzLCJleHAiOjE3OTg5MjAwMzN9.yNxRb2w2kd3T6_25ibCLyerU2Ma5qCfu5TKpCptqOe8",
-    "videoBytes": 43835559,
-    "uploadedAt": "2026-12-12T20:00:32.360Z",
-    "expiresAt": "2027-01-02T19:59:32.360Z"
+    "videoPath": "59-the-wrong-pressure-drug/20261213T011200-reel-case-59-v11.mp4",
+    "coverPath": "59-the-wrong-pressure-drug/20261213T011200-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261213T011200-reel-case-59-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjEzVDAxMTIwMC1yZWVsLWNhc2UtNTktdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjQzNjQsImV4cCI6MTc5ODg1MjM2NH0.RPoYlynIPHfyIY4iA6xPRe96IuMtX-CeQ9kUr8-fS1s",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261213T011200-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjEzVDAxMTIwMC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTI0MzY1LCJleHAiOjE3OTg4NTIzNjV9.yZCVx7a8fJV5GYrb41qXOyd6JU9XA7NoKGGeF5kTMnI",
+    "videoBytes": 36049510,
+    "uploadedAt": "2026-12-13T01:12:47.040Z",
+    "expiresAt": "2027-01-02T01:11:47.040Z"
   }
 }

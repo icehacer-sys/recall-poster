@@ -9,8 +9,8 @@
   "postAtCairo": "Mon 21 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 48180464,
-  "videoSha256": "96231870ec450976",
+  "videoBytes": 34081300,
+  "videoSha256": "8d88642af1b70806",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "55-added-painkiller/20261212T195818-reel-case-55-v11.mp4",
-    "coverPath": "55-added-painkiller/20261212T195818-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/55-added-painkiller/20261212T195818-reel-case-55-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU1LWFkZGVkLXBhaW5raWxsZXIvMjAyNjEyMTJUMTk1ODE4LXJlZWwtY2FzZS01NS12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEwNTUyNCwiZXhwIjoxNzk4OTE5OTI0fQ.xCh6aqITQP9jLu_nzC9z5W7V8Q1VYE-JjHpYb_H5MRE",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/55-added-painkiller/20261212T195818-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU1LWFkZGVkLXBhaW5raWxsZXIvMjAyNjEyMTJUMTk1ODE4LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU1MjUsImV4cCI6MTc5ODkxOTkyNX0.RzaoaGCRczCIFkKBf0K7ezzlWoHZu5NA5fAQQMovS-g",
-    "videoBytes": 48180464,
-    "uploadedAt": "2026-12-12T19:58:44.092Z",
-    "expiresAt": "2027-01-02T19:57:44.092Z"
+    "videoPath": "55-added-painkiller/20261213T011137-reel-case-55-v11.mp4",
+    "coverPath": "55-added-painkiller/20261213T011137-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/55-added-painkiller/20261213T011137-reel-case-55-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU1LWFkZGVkLXBhaW5raWxsZXIvMjAyNjEyMTNUMDExMTM3LXJlZWwtY2FzZS01NS12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyNDMyMCwiZXhwIjoxNzk4ODUyMzIwfQ.Mk_U3JdoPO5sAODQrRkQ92NRpLa1AQM9yxK9KOrFIKI",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/55-added-painkiller/20261213T011137-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU1LWFkZGVkLXBhaW5raWxsZXIvMjAyNjEyMTNUMDExMTM3LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjQzMjEsImV4cCI6MTc5ODg1MjMyMX0.gDPfkmnpmUmQiR_2Te1Fv8HzdMo9aQZHDoMYDekGa04",
+    "videoBytes": 34081300,
+    "uploadedAt": "2026-12-13T01:12:00.515Z",
+    "expiresAt": "2027-01-02T01:11:00.515Z"
   }
 }

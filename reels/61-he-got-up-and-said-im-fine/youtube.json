@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "61",
   "approved": true,
-  "durationSec": 97,
+  "durationSec": 73,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed.",
+  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
   "musicCleared": true,
   "video": {
     "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case61-extradural-haematoma-v11/out/reel-case-61-semi-yt.mp4",
-    "bytes": 46029562,
-    "sha256": "117da6e35d598bfd02eb9d87a528b3af4e8e72645f6c943eb805eb3d8c63fb01",
+    "bytes": 32895068,
+    "sha256": "06fae2654b49a87282a7b102db1af98d9e0cc89e3f3657fe8f4873df7bdfd852",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/61-he-got-up-and-said-im-fine/20261212T200633-reel-case-61-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61-he-got-up-and-said-im-fine/20261212T200633-reel-case-61-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMTJUMjAwNjMzLXJlZWwtY2FzZS02MS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDYwMTQsImV4cCI6MTc5OTI2NjAxNH0.eImMHtbgbbHfDDal8crun_ebiTaK3HPFwOihec7TuYY",
-      "videoBytes": 46029562,
-      "uploadedAt": "2026-12-12T20:06:53.446Z",
-      "expiresAt": "2027-01-06T20:05:53.446Z"
+      "videoPath": "youtube/61-he-got-up-and-said-im-fine/20261213T011519-reel-case-61-semi-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61-he-got-up-and-said-im-fine/20261213T011519-reel-case-61-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMTNUMDExNTE5LXJlZWwtY2FzZS02MS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjQ1MzksImV4cCI6MTc5OTE5ODEzOX0.tSCyqHhuy29mmt-KCtokXh__ml406jnJadpr-BBqtMs",
+      "videoBytes": 32895068,
+      "uploadedAt": "2026-12-13T01:15:37.500Z",
+      "expiresAt": "2027-01-06T01:14:37.500Z"
     }
   }
 }

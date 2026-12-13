@@ -9,8 +9,8 @@
   "postAtCairo": "Sun 27 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 47997759,
-  "videoSha256": "66a26c04478c91d2",
+  "videoBytes": 35294531,
+  "videoSha256": "f162b4e8f2fc5b08",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "61-he-got-up-and-said-im-fine/20261212T200054-reel-case-61-v11.mp4",
-    "coverPath": "61-he-got-up-and-said-im-fine/20261212T200054-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261212T200054-reel-case-61-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjEyVDIwMDA1NC1yZWVsLWNhc2UtNjEtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU2NzgsImV4cCI6MTc5ODkyMDA3OH0.AvPkmX8xzYcnB3DJnXDNreaSB1oBb-faTxyz2RmurKI",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261212T200054-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjEyVDIwMDA1NC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTA1Njc5LCJleHAiOjE3OTg5MjAwNzl9.t25BDveoOWa4dPxP3014cNXVfOzEcUbHRcHSYSolI5A",
-    "videoBytes": 47997759,
-    "uploadedAt": "2026-12-12T20:01:18.491Z",
-    "expiresAt": "2027-01-02T20:00:18.491Z"
+    "videoPath": "61-he-got-up-and-said-im-fine/20261213T011313-reel-case-61-v11.mp4",
+    "coverPath": "61-he-got-up-and-said-im-fine/20261213T011313-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261213T011313-reel-case-61-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjEzVDAxMTMxMy1yZWVsLWNhc2UtNjEtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjQ0MzMsImV4cCI6MTc5ODg1MjQzM30.qE_lsDW6H7DiP7yGwnewk40pW9s1eB8HbnuCIQ4swtU",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261213T011313-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjEzVDAxMTMxMy1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTI0NDM0LCJleHAiOjE3OTg4NTI0MzR9.8aMc70_CmhcImA75Rkkvuk6b_V62sbuRvliw6Gp5AMI",
+    "videoBytes": 35294531,
+    "uploadedAt": "2026-12-13T01:13:53.256Z",
+    "expiresAt": "2027-01-02T01:12:53.256Z"
   }
 }
