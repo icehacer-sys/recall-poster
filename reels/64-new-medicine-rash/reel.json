@@ -9,8 +9,8 @@
   "postAtCairo": "Wed 30 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 45043365,
-  "videoSha256": "e1ef3d6cbbd19158",
+  "videoBytes": 35121675,
+  "videoSha256": "5f0261a8dd36caad",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "64-new-medicine-rash/20261212T200207-reel-case-64-v11.mp4",
-    "coverPath": "64-new-medicine-rash/20261212T200207-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261212T200207-reel-case-64-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjEyVDIwMDIwNy1yZWVsLWNhc2UtNjQtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU3NTMsImV4cCI6MTc5ODkyMDE1M30.l4AMmZ2BgDfs2PJ2XK42RkKkYU_4SRN_y5ydsSRZvfg",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261212T200207-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjEyVDIwMDIwNy1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTA1NzU0LCJleHAiOjE3OTg5MjAxNTR9.UmZj0rFN0yytKaploVcvCTDqkp_dUeBKgzArO_-ITZ4",
-    "videoBytes": 45043365,
-    "uploadedAt": "2026-12-12T20:02:33.016Z",
-    "expiresAt": "2027-01-02T20:01:33.016Z"
+    "videoPath": "64-new-medicine-rash/20261213T005337-reel-case-64-v11.mp4",
+    "coverPath": "64-new-medicine-rash/20261213T005337-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261213T005337-reel-case-64-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjEzVDAwNTMzNy1yZWVsLWNhc2UtNjQtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjMyNDcsImV4cCI6MTc5ODg1MTI0N30.u3AeiU_qclb0wNOC1yL2_NU6PDvsEi6cP98kII7e1CQ",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261213T005337-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjEzVDAwNTMzNy1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzMjQ4LCJleHAiOjE3OTg4NTEyNDh9.29OvDL6Gw2D6-kb0cbuY8b-yRLKvNGxvq4LKxmYyf0w",
+    "videoBytes": 35121675,
+    "uploadedAt": "2026-12-13T00:54:06.720Z",
+    "expiresAt": "2027-01-02T00:53:06.720Z"
   }
 }

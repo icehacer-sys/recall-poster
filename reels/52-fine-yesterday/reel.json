@@ -9,8 +9,8 @@
   "postAtCairo": "Fri 18 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 47266810,
-  "videoSha256": "6091ae475d3f6d3c",
+  "videoBytes": 35418338,
+  "videoSha256": "c6baa4400bb88841",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "52-fine-yesterday/20261212T195708-reel-case-52-v11.mp4",
-    "coverPath": "52-fine-yesterday/20261212T195708-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/52-fine-yesterday/20261212T195708-reel-case-52-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUyLWZpbmUteWVzdGVyZGF5LzIwMjYxMjEyVDE5NTcwOC1yZWVsLWNhc2UtNTItdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMDU0NTMsImV4cCI6MTc5ODkxOTg1M30.ToxxzoFflHmAyrjOeQ-T8irp1nRmtYTlLOKqrXhthgQ",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/52-fine-yesterday/20261212T195708-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUyLWZpbmUteWVzdGVyZGF5LzIwMjYxMjEyVDE5NTcwOC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTA1NDU0LCJleHAiOjE3OTg5MTk4NTR9.AxZ_9l1HLdyLM-YX5xRwd4TphLdQ5Aq-K78n0-1aKEg",
-    "videoBytes": 47266810,
-    "uploadedAt": "2026-12-12T19:57:33.484Z",
-    "expiresAt": "2027-01-02T19:56:33.484Z"
+    "videoPath": "52-fine-yesterday/20261213T005211-reel-case-52-v11.mp4",
+    "coverPath": "52-fine-yesterday/20261213T005211-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/52-fine-yesterday/20261213T005211-reel-case-52-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUyLWZpbmUteWVzdGVyZGF5LzIwMjYxMjEzVDAwNTIxMS1yZWVsLWNhc2UtNTItdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjMxNTQsImV4cCI6MTc5ODg1MTE1NH0.6IqkeeYjcWuJEIjY4tF_Jd4bSM5L1pDzeyW9MEX0zA0",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/52-fine-yesterday/20261213T005211-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUyLWZpbmUteWVzdGVyZGF5LzIwMjYxMjEzVDAwNTIxMS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzMTU1LCJleHAiOjE3OTg4NTExNTV9.TS95lw9926NDbNthXVcXTV90p0F4St9UKLGlcEeYNSo",
+    "videoBytes": 35418338,
+    "uploadedAt": "2026-12-13T00:52:34.733Z",
+    "expiresAt": "2027-01-02T00:51:34.733Z"
   }
 }

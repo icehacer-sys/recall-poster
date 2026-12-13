@@ -10,20 +10,10 @@
   "postAtCairo": "Tue 15 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 47416590,
-  "videoSha256": "828e9e2cbad34c94",
+  "videoBytes": 35387198,
+  "videoSha256": "6073a8c52aedb29d",
   "draft": false,
   "note": "2 Dec 2026: queued (owner: yes queu). First comment written short by hand from the vetted pinned-comment.txt: no tashkeel, no study line. Pin it by hand.",
-  "media": {
-    "bucket": "ig-reel-media",
-    "videoPath": "49-five-days-fever/20261202T142555-reel-case-49-v11.mp4",
-    "coverPath": "49-five-days-fever/20261202T142555-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/49-five-days-fever/20261202T142555-reel-case-49-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ5LWZpdmUtZGF5cy1mZXZlci8yMDI2MTIwMlQxNDI1NTUtcmVlbC1jYXNlLTQ5LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MjIxNTc3LCJleHAiOjE3OTc2OTAzNzd9.jCqqcgN46H7WTVKls1eAa7cgvmUlGdWbM5WkRhPAaDo",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/49-five-days-fever/20261202T142555-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ5LWZpdmUtZGF5cy1mZXZlci8yMDI2MTIwMlQxNDI1NTUtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjIyMTU3OCwiZXhwIjoxNzk3NjkwMzc4fQ.byWlfWIpVPqBvguAzS6JO19xLjvG3SIv5e8L7ZMQ8FU",
-    "videoBytes": 47416590,
-    "uploadedAt": "2026-12-02T14:26:17.266Z",
-    "expiresAt": "2026-12-19T14:25:17.266Z"
-  },
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
     "options": [
@@ -32,5 +22,15 @@
       "أول مرة أشوفها 🤯"
     ],
     "extended": true
+  },
+  "media": {
+    "bucket": "ig-reel-media",
+    "videoPath": "49-five-days-fever/20261213T005145-reel-case-49-v11.mp4",
+    "coverPath": "49-five-days-fever/20261213T005145-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/49-five-days-fever/20261213T005145-reel-case-49-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ5LWZpdmUtZGF5cy1mZXZlci8yMDI2MTIxM1QwMDUxNDUtcmVlbC1jYXNlLTQ5LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzMTMwLCJleHAiOjE3OTg4NTExMzB9.AgES4KWSWAJMbD89ygujyVb67DUSHy8uNSFcEko1XJA",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/49-five-days-fever/20261213T005145-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzQ5LWZpdmUtZGF5cy1mZXZlci8yMDI2MTIxM1QwMDUxNDUtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMzEzMiwiZXhwIjoxNzk4ODUxMTMyfQ.Ki2Bn5RHudHjY_c1W9UzNTRWj1jGJGrvg5EosDHFE54",
+    "videoBytes": 35387198,
+    "uploadedAt": "2026-12-13T00:52:10.799Z",
+    "expiresAt": "2027-01-02T00:51:10.799Z"
   }
 }
