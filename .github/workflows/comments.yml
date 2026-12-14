@@ -271,7 +271,7 @@ jobs:
               # Owner, 14 Dec 2026 ("yes" to a live YouTube comment bot): GitHub throttles the YouTube bot's own schedule to about one run a
               # day, so this loop starts it every 30 minutes in the window. workflow_dispatch from the job token is allowed. The YouTube run
               # keeps its own gate, state, caps, and quota guard. YT_BOTS or YT_REPLIES not on means nothing is started.
-              if [ $((i % 2)) -eq 1 ] && [ "$(lower "$(var YT_BOTS "")")" = on ] && [ "$(lower "$(var YT_REPLIES "")")" = live ]; then
+              if [ $((i % 2)) -eq 1 ] && [ "$(lower "$(var YT_BOTS "${YT_BOTS_START:-}")")" = on ] && [ "$(lower "$(var YT_REPLIES "${YT_REPLIES_START:-}")")" = live ]; then
                 gh workflow run youtube-comments.yml -R "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME:-main}" -f mode=live >/dev/null 2>&1 \
                   && echo "iteration $i: started the YouTube comment bot." \
                   || echo "iteration $i: could not start the YouTube comment bot."
@@ -291,6 +291,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          YT_BOTS_START: ${{ vars.YT_BOTS }}
+          YT_REPLIES_START: ${{ vars.YT_REPLIES }}
           COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
           CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -325,6 +327,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          YT_BOTS_START: ${{ vars.YT_BOTS }}
+          YT_REPLIES_START: ${{ vars.YT_REPLIES }}
           COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
           CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -359,6 +363,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          YT_BOTS_START: ${{ vars.YT_BOTS }}
+          YT_REPLIES_START: ${{ vars.YT_REPLIES }}
           COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
           CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -393,6 +399,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          YT_BOTS_START: ${{ vars.YT_BOTS }}
+          YT_REPLIES_START: ${{ vars.YT_REPLIES }}
           COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
           CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -427,6 +435,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          YT_BOTS_START: ${{ vars.YT_BOTS }}
+          YT_REPLIES_START: ${{ vars.YT_REPLIES }}
           COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
           CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -461,6 +471,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_REPLIES_START: ${{ vars.IG_REPLIES }}
+          YT_BOTS_START: ${{ vars.YT_BOTS }}
+          YT_REPLIES_START: ${{ vars.YT_REPLIES }}
           COMMENTS_LOOP: ${{ vars.COMMENTS_LOOP }}
           CLOUD_BOTS: ${{ vars.CLOUD_BOTS }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
