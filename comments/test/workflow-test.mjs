@@ -236,7 +236,9 @@ r = runLoop("1200", ["2", "last"], { FAKE_VAR_IG_REPLIES: "live" });
 check("loop script: the last segment does not sleep after its final iteration", (r.log.match(/^sleep /gm) ?? []).length === 1, r.log);
 r = runLoop("1200", ["1"], { FAKE_VAR_IG_REPLIES: "live", FAKE_NPM_EXIT: "1" });
 check("loop script: a failing bot call does not end the loop", /error \(exit 1\)/.test(r.out) && !r.stopped);
-check("loop script: it never starts a workflow itself (only the re-dispatch step does)", !/gh workflow/.test(loopScript));
+check("loop script: it never starts the Instagram loop itself (only the re-dispatch step does)", !/gh workflow run comments\.yml/.test(loopScript) && (loopScript.match(/gh workflow run/g) ?? []).length === 1);
+// Owner, 14 Dec 2026: the loop starts the YouTube comment bot every 30 minutes in the window, only when YT_BOTS is on and YT_REPLIES is live.
+check("loop script: the only workflow it starts is the YouTube comment bot, guarded by YT_BOTS and YT_REPLIES", /gh workflow run youtube-comments\.yml[^\n]*-f mode=live/.test(loopScript) && /var YT_BOTS[^\n]*= on[^\n]*var YT_REPLIES[^\n]*= live/.test(loopScript) && /i % 2/.test(loopScript));
 
 console.log(fails ? `\n${fails} workflow check(s) FAILED` : "\nall workflow checks passed");
 process.exitCode = fails ? 1 : 0;

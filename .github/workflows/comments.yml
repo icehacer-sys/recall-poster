@@ -268,6 +268,14 @@ jobs:
               timeout 600 env -u GH_TOKEN -u GITHUB_TOKEN npm run -s "$botmode"
               code=$?
               if [ "$code" -ne 0 ]; then echo "The bot call ended with an error (exit $code). The loop goes on."; fi
+              # Owner, 14 Dec 2026 ("yes" to a live YouTube comment bot): GitHub throttles the YouTube bot's own schedule to about one run a
+              # day, so this loop starts it every 30 minutes in the window. workflow_dispatch from the job token is allowed. The YouTube run
+              # keeps its own gate, state, caps, and quota guard. YT_BOTS or YT_REPLIES not on means nothing is started.
+              if [ $((i % 2)) -eq 1 ] && [ "$(lower "$(var YT_BOTS "")")" = on ] && [ "$(lower "$(var YT_REPLIES "")")" = live ]; then
+                gh workflow run youtube-comments.yml -R "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME:-main}" -f mode=live >/dev/null 2>&1 \
+                  && echo "iteration $i: started the YouTube comment bot." \
+                  || echo "iteration $i: could not start the YouTube comment bot."
+              fi
             fi
             if [ "$i" -ge "$iters" ] && [ "$last" = last ]; then break; fi
             spent=$(( $(date +%s) - started ))

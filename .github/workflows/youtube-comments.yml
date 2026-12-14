@@ -1,6 +1,8 @@
 name: youtube-comments
 
-# Comment replies under the Recall Engine YouTube Shorts, 20:00 to 02:00 Cairo (owner, 28 Oct 2026).
+# Comment replies under the Recall Engine YouTube Shorts, 10:00 to 02:00 Cairo (owner, 28 Oct 2026; widened and made live 14 Dec 2026).
+# The Instagram comment loop (comments.yml) starts this workflow every 30 minutes in the window, because GitHub throttles
+# this schedule on a public repo to about one run a day.
 # OFF until the owner turns it on: nothing runs unless the repository variable YT_BOTS is "on" and the
 # YouTube secrets, YT_CHANNEL_ID, and CLAUDE_API_KEY exist. Even then it only DRAFTS: it posts nothing
 # and saves the proposed replies and the owner list in the encrypted state (on the laptop: cd comments,
@@ -92,8 +94,8 @@ jobs:
           fi
           now=$(TZ=Africa/Cairo date +%H%M)
           n=$((10#$now))
-          if [ "$EVENT" = schedule ] && [ "$n" -lt 2000 ] && [ "$n" -ge 200 ]; then
-            echo "outside 20:00 to 02:00 Cairo (now $now). Nothing to do."
+          if [ "$EVENT" = schedule ] && [ "$n" -lt 1000 ] && [ "$n" -ge 200 ]; then
+            echo "outside 10:00 to 02:00 Cairo (now $now). Nothing to do."
             echo "go=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -150,8 +152,8 @@ jobs:
           AZURE_DEEPSEEK_ENDPOINT: ${{ secrets.AZURE_DEEPSEEK_ENDPOINT }}
           AZURE_DEEPSEEK_API_KEY: ${{ secrets.AZURE_DEEPSEEK_API_KEY }}
           AZURE_DEEPSEEK_DEPLOYMENT: ${{ secrets.AZURE_DEEPSEEK_DEPLOYMENT }}
-          # YouTube keeps 20:00 to 02:00 Cairo. Only Instagram moved to 10:00 to 02:00 (owner, 2 Dec 2026).
-          BOT_ACTIVE_WINDOWS: "20-2"
+          # Owner, 14 Dec 2026: YouTube follows Instagram, 10:00 to 02:00 Cairo.
+          BOT_ACTIVE_WINDOWS: "10-2"
           BOT_YT_STATE: ../reels/youtube-state.json
           BOT_PUBLIC_LOG: "yes"
           BOT_MODEL_REPLIES: ${{ vars.BOT_MODEL_REPLIES || 'on' }}
