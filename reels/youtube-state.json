@@ -1,8 +1,8 @@
 {
   "_quota": {
-    "day": "2026-12-13",
-    "units": 8,
-    "uploads": 2
+    "day": "2026-12-14",
+    "units": 4,
+    "uploads": 1
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -600,6 +600,18 @@
     "publishAtSent": "2026-12-14T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-14T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:43-he-choked-then-got-better": {
+    "videoId": "PBbUVN_JPSs",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-14T17:04:46.301Z",
+    "slotAt": "2026-12-15T17:00:00.000Z",
+    "titleSent": "حالة 43: \"ابني اتخنق بحبة فول سوداني… طب ليه لسه بيصفر\"… | Paediatrics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-15T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-15T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
