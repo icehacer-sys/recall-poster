@@ -62,6 +62,8 @@ jobs:
       BOT_DAILY_CAP: "40"
       # Owner, 13 Dec 2026: an emoji-only comment gets a 💙 reply (src/decide.ts heartFallback).
       BOT_EMOJI_HEART: "on"
+      # Owner, 14 Dec 2026: "yes switch to full mode". Discussion replies post (the review rule held them until about 20 were approved).
+      BOT_DISCUSSION: "on"
     defaults:
       run:
         working-directory: comments
