@@ -64,6 +64,8 @@ jobs:
       BOT_EMOJI_HEART: "on"
       # Owner, 14 Dec 2026: "yes switch to full mode". Discussion replies post (the review rule held them until about 20 were approved).
       BOT_DISCUSSION: "on"
+      # Owner, 14 Dec 2026: a personal health comment gets the approved health-worry line (templates.health_worry).
+      BOT_HEALTH_REPLIES: "on"
     defaults:
       run:
         working-directory: comments

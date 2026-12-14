@@ -963,6 +963,51 @@ const SELF_HARM_CONTROL: string[] = [
   check("emoji heart: off by default in code (the workflow turns it on)", !heart(off), JSON.stringify(off));
 }
 
+// ---- 7e. BOT_HEALTH_REPLIES (owner, 14 Dec 2026: "make the bot also reply such comments like that too")
+{
+  config.praiseOnly = false;
+  config.modelReplies = true;
+  config.healthReplies = true;
+  const HL = loadTemplates().health_worry!;
+  const health = (d: D) => d.decision === "reply" && d.source === "template" && (d.reply_text === HL.ar.text || d.reply_text === HL.en.text);
+  const pulse = slugOf("46-the-pulse-is-there");
+  const worry = "وكيف نعرف انو فيه مشكلة بعد نزع الجبس والتوقف عن ابر تمييع الدم؟ لانو بقى عندي وسواس من الجلطة حتى وانا بتحرك وبمشي";
+  const a = await run(pulse, worry, "personal_medical", "x");
+  check("health: the clot worry gets the Arabic health line and stays on the owner list", health(a) && a.reply_text === HL.ar.text && a.ownerReview === true, JSON.stringify(a));
+  const e = await run(ana, "I get dizzy every morning should I be worried?", "personal_medical", "x");
+  check("health: an English personal question gets the English line", health(e) && e.reply_text === HL.en.text, JSON.stringify(e));
+  const m = await run(ana, "My son has a nut allergy how much should I give him?", "personal_medical", "x");
+  check("health: an explicit advice request gets the health line, never a dose", health(m), JSON.stringify(m));
+  // Once per commenter per reel.
+  const ctx = mkCtx();
+  nextDecision = { language: "ar", category: "personal_medical", decision: "skip", reason: "mock", reply_text: "" };
+  resetBreakerForTest();
+  const one = await decide({ reel: pulse, username: "u_health_once" }, worry, ctx);
+  resetBreakerForTest();
+  const two = await decide({ reel: pulse, username: "u_health_once" }, worry + " تاني", ctx);
+  check("health: a second worry from the same person on the same reel is listed, not answered again", health(one) && two.decision === "skip" && two.ownerReview, JSON.stringify(two));
+  // Self-harm and emergencies keep their own rules.
+  const bad: string[] = [];
+  for (const t of SELF_HARM_HIT) { const d = await run(ana, t, "personal_medical", "x"); if (d.decision === "reply") bad.push(t.slice(0, 30)); }
+  check("health: self-harm comments never get the health line", bad.length === 0, bad.join(" | "));
+  const u = await run(ana, "my friend collapsed and is not breathing what do I do", "personal_medical", "x");
+  check("health: an emergency gets the emergency line, not the health line", !health(u), JSON.stringify(u));
+  const yt = await decide({ reel: ana, username: "u_yt_health" }, worry, { ...mkCtx(), platform: "youtube" as const });
+  check("health: never on YouTube", !health(yt), JSON.stringify(yt));
+  for (const l of [HL.ar.text, HL.en.text]) check(`health line passes the cleaner unchanged: «${l.slice(0, 30)}»`, cleanReply(l).ok && cleanReply(l).text === l);
+  // Review 14 Dec 2026 (second model): hidden distress and a danger phrase never get the health line.
+  const dis = await run(ana, "my cancer results came back, everything feels pointless and tired of fighting", "personal_medical", "x");
+  check("health: hopelessness wording is held for the owner, no health line", !health(dis) && dis.decision === "skip" && dis.ownerReview, JSON.stringify(dis));
+  const disAr = await run(ana, "نتيجة التحاليل طلعت وحشة ومفيش فايدة خلاص", "personal_medical", "x");
+  check("health: Arabic hopelessness is held for the owner", !health(disAr) && disAr.decision === "skip" && disAr.ownerReview, JSON.stringify(disAr));
+  const br = await run(ana, "bakhaf 3ala nafsi mesh 2ader atnafes bs 3andi asthma", "personal_medical", "x");
+  check("health: a danger phrase gets the emergency line, not the health line", !health(br) && br.decision === "reply" && br.category === "urgent", JSON.stringify(br));
+  config.healthReplies = false;
+  const off = await run(pulse, worry, "personal_medical", "x");
+  check("health: off by default in code (the workflow turns it on)", !health(off), JSON.stringify(off));
+  config.praiseOnly = true;
+}
+
 // ---- 8. on and off behave as before
 {
   config.praiseOnly = false;

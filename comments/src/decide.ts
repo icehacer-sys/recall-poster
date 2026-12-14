@@ -22,6 +22,8 @@ export interface Templates {
   praise?: PraisePools;
   /** Owner 13 Dec 2026: the fixed line for a correct quiz guess in praise mode. Only approved lines post. */
   correct_guess?: PraisePools;
+  /** Owner 14 Dec 2026: the warm health-worry line for personal health comments (BOT_HEALTH_REPLIES). */
+  health_worry?: Record<"en" | "ar", Approved<{ text: string }>>;
 }
 
 export function loadTemplates(): Templates {
@@ -68,7 +70,35 @@ function appReply(lang: Lang, text: string, ctx: Ctx): Decision {
  * commenter and reel, never advice. Always listed for the owner too. An unapproved language
  * (Arabic until the owner approves it) is a plain skip for the owner.
  */
-function boundaryReply(kind: "personal" | "scan" | "urgent", category: Category, lang: Lang, who: Who, reason: string, ctx: Ctx): Decision {
+/**
+ * Owner, 14 Dec 2026: "make the bot also reply such comments like that too" (a commenter worried about a clot after a cast). With
+ * BOT_HEALTH_REPLIES=on a personal health comment on Instagram gets the approved health-worry line (sympathy, see your own doctor, and
+ * the emergency signs that need the emergency department) instead of silence or the plain boundary line. The line is fixed: the bot
+ * never writes its own advice to a person. Once per commenter per reel. The owner still gets the comment on the list.
+ */
+// Review 14 Dec 2026 (second model): hopelessness wording the self-harm rules do not catch still never gets a cheerful line. It stays an owner item.
+const DISTRESS = /(?<![\p{L}\p{N}])(?:pointless|hopeless|tired of fighting|giving up|give up on|can'?t go on|cannot go on|no point|what'?s the point|مفيش فايدة|مافيش فايدة|ملهاش لازمة|ملهاش لازمه|تعبت من كل حاجة|تعبت من كل حاجه|زهقت من حياتي|زهقت من الدنيا|مش قادر اكمل|مش قادره اكمل|مش قادرة اكمل|خلاص مش قادر|يائس|يائسة|ميؤوس)(?![\p{L}\p{N}])/iu;
+function healthReply(category: Category, lang: Lang, who: Who, reason: string, ctx: Ctx, text: string): Decision | null {
+  if (!config.healthReplies || ctx.platform === "youtube") return null;
+  // Review 14 Dec 2026: a danger phrase gets the emergency line, never the health line. Self-harm cues, harm words, and distress stay with the owner.
+  if (emergencyPhraseIn(text)) return boundaryReply("urgent", "urgent", lang, who, `${reason} | danger phrase in a personal health comment`, ctx);
+  if (selfHarmIn(text) || selfHarmRiskCueIn(text) || harmWordIn(text) || DISTRESS.test(text)) return null;
+  const line = ctx.templates.health_worry?.[lang];
+  if (!line?.approved) return null;
+  // The same key as the personal boundary line, so one commenter never gets both lines on one reel.
+  const key = `${who.reel.slug}|${who.username}|personal`;
+  if (ctx.boundaries.has(key)) return ruleDecision(category, lang, `${reason} | health line already given to this commenter on this reel`, true);
+  const cleaned = cleanReply(line.text);
+  if (!cleaned.ok) return null;
+  ctx.boundaries.add(key);
+  return { decision: "reply", category, language: lang, reply_text: cleaned.text, reason: `${reason} | approved health-worry line`, source: "template", ownerReview: true };
+}
+
+function boundaryReply(kind: "personal" | "scan" | "urgent", category: Category, lang: Lang, who: Who, reason: string, ctx: Ctx, text = ""): Decision {
+  if (kind === "personal") {
+    const h = healthReply(category, lang, who, reason, ctx, text);
+    if (h) return h;
+  }
   const key = `${who.reel.slug}|${who.username}|${kind}`;
   const line = ctx.templates.boundary[kind][lang];
   if (ctx.boundaries.has(key)) return ruleDecision(category, lang, `${reason} | boundary already given to this commenter on this reel`, true);
@@ -202,7 +232,7 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
       const preFilter = filterBlockDecision(pre, text, lang);
       if (preFilter && preFilter.category === "self_harm") return preFilter;
     }
-    return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
+    return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx, text);
   }
   if (hit) return ruleDecision(hit.category, lang, hit.reason, hit.ownerReview);
   // Owner 14 Dec 2026: a bare option letter that matches the reel's answer gets the approved correct-guess line, with no model call.
@@ -231,9 +261,9 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
   // Without one it is skipped (threads-bot rechecks once first; we skip straight away).
   if (d.category === "personal_medical") {
     d = requestsPersonalAdvice(text)
-      ? boundaryReply("personal", "personal_medical", lang, who, `model: ${d.reason}`, ctx)
+      ? boundaryReply("personal", "personal_medical", lang, who, `model: ${d.reason}`, ctx, text)
       // Review 2 Dec 2026 (finding F): the MODEL held this one, so the report must not blame the rules.
-      : { ...ruleDecision("personal_medical", lang, `no explicit advice request, never a boundary or advice: ${d.reason}`, true), source: "model" };
+      : (healthReply("personal_medical", lang, who, `model: ${d.reason}`, ctx, text) ?? { ...ruleDecision("personal_medical", lang, `no explicit advice request, never a boundary or advice: ${d.reason}`, true), source: "model" });
   }
   // Review 2 Dec 2026 (finding B): a model that sees an emergency the rules missed gives the commenter the approved
   // emergency line (the same line as a rule hit) and always lists it for the owner. Before this the model could only skip.

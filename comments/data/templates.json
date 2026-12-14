@@ -144,5 +144,18 @@
         "approvedBy": "owner, 13 Dec 2026 (yes, English twin of the Arabic line)"
       }
     ]
+  },
+  "health_worry": {
+    "_note": "Owner, 14 Dec 2026: a personal health comment (my symptoms, my results, my medicine, my child) gets this fixed line with BOT_HEALTH_REPLIES=on. It is warm, gender neutral, sends the person to their own doctor, and names only the universal emergency signs. The bot never writes its own advice to a person. Self-harm and emergencies keep their own rules.",
+    "ar": {
+      "approved": true,
+      "approvedBy": "owner, 14 Dec 2026 (\"make the bot also reply such comments like that too\")",
+      "text": "سلامتك 🙏 أي عرض جديد أو بيزيد محتاج كشف عند الدكتور المتابع ولو فيه ضيق نفس أو وجع شديد مفاجئ يبقى طوارئ فورا"
+    },
+    "en": {
+      "approved": true,
+      "approvedBy": "owner, 14 Dec 2026 (English twin of the Arabic line)",
+      "text": "Wishing you well 🙏 any new or worsening symptom needs a check with your own doctor and sudden breathlessness or severe pain means the emergency department right away"
+    }
   }
 }
