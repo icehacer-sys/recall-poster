@@ -9,7 +9,7 @@ import { appIntent, clearStudyFraming, detectLang, emergencyPhraseIn, harmWordIn
 import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
-import { guessModeOutcome, praiseModeOutcome, type PraisePools } from "./praise";
+import { guessModeOutcome, letterAnswer, pickPraiseLine, praiseModeOutcome, type PraisePools } from "./praise";
 
 type Approved<T> = { approved: boolean } & T;
 type AppTemplates = Record<"en" | "ar", Approved<{ price: string[]; where: string[] }>>;
@@ -205,6 +205,16 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
     return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx);
   }
   if (hit) return ruleDecision(hit.category, lang, hit.reason, hit.ownerReview);
+  // Owner 14 Dec 2026: a bare option letter that matches the reel's answer gets the approved correct-guess line, with no model call.
+  // A letter has no language, so the reply is Arabic (the account's language) unless the comment has other English words.
+  if (letterAnswer(text, reel.answer) === "right") {
+    const llang: Lang = /[A-Za-z]{2,}/.test(text.replace(/\b[A-Ea-e]\b/g, "")) ? "en" : "ar";
+    const line = pickPraiseLine(ctx.templates.correct_guess, llang, text, ctx.recentReplies);
+    if (line) {
+      ctx.recentReplies.push(line);
+      return { decision: "reply", category: "correct_guess", language: llang, reply_text: line, reason: "bare option letter matches the reel's answer", source: "template", ownerReview: false };
+    }
+  }
   if (text.trim().length < config.minCommentLength) return ruleDecision("other", lang, "too short", false);
 
   if (ctx.offline) return offlineDecide(reel, text, lang, ctx.n++);

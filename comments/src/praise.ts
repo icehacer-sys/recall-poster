@@ -234,3 +234,27 @@ export function guessModeOutcome(category: string, comment: string, accepted: st
   if (!text) return { post: false, why: `no approved correct-guess line in ${lang === "ar" ? "Arabic" : "English"} yet` };
   return { post: true, text, lang };
 }
+
+/**
+ * Owner, 14 Dec 2026 ("why the bot didn't reply"): a bare option letter («B», «b.», «ب», «بي», «الإجابة B») was too short for the model
+ * and never matched the accepted answers, so the most common quiz comment got nothing. The reel's own answer starts with its letter
+ * ("B. Pain on passive stretch ..."). "right" = the comment is only that letter (with optional answer words and emoji), "wrong" =
+ * only another letter, null = anything else (the normal path decides).
+ */
+const LETTER_FORMS: Record<string, string[]> = {
+  a: ["a", "ا", "أ", "ايه", "إيه", "اي"],
+  b: ["b", "ب", "بي"],
+  c: ["c", "ج", "سي"],
+  d: ["d", "د", "دي"],
+  e: ["e", "ه", "إي"],
+};
+const LETTER_FILLER = new Set(["answer", "the", "is", "its", "it's", "option", "choice", "my", "الاجابه", "الاجابة", "الإجابة", "الإجابه", "اجابه", "اجابة", "إجابة", "هي", "هى", "الاختيار", "اختيار", "اكيد", "أكيد"]);
+export function letterAnswer(comment: string, answer: string | undefined): "right" | "wrong" | null {
+  const m = /^\s*([A-Ea-e])[.)]\s/.exec(answer ?? "");
+  if (!m || /[?؟]/.test(comment)) return null;
+  const tokens = comment.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu, " ").split(/\s+/).filter((t) => t && !LETTER_FILLER.has(t));
+  if (tokens.length !== 1) return null;
+  const letter = Object.keys(LETTER_FORMS).find((k) => LETTER_FORMS[k].includes(tokens[0]));
+  if (!letter) return null;
+  return letter === m[1].toLowerCase() ? "right" : "wrong";
+}

@@ -918,6 +918,27 @@ const SELF_HARM_CONTROL: string[] = [
   }
 }
 
+// ---- 7d. bare option letters (owner, 14 Dec 2026: "why the bot didn't reply to the comments overnight")
+{
+  config.praiseOnly = true;
+  config.modelReplies = true;
+  const pulse = slugOf("46-the-pulse-is-there");
+  const { letterAnswer } = await import("./praise");
+  for (const t of ["B", "b", "B.", "b)", "ب", "بي", "الإجابة B", "الاجابة ب", "answer B", "B ✅", "B 👏👏", "اكيد B"]) {
+    check(`letter: «${t}» is the right letter for case 46`, letterAnswer(t, pulse.answer) === "right", String(letterAnswer(t, pulse.answer)));
+  }
+  for (const t of ["A", "C", "د", "الإجابة C"]) check(`letter: «${t}» is a wrong letter`, letterAnswer(t, pulse.answer) === "wrong");
+  for (const t of ["B or C", "B and C", "not B", "B?", "Plan B for today", "vitamin B"]) check(`letter: «${t}» is not a bare letter`, letterAnswer(t, pulse.answer) === null, String(letterAnswer(t, pulse.answer)));
+  check("letter: a reel without a lettered answer never matches", letterAnswer("B", "Pain on passive stretch") === null);
+  const before = fetchCalls;
+  const d = await run(pulse, "B", "other", "x");
+  check("letter: «B» on case 46 posts «إجابة صحيحة 👏» with no model call", d.decision === "reply" && d.reply_text === "إجابة صحيحة 👏" && d.category === "correct_guess" && fetchCalls === before, JSON.stringify(d));
+  const en = await run(pulse, "answer B", "other", "x");
+  check("letter: «answer B» gets the English line", en.decision === "reply" && en.reply_text === "Correct answer 👏", JSON.stringify(en));
+  const wrong = await run(pulse, "C", "other", "x");
+  check("letter: a wrong letter never gets the correct line", !(wrong.decision === "reply" && wrong.category === "correct_guess"), JSON.stringify(wrong));
+}
+
 // ---- 7c. BOT_EMOJI_HEART (owner, 13 Dec 2026: "i mean any reply with only emojs with no text or anything reply with this heart 💙")
 {
   config.praiseOnly = true;
