@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-14",
+    "day": "2026-12-15",
     "units": 4,
     "uploads": 1
   },
@@ -612,6 +612,18 @@
     "publishAtSent": "2026-12-15T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-15T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:44-they-said-allergy": {
+    "videoId": "-Eg2OyCV_vY",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-15T17:04:47.855Z",
+    "slotAt": "2026-12-16T17:00:00.000Z",
+    "titleSent": "حالة 44: \"قالولنا حساسية! بس يوسف مش قادر يحرك عينه\"… | Paediatrics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-16T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-16T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
