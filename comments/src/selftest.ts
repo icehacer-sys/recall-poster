@@ -4,6 +4,7 @@ import { factLines, loadReels } from "./reels";
 import { cleanReply, punctuationLeft } from "./clean";
 import { detectLang, medicalReplyGate, normalizeComment, personalSignalWithoutStudy, reelTerms, ruleCheck } from "./rules";
 import { sanitize, offlineDecide } from "./reply";
+import { dmKeywordIn } from "./keywords";
 import { config, hourInWindows, withinActiveWindows } from "./config";
 
 let fails = 0;
@@ -434,6 +435,10 @@ const o1 = offlineDecide(hypo, "plasma glucose during an episode", "en", 0);
 check("offline: exact answer gets a fixed confirmation", o1.decision === "reply", o1.reply_text);
 const o2 = offlineDecide(hypo, "EEG first", "en", 0);
 check("offline: anything else is skipped", o2.decision === "skip");
+
+// ---- DM keywords (16 Dec 2026): a bare keyword is left to the DM tool, a sentence with the word is not
+for (const t of ["clinical", "Clinical!!", "  CLINICAL 🔥", "#clinical", "كلينيكال", "clinicals"]) check(`dm keyword: "${t}" is left to the DM tool`, dmKeywordIn(t) !== null);
+for (const t of ["clinical diagnosis first", "is it clinical or lab?", "B", "😂", ""]) check(`dm keyword: "${t}" stays a normal comment`, dmKeywordIn(t) === null);
 
 console.log(fails ? `\n${fails} check(s) FAILED` : "\nall checks passed");
 process.exitCode = fails ? 1 : 0;

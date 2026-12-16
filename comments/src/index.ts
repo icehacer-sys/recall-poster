@@ -20,6 +20,7 @@ import { ledgerSummary } from "./budget";
 import { activeModelLabel, modelAvailable } from "./provider";
 import { decide, loadTemplates, selfHarmCheck, type Ctx } from "./decide";
 import { selfHarmIn } from "./rules";
+import { dmKeywordIn } from "./keywords";
 
 type Mode = "fixtures" | "dry-run" | "draft" | "live";
 
@@ -239,6 +240,14 @@ async function runAccount(args: Args): Promise<void> {
           else if (drafting) state.markDrafted(c.id);
         }
         continue; // already answered in this thread
+      }
+      // A bare DM keyword ("clinical") is the DM tool's job (src/keywords.ts). The self-harm pass above already ran on it.
+      const kw = dmKeywordIn(c.text ?? "");
+      if (kw) {
+        console.log(`    "${kw}" keyword comment by ${c.username}: left to the DM tool.`);
+        if (posting) state.markHandled(c.id);
+        else if (drafting) state.markDrafted(c.id);
+        continue;
       }
       // Live: state counts include this run's posts. Dry: nothing is saved, so add the would-be replies.
       const reelUsed = posting ? Math.max(state.repliesToday(reel.slug), igToday + postedHere) : Math.max(state.repliesToday(reel.slug), igToday) + postedHere;
