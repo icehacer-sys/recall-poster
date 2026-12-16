@@ -120,6 +120,8 @@ check("the bot step gets IG_FB_ACCESS_TOKEN from a secret", /IG_FB_ACCESS_TOKEN:
 check("the bot step gets IG_FB_USER_ID from a repository variable (like reels.yml)", /IG_FB_USER_ID: \$\{\{ vars\.IG_FB_USER_ID \}\}/.test(bot));
 check("the bot step gets IG_FB_GRAPH_BASE from a variable with the v25.0 default", /IG_FB_GRAPH_BASE: \$\{\{ vars\.IG_FB_GRAPH_BASE \|\| 'https:\/\/graph\.facebook\.com\/v25\.0' \}\}/.test(bot));
 check("the gate reads the Facebook Login secret and variable", /FB_TOKEN: \$\{\{ secrets\.IG_FB_ACCESS_TOKEN \}\}/.test(ig) && /FB_ID: \$\{\{ vars\.IG_FB_USER_ID \}\}/.test(ig));
+check("every bot step gets the DM token, switch, and code line (dmflow.ts)", (ig.match(/IG_FB_DM_TOKEN: \$\{\{ secrets\.IG_FB_DM_TOKEN \}\}\n\s+BOT_DM_FLOW: \$\{\{ vars\.BOT_DM_FLOW \}\}\n\s+BOT_DM_CODE_LINE: \$\{\{ vars\.BOT_DM_CODE_LINE \}\}/g) ?? []).length === 7);
+check("the DM token is never echoed", !/echo[^\n]*IG_FB_DM_TOKEN/.test(ig));
 check("no Facebook secret is echoed", !/echo[^\n]*(\$FB_TOKEN|\$\{FB_TOKEN\}|secrets\.IG_FB)/.test(ig));
 
 // ---- loop mode (3 Dec 2026): one job runs the gate and the bot every 15 minutes, saves state, and starts the next loop

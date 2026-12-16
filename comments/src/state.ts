@@ -14,8 +14,14 @@ interface StateShape {
   boundaries?: string[];
   /** YouTube draft mode: comments already drafted for the owner (not handled, so a live run still answers them). */
   draftedCommentIds?: string[];
-  /** Only with BOT_RETENTION_DAYS: when each id or boundary key was stored ("h:", "d:", or "b:" + key). */
+  /** Only with BOT_RETENTION_DAYS: when each id or boundary key was stored ("h:", "d:", "b:", "m:", or "u:" + key). */
   storedAt?: Record<string, string>;
+  /** DM flow (dmflow.ts): comments that got the clinical DM, or whose DM Meta refused for good. */
+  dmCommentIds?: string[];
+  /** DM flow: "<mediaId>|<username>", one DM per person per post. */
+  dmUserKeys?: string[];
+  /** DM flow: "<cairoDate>" -> DMs sent that day. */
+  dmDayCounts?: Record<string, number>;
 }
 
 /** Days stored comment data may be kept (0 = no limit). The YouTube bot keeps 30 (API Developer Policies III.E.4). */
@@ -70,6 +76,31 @@ export class State {
     this.save();
   }
 
+  dmDone(commentId: string): boolean {
+    return (this.s.dmCommentIds ?? []).includes(commentId);
+  }
+
+  dmUserDone(key: string): boolean {
+    return (this.s.dmUserKeys ?? []).includes(key);
+  }
+
+  /** Record a DM attempt that must not repeat: sent (counts toward the day) or refused for good. */
+  markDm(commentId: string, userKey: string, sent: boolean): void {
+    (this.s.dmCommentIds ??= []).includes(commentId) || this.s.dmCommentIds.push(commentId);
+    (this.s.dmUserKeys ??= []).includes(userKey) || this.s.dmUserKeys.push(userKey);
+    this.stamp(`m:${commentId}`);
+    this.stamp(`u:${userKey}`);
+    if (sent) {
+      const day = cairoDate();
+      (this.s.dmDayCounts ??= {})[day] = (this.s.dmDayCounts[day] ?? 0) + 1;
+    }
+    this.save();
+  }
+
+  dmToday(): number {
+    return this.s.dmDayCounts?.[cairoDate()] ?? 0;
+  }
+
   private stamp(key: string): void {
     if (!retentionDays()) return;
     this.s.storedAt ??= {};
@@ -101,8 +132,10 @@ export class State {
     this.s.handledCommentIds = keep(this.s.handledCommentIds, (id) => `h:${id}`);
     if (this.s.draftedCommentIds) this.s.draftedCommentIds = keep(this.s.draftedCommentIds, (id) => `d:${id}`);
     if (this.s.boundaries) this.s.boundaries = keep(this.s.boundaries, (k) => `b:${k}`);
+    if (this.s.dmCommentIds) this.s.dmCommentIds = keep(this.s.dmCommentIds, (id) => `m:${id}`);
+    if (this.s.dmUserKeys) this.s.dmUserKeys = keep(this.s.dmUserKeys, (k) => `u:${k}`);
     const day = (k: string) => Date.parse(`${k.slice(0, 10)}T23:59:59Z`);
-    for (const counts of [this.s.dayCounts, this.s.reelDayCounts]) for (const k of Object.keys(counts)) if (day(k) < cutoff) delete counts[k];
+    for (const counts of [this.s.dayCounts, this.s.reelDayCounts, this.s.dmDayCounts ?? {}]) for (const k of Object.keys(counts)) if (day(k) < cutoff) delete counts[k];
     const before = this.review.length;
     this.review = this.review.filter((r) => !(Date.parse(r.at) < cutoff));
     removed += before - this.review.length;

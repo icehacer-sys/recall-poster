@@ -21,6 +21,7 @@ import { activeModelLabel, modelAvailable } from "./provider";
 import { decide, loadTemplates, selfHarmCheck, type Ctx } from "./decide";
 import { selfHarmIn } from "./rules";
 import { dmKeywordIn } from "./keywords";
+import { dmFlowOn, runDmFlow } from "./dmflow";
 
 type Mode = "fixtures" | "dry-run" | "draft" | "live";
 
@@ -185,6 +186,12 @@ async function runAccount(args: Args): Promise<void> {
     if (d.source === "template" && boundaryKind[d.category]) ctx.boundaries.delete(`${slug}|${user}|${boundaryKind[d.category]}`);
   };
   console.log(`\n${posting ? "LIVE" : drafting ? "DRAFT (nothing posted, drafts saved for the owner)" : "DRY-RUN (read-only)"}: @${me}, ${media.length} recent media. Caps: ${config.perReelDailyCap}/reel/day, ${config.dailyCap}/day, ${config.perThreadCap}/thread. Today so far: ${state.repliesToday()}.\n`);
+
+  // The clinical DM flow (dmflow.ts) runs first, on every recent post, known reel or not. Off unless BOT_DM_FLOW=on.
+  if (dmFlowOn()) {
+    const r = await runDmFlow({ media, me, state, posting, getComments, replyToComment });
+    console.log(`DM flow: ${posting ? `${r.sent} sent, ${r.failed} refused` : `${r.planned} would be sent`} (${state.dmToday()} today).\n`);
+  }
 
   // Read every known reel's comments first. Our own replies posted today (Cairo) are counted from
   // Instagram too, so the caps hold even if the state file was lost.
