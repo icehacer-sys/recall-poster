@@ -428,9 +428,11 @@
     "recordedFrom": "published"
   },
   "reel:50-just-a-stone": {
-    "reelContainerId": "18112084544121077",
-    "api": "fb",
-    "reelContainerCreatedAt": "2026-12-16T17:52:01.551Z",
-    "fbFailedAt": "2026-12-16T17:52:17.067Z"
+    "reelContainerId": "18112085810121077",
+    "reelContainerCreatedAt": "2026-12-16T18:04:56.158Z",
+    "fbFailedAt": "2026-12-16T17:52:17.067Z",
+    "postedAt": "2026-12-16T18:06:50.698Z",
+    "igMediaId": "18661720240038973",
+    "recordedFrom": "published"
   }
 }
