@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-15",
+    "day": "2026-12-16",
     "units": 4,
     "uploads": 1
   },
@@ -624,6 +624,18 @@
     "publishAtSent": "2026-12-16T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-16T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:45-no-pain-but-breathless": {
+    "videoId": "RjcHiUyYLdE",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-16T17:04:56.784Z",
+    "slotAt": "2026-12-17T17:00:00.000Z",
+    "titleSent": "حالة 45: \"مفيش وجع في صدرها! بس بتنهج على السلم\"… | Cardiology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-17T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-17T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
