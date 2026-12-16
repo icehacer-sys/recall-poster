@@ -9,8 +9,8 @@
   "postAtCairo": "Sat 19 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 33487343,
-  "videoSha256": "78c44f22dad18923",
+  "videoBytes": 34459112,
+  "videoSha256": "89b3c93627100439",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "53-passed-the-check/20261213T005235-reel-case-53-v11.mp4",
-    "coverPath": "53-passed-the-check/20261213T005235-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/53-passed-the-check/20261213T005235-reel-case-53-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUzLXBhc3NlZC10aGUtY2hlY2svMjAyNjEyMTNUMDA1MjM1LXJlZWwtY2FzZS01My12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMzE4NiwiZXhwIjoxNzk4ODUxMTg2fQ.JBs3C7xKk00Cc3qnE5k-691CJqg2MtmeJy7qBwfdzNk",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/53-passed-the-check/20261213T005235-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUzLXBhc3NlZC10aGUtY2hlY2svMjAyNjEyMTNUMDA1MjM1LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjMxODgsImV4cCI6MTc5ODg1MTE4OH0.wj_xyORhx9N0CzkZ-80HgZmuM7KsGXjF_He1cTqkOv0",
-    "videoBytes": 33487343,
-    "uploadedAt": "2026-12-13T00:53:06.562Z",
-    "expiresAt": "2027-01-02T00:52:06.562Z"
+    "videoPath": "53-passed-the-check/20261216T114250-reel-case-53-v11.mp4",
+    "coverPath": "53-passed-the-check/20261216T114250-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/53-passed-the-check/20261216T114250-reel-case-53-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUzLXBhc3NlZC10aGUtY2hlY2svMjAyNjEyMTZUMTE0MjUwLXJlZWwtY2FzZS01My12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTM4NywiZXhwIjoxODAwMDEzMzg3fQ.KHHfxqGNnd-QZrIjQD4TUzZb_O7plRXxb0Q-pF9TYfI",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/53-passed-the-check/20261216T114250-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUzLXBhc3NlZC10aGUtY2hlY2svMjAyNjEyMTZUMTE0MjUwLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjEzODgsImV4cCI6MTgwMDAxMzM4OH0.2QGJNrWaxZlI4qPUQOWlCn5sjaa5HQ6XxK_iFmzqyzY",
+    "videoBytes": 34459112,
+    "uploadedAt": "2026-12-16T11:43:09.274Z",
+    "expiresAt": "2027-01-15T11:42:09.274Z"
   }
 }

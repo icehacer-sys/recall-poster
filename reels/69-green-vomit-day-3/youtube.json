@@ -22,19 +22,19 @@
   "durationSec": 64,
   "width": 1080,
   "height": 1920,
-  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case69-malrotation-volvulus-v11/out/reel-case-69-semi-yt.mp4",
-    "bytes": 25805112,
-    "sha256": "9257a652945b19cac4daa3bde4f7103dd43142e913449ce5678d4454ab22125a",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case69-malrotation-volvulus-v11/out/reel-case-69-full-yt.mp4",
+    "bytes": 27694305,
+    "sha256": "7768d680e63dbb3f5d8e35c037b43425ca3a10d02c51178b799e696c2cdc0476",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/69-green-vomit-day-3/20261213T000215-reel-case-69-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/69-green-vomit-day-3/20261213T000215-reel-case-69-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjktZ3JlZW4tdm9taXQtZGF5LTMvMjAyNjEyMTNUMDAwMjE1LXJlZWwtY2FzZS02OS1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjAxNTcsImV4cCI6MTc5OTg4NDk1N30.4onbRgMwufqWwxSRk5HZ7NZ__VhqrKfl5dBBp1nIr9Q",
-      "videoBytes": 25805112,
-      "uploadedAt": "2026-12-13T00:02:37.102Z",
-      "expiresAt": "2027-01-14T00:01:37.102Z"
+      "videoPath": "youtube/69-green-vomit-day-3/20261216T115157-reel-case-69-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/69-green-vomit-day-3/20261216T115157-reel-case-69-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjktZ3JlZW4tdm9taXQtZGF5LTMvMjAyNjEyMTZUMTE1MTU3LXJlZWwtY2FzZS02OS1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE5MzUsImV4cCI6MTgwMDAxMzkzNX0.YGEJf_p0CsTmSaZmjQ6XJQHazl0s2KHxr9lvv1ucRP0",
+      "videoBytes": 27694305,
+      "uploadedAt": "2026-12-16T11:52:15.859Z",
+      "expiresAt": "2027-01-15T11:51:15.859Z"
     }
   }
 }

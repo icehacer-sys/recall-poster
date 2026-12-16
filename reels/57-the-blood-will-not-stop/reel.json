@@ -9,8 +9,8 @@
   "postAtCairo": "Wed 23 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 34457890,
-  "videoSha256": "878b028ea7936309",
+  "videoBytes": 34256919,
+  "videoSha256": "a848832115c66cbd",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "57-the-blood-will-not-stop/20261213T005306-reel-case-57-v11.mp4",
-    "coverPath": "57-the-blood-will-not-stop/20261213T005306-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261213T005306-reel-case-57-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjEzVDAwNTMwNi1yZWVsLWNhc2UtNTctdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjMyMTIsImV4cCI6MTc5ODg1MTIxMn0.zpWXVgVqNflB3YPxGrYDNQpf_UZW34jKJDVS-6bDyjM",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261213T005306-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjEzVDAwNTMwNi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzMjE2LCJleHAiOjE3OTg4NTEyMTZ9.kAtp5QGEqmO1WA51vo5-AQ-XRgT6Ss8WuZ5mJJu5zMY",
-    "videoBytes": 34457890,
-    "uploadedAt": "2026-12-13T00:53:37.501Z",
-    "expiresAt": "2027-01-02T00:52:37.501Z"
+    "videoPath": "57-the-blood-will-not-stop/20261216T114407-reel-case-57-v11.mp4",
+    "coverPath": "57-the-blood-will-not-stop/20261216T114407-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261216T114407-reel-case-57-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjE2VDExNDQwNy1yZWVsLWNhc2UtNTctdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE0NjUsImV4cCI6MTgwMDAxMzQ2NX0.B0UDBhfVZau_M8gE--iGg2kWx5xrBiKaextK2RpJddc",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261216T114407-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjE2VDExNDQwNy1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIxNDY3LCJleHAiOjE4MDAwMTM0Njd9.C7kkZD7H4rsaE5G90aKPi0aAiGMv2K8uOc6sHTu2EDs",
+    "videoBytes": 34256919,
+    "uploadedAt": "2026-12-16T11:44:28.157Z",
+    "expiresAt": "2027-01-15T11:43:28.157Z"
   }
 }

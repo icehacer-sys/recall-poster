@@ -9,8 +9,8 @@
   "postAtCairo": "Sun 20 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 36020960,
-  "videoSha256": "8d14f0a4effad088",
+  "videoBytes": 35945435,
+  "videoSha256": "10e3cdc57c101847",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "54-small-scratch-big-pain/20261213T010037-reel-case-54-v11.mp4",
-    "coverPath": "54-small-scratch-big-pain/20261213T010037-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/54-small-scratch-big-pain/20261213T010037-reel-case-54-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU0LXNtYWxsLXNjcmF0Y2gtYmlnLXBhaW4vMjAyNjEyMTNUMDEwMDM3LXJlZWwtY2FzZS01NC12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMzY1NywiZXhwIjoxNzk4ODUxNjU3fQ.1yY1cYVgszryPyHeDDKTtdxEHBTZV1WO785eChIiI4Q",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/54-small-scratch-big-pain/20261213T010037-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU0LXNtYWxsLXNjcmF0Y2gtYmlnLXBhaW4vMjAyNjEyMTNUMDEwMDM3LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjM2NTgsImV4cCI6MTc5ODg1MTY1OH0.hu4VCy5OhQ4vfM2lMbPPWtw0CNAhf9L0I7-1_Rds0e4",
-    "videoBytes": 36020960,
-    "uploadedAt": "2026-12-13T01:00:57.403Z",
-    "expiresAt": "2027-01-02T00:59:57.403Z"
+    "videoPath": "54-small-scratch-big-pain/20261216T114309-reel-case-54-v11.mp4",
+    "coverPath": "54-small-scratch-big-pain/20261216T114309-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/54-small-scratch-big-pain/20261216T114309-reel-case-54-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU0LXNtYWxsLXNjcmF0Y2gtYmlnLXBhaW4vMjAyNjEyMTZUMTE0MzA5LXJlZWwtY2FzZS01NC12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTQwOSwiZXhwIjoxODAwMDEzNDA5fQ.FGtyPScitkSlY87N1qWbAvG0NF8YnW8R_TzWBeheZdk",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/54-small-scratch-big-pain/20261216T114309-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU0LXNtYWxsLXNjcmF0Y2gtYmlnLXBhaW4vMjAyNjEyMTZUMTE0MzA5LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE0MTEsImV4cCI6MTgwMDAxMzQxMX0.914Sj_WllemHUGQg58KfkeJ2wTGMeQOFrcZDUpd3WgE",
+    "videoBytes": 35945435,
+    "uploadedAt": "2026-12-16T11:43:31.926Z",
+    "expiresAt": "2027-01-15T11:42:31.926Z"
   }
 }

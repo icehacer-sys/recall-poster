@@ -22,19 +22,19 @@
   "durationSec": 75,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
+  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case56-ascending-cholangitis-v11/out/reel-case-56-semi-yt.mp4",
-    "bytes": 32943854,
-    "sha256": "6352cf899cb0fc01bdf67b5c7b2ecf79647c534383148c76561ee62496aaaab7",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case56-ascending-cholangitis-v11/out/reel-case-56-full-yt.mp4",
+    "bytes": 33007252,
+    "sha256": "66c44a18691c30dc29a2b0a6210d3d339d64cc02f514241cb1e520c04b1ccbec",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/56-shivering-and-yellow/20261213T004310-reel-case-56-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/56-shivering-and-yellow/20261213T004310-reel-case-56-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTYtc2hpdmVyaW5nLWFuZC15ZWxsb3cvMjAyNjEyMTNUMDA0MzEwLXJlZWwtY2FzZS01Ni1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjI2MjMsImV4cCI6MTc5OTE5NjIyM30.c5zei_YJ00a5-5srYbQKSFVVpLH05lEadblWtRRSkKo",
-      "videoBytes": 32943854,
-      "uploadedAt": "2026-12-13T00:43:42.842Z",
-      "expiresAt": "2027-01-06T00:42:42.842Z"
+      "videoPath": "youtube/56-shivering-and-yellow/20261216T114904-reel-case-56-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/56-shivering-and-yellow/20261216T114904-reel-case-56-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTYtc2hpdmVyaW5nLWFuZC15ZWxsb3cvMjAyNjEyMTZUMTE0OTA0LXJlZWwtY2FzZS01Ni1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE3NjIsImV4cCI6MTgwMDAxMzc2Mn0.xK7cTgW9jM8N2bb1kUBuuSp1vcFnJf61pvwsm5ypbUI",
+      "videoBytes": 33007252,
+      "uploadedAt": "2026-12-16T11:49:23.101Z",
+      "expiresAt": "2027-01-15T11:48:23.101Z"
     }
   }
 }

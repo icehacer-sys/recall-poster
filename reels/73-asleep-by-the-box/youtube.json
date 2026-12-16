@@ -22,19 +22,19 @@
   "durationSec": 60,
   "width": 1080,
   "height": 1920,
-  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case73-tricyclic-poisoning-v11/out/reel-case-73-semi-yt.mp4",
-    "bytes": 27652870,
-    "sha256": "7d67c42ebf09554f2f05480789e25a76c61a543e7f5599fa978d75c1b66cd230",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case73-tricyclic-poisoning-v11/out/reel-case-73-full-yt.mp4",
+    "bytes": 27727399,
+    "sha256": "3698f51d9b7c34fa1249ba6afc721bfb39a7f7892d4a6f122358f875250c5b34",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/73-asleep-by-the-box/20261213T000323-reel-case-73-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/73-asleep-by-the-box/20261213T000323-reel-case-73-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzMtYXNsZWVwLWJ5LXRoZS1ib3gvMjAyNjEyMTNUMDAwMzIzLXJlZWwtY2FzZS03My1zZW1pLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjAyMzIsImV4cCI6MTc5OTg4NTAzMn0.U6mQ4S7bQK979ptfqI8Fz8IKJjzRR7xfarKZJiHyiFs",
-      "videoBytes": 27652870,
-      "uploadedAt": "2026-12-13T00:03:51.134Z",
-      "expiresAt": "2027-01-14T00:02:51.134Z"
+      "videoPath": "youtube/73-asleep-by-the-box/20261216T115556-reel-case-73-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/73-asleep-by-the-box/20261216T115556-reel-case-73-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzMtYXNsZWVwLWJ5LXRoZS1ib3gvMjAyNjEyMTZUMTE1NTU2LXJlZWwtY2FzZS03My1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjIxNjgsImV4cCI6MTgwMDAxNDE2OH0.34ZgEPSCf87A05Xp90rh_WW401DG1dBM2KoRDXDq3ro",
+      "videoBytes": 27727399,
+      "uploadedAt": "2026-12-16T11:56:09.445Z",
+      "expiresAt": "2027-01-15T11:55:09.445Z"
     }
   }
 }

@@ -22,19 +22,19 @@
   "durationSec": 62,
   "width": 1080,
   "height": 1920,
-  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case67-cord-prolapse-v11/out/reel-case-67-semi-yt.mp4",
-    "bytes": 27212960,
-    "sha256": "97a7a5f3b9fb921a10d714117de10a71946b94051442baeaf80397ad7cf9282e",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case67-cord-prolapse-v11/out/reel-case-67-full-yt.mp4",
+    "bytes": 27621504,
+    "sha256": "27a6a105bf0eb1b9f3fbef444b0188f233f0e509e99e54a6ead90c8a28600161",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/67-the-heartbeat-is-falling/20261213T000119-reel-case-67-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/67-the-heartbeat-is-falling/20261213T000119-reel-case-67-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjctdGhlLWhlYXJ0YmVhdC1pcy1mYWxsaW5nLzIwMjYxMjEzVDAwMDExOS1yZWVsLWNhc2UtNjctc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIwMTA2LCJleHAiOjE3OTk4ODQ5MDZ9.cAnU9r_hiKYn0pT3FRrE-2r_UrcZ-Bnx5bzaov8eBMo",
-      "videoBytes": 27212960,
-      "uploadedAt": "2026-12-13T00:01:44.998Z",
-      "expiresAt": "2027-01-14T00:00:44.998Z"
+      "videoPath": "youtube/67-the-heartbeat-is-falling/20261216T115459-reel-case-67-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/67-the-heartbeat-is-falling/20261216T115459-reel-case-67-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjctdGhlLWhlYXJ0YmVhdC1pcy1mYWxsaW5nLzIwMjYxMjE2VDExNTQ1OS1yZWVsLWNhc2UtNjctZnVsbC15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMTE0LCJleHAiOjE4MDAwMTQxMTR9.KMKQ5lj6vWj-2H2LPGV7X6PUmm7Tvh0XGkFCo6Jq3lw",
+      "videoBytes": 27621504,
+      "uploadedAt": "2026-12-16T11:55:14.803Z",
+      "expiresAt": "2027-01-15T11:54:14.803Z"
     }
   }
 }

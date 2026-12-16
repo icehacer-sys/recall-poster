@@ -22,19 +22,19 @@
   "durationSec": 66,
   "width": 1080,
   "height": 1920,
-  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case70-quinsy-v11/out/reel-case-70-semi-yt.mp4",
-    "bytes": 28677862,
-    "sha256": "93169adf97bf1ccb375d49b198afa59b76cd86e3ced49f19bb7957cc23335bef",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case70-quinsy-v11/out/reel-case-70-full-yt.mp4",
+    "bytes": 29033129,
+    "sha256": "8727ac7f38e5849d27757c47d382f03365944f07aff2e821700e6cadad112b0e",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/70-three-days-antibiotic/20261213T000237-reel-case-70-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/70-three-days-antibiotic/20261213T000237-reel-case-70-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzAtdGhyZWUtZGF5cy1hbnRpYmlvdGljLzIwMjYxMjEzVDAwMDIzNy1yZWVsLWNhc2UtNzAtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIwMTc4LCJleHAiOjE3OTk4ODQ5Nzh9.hyclZJbixtWBTEndH6wh3Fevh9XkGzYQZJT3KlLg2U4",
-      "videoBytes": 28677862,
-      "uploadedAt": "2026-12-13T00:02:56.675Z",
-      "expiresAt": "2027-01-14T00:01:56.675Z"
+      "videoPath": "youtube/70-three-days-antibiotic/20261216T115529-reel-case-70-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/70-three-days-antibiotic/20261216T115529-reel-case-70-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzAtdGhyZWUtZGF5cy1hbnRpYmlvdGljLzIwMjYxMjE2VDExNTUyOS1yZWVsLWNhc2UtNzAtZnVsbC15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMTQyLCJleHAiOjE4MDAwMTQxNDJ9.w0jnQPWg_sYPCfkJeYNcn4OWXaPCLFR7fQokVWv0ge4",
+      "videoBytes": 29033129,
+      "uploadedAt": "2026-12-16T11:55:43.394Z",
+      "expiresAt": "2027-01-15T11:54:43.394Z"
     }
   }
 }

@@ -9,8 +9,8 @@
   "postAtCairo": "Sun 3 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 27121356,
-  "videoSha256": "ed8661bcb20f0d02",
+  "videoBytes": 27609731,
+  "videoSha256": "6ae6fbc69562a765",
   "draft": false,
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
@@ -24,12 +24,12 @@
   "note": "13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec).",
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "68-legs-then-chest/20261212T235806-reel-case-68-v11.mp4",
-    "coverPath": "68-legs-then-chest/20261212T235806-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261212T235806-reel-case-68-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxMlQyMzU4MDYtcmVlbC1jYXNlLTY4LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTE5OTA4LCJleHAiOjE3OTk3MTE5MDh9.VrJfOmpd6UmrLW0YuFbIvWnDf4AwDiyem8HiHdLJvp4",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261212T235806-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxMlQyMzU4MDYtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzExOTkwOSwiZXhwIjoxNzk5NzExOTA5fQ.yzKV2iYuoPxR0Oxx2yB0GkRyfJAEfJgR5Y5ZPXUQ-Ak",
-    "videoBytes": 27121356,
-    "uploadedAt": "2026-12-12T23:58:28.677Z",
-    "expiresAt": "2027-01-11T23:57:28.677Z"
+    "videoPath": "68-legs-then-chest/20261216T115324-reel-case-68-v11.mp4",
+    "coverPath": "68-legs-then-chest/20261216T115324-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261216T115324-reel-case-68-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxNlQxMTUzMjQtcmVlbC1jYXNlLTY4LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMDE3LCJleHAiOjE4MDAwMTQwMTd9.wGn3aLBQ_GOqtphwncBrD-_MgPTJfhYG_RXjtbePvt8",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261216T115324-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxNlQxMTUzMjQtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMjAxOSwiZXhwIjoxODAwMDE0MDE5fQ.Up6KEd8bxWnLb35RxtAn0gf_kbEtyrM7MTydgDs-YEk",
+    "videoBytes": 27609731,
+    "uploadedAt": "2026-12-16T11:53:40.360Z",
+    "expiresAt": "2027-01-15T11:52:40.360Z"
   }
 }

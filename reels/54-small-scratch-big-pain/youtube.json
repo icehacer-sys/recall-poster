@@ -22,19 +22,19 @@
   "durationSec": 75,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
+  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case54-necrotising-fasciitis-v11/out/reel-case-54-semi-yt.mp4",
-    "bytes": 36227205,
-    "sha256": "3ec6d87b65d13b346a09b218302c6f458e50f147219e5e6878b0c87abf29b8d6",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case54-necrotising-fasciitis-v11/out/reel-case-54-full-yt.mp4",
+    "bytes": 36166992,
+    "sha256": "7e17c7d3036d3e6374a8e70e03bfe6cb26ee24d6fc72a630fda8d41b0e91d6b6",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/54-small-scratch-big-pain/20261213T010236-reel-case-54-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/54-small-scratch-big-pain/20261213T010236-reel-case-54-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTQtc21hbGwtc2NyYXRjaC1iaWctcGFpbi8yMDI2MTIxM1QwMTAyMzYtcmVlbC1jYXNlLTU0LXNlbWkteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyMzc5MCwiZXhwIjoxNzk5MTk3MzkwfQ.-ji2kqXudzquv_Ah_h9yUJ9mX-NU0bmcEh0yyVUa6Lw",
-      "videoBytes": 36227205,
-      "uploadedAt": "2026-12-13T01:03:08.707Z",
-      "expiresAt": "2027-01-06T01:02:08.707Z"
+      "videoPath": "youtube/54-small-scratch-big-pain/20261216T114832-reel-case-54-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/54-small-scratch-big-pain/20261216T114832-reel-case-54-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTQtc21hbGwtc2NyYXRjaC1iaWctcGFpbi8yMDI2MTIxNlQxMTQ4MzItcmVlbC1jYXNlLTU0LWZ1bGwteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTcyOCwiZXhwIjoxODAwMDEzNzI4fQ.x3uj-Q6jfG5IMOB1VyDM-Y3Ak_BdqG6htdNxOHXwEyA",
+      "videoBytes": 36166992,
+      "uploadedAt": "2026-12-16T11:48:49.685Z",
+      "expiresAt": "2027-01-15T11:47:49.685Z"
     }
   }
 }

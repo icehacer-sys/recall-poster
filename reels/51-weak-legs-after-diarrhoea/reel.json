@@ -10,8 +10,8 @@
   "postAtCairo": "Thu 17 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 34878850,
-  "videoSha256": "10a5cf368b57cc19",
+  "videoBytes": 34933539,
+  "videoSha256": "ab5fcaff9c2a7621",
   "draft": false,
   "note": "2 Dec 2026: queued (owner: yes queu). First comment written short by hand from the vetted pinned-comment.txt: no tashkeel, no study line. Pin it by hand. 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data).",
   "poll": {
@@ -25,12 +25,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "51-weak-legs-after-diarrhoea/20261213T011047-reel-case-51-v11.mp4",
-    "coverPath": "51-weak-legs-after-diarrhoea/20261213T011047-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/51-weak-legs-after-diarrhoea/20261213T011047-reel-case-51-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUxLXdlYWstbGVncy1hZnRlci1kaWFycmhvZWEvMjAyNjEyMTNUMDExMDQ3LXJlZWwtY2FzZS01MS12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzEyNDI5NCwiZXhwIjoxNzk4ODUyMjk0fQ.okgXdlHmg31PwRhTYbi9pouduVLbVp3iQpLy__xS71U",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/51-weak-legs-after-diarrhoea/20261213T011047-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUxLXdlYWstbGVncy1hZnRlci1kaWFycmhvZWEvMjAyNjEyMTNUMDExMDQ3LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjQyOTUsImV4cCI6MTc5ODg1MjI5NX0.GNIFXZIiN9EIs0koZTE5tKGP4e3LTgIqxOhRTMHXHd4",
-    "videoBytes": 34878850,
-    "uploadedAt": "2026-12-13T01:11:37.294Z",
-    "expiresAt": "2027-01-02T01:10:37.294Z"
+    "videoPath": "51-weak-legs-after-diarrhoea/20261216T114157-reel-case-51-v11.mp4",
+    "coverPath": "51-weak-legs-after-diarrhoea/20261216T114157-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/51-weak-legs-after-diarrhoea/20261216T114157-reel-case-51-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUxLXdlYWstbGVncy1hZnRlci1kaWFycmhvZWEvMjAyNjEyMTZUMTE0MTU3LXJlZWwtY2FzZS01MS12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTMzNSwiZXhwIjoxODAwMDEzMzM1fQ.vNUrPoBS0_9s3pV2zRFRev_B7vS4T5fp0Jt1TjvZojU",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/51-weak-legs-after-diarrhoea/20261216T114157-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzUxLXdlYWstbGVncy1hZnRlci1kaWFycmhvZWEvMjAyNjEyMTZUMTE0MTU3LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjEzMzYsImV4cCI6MTgwMDAxMzMzNn0.2I0atBcB17iKeEMri94MMPVKYXjsvIwvRk5mrtgxKOE",
+    "videoBytes": 34933539,
+    "uploadedAt": "2026-12-16T11:42:17.947Z",
+    "expiresAt": "2027-01-15T11:41:17.947Z"
   }
 }

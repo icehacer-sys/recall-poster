@@ -9,8 +9,8 @@
   "postAtCairo": "Sat 26 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 34824054,
-  "videoSha256": "6ce9f526eebbd491",
+  "videoBytes": 34824589,
+  "videoSha256": "7aa2a3a9cef169a8",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "60-he-wont-step-on-his-leg/20261213T011247-reel-case-60-v11.mp4",
-    "coverPath": "60-he-wont-step-on-his-leg/20261213T011247-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261213T011247-reel-case-60-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjEzVDAxMTI0Ny1yZWVsLWNhc2UtNjAtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjQzOTMsImV4cCI6MTc5ODg1MjM5M30.YF7cO-xurrfGG9WbjIoKo4tA180fBey7qmnPglTB16E",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261213T011247-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjEzVDAxMTI0Ny1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTI0Mzk0LCJleHAiOjE3OTg4NTIzOTR9.5H4Lzdy2XFVZtWRrHZJ8WatDR_1NLgt2a5-lhYbXk6U",
-    "videoBytes": 34824054,
-    "uploadedAt": "2026-12-13T01:13:13.491Z",
-    "expiresAt": "2027-01-02T01:12:13.491Z"
+    "videoPath": "60-he-wont-step-on-his-leg/20261216T114510-reel-case-60-v11.mp4",
+    "coverPath": "60-he-wont-step-on-his-leg/20261216T114510-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261216T114510-reel-case-60-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjE2VDExNDUxMC1yZWVsLWNhc2UtNjAtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE1MjYsImV4cCI6MTgwMDAxMzUyNn0.aAe5gh-Y38s6Kk9gJNl4fWZ1_v1Nn__LGmTw5TMuvNw",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261216T114510-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjE2VDExNDUxMC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIxNTI3LCJleHAiOjE4MDAwMTM1Mjd9.uvV6CQ72jJMcfOBf_sQxN742bq7OyJ7dxi819aRJx64",
+    "videoBytes": 34824589,
+    "uploadedAt": "2026-12-16T11:45:29.225Z",
+    "expiresAt": "2027-01-15T11:44:29.225Z"
   }
 }

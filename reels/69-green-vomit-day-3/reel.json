@@ -9,8 +9,8 @@
   "postAtCairo": "Mon 4 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 28160905,
-  "videoSha256": "81cc01507b832a01",
+  "videoBytes": 29969385,
+  "videoSha256": "cc2cb231b305dba7",
   "draft": false,
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
@@ -24,12 +24,12 @@
   "note": "13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec).",
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "69-green-vomit-day-3/20261212T235828-reel-case-69-v11.mp4",
-    "coverPath": "69-green-vomit-day-3/20261212T235828-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/69-green-vomit-day-3/20261212T235828-reel-case-69-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY5LWdyZWVuLXZvbWl0LWRheS0zLzIwMjYxMjEyVDIzNTgyOC1yZWVsLWNhc2UtNjktdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMTk5NDQsImV4cCI6MTc5OTcxMTk0NH0.9DJ7esyVVV3v99hsrXCZXuH1_yDUDN4-ntLQwNmEE-k",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/69-green-vomit-day-3/20261212T235828-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY5LWdyZWVuLXZvbWl0LWRheS0zLzIwMjYxMjEyVDIzNTgyOC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTE5OTQ2LCJleHAiOjE3OTk3MTE5NDZ9.YZuLQ-uqOEZ9ngzr0CpMVOCx3jsIZvEErTCWEvVOKQE",
-    "videoBytes": 28160905,
-    "uploadedAt": "2026-12-12T23:59:05.986Z",
-    "expiresAt": "2027-01-11T23:58:05.986Z"
+    "videoPath": "69-green-vomit-day-3/20261216T114710-reel-case-69-v11.mp4",
+    "coverPath": "69-green-vomit-day-3/20261216T114710-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/69-green-vomit-day-3/20261216T114710-reel-case-69-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY5LWdyZWVuLXZvbWl0LWRheS0zLzIwMjYxMjE2VDExNDcxMC1yZWVsLWNhc2UtNjktdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE2NDMsImV4cCI6MTgwMDAxMzY0M30.qYwNoKxn_WLYJ_HA0M_dfhb1pRcrrfRQVLBfL5nf-OE",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/69-green-vomit-day-3/20261216T114710-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY5LWdyZWVuLXZvbWl0LWRheS0zLzIwMjYxMjE2VDExNDcxMC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIxNjQ0LCJleHAiOjE4MDAwMTM2NDR9.OpSpJwydVhxMdSIima8NssD2S5XzvaxFkxuSq3SlPLQ",
+    "videoBytes": 29969385,
+    "uploadedAt": "2026-12-16T11:47:25.549Z",
+    "expiresAt": "2027-01-15T11:46:25.549Z"
   }
 }

@@ -22,19 +22,19 @@
   "durationSec": 64,
   "width": 1080,
   "height": 1920,
-  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md.",
+  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case71-myxoedema-coma-v11/out/reel-case-71-semi-yt.mp4",
-    "bytes": 29510577,
-    "sha256": "fa8c9d02d36d8bc41cef7b968e4eae5d2d053f9edc859f33de8884ad93394d45",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case71-myxoedema-coma-v11/out/reel-case-71-full-yt.mp4",
+    "bytes": 29461616,
+    "sha256": "f371a446bf08f92d3d2090db5722a41e0c758304cbf8c0ba46c205f1dc689e0e",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/71-cold-grandma/20261213T000256-reel-case-71-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/71-cold-grandma/20261213T000256-reel-case-71-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzEtY29sZC1ncmFuZG1hLzIwMjYxMjEzVDAwMDI1Ni1yZWVsLWNhc2UtNzEtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIwMTkzLCJleHAiOjE3OTk4ODQ5OTN9.39Lmm7Im_en0Tl-Dz_u_QqLzJm9cymyxLf5GnQK4mDI",
-      "videoBytes": 29510577,
-      "uploadedAt": "2026-12-13T00:03:12.549Z",
-      "expiresAt": "2027-01-14T00:02:12.549Z"
+      "videoPath": "youtube/71-cold-grandma/20261216T115543-reel-case-71-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/71-cold-grandma/20261216T115543-reel-case-71-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzEtY29sZC1ncmFuZG1hLzIwMjYxMjE2VDExNTU0My1yZWVsLWNhc2UtNzEtZnVsbC15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMTU2LCJleHAiOjE4MDAwMTQxNTZ9.otFE-WeF2G85MrnRSw40EWFoi3MGO3UDdjfPpsArjbU",
+      "videoBytes": 29461616,
+      "uploadedAt": "2026-12-16T11:55:56.780Z",
+      "expiresAt": "2027-01-15T11:54:56.780Z"
     }
   }
 }

@@ -9,8 +9,8 @@
   "postAtCairo": "Fri 1 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 33212782,
-  "videoSha256": "78177268305ac1d5",
+  "videoBytes": 34460852,
+  "videoSha256": "79620dbe45a5e50c",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec).",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "66-asthma-or-aspirin/20261213T005435-reel-case-66-v11.mp4",
-    "coverPath": "66-asthma-or-aspirin/20261213T005435-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261213T005435-reel-case-66-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjEzVDAwNTQzNS1yZWVsLWNhc2UtNjYtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTcxMjMzMDUsImV4cCI6MTc5ODg1MTMwNX0.GMK5y2eAJfFg6y_OQXd1dfoJK3ghQVEkNY-DW3nJxJs",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261213T005435-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjEzVDAwNTQzNS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzMzA2LCJleHAiOjE3OTg4NTEzMDZ9.0ZKd4W1muvLbkM8LHBaxM3E5HBVE7Eezy5W_QpSwcJ4",
-    "videoBytes": 33212782,
-    "uploadedAt": "2026-12-13T00:55:05.626Z",
-    "expiresAt": "2027-01-02T00:54:05.626Z"
+    "videoPath": "66-asthma-or-aspirin/20261216T115242-reel-case-66-v11.mp4",
+    "coverPath": "66-asthma-or-aspirin/20261216T115242-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261216T115242-reel-case-66-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE2VDExNTI0Mi1yZWVsLWNhc2UtNjYtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE5ODUsImV4cCI6MTgwMDAxMzk4NX0.t7p6RD6VPL4wQktExQ1kNtZx5nM48V_XZ_-3RrOj-fY",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261216T115242-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE2VDExNTI0Mi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIxOTg2LCJleHAiOjE4MDAwMTM5ODZ9.JXHIFJR3YPdAI5Ns8-izXTj2O4vVQmNVwJP4_sfZgDY",
+    "videoBytes": 34460852,
+    "uploadedAt": "2026-12-16T11:53:07.489Z",
+    "expiresAt": "2027-01-15T11:52:07.489Z"
   }
 }
