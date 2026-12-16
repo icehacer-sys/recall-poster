@@ -1,0 +1,17 @@
+{
+  "//": "Type check for the Node-testable parts: npx tsc -p dm-webhook (from the repo root). index.ts is Deno-only and is left to deno check.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["supabase/functions/ig-dm-webhook/handler.ts", "supabase/functions/ig-dm-webhook/campaigns.ts", "test/**/*.ts"]
+}

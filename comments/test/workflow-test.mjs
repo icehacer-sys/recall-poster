@@ -121,6 +121,8 @@ check("the bot step gets IG_FB_USER_ID from a repository variable (like reels.ym
 check("the bot step gets IG_FB_GRAPH_BASE from a variable with the v25.0 default", /IG_FB_GRAPH_BASE: \$\{\{ vars\.IG_FB_GRAPH_BASE \|\| 'https:\/\/graph\.facebook\.com\/v25\.0' \}\}/.test(bot));
 check("the gate reads the Facebook Login secret and variable", /FB_TOKEN: \$\{\{ secrets\.IG_FB_ACCESS_TOKEN \}\}/.test(ig) && /FB_ID: \$\{\{ vars\.IG_FB_USER_ID \}\}/.test(ig));
 check("every bot step gets the DM token, switch, and code line (dmflow.ts)", (ig.match(/IG_FB_DM_TOKEN: \$\{\{ secrets\.IG_FB_DM_TOKEN \}\}\n\s+BOT_DM_FLOW: \$\{\{ vars\.BOT_DM_FLOW \}\}\n\s+BOT_DM_CODE_LINE: \$\{\{ vars\.BOT_DM_CODE_LINE \}\}/g) ?? []).length === 7);
+check("every bot step gets the DM route, engine URL, and engine key (dmflow.ts BOT_DM_ROUTE)", (ig.match(/BOT_DM_CODE_LINE: \$\{\{ vars\.BOT_DM_CODE_LINE \}\}\n\s+BOT_DM_ROUTE: \$\{\{ vars\.BOT_DM_ROUTE \}\}\n\s+ENGINE_URL: \$\{\{ vars\.ENGINE_URL \}\}\n\s+ENGINE_TRIGGER_KEY: \$\{\{ secrets\.ENGINE_TRIGGER_KEY \}\}/g) ?? []).length === 7);
+check("the engine key is never echoed", !/echo[^\n]*ENGINE_TRIGGER_KEY/.test(ig));
 check("the DM token is never echoed", !/echo[^\n]*IG_FB_DM_TOKEN/.test(ig));
 check("no Facebook secret is echoed", !/echo[^\n]*(\$FB_TOKEN|\$\{FB_TOKEN\}|secrets\.IG_FB)/.test(ig));
 

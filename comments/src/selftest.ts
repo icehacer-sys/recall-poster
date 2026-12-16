@@ -5,6 +5,7 @@ import { cleanReply, punctuationLeft } from "./clean";
 import { detectLang, medicalReplyGate, normalizeComment, personalSignalWithoutStudy, reelTerms, ruleCheck } from "./rules";
 import { sanitize, offlineDecide } from "./reply";
 import { dmKeywordIn } from "./keywords";
+import { readFileSync } from "node:fs";
 import { config, hourInWindows, withinActiveWindows } from "./config";
 
 let fails = 0;
@@ -436,9 +437,21 @@ check("offline: exact answer gets a fixed confirmation", o1.decision === "reply"
 const o2 = offlineDecide(hypo, "EEG first", "en", 0);
 check("offline: anything else is skipped", o2.decision === "skip");
 
-// ---- DM keywords (16 Dec 2026): a bare keyword is left to the DM tool, a sentence with the word is not
-for (const t of ["clinical", "Clinical!!", "  CLINICAL 🔥", "#clinical", "كلينيكال", "clinicals"]) check(`dm keyword: "${t}" is left to the DM tool`, dmKeywordIn(t) !== null);
-for (const t of ["clinical diagnosis first", "is it clinical or lab?", "B", "😂", ""]) check(`dm keyword: "${t}" stays a normal comment`, dmKeywordIn(t) === null);
+// ---- DM keywords (16 Dec 2026): a bare keyword is left to the DM tool, a sentence with the word is not.
+// The cases are shared with the engine matcher (dm-webhook/test/campaigns-test.ts runs the same file).
+{
+  const cases = JSON.parse(readFileSync(new URL("../../dm-webhook/test/keyword-cases.json", import.meta.url), "utf8")) as { match: string[]; no_match: string[] };
+  for (const t of cases.match) check(`dm keyword: "${t}" is left to the DM tool`, dmKeywordIn(t) !== null);
+  for (const t of cases.no_match) check(`dm keyword: "${t}" stays a normal comment`, dmKeywordIn(t) === null);
+  check("dm keyword: a typo returns the campaign keyword the engine knows", dmKeywordIn("clincal") === "clinical" && dmKeywordIn("كلنكال") === "كلنكال" && dmKeywordIn("send me the link clinical please") === "clinical");
+  const saved = process.env.BOT_DM_KEYWORDS;
+  process.env.BOT_DM_KEYWORDS = "";
+  check("dm keyword: an empty BOT_DM_KEYWORDS turns the skip off", dmKeywordIn("clinical") === null);
+  process.env.BOT_DM_KEYWORDS = "osce";
+  check("dm keyword: BOT_DM_KEYWORDS replaces the list (a 4-letter keyword gets no typo match)", dmKeywordIn("osce") === "osce" && dmKeywordIn("osc") === null && dmKeywordIn("clinical") === null);
+  if (saved === undefined) delete process.env.BOT_DM_KEYWORDS;
+  else process.env.BOT_DM_KEYWORDS = saved;
+}
 
 console.log(fails ? `\n${fails} check(s) FAILED` : "\nall checks passed");
 process.exitCode = fails ? 1 : 0;

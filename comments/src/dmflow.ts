@@ -7,11 +7,22 @@
 // and a question that invites a reply the owner answers by hand (with his voice note). Then a short public
 // reply goes under the comment, only after the DM went out.
 //
+// BOT_DM_ROUTE picks who sends (dm-webhook/SPEC.md, "one sender"). "direct" is the default for any value but
+// "engine" and keeps everything above unchanged. "engine" sends nothing from here: each keyword comment is POSTed to
+// ${ENGINE_URL}/trigger with the header x-engine-key (ENGINE_TRIGGER_KEY, a narrow secret that can only create
+// triggers). The engine dedupes, caps, sends the private and public replies, and tracks the click. A 2xx marks
+// the comment handled. The answers no_campaign, failed, and expired are the exception: they go to the owner list
+// like a 400 (the engine refused it for good). Anything else (a wrong key, the engine off, a token fault, or an outage) stops
+// the pass and the comment is retried next run. No username or comment text is sent: only an HMAC of the username
+// (keyed with ENGINE_TRIGGER_KEY) for the engine's opt-out and person dedupe, and the post's shortcode.
+// The engine route needs ENGINE_URL (https) and ENGINE_TRIGGER_KEY in place of IG_FB_DM_TOKEN.
+//
 // Off unless BOT_DM_FLOW=on and IG_FB_DM_TOKEN is set (a Facebook Login token with instagram_manage_messages
 // and pages_messaging; the comment-reading token stays IG_FB_ACCESS_TOKEN). The public run log never shows
 // usernames or comment text. One DM per comment and one per person per post. Caps: BOT_DM_RUN_CAP (60) and
 // BOT_DM_DAILY_CAP (300); Meta's own limit is 750 private replies an hour.
 
+import { createHmac } from "node:crypto";
 import type { IgComment, IgMedia } from "./instagram";
 import { dmKeywordIn } from "./keywords";
 import type { State } from "./state";
@@ -24,8 +35,27 @@ const num = (name: string, fallback: number) => {
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
 };
 
+export function dmRoute(): "direct" | "engine" {
+  return env("BOT_DM_ROUTE").toLowerCase() === "engine" ? "engine" : "direct";
+}
+
+const engineUrl = () => env("ENGINE_URL").replace(/\/+$/, "");
+
+/** Why BOT_DM_ROUTE=engine cannot run (names only, never values). Null when it can. */
+export function engineProblem(): string | null {
+  const missing = [!engineUrl().startsWith("https://") && "ENGINE_URL (an https URL)", !env("ENGINE_TRIGGER_KEY") && "ENGINE_TRIGGER_KEY"].filter(Boolean);
+  return missing.length ? `${missing.join(" and ")} missing` : null;
+}
+
 export function dmFlowOn(): boolean {
-  return env("BOT_DM_FLOW").toLowerCase() === "on" && !!env("IG_FB_DM_TOKEN");
+  if (env("BOT_DM_FLOW").toLowerCase() !== "on") return false;
+  if (dmRoute() === "engine") {
+    const problem = engineProblem();
+    // Said out loud: a silent skip would leave keyword comments with no DM and no log line.
+    if (problem) console.error(`  ! dm: BOT_DM_ROUTE=engine but ${problem}. The DM flow is off this run.`);
+    return !problem;
+  }
+  return !!env("IG_FB_DM_TOKEN");
 }
 
 export function dmLink(): string {
@@ -38,7 +68,7 @@ export function buildDmText(): string {
     "أهلا 👋 شكرا إنك كتبت clinical",
     "ده لينك الـ clinical skills 👇",
     dmLink(),
-    "الـ Library كلها 7 أيام ببلاش من غير كارت",
+    "الـ Library كلها 7 أيام ببلاش من غير اشتراك",
   ];
   const code = env("BOT_DM_CODE_LINE");
   if (code) lines.push(code);
@@ -118,6 +148,111 @@ async function sendPrivateReply(commentId: string, text: string): Promise<SendRe
   return classifySendError(r.status, r.json.error);
 }
 
+// ---------------------------------------------------------------- engine route
+
+/**
+ * What the engine's /trigger gets: ids, the matched keyword, the comment time, the post's shortcode (for
+ * campaigns scoped by shortcode), and user_hash (an HMAC of the username, never the username). Never text.
+ */
+export interface TriggerBody {
+  comment_id: string;
+  media_id: string;
+  keyword: string;
+  comment_at?: string;
+  shortcode?: string;
+  user_hash?: string;
+}
+
+/** Same value as personHash() in dm-webhook/.../handler.ts: hex HMAC-SHA256 of the lower-case username, no @. */
+export function userHash(username: string, key = env("ENGINE_TRIGGER_KEY")): string | null {
+  const u = username.trim().replace(/^@/, "").toLowerCase();
+  return key && u ? createHmac("sha256", key).update(u).digest("hex") : null;
+}
+
+const shortcodeOf = (permalink?: string) => permalink?.match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]{5,40})/)?.[1] ?? null;
+
+/** Engine answers that mean "refused for good": the owner sends the link by hand. */
+const ENGINE_REFUSED: Record<string, string> = {
+  no_campaign: "no DM engine campaign matches this keyword on this post (campaigns.json and the bot's keywords differ)",
+  failed: "Meta refused the DM engine's private reply",
+  expired: "the comment was too old for a private reply when it reached the DM engine",
+};
+export type Forward = (body: TriggerBody) => Promise<{ status: number; json: Record<string, unknown> }>;
+
+const forwardToEngine: Forward = async (body) => {
+  const res = await fetch(`${engineUrl()}/trigger`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-engine-key": env("ENGINE_TRIGGER_KEY") },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  });
+  const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  return { status: res.status, json };
+};
+
+async function runEngineRoute(d: DmDeps): Promise<{ sent: number; planned: number; failed: number }> {
+  const forward = d.forward ?? forwardToEngine;
+  const runCap = num("BOT_DM_RUN_CAP", 60);
+  let sent = 0;
+  let planned = 0;
+  let failed = 0;
+  const tail = (id: string) => `…${id.slice(-6)}`;
+  for (const m of d.media) {
+    let comments: IgComment[];
+    try {
+      comments = await d.getComments(m.id);
+    } catch (e) {
+      console.error(`  ! dm: comments for media ${tail(m.id)}: ${(e as Error).message}`);
+      continue;
+    }
+    for (const c of dmCandidates(comments, m.id, d.me, d.state)) {
+      if (sent + planned >= runCap) {
+        console.log(`  dm: cap reached (${runCap} a run). The rest wait for the next run.`);
+        return { sent, planned, failed };
+      }
+      if (!d.posting) {
+        planned++;
+        console.log(`  dm (dry): would forward comment ${tail(c.id)} on media ${tail(m.id)} to the engine`);
+        continue;
+      }
+      let r: { status: number; json: Record<string, unknown> };
+      const hash = userHash(c.username ?? "");
+      const sc = shortcodeOf(m.permalink);
+      try {
+        r = await forward({ comment_id: c.id, media_id: m.id, keyword: dmKeywordIn(c.text ?? "") ?? "", ...(c.timestamp ? { comment_at: c.timestamp } : {}), ...(sc ? { shortcode: sc } : {}), ...(hash ? { user_hash: hash } : {}) });
+      } catch (e) {
+        console.error(`  ! dm: the engine is unreachable (${(e as Error).name}). Retried next run.`);
+        return { sent, planned, failed };
+      }
+      const answer = String(r.json.status ?? "");
+      if (r.status >= 200 && r.status < 300 && ENGINE_REFUSED[answer]) {
+        failed++;
+        d.state.markDm(c.id, `${m.id}|${c.username}`, false);
+        d.state.addReview({ at: new Date().toISOString(), reel: "dm-flow", mediaId: m.id, commentId: c.id, username: c.username ?? "", text: c.text ?? "", category: "dm_failed", reason: `${ENGINE_REFUSED[answer]}. Send the link by hand.` });
+        console.log(`  dm: the engine refused comment ${tail(c.id)} on media ${tail(m.id)} (${answer}): owner list`);
+        continue;
+      }
+      if (r.status >= 200 && r.status < 300) {
+        sent++;
+        d.state.markDm(c.id, `${m.id}|${c.username}`, false); // the engine counts its own sends
+        d.state.markHandled(c.id);
+        console.log(`  dm: forwarded comment ${tail(c.id)} on media ${tail(m.id)} to the engine: ${String(r.json.status ?? "ok").slice(0, 20)}`);
+        continue;
+      }
+      if (r.status === 400) {
+        failed++;
+        d.state.markDm(c.id, `${m.id}|${c.username}`, false);
+        d.state.addReview({ at: new Date().toISOString(), reel: "dm-flow", mediaId: m.id, commentId: c.id, username: c.username ?? "", text: c.text ?? "", category: "dm_failed", reason: "the DM engine refused this comment (HTTP 400). Send the link by hand." });
+        continue;
+      }
+      const why = r.status === 401 ? " (check ENGINE_TRIGGER_KEY)" : r.status === 503 ? (r.json.status === "paused" ? " (the engine's Page token or a permission is broken)" : " (engine off)") : "";
+      console.error(`  ! dm: the engine answered HTTP ${r.status}${why}. Retried next run.`);
+      return { sent, planned, failed };
+    }
+  }
+  return { sent, planned, failed };
+}
+
 // ---------------------------------------------------------------- the pass
 
 export interface DmDeps {
@@ -128,9 +263,11 @@ export interface DmDeps {
   getComments: (mediaId: string) => Promise<IgComment[]>;
   replyToComment: (commentId: string, text: string) => Promise<unknown>;
   send?: (commentId: string, text: string) => Promise<SendResult>;
+  forward?: Forward;
 }
 
 export async function runDmFlow(d: DmDeps): Promise<{ sent: number; planned: number; failed: number }> {
+  if (dmRoute() === "engine") return runEngineRoute(d);
   const send = d.send ?? sendPrivateReply;
   const runCap = num("BOT_DM_RUN_CAP", 60);
   const dayCap = num("BOT_DM_DAILY_CAP", 300);

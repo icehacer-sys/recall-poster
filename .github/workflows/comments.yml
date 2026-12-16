@@ -192,6 +192,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -305,6 +308,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -344,6 +350,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -383,6 +392,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -422,6 +434,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -461,6 +476,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
@@ -500,6 +518,9 @@ jobs:
           IG_FB_DM_TOKEN: ${{ secrets.IG_FB_DM_TOKEN }}
           BOT_DM_FLOW: ${{ vars.BOT_DM_FLOW }}
           BOT_DM_CODE_LINE: ${{ vars.BOT_DM_CODE_LINE }}
+          BOT_DM_ROUTE: ${{ vars.BOT_DM_ROUTE }}
+          ENGINE_URL: ${{ vars.ENGINE_URL }}
+          ENGINE_TRIGGER_KEY: ${{ secrets.ENGINE_TRIGGER_KEY }}
           IG_FB_USER_ID: ${{ vars.IG_FB_USER_ID }}
           IG_FB_GRAPH_BASE: ${{ vars.IG_FB_GRAPH_BASE || 'https://graph.facebook.com/v25.0' }}
           CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}

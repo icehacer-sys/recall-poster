@@ -1,0 +1,55 @@
+{
+  "_note": "Validated at load and in test/campaigns-test.ts (SPEC.md section 2). Texts approved by the owner on 16 Dec 2026. In every message {link} becomes link.display (a clean link: DMs never carry the tracked /go link). Mode gate since 17 Dec 2026 (live test passed: follow check works on Standard Access).",
+  "campaigns": [
+    {
+      "id": "clinical",
+      "active": true,
+      "keywords": [
+        "clinical",
+        "clinicals",
+        "كلينيكال",
+        "كلينكال",
+        "كلينيكل",
+        "كلينكل",
+        "كلنيكال",
+        "كلنكال"
+      ],
+      "match": "bare",
+      "scope": {
+        "media": "all"
+      },
+      "mode": "gate",
+      "public_replies": [
+        "بعتنالك على الخاص ولو مش لاقيها بص في طلبات الرسايل 💙",
+        "شوف الرسايل ولو مش ظاهرة هتلاقيها في طلبات الرسايل 💙",
+        "اللينك عندك في الرسايل ولو مش متابعنا هتلاقيه في طلبات الرسايل 💙"
+      ],
+      "private_reply": "أهلا 👋\nشكرا إنك كتبت clinical\nده لينك الـ clinical skills 👇\n{link}\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك\nولو مش متابعنا تابع @recallengine عشان توصلك حالة كل يوم الساعة 8 🔔\nوقولي إنت في سنة كام عشان أقولك تبدأ منين 💙",
+      "opener": {
+        "text": "أهلا 👋\nعايز لينك الـ clinical skills؟\nتابع @recallengine وابعتلي تم وهبعتهولك على طول",
+        "quick_reply": "تم ✅",
+        "style": "text"
+      },
+      "link": {
+        "url": "https://recallengine.app/clinical",
+        "display": "recallengine.app/clinical",
+        "button": "افتح الـ clinical",
+        "text": "تسلم 🙏\n\nاضغط على الزرار تحت وافتح الـ clinical skills\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك"
+      },
+      "voice_note_url": "https://www.recallengine.app/voice/welcome.m4a",
+      "followup": {
+        "delay_minutes": 180,
+        "text": "",
+        "only_if_not_clicked": true
+      },
+      "ask_year": false,
+      "texts": {
+        "follow_retry": "لسه مش ظاهرلي إنك متابع جرب تاني وابعتلي تم 🙂",
+        "soft_follow_ask": "ولو لسه مش متابعنا تابع @recallengine عشان توصلك حالة كل يوم الساعة 8",
+        "opt_out_confirm": "تمام مش هنبعتلك رسايل تاني 💙",
+        "year_question": "وقولي إنت في سنة كام؟ 💙"
+      },
+      "variants": []
+    }
+  ]
+}
