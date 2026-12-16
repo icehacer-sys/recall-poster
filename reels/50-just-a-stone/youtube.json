@@ -22,19 +22,19 @@
   "durationSec": 74,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed.",
+  "note": "12 Dec 2026 owner: \"Approve all 10\" (cases 41 to 47 and 49 to 51). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case50-infected-kidney-v11/out/reel-case-50-semi-yt.mp4",
-    "bytes": 30015571,
-    "sha256": "b86f9c71bdde0c1947ec1e5da1f0748dd0556974cd8971625af89cda3132fa46",
+    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case50-infected-kidney-v11/out/reel-case-50-full-yt.mp4",
+    "bytes": 33042942,
+    "sha256": "2770b3831c4f4185216f1dec594d1ff8e57a22594a504b7b2d22dec01c8c9391",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/50-just-a-stone/20261213T010214-reel-case-50-semi-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/50-just-a-stone/20261213T010214-reel-case-50-semi-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTAtanVzdC1hLXN0b25lLzIwMjYxMjEzVDAxMDIxNC1yZWVsLWNhc2UtNTAtc2VtaS15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3MTIzNzU3LCJleHAiOjE3OTkxOTczNTd9.PMGiaMrpJUth3cVdO--50j99bVxvUVjUEUzprBaYGl4",
-      "videoBytes": 30015571,
-      "uploadedAt": "2026-12-13T01:02:36.332Z",
-      "expiresAt": "2027-01-06T01:01:36.332Z"
+      "videoPath": "youtube/50-just-a-stone/20261216T112353-reel-case-50-full-yt.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/50-just-a-stone/20261216T112353-reel-case-50-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTAtanVzdC1hLXN0b25lLzIwMjYxMjE2VDExMjM1My1yZWVsLWNhc2UtNTAtZnVsbC15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIwMjQ3LCJleHAiOjE3OTkxNDgyNDd9.qzaPrFBjhx6gp5GDx1O7qisXBKNGFwW2r-RAWi6kI88",
+      "videoBytes": 33042942,
+      "uploadedAt": "2026-12-16T11:24:08.587Z",
+      "expiresAt": "2027-01-05T11:23:08.587Z"
     }
   }
 }
