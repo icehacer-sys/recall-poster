@@ -1,5 +1,5 @@
 {
-  "_note": "Validated at load and in test/campaigns-test.ts (SPEC.md section 2). Texts approved by the owner on 16 Dec 2026. In every message {link} becomes link.display (a clean link: DMs never carry the tracked /go link). Mode gate since 17 Dec 2026 (live test passed: follow check works on Standard Access).",
+  "_note": "Validated at load and in test/campaigns-test.ts (SPEC.md section 2). Texts approved by the owner on 16 Dec 2026. In every message {link} becomes link.display (a clean link: DMs never carry the tracked /go link). Mode gate since 17 Dec 2026 (live test passed: follow check works on Standard Access). Second campaign 30k (Easter egg, owner-approved 17 Dec 2026) stays active:false until posting day, when the discount code exists. Higher priority wins when one comment names two keywords (SPEC.md section 2).",
   "campaigns": [
     {
       "id": "clinical",
@@ -41,6 +41,57 @@
         "delay_minutes": 180,
         "text": "",
         "only_if_not_clicked": true
+      },
+      "ask_year": false,
+      "texts": {
+        "follow_retry": "لسه مش ظاهرلي إنك متابع جرب تاني وابعتلي تم 🙂",
+        "soft_follow_ask": "ولو لسه مش متابعنا تابع @recallengine عشان توصلك حالة كل يوم الساعة 8",
+        "opt_out_confirm": "تمام مش هنبعتلك رسايل تاني 💙",
+        "year_question": "وقولي إنت في سنة كام؟ 💙"
+      },
+      "variants": []
+    },
+    {
+      "id": "30k",
+      "active": false,
+      "priority": 10,
+      "keywords": [
+        "30k",
+        "30ك"
+      ],
+      "match": "bare",
+      "scope": {
+        "media": "all"
+      },
+      "mode": "gate",
+      "public_replies": [
+        "عينك حلوة وبعتنالك على الخاص 👀",
+        "خدت بالك من الورقة وبعتنالك على الخاص 👀",
+        "شوف رسايلك في حاجة مستنياك 👀"
+      ],
+      "private_reply": "مبروك 🎉\nده كود 30K بخصم 30% على أي اشتراك\n{link}\nوالكود شغال 3 أيام بس",
+      "opener": {
+        "text": "عينك حلوة 👀\nلو عايز الهدية تابع @recallengine وابعتلي تم وهبعتهالك على طول",
+        "quick_reply": "تم ✅",
+        "style": "text"
+      },
+      "link": {
+        "url": "https://recallengine.app/pricing",
+        "display": "recallengine.app/pricing",
+        "button": "افتح الاشتراكات",
+        "text": "مبروك 🎉\nده كود 30K بخصم 30% على أي اشتراك\nوالكود شغال 3 أيام بس",
+        "extra_buttons": [
+          {
+            "title": "افتح الـ clinical",
+            "url": "https://recallengine.app/clinical"
+          }
+        ]
+      },
+      "voice_note_url": "https://www.recallengine.app/voice/welcome.m4a",
+      "followup": {
+        "delay_minutes": 180,
+        "text": "الكود لسه شغال ومتبقيلك يومين ⏳",
+        "only_if_not_clicked": false
       },
       "ask_year": false,
       "texts": {

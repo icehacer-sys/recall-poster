@@ -12,6 +12,7 @@ import {
   keywordMatches,
   linkButtons,
   loadCampaigns,
+  extraLinkDisplays,
   matchComment,
   matchDm,
   matchKeyword,
@@ -28,6 +29,11 @@ function check(name: string, ok: boolean, detail = ""): void {
   else fails++;
   console.log(`${ok ? "ok  " : "FAIL"} ${name}${!ok && detail ? `  (${detail})` : ""}`);
 }
+/** A campaign built from the clinical seed with its own id, keyword, scope, and priority (for the priority tests). */
+function campaignRaw(id: string, keywords: string[], media: "all" | string[], priority: number): Record<string, any> {
+  const c = (seedCampaigns() as { campaigns: Record<string, any>[] }).campaigns[0];
+  return { ...structuredClone(c), id, keywords, scope: { media }, priority };
+}
 const errorsOf = (raw: unknown) => loadCampaigns(raw).errors;
 const rejects = (name: string, patch: (c: Record<string, any>) => void, needle: string) => {
   const errs = errorsOf(campaignWith(patch));
@@ -39,7 +45,11 @@ const rejects = (name: string, patch: (c: Record<string, any>) => void, needle: 
 const seed = loadCampaigns(JSON.parse(readFileSync(new URL("../campaigns.json", import.meta.url), "utf8")));
 check("campaigns.json loads with no errors", seed.errors.length === 0, JSON.stringify(seed.errors));
 const clinical = seed.campaigns[0];
-check("the seed is the one campaign 'clinical' in gate mode", seed.campaigns.length === 1 && clinical?.id === "clinical" && clinical.mode === "gate" && clinical.active);
+const k30 = seed.campaigns[1];
+check("the seed has two campaigns: clinical (gate, active) and 30k (gate, inactive, priority 10)", seed.campaigns.length === 2 && clinical?.id === "clinical" && clinical.mode === "gate" && clinical.active && clinical.priority === 0 && k30?.id === "30k" && k30.mode === "gate" && !k30.active && k30.priority === 10);
+check("the 30k seed: scope all, bare match, keywords 30k and 30ك, voice note as clinical", k30.scope.media === "all" && k30.match === "bare" && k30.keywords.join() === "30k,30ك" && k30.voice_note_url === clinical.voice_note_url && k30.texts.follow_retry === clinical.texts.follow_retry);
+check("the 30k seed texts are the owner's approved lines (17 Dec 2026)", k30.public_replies.join("|") === "عينك حلوة وبعتنالك على الخاص 👀|خدت بالك من الورقة وبعتنالك على الخاص 👀|شوف رسايلك في حاجة مستنياك 👀" && k30.opener.text === "عينك حلوة 👀\nلو عايز الهدية تابع @recallengine وابعتلي تم وهبعتهالك على طول" && k30.opener.quick_reply === "تم ✅" && k30.opener.style === "text" && k30.link.text === "مبروك 🎉\nده كود 30K بخصم 30% على أي اشتراك\nوالكود شغال 3 أيام بس" && k30.followup.delay_minutes === 180 && k30.followup.text === "الكود لسه شغال ومتبقيلك يومين ⏳" && k30.followup.only_if_not_clicked === false);
+check("the 30k seed buttons: pricing, then clinical (two in all)", linkButtons(k30, k30.link.url).map((b) => `${b.title}|${b.url}`).join() === "افتح الاشتراكات|https://recallengine.app/pricing,افتح الـ clinical|https://recallengine.app/clinical" && extraLinkDisplays(k30).join() === "recallengine.app/clinical");
 check("the seed DM holds {link} once in place of the URL", clinical.private_reply.split("{link}").length === 2 && clinical.private_reply.includes("شكرا إنك كتبت clinical") && clinical.private_reply.includes("في سنة كام") && !clinical.private_reply.includes("http"));
 check("the seed link is recallengine.app/clinical and shows without the scheme", clinical.link.url === "https://recallengine.app/clinical" && clinical.link.display === "recallengine.app/clinical");
 check("the seed quick reply and the follow retry ask for «تم»", clinical.opener.quick_reply === "تم ✅" && clinical.texts.follow_retry === "لسه مش ظاهرلي إنك متابع جرب تاني وابعتلي تم 🙂");
@@ -104,8 +114,20 @@ check("a shortcode-scoped campaign matches the bot's forward only with that shor
   return matchKeyword(sc, "clinical", "1790000000000001", "DEx1y2z3abc")?.id === "clinical" && matchKeyword(sc, "clinical", "1790000000000001") === null;
 })());
 check("at most 2 buttons: the link template has one", linkButtons(clinical, "https://x.example").length === 1 && MAX_BUTTONS === 2);
+rejects("three buttons are rejected (link.extra_buttons plus the main one)", (c) => (c.link.extra_buttons = [{ title: "أ", url: "https://x.example/a" }, { title: "ب", url: "https://x.example/b" }]), "at most 2");
+rejects("an extra button title over 20 characters is rejected", (c) => (c.link.extra_buttons = [{ title: "افتح الـ clinical skills", url: "https://x.example/a" }]), "20-character title limit");
+rejects("an extra button with a non-https url is rejected", (c) => (c.link.extra_buttons = [{ title: "أ", url: "http://x.example" }]), "https URL");
+rejects("an unknown key in an extra button is rejected", (c) => (c.link.extra_buttons = [{ title: "أ", url: "https://x.example/a", x: 1 }]), 'unknown key "x"');
+check("one extra button loads and the template carries both", (() => {
+  const c = loadCampaigns(campaignWith((x) => (x.link.extra_buttons = [{ title: "أ", url: "https://x.example/a" }]))).campaigns[0];
+  return !!c && linkButtons(c, c.link.url).length === 2;
+})());
+rejects("priority must be a whole number", (c) => (c.priority = 1.5), "priority");
+rejects("priority must not be text", (c) => (c.priority = "high"), "priority");
+check("priority is optional and defaults to 0", clinical.priority === 0 && loadCampaigns(campaignWith((c) => (c.priority = 3))).campaigns[0].priority === 3);
 check("notes keys starting with _ are allowed", errorsOf(campaignWith((c) => (c._why = "test"))).length === 0);
 const two = seedCampaigns() as { campaigns: Record<string, any>[] };
+two.campaigns.splice(1, 1); // only clinical, then a clone
 two.campaigns.push({ ...structuredClone(two.campaigns[0]), id: "clinical2" });
 check("two active campaigns claiming one keyword on the same posts are rejected", errorsOf(two).some((e) => e.includes("both claim")));
 two.campaigns[1].keywords = ["osce"];
@@ -143,6 +165,32 @@ const ab = loadCampaigns(campaignWith((c) => (c.variants = [{ id: "A", weight: 5
 const picks = Array.from({ length: 400 }, (_, i) => pickVariant(ab, `key${i}`)!.id);
 check("variants: stable for a key and split by weight", pickVariant(ab, "k1")!.id === pickVariant(ab, "k1")!.id && picks.filter((p) => p === "A").length > 150 && picks.filter((p) => p === "B").length > 150);
 check("no variants means none", pickVariant(clinical, "x") === null);
+
+// ---- the 30k campaign and two keywords in one comment (owner, 17 Dec 2026)
+const on = loadCampaigns(JSON.parse(readFileSync(new URL("../campaigns.json", import.meta.url), "utf8").replace('"id": "30k",\r\n      "active": false', '"id": "30k",\r\n      "active": true').replace('"id": "30k",\n      "active": false', '"id": "30k",\n      "active": true'))).campaigns;
+const on30 = on[1];
+check("the switched-on copy of the seed has 30k active", on.length === 2 && on30.active && on30.id === "30k", String(on30?.active));
+const id = (list: typeof on, s: string) => matchComment(list, s, "123456")?.id ?? null;
+for (const s of ["30K", "30k", "30 K", "٣٠k", "٣٠K", "30ك", "٣٠ك", "30K 🔥", "#30K", "ابعتلي 30K", "30K please", "30 K please", "send me 30k", "30K تم", "٣٠ك!!"]) check(`30k on: "${s}" goes to 30k`, id(on, s) === "30k", String(id(on, s)));
+for (const s of ["clinical 30K", "30K clinical 🔥", "clinical ٣٠k", "كلينيكال 30ك", "30 K clinical", "ابعتلي clinical 30K", "clincal 30k"]) check(`30k on: "${s}" (both keywords) goes to 30k by priority`, id(on, s) === "30k", String(id(on, s)));
+for (const s of ["clinical", "Clinical!!", "ابعتلي كلينيكال"]) check(`30k on: "${s}" still goes to clinical`, id(on, s) === "clinical");
+for (const s of ["I got 30K views today", "30K followers", "300k", "3k", "30", "k30", "30kk", "clinical 30K skills", "30 K 30 K 30 K 30 K 30 K 30 K 30 K 30 K 30 K 30 K"]) check(`30k on: "${s}" is a normal comment`, id(on, s) !== "30k", String(id(on, s)));
+check("30k on: a DM naming both keywords goes to 30k, a DM naming one goes to its own", matchDm(on, "ابعتلي clinical 30K")?.id === "30k" && matchDm(on, "ابعتلي clinical")?.id === "clinical" && matchDm(on, "ابعتلي 30 K")?.id === "30k");
+check("30k on: the bot's forwarded keyword «30k» finds 30k and «clinical» finds clinical", matchKeyword(on, "30k", "123456")?.id === "30k" && matchKeyword(on, "30K", "123456")?.id === "30k" && matchKeyword(on, "clinical", "123456")?.id === "clinical");
+check("30k off (the seed as shipped): «clinical 30K» and «30K clinical 🔥» go to clinical", id(seed.campaigns, "clinical 30K") === "clinical" && id(seed.campaigns, "30K clinical 🔥") === "clinical" && id(seed.campaigns, "ابعتلي clinical 30k") === "clinical");
+check("30k off: «30K» alone and its spellings match nothing", ["30K", "30k", "30 K", "٣٠K", "30ك", "٣٠ك"].every((s) => id(seed.campaigns, s) === null));
+check("30k off: a DM «30K» matches nothing and «clinical 30K» goes to clinical", matchDm(seed.campaigns, "30K") === null && matchDm(seed.campaigns, "clinical 30K")?.id === "clinical");
+check("30k off: the bot's forwarded «30k» finds nothing", matchKeyword(seed.campaigns, "30k", "123456") === null);
+check("priority: with equal priority a post-scoped campaign beats an all-posts one when a comment names both", (() => {
+  const two = loadCampaigns({ campaigns: [campaignRaw("a", ["alpha"], "all", 0), campaignRaw("b", ["beta"], ["1111111"], 0)] });
+  return two.errors.length === 0 && matchComment(two.campaigns, "alpha beta", "1111111")?.id === "b" && matchComment(two.campaigns, "alpha beta", "2222222")?.id === "a" && matchComment(two.campaigns, "alpha", "1111111")?.id === "a";
+})());
+check("priority: the higher priority wins even over a post-scoped campaign", (() => {
+  const two = loadCampaigns({ campaigns: [campaignRaw("a", ["alpha"], "all", 5), campaignRaw("b", ["beta"], ["1111111"], 0)] });
+  return two.errors.length === 0 && matchComment(two.campaigns, "beta alpha", "1111111")?.id === "a" && matchComment(two.campaigns, "beta", "1111111")?.id === "b";
+})());
+check("one comment gets one campaign: matchComment returns a single result", !Array.isArray(matchComment(on, "clinical 30K", "123456")));
+check("the digit normalisation: Arabic-Indic and Persian digits become Latin", bare("٣٠K") === "30k" && bare("۳۰ك") === "30ك" && keywordMatches("٣٠ ك", "30ك", "bare"));
 
 console.log(fails ? `\n${fails} of ${fails + passes} campaign check(s) FAILED` : `\nall ${passes} campaign checks passed`);
 process.exitCode = fails ? 1 : 0;

@@ -19,13 +19,14 @@ Sources: Meta docs (private replies, quick replies, user profile, ice breakers, 
 {
   "id": "clinical",
   "active": true,
+  "priority": 0,                   // optional whole number, default 0. The higher one wins when a comment names two campaigns
   "keywords": ["clinical", "clinicals", "كلينيكال", "كلينكال", "كلينيكل", "كلينكل", "كلنيكال", "كلنكال"],
   "match": "bare",                 // "bare" = the comment is only the keyword (see the matching rules below); "contains" = the keyword appears as a whole word
   "scope": { "media": "all" },     // or { "media": ["<media id>", "<shortcode>"] }
   "mode": "link",                  // "link" today; "gate" after Meta allows it
   "public_replies": ["...", "...", "..."],  // 3 to 5, each tells non-followers to check message requests
   "opener": { "text": "...", "quick_reply": "تم ✅", "style": "text" },  // style "quick_reply" only after the live render test passes
-  "link": { "url": "https://recallengine.app/clinical", "display": "recallengine.app/clinical", "button": "افتح الـ clinical", "text": "..." },  // {link} in any message becomes display
+  "link": { "url": "https://recallengine.app/clinical", "display": "recallengine.app/clinical", "button": "افتح الـ clinical", "text": "...", "extra_buttons": [{ "title": "...", "url": "https://..." }] },  // {link} in any message becomes display. extra_buttons is optional
   "voice_note_url": "",            // empty = no voice note
   "followup": { "delay_minutes": 180, "text": "", "only_if_not_clicked": true },
   "ask_year": false,
@@ -33,7 +34,7 @@ Sources: Meta docs (private replies, quick replies, user profile, ice breakers, 
 }
 ```
 
-Rules checked at load (and in tests): every button and quick-reply title is at most 20 characters; every Arabic message is at most 1000 bytes (Meta's limit, about 500 Arabic letters); the first message is at most 120 characters with at most one emoji and one question (Inro claim: short first messages convert best); at most 2 buttons; keywords normalised the same way as `comments/src/keywords.ts`.
+Rules checked at load (and in tests): every button and quick-reply title is at most 20 characters; every Arabic message is at most 1000 bytes (Meta's limit, about 500 Arabic letters); the first message is at most 120 characters with at most one emoji and one question (Inro claim: short first messages convert best); at most 2 buttons in all (link.button plus link.extra_buttons); priority is a whole number; keywords normalised the same way as `comments/src/keywords.ts`.
 
 Owner style rules (16 Dec 2026), checked on every message after `{link}` is filled in:
 
@@ -44,13 +45,19 @@ Owner style rules (16 Dec 2026), checked on every message after `{link}` is fill
 
 **Links in messages.** `{link}` always becomes `link.display` (a clean domain and path). DMs never carry the per-lead `/go/<lead id>` link. The `/go` route stays so old links keep working. The button template's `web_url` is `link.url`. The cost: no per-lead click tracking or utm tags for new DMs.
 
+**Extra buttons.** `link.extra_buttons` adds link buttons after the main one in the gate-mode template (same `web_url` type and the same 20-character title limit). The total stays at 2 (`MAX_BUTTONS`). If Meta refuses the template the text-only fallback lists every link on its own line: the main one (`link.display`, unless the text already holds `{link}`) and then each extra button's URL without the scheme.
+
+**Second campaign "30k" (Easter egg, owner-approved 17 Dec 2026).** A paper in the 20K reel tells people to comment 30K. The campaign is in `campaigns.json` with `"active": false` and switches on only on posting day when the discount code exists. Gate mode, all posts, the same voice note as clinical, priority 10. Keywords are `30k` and `30ك`. Arabic-Indic digits become Latin digits before any match. That is why ٣٠K, ٣٠k, ٣٠ك, and "30 K" all match. Its gift message has two buttons: pricing first and the clinical page second. The follow-up (180 minutes) does not wait on clicks because DMs carry clean links and clicks are not tracked. The comment bot (`comments/src/keywords.ts`) knows only the clinical keywords. Meta delivers 30K comments to the engine directly. The engine is the source of truth for this campaign.
+
+**Two keywords in one comment.** When a comment holds the keywords of more than one campaign (for example "clinical 30K" or "30K clinical 🔥") the keywords of the other campaigns count as allowed words in the bare match. The other campaigns' keywords count even when those campaigns are inactive. That is why "clinical 30K" reaches clinical while 30k is off. Only active campaigns can win. The highest `priority` wins. On a tie a campaign scoped to the post beats an all-posts campaign. The same order applies to DM keywords. One comment still gets exactly one private reply. With 30k off, "30K" alone matches nothing.
+
 **Keyword matching** (comments and DMs, same rules in `comments/src/keywords.ts` and `campaigns.ts`, same cases in `dm-webhook/test/keyword-cases.json`). After the normalisation (NFKC, lower case, letters and digits only) a comment matches a campaign when it is:
 
 1. only a keyword (the bare match), or
 2. a word one typo away from a Latin keyword of 6 or more letters (an edit distance of 1: clincal, clinicl, clinica, cllinical), or
-3. a keyword (or typo) plus only these filler words: عايز, عاوز, ابعت, ابعتلي, ابعتهولي, ممكن, لو سمحت, اللينك, لينك, link, please, pls, plz, send, me, the, تم, done, and emoji or punctuation. At most 8 words.
+3. a keyword (or typo) plus only these filler words (and the keywords of other campaigns, see above): عايز, عاوز, ابعت, ابعتلي, ابعتهولي, ممكن, لو سمحت, اللينك, لينك, link, please, pls, plz, send, me, the, تم, done, and emoji or punctuation. At most 8 words.
 
-A longer sentence that merely mentions the keyword ("the clinical presentation is classic") does not match. A DM or story reply uses the whole-word "contains" match with the same typo rule.
+A number followed by a one-letter word is read as one word ("30 K" is 30k). A longer sentence that merely mentions the keyword ("the clinical presentation is classic") does not match. A DM or story reply uses the whole-word "contains" match with the same typo rule.
 
 ## 3. Triggers
 

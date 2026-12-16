@@ -3,7 +3,7 @@
 // Run: npx tsx dm-webhook/test/handler-test.ts (from the repo root)
 import { createHmac } from "node:crypto";
 import { FOLLOWED, FOLLOW_RECHECK_MS, MAX_SEND_ATTEMPTS, cairoMidnight, classifySendError, handle, isOptOut, parseYear, looksLikeQuestion, personHash, safeEqual, scrub } from "../supabase/functions/ig-dm-webhook/handler.ts";
-import { BASE, KEYS, OURS, SECRET, TOKEN, campaignWith, commentChange, cron, messaging, metaPost, msg, sign, trigger, world, type WorldOpts } from "./fakes.ts";
+import { BASE, KEYS, OURS, SECRET, TOKEN, campaignWith, commentChange, cron, messaging, metaPost, msg, realCampaigns, sign, trigger, world, type WorldOpts } from "./fakes.ts";
 
 let fails = 0;
 let passes = 0;
@@ -788,6 +788,46 @@ const messagesOut = (w: ReturnType<typeof world>) => w.of("send").length + w.of(
     await handle(cron(), w.deps);
     await handle(cron(), w.deps);
     check("follow-ups: due rows with no IGSID are cleared and never block a reachable one", w.of("send").length === 1 && w.of("send")[0].body?.recipient?.id === A && [...w.db.leads.values()].every((l) => l.igsid || l.followup_due_at === null));
+  }
+
+  // ---------------------------------------------------------------- the 30k campaign (Easter egg) and two keywords in one comment
+  {
+    const live = (list: Record<string, any>[]) => (list.find((c) => c.id === "30k")!.active = true);
+    const w = w0({ campaigns: realCampaigns(live) });
+    await post(w, commentChange({ id: C1, text: "clinical 30K", from: { id: A }, media: { id: M1 } }));
+    const l = lead(w);
+    check("30k on: «clinical 30K» goes to 30k (higher priority) with exactly one private reply", w.of("private").length === 1 && l.campaign_id === "30k" && w.db.leads.size === 1 && w.of("private")[0].body?.message?.text.startsWith("عينك حلوة 👀\nلو عايز الهدية"));
+    await post(w, messaging(tap()));
+    const link = w.of("send").find((k) => k.body?.message?.attachment?.payload?.template_type === "button");
+    const btns = link?.body?.message?.attachment?.payload?.buttons ?? [];
+    check("30k gift: one template with two buttons, pricing first then clinical", btns.length === 2 && btns[0].title === "افتح الاشتراكات" && btns[0].url === "https://recallengine.app/pricing" && btns[1].title === "افتح الـ clinical" && btns[1].url === "https://recallengine.app/clinical");
+    check("30k gift: the template text is the approved three lines", link?.body?.message?.attachment?.payload?.text === "مبروك 🎉\nده كود 30K بخصم 30% على أي اشتراك\nوالكود شغال 3 أيام بس");
+    check("30k: the follow-up is 180 minutes and is not skipped for clicks", lead(w).stage === "link_sent" && lead(w).followup_due_at === new Date(w.now() + 180 * 60_000).toISOString() && w.campaigns.campaigns.find((c) => c.id === "30k")!.followup.only_if_not_clicked === false);
+    await post(w, commentChange({ id: C2, text: "30K clinical 🔥", from: { id: B }, media: { id: M1 } }));
+    check("30k on: «30K clinical 🔥» goes to 30k too", lead(w, (x) => x.comment_id === C2)?.campaign_id === "30k" && w.of("private").length === 2);
+    await post(w, commentChange({ id: C3, text: "30k", from: { id: STRANGER }, media: { id: M1 } }));
+    check("30k on: «30k» alone goes to 30k", lead(w, (x) => x.comment_id === C3)?.campaign_id === "30k");
+    const c4 = "1800000000000004";
+    await post(w, commentChange({ id: c4, text: "clinical", from: { id: "4434567890123456" }, media: { id: M1 } }));
+    check("30k on: «clinical» alone still goes to clinical", lead(w, (x) => x.comment_id === c4)?.campaign_id === "clinical");
+    await post(w, messaging(msg("5534567890123456", { text: "ابعتلي clinical 30K" })));
+    check("30k on: a DM naming both keywords goes to 30k", lead(w, (x) => x.igsid === "5534567890123456")?.campaign_id === "30k");
+  }
+  {
+    const w = w0({ campaigns: realCampaigns((l) => (l.find((c) => c.id === "30k")!.active = true)), send: (b) => (b.message?.attachment ? { status: 400, json: { error: { code: 100, message: "Invalid parameter" } } } : { status: 200, json: {} }) });
+    await post(w, commentChange({ id: C1, text: "٣٠K", from: { id: A }, media: { id: M1 } }));
+    await post(w, messaging(tap()));
+    const txt = w.of("send").map((k) => k.body?.message?.text).find((t) => typeof t === "string" && t.includes("مبروك")) ?? "";
+    check("30k fallback: when Meta refuses the template the text lists both links, each on its own line", txt.endsWith("\nrecallengine.app/pricing\nrecallengine.app/clinical") && lead(w).stage === "link_sent");
+  }
+  {
+    const w = w0({ campaigns: realCampaigns() });
+    await post(w, commentChange({ id: C1, text: "clinical 30K", from: { id: A }, media: { id: M1 } }));
+    check("30k off: «clinical 30K» goes to clinical", lead(w)?.campaign_id === "clinical" && w.of("private").length === 1 && w.of("private")[0].body?.message?.text.includes("clinical skills"));
+    await post(w, commentChange({ id: C2, text: "30K", from: { id: B }, media: { id: M1 } }));
+    check("30k off: «30K» alone matches nothing", w.db.leads.size === 1 && w.of("private").length === 1);
+    await post(w, messaging(msg(STRANGER, { text: "30K" })));
+    check("30k off: a DM «30K» matches nothing either", !lead(w, (x) => x.igsid === STRANGER));
   }
 
   // ---------------------------------------------------------------- logs (every world above)

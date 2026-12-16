@@ -2,3 +2,4 @@
 supabase/.temp/
 supabase/.branches/
 .cron-done
+.egg-done

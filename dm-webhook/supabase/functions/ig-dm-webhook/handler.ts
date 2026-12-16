@@ -12,7 +12,7 @@
 // to Deno.serve, Deno.env, campaigns.json, and Supabase. Logs never carry message text, names, tokens, or a
 // full IGSID (last 6 digits only).
 
-import { type Campaign, type Variant, YEAR_CHOICES, bare, inScope, linkButtons, matchComment, matchDm, matchKeyword, pickVariant, usablePublicReplies } from "./campaigns.ts";
+import { type Campaign, type Variant, YEAR_CHOICES, bare, extraLinkDisplays, inScope, linkButtons, matchComment, matchDm, matchKeyword, pickVariant, usablePublicReplies } from "./campaigns.ts";
 
 export const GRAPH_BASE_DEFAULT = "https://graph.facebook.com/v25.0";
 export const PAGE_ID_DEFAULT = "1478463088680593";
@@ -958,7 +958,9 @@ async function deliverLink(c: Ctx, lead: Lead, campaign: Campaign, o: { soft: bo
     r = await c.send(igsid, { attachment: { type: "template", payload: { template_type: "button", text, buttons: linkButtons(campaign, campaign.link.url) } } });
     if (!r.ok && !r.retry) {
       c.log(`! lead ${short(lead.id)}: button refused (${r.why}): sending the link as text`);
-      r = await c.send(igsid, { text: raw.includes("{link}") ? text : `${text}\n${campaign.link.display}` });
+      // Every button's link goes on its own line (the first is link.display unless the text already holds {link}).
+      const links = [...(raw.includes("{link}") ? [] : [campaign.link.display]), ...extraLinkDisplays(campaign)];
+      r = await c.send(igsid, { text: [text, ...links].join("\n") });
     }
   }
   if (!r.ok && !r.unclear) {

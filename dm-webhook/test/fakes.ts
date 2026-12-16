@@ -17,6 +17,13 @@ export function seedCampaigns(): unknown {
   return raw;
 }
 
+/** The repo file exactly as shipped (clinical gate and active, 30k gate and inactive). patch may switch 30k on. */
+export function realCampaigns(patch: (list: Record<string, any>[]) => void = () => {}): unknown {
+  const raw = JSON.parse(readFileSync(fileURLToPath(new URL("../campaigns.json", import.meta.url)), "utf8")) as { campaigns: Record<string, any>[] };
+  patch(raw.campaigns);
+  return raw;
+}
+
 export class FakeDb implements Db {
   leads = new Map<string, Lead>();
   events: Array<NewEvent & { id: number; at: string }> = [];
