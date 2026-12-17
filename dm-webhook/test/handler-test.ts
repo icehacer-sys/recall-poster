@@ -830,6 +830,34 @@ const messagesOut = (w: ReturnType<typeof world>) => w.of("send").length + w.of(
     check("30k off: a DM «30K» matches nothing either", !lead(w, (x) => x.igsid === STRANGER));
   }
 
+  // ---------------------------------------------------------------- the recall campaign (20K reel call to action, 17 Dec 2026)
+  {
+    const w = w0({ campaigns: realCampaigns() });
+    const texts = ["recall", "ريكول", "Recall 🔥", "عايز recall", "recall engine"];
+    for (let i = 0; i < texts.length; i++) await post(w, commentChange({ id: `19000000000000${10 + i}`, text: texts[i], from: { id: `70000000000000${10 + i}` }, media: { id: M1 } }));
+    const rl = [...w.db.leads.values()];
+    check("recall: five comments make five leads on the recall campaign with one opener each", rl.length === 5 && rl.every((x) => x.campaign_id === "recall") && w.of("private").length === 5 && w.of("private").every((k) => k.body?.message?.text.startsWith("أهلا 👋\nعايز لينك الموقع؟\nتابع @recallengine")));
+    check("recall: each comment gets one public reply that is not the 'link is in your messages' line", w.of("public").length === 5 && w.of("public").every((k) => !String(k.body?.message).includes("لينك")));
+    await post(w, commentChange({ id: "1900000000000030", text: "@recallengine", from: { id: "7000000000000030" }, media: { id: M1 } }));
+    check("recall: a bare @recallengine mention sends no DM and makes no lead", w.db.leads.size === 5 && w.of("private").length === 5);
+    await post(w, commentChange({ id: "1900000000000031", text: "clinical recall", from: { id: "7000000000000031" }, media: { id: M1 } }));
+    check("recall: «clinical recall» sends exactly one DM (clinical, the first of two equal campaigns)", w.db.leads.size === 6 && w.of("private").length === 6 && [...w.db.leads.values()].filter((x) => x.comment_id === "1900000000000031").length === 1 && lead(w, (x) => x.comment_id === "1900000000000031")?.campaign_id === "clinical");
+  }
+  {
+    const w = w0({ campaigns: realCampaigns((l) => (l.find((c) => c.id === "30k")!.active = true)) });
+    await post(w, commentChange({ id: C1, text: "recall 30K", from: { id: A }, media: { id: M1 } }));
+    check("recall and 30k on: «recall 30K» goes to 30k with one DM", lead(w)?.campaign_id === "30k" && w.of("private").length === 1);
+  }
+  {
+    const w = w0({ campaigns: realCampaigns() });
+    await post(w, commentChange({ id: C1, text: "recall", from: { id: A }, media: { id: M1 } }));
+    await post(w, messaging(tap()));
+    const link = w.of("send").find((k) => k.body?.message?.attachment?.payload?.template_type === "button");
+    const pl = link?.body?.message?.attachment?.payload;
+    check("recall: after the follow tap the button template opens the signup link with the 20K utm", pl?.buttons?.length === 1 && pl.buttons[0].title === "افتح Recall Engine" && pl.buttons[0].url === "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall" && pl.text.startsWith("تسلم 🙏\n\nاضغط على الزرار تحت وافتح Recall Engine") && lead(w).stage === "link_sent");
+    check("recall: the voice note follows the link (same file as clinical)", w.of("send").some((k) => k.body?.message?.attachment?.type === "audio"));
+  }
+
   // ---------------------------------------------------------------- logs (every world above)
   for (const w of worlds) allLogs.push(...w.logs);
   const secrets = [TOKEN, SECRET, KEYS.trigger, KEYS.cron, KEYS.report, KEYS.verify];

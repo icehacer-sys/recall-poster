@@ -46,7 +46,8 @@ const seed = loadCampaigns(JSON.parse(readFileSync(new URL("../campaigns.json", 
 check("campaigns.json loads with no errors", seed.errors.length === 0, JSON.stringify(seed.errors));
 const clinical = seed.campaigns[0];
 const k30 = seed.campaigns[1];
-check("the seed has two campaigns: clinical (gate, active) and 30k (gate, inactive, priority 10)", seed.campaigns.length === 2 && clinical?.id === "clinical" && clinical.mode === "gate" && clinical.active && clinical.priority === 0 && k30?.id === "30k" && k30.mode === "gate" && !k30.active && k30.priority === 10);
+const recall = seed.campaigns[2];
+check("the seed has three campaigns: clinical (gate, active), 30k (gate, inactive, priority 10), and recall (gate, active, priority 0)", seed.campaigns.length === 3 && clinical?.id === "clinical" && clinical.mode === "gate" && clinical.active && clinical.priority === 0 && k30?.id === "30k" && k30.mode === "gate" && !k30.active && k30.priority === 10 && recall?.id === "recall" && recall.mode === "gate" && recall.active && recall.priority === 0 && recall.scope.media === "all" && recall.match === "bare");
 check("the 30k seed: scope all, bare match, keywords 30k and 30ك, voice note as clinical", k30.scope.media === "all" && k30.match === "bare" && k30.keywords.join() === "30k,30ك" && k30.voice_note_url === clinical.voice_note_url && k30.texts.follow_retry === clinical.texts.follow_retry);
 check("the 30k seed texts are the owner's approved lines (17 Dec 2026)", k30.public_replies.join("|") === "عينك حلوة وبعتنالك على الخاص 👀|خدت بالك من الورقة وبعتنالك على الخاص 👀|شوف رسايلك في حاجة مستنياك 👀" && k30.opener.text === "عينك حلوة 👀\nلو عايز الهدية تابع @recallengine وابعتلي تم وهبعتهالك على طول" && k30.opener.quick_reply === "تم ✅" && k30.opener.style === "text" && k30.link.text === "مبروك 🎉\nده كود 30K بخصم 30% على أي اشتراك\nوالكود شغال 3 أيام بس" && k30.followup.delay_minutes === 180 && k30.followup.text === "الكود لسه شغال ومتبقيلك يومين ⏳" && k30.followup.only_if_not_clicked === false);
 check("the 30k seed buttons: pricing, then clinical (two in all)", linkButtons(k30, k30.link.url).map((b) => `${b.title}|${b.url}`).join() === "افتح الاشتراكات|https://recallengine.app/pricing,افتح الـ clinical|https://recallengine.app/clinical" && extraLinkDisplays(k30).join() === "recallengine.app/clinical");
@@ -127,7 +128,7 @@ rejects("priority must not be text", (c) => (c.priority = "high"), "priority");
 check("priority is optional and defaults to 0", clinical.priority === 0 && loadCampaigns(campaignWith((c) => (c.priority = 3))).campaigns[0].priority === 3);
 check("notes keys starting with _ are allowed", errorsOf(campaignWith((c) => (c._why = "test"))).length === 0);
 const two = seedCampaigns() as { campaigns: Record<string, any>[] };
-two.campaigns.splice(1, 1); // only clinical, then a clone
+two.campaigns.splice(1, 2); // only clinical, then a clone
 two.campaigns.push({ ...structuredClone(two.campaigns[0]), id: "clinical2" });
 check("two active campaigns claiming one keyword on the same posts are rejected", errorsOf(two).some((e) => e.includes("both claim")));
 two.campaigns[1].keywords = ["osce"];
@@ -169,7 +170,7 @@ check("no variants means none", pickVariant(clinical, "x") === null);
 // ---- the 30k campaign and two keywords in one comment (owner, 17 Dec 2026)
 const on = loadCampaigns(JSON.parse(readFileSync(new URL("../campaigns.json", import.meta.url), "utf8").replace('"id": "30k",\r\n      "active": false', '"id": "30k",\r\n      "active": true').replace('"id": "30k",\n      "active": false', '"id": "30k",\n      "active": true'))).campaigns;
 const on30 = on[1];
-check("the switched-on copy of the seed has 30k active", on.length === 2 && on30.active && on30.id === "30k", String(on30?.active));
+check("the switched-on copy of the seed has 30k active", on.length === 3 && on30.active && on30.id === "30k", String(on30?.active));
 const id = (list: typeof on, s: string) => matchComment(list, s, "123456")?.id ?? null;
 for (const s of ["30K", "30k", "30 K", "٣٠k", "٣٠K", "30ك", "٣٠ك", "30K 🔥", "#30K", "ابعتلي 30K", "30K please", "30 K please", "send me 30k", "30K تم", "٣٠ك!!"]) check(`30k on: "${s}" goes to 30k`, id(on, s) === "30k", String(id(on, s)));
 for (const s of ["clinical 30K", "30K clinical 🔥", "clinical ٣٠k", "كلينيكال 30ك", "30 K clinical", "ابعتلي clinical 30K", "clincal 30k"]) check(`30k on: "${s}" (both keywords) goes to 30k by priority`, id(on, s) === "30k", String(id(on, s)));
@@ -190,6 +191,22 @@ check("priority: the higher priority wins even over a post-scoped campaign", (()
   return two.errors.length === 0 && matchComment(two.campaigns, "beta alpha", "1111111")?.id === "a" && matchComment(two.campaigns, "beta", "1111111")?.id === "b";
 })());
 check("one comment gets one campaign: matchComment returns a single result", !Array.isArray(matchComment(on, "clinical 30K", "123456")));
+// ---- the recall campaign (owner, 17 Dec 2026): the 20K reel's call to action
+check("the recall seed: keywords, voice note, and the shared texts as clinical", recall.keywords.join() === "recall,recallengine,ريكول,ريكال,ريكوول,ريكل" && recall.voice_note_url === clinical.voice_note_url && recall.texts.follow_retry === clinical.texts.follow_retry && recall.texts.soft_follow_ask === clinical.texts.soft_follow_ask && recall.texts.opt_out_confirm === clinical.texts.opt_out_confirm && recall.followup.text === "" && recall.followup.delay_minutes === clinical.followup.delay_minutes);
+check("the recall seed texts are the owner's approved lines", recall.opener.text === "أهلا 👋\nعايز لينك الموقع؟\nتابع @recallengine وابعتلي تم وهبعتهولك على طول" && recall.opener.quick_reply === "تم ✅" && recall.opener.style === "text" && recall.link.text === "تسلم 🙏\n\nاضغط على الزرار تحت وافتح Recall Engine\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك" && recall.link.button === "افتح Recall Engine" && recall.link.display === "recallengine.app" && recall.link.url === "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall");
+check("the recall seed: 3 public replies each ending in an emoji and 2 survive in gate mode", recall.public_replies.length === 3 && recall.public_replies.every((r) => r.endsWith("💙")) && usablePublicReplies(recall).length === 2);
+check("the recall seed has no clinical-skills wording", !/clinical|كلينيكال/i.test(JSON.stringify(recall)));
+for (const s of ["recall", "Recall", "ريكول", "ريكال", "ريكوول", "ريكل", "Recall 🔥", "عايز recall", "recall engine", "Recall Engine", "recallengine", "RecallEngine!!", "عايز Recall Engine", "recal", "recalll", "ابعتلي ريكول", "recall please", "recall @recallengine", "@recallengine recall", "recall 30K", "30K recall"]) check(`recall: "${s}" goes to recall`, id(seed.campaigns, s) === "recall", String(id(seed.campaigns, s)));
+for (const s of ["@recallengine", "@RecallEngine", "@recallengine 🔥", "@recallengine @recallengine", "@recallengine تم", "@recallengine_x", "@friend recall", "I will recall it later", "recall the lecture", "recall engine is great", "recall is good", "ريكول مهم", "30K", "hello @recallengine"]) check(`recall: "${s}" does not go to recall`, id(seed.campaigns, s) !== "recall", String(id(seed.campaigns, s)));
+check("recall: a bare @recallengine (a mention or tag) matches no campaign and no DM", ["@recallengine", "@RecallEngine", "@recallengine 🔥"].every((s) => id(seed.campaigns, s) === null && matchDm(seed.campaigns, s) === null));
+check("recall: «clinical recall» in either order matches exactly one campaign (clinical: first of two equal priorities)", id(seed.campaigns, "clinical recall") === "clinical" && id(seed.campaigns, "recall clinical") === "clinical" && id(seed.campaigns, "ريكول كلينيكال") === "clinical");
+check("recall: with 30k on, «recall 30K» and «30K recall» go to 30k, and «recall» stays with recall", id(on, "recall 30K") === "30k" && id(on, "30K recall") === "30k" && id(on, "recall") === "recall" && matchDm(on, "ابعتلي recall 30K")?.id === "30k");
+check("recall: the bot's forwarded keyword «recall» finds recall, while clinical keeps clinical", matchKeyword(seed.campaigns, "recall", "123456")?.id === "recall" && matchKeyword(seed.campaigns, "clinical", "123456")?.id === "clinical" && dmKeywordIn("recall") === null);
+check("recall: a DM names it as a whole word, the handle alone is not a keyword", matchDm(seed.campaigns, "ابعتلي recall")?.id === "recall" && matchDm(seed.campaigns, "ابعتلي ريكول")?.id === "recall" && matchDm(seed.campaigns, "hello @recallengine") === null);
+check("recall: DMs match only the bare word (dm_match bare), so a support question that mentions the brand starts no flow", ["recall", "Recall 🔥", "ريكول", "عايز recall", "Recall Engine"].every((t) => matchDm(seed.campaigns, t)?.id === "recall") && ["عندي مشكلة في recall", "هو Recall Engine بفلوس؟", "الموقع recall مش شغال عندي", "I use recall daily"].every((t) => matchDm(seed.campaigns, t) === null));
+check("recall: clinical DMs keep whole-word (contains) matching", matchDm(seed.campaigns, "ممكن لينك الـ clinical skills")?.id === "clinical" && matchDm(seed.campaigns, "ابعتلي clinical skills")?.id === "clinical");
+check("dm_match is optional and must be bare or contains", loadCampaigns({ campaigns: [{ ...JSON.parse(JSON.stringify(seed.campaigns[0])), dm_match: "sometimes" }] }).errors.some((e) => e.includes("dm_match")));
+check("recall: clinical is untouched (still only its own keywords and texts)", clinical.keywords.length === 8 && id(seed.campaigns, "clinical") === "clinical" && id(seed.campaigns, "ريكول") === "recall");
 check("the digit normalisation: Arabic-Indic and Persian digits become Latin", bare("٣٠K") === "30k" && bare("۳۰ك") === "30ك" && keywordMatches("٣٠ ك", "30ك", "bare"));
 
 console.log(fails ? `\n${fails} of ${fails + passes} campaign check(s) FAILED` : `\nall ${passes} campaign checks passed`);

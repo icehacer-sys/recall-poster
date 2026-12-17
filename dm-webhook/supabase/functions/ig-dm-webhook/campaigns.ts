@@ -40,6 +40,9 @@ export interface Campaign {
   active: boolean;
   keywords: string[];
   match: "bare" | "contains";
+  /** How a DM or story reply must hold the keyword. Optional in the file, "contains" when missing. A brand word such as
+   * "recall" uses "bare" so a message that only mentions the brand (a support question) does not start the flow. */
+  dm_match: "bare" | "contains";
   scope: { media: "all" | string[] };
   mode: Mode;
   /** When one comment holds the keywords of several active campaigns the higher number wins. Optional in the file, 0 when missing. */
@@ -101,6 +104,8 @@ function words(text: string): string[] {
 
 /** Words a short "keyword only" comment may hold besides the keyword (owner list, 16 Dec 2026). Folded like foldAr(). */
 const FILLER_WORDS = ["عايز", "عاوز", "ابعت", "ابعتلي", "ابعتهولي", "ممكن", "اللينك", "لينك", "link", "please", "pls", "plz", "send", "me", "the", "تم", "done"];
+/** Our own @handle (a mention or tag). "@recallengine_x" and other accounts are not removed. */
+const OWN_HANDLE = /@recallengine\b/gi;
 const FILLER_PHRASES = ["لو سمحت"];
 const MAX_FILLER_TOKENS = 8;
 const MIN_TYPO_LENGTH = 6; // "clinic" must not match a typo of a 5-letter word
@@ -122,8 +127,14 @@ function tokens(text: string): string[] {
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
   // "30 K" is the word 30k: a number followed by a one-letter word joins into one.
+  // "recall engine" is the brand name recallengine: the two words join into one (owner, 17 Dec 2026).
   const out: string[] = [];
   for (let i = 0; i < raw.length; i++) {
+    if (raw[i] === "recall" && raw[i + 1] === "engine") {
+      out.push("recallengine");
+      i++;
+      continue;
+    }
     if (/^\p{N}+$/u.test(raw[i]) && i + 1 < raw.length && /^\p{L}$/u.test(raw[i + 1])) out.push(raw[i++ ] + raw[i]);
     else out.push(raw[i]);
   }
@@ -152,6 +163,9 @@ function tokenIsKeyword(token: string, keyword: string): boolean {
 
 /** "bare": the text is only the keyword (plus emoji, punctuation, or the filler words). "contains": a keyword appears as a whole word. */
 export function keywordMatches(text: string, keyword: string, how: "bare" | "contains", allowed: string[] = []): boolean {
+  // A mention or tag of our own account ("@recallengine") is not a keyword: with the handle removed a bare
+  // "@recallengine" is empty and matches nothing, while "Recall Engine" (the brand written out) still does.
+  text = text.replace(OWN_HANDLE, " ");
   if (how === "bare") {
     const b = bare(text);
     if (!b) return false;
@@ -207,7 +221,9 @@ export function matchKeyword(list: Campaign[], keyword: string, mediaId: string 
 
 /** A DM or story reply (for example "ابعتلي clinical"): whole-word match against every active campaign. The highest priority wins. */
 export function matchDm(list: Campaign[], text: string): Campaign | null {
-  return ranked(list.filter((c) => c.active)).find((c) => c.keywords.some((k) => keywordMatches(text, k, "contains"))) ?? null;
+  const live = list.filter((c) => c.active);
+  const allowed = list.flatMap((c) => c.keywords);
+  return ranked(live).find((c) => c.keywords.some((k) => keywordMatches(text, k, c.dm_match ?? "contains", allowed))) ?? null;
 }
 
 /** Stable A/B pick: the same key always gets the same variant. Null when the campaign has none. */
@@ -327,7 +343,7 @@ function campaign(raw: unknown, i: number, errors: string[]): Campaign | null {
     return null;
   }
   const where = typeof raw.id === "string" ? `campaign "${raw.id}"` : at;
-  allowKeys(raw, ["id", "active", "priority", "keywords", "match", "scope", "mode", "public_replies", "private_reply", "opener", "link", "voice_note_url", "followup", "ask_year", "texts", "variants"], where, errors);
+  allowKeys(raw, ["id", "active", "priority", "keywords", "match", "dm_match", "scope", "mode", "public_replies", "private_reply", "opener", "link", "voice_note_url", "followup", "ask_year", "texts", "variants"], where, errors);
   const e0 = errors.length;
 
   if (typeof raw.id !== "string" || !ID.test(raw.id)) errors.push(`${where}: id must match ${ID}`);
@@ -338,6 +354,7 @@ function campaign(raw: unknown, i: number, errors: string[]): Campaign | null {
   if (new Set(bares).size !== bares.length) errors.push(`${where}: two keywords normalise to the same word`);
   if (raw.priority !== undefined && !(Number.isInteger(raw.priority) && Math.abs(raw.priority as number) <= 1000)) errors.push(`${where}: priority must be a whole number from -1000 to 1000 (or left out for 0)`);
   if (raw.match !== "bare" && raw.match !== "contains") errors.push(`${where}: match must be "bare" or "contains"`);
+  if (raw.dm_match !== undefined && raw.dm_match !== "bare" && raw.dm_match !== "contains") errors.push(`${where}: dm_match must be "bare" or "contains" (or left out)`);
   const scope = isObj(raw.scope) ? raw.scope : null;
   if (scope) allowKeys(scope, ["media"], `${where}.scope`, errors);
   const media = scope?.media;
@@ -416,7 +433,7 @@ function campaign(raw: unknown, i: number, errors: string[]): Campaign | null {
   if (errors.length > e0) return null;
   const c = raw as unknown as Campaign;
   if (linkButtons(c, String(link?.url ?? "")).length > MAX_BUTTONS) errors.push(`${where}: more than ${MAX_BUTTONS} buttons`);
-  return { ...c, opener: op, priority: typeof raw.priority === "number" ? raw.priority : 0 };
+  return { ...c, opener: op, priority: typeof raw.priority === "number" ? raw.priority : 0, dm_match: raw.dm_match === "bare" ? "bare" : "contains" };
 }
 
 /** Parse and check campaigns.json. Any error means no campaigns: the engine then does nothing. */
