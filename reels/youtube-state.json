@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "units": 4,
     "uploads": 1
   },
@@ -636,6 +636,18 @@
     "publishAtSent": "2026-12-17T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-17T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:46-the-pulse-is-there": {
+    "videoId": "WUyAcMkPKyI",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-17T17:04:59.300Z",
+    "slotAt": "2026-12-18T17:00:00.000Z",
+    "titleSent": "حالة 46: \"النبض موجود ليه بيصرخ\"… | Orthopaedics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-18T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-18T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
