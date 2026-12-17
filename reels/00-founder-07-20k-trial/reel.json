@@ -1,0 +1,25 @@
+{
+  "slug": "00-founder-07-20k-trial",
+  "sourceFolder": "00-founder-07-20k-trial",
+  "video": "reel-founder-07-20k-trial.mp4",
+  "cover": "cover.jpg",
+  "captionFile": "caption-instagram.txt",
+  "caption": "من صفر لـ 20 ألف 💙\n\nأنا مصطفى وفاضلي 13 يوم وأتخرج من كلية الطب البشري\n\nدي حكايتي من أول سنة لحد النهارده\n\nشكرا لكل واحد فيكم صدقني وأنا لسه في الأول\n\nاكتب recall في الكومنت وهبعتلك اللينك على الخاص 👇\n\n#طلبة_طب #امتحانات_الطب",
+  "postAt": "2026-12-18T17:00:00.000Z",
+  "postAtCairo": "Fri 18 Dec 2026 19:00 Africa/Cairo",
+  "thumbOffsetMs": 0,
+  "shareToFeed": true,
+  "draft": false,
+  "trial": "MANUAL",
+  "note": "17 Dec 2026 about 8:43 PM, owner: \"i'm unsatisfied with the result at all i want to repost the same video tomorrow on trial reel at 7:00 PM and change all the still this time and make new stiills using azure gpt model\". Same edit and audio as 00-founder-06; all 14 stills redrawn on Azure gpt-image-2.5; full-quality upload. Trial MANUAL (non-followers only; the owner graduates it by hand). Rendered and checked 17 Dec 9:25 PM: frame-exact with the 8 PM final outside the 14 pictures; 282 MB at 17.9 Mbps (the 8 PM upload was 94.5 MB at 6.1 Mbps).",
+  "media": {
+    "bucket": "ig-reel-media",
+    "videoPath": "00-founder-07-20k-trial/20261217T192249-reel-founder-07-20k-trial.mp4",
+    "coverPath": "00-founder-07-20k-trial/20261217T192249-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/00-founder-07-20k-trial/20261217T192249-reel-founder-07-20k-trial.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzAwLWZvdW5kZXItMDctMjBrLXRyaWFsLzIwMjYxMjE3VDE5MjI0OS1yZWVsLWZvdW5kZXItMDctMjBrLXRyaWFsLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc1MzU1MTQsImV4cCI6MTc5ODE0MDMxNH0.IjmRPhGhBarbZ7348PyqEOt24cr0IAd0eV0UQc7XEsw",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/00-founder-07-20k-trial/20261217T192249-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzAwLWZvdW5kZXItMDctMjBrLXRyaWFsLzIwMjYxMjE3VDE5MjI0OS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NTM1NTE0LCJleHAiOjE3OTgxNDAzMTR9.OP_tcBmzPo8dzUtF7qr1yXeHOEBJ2o88pP3t_MVi5GA",
+    "videoBytes": 282004770,
+    "uploadedAt": "2026-12-17T19:25:14.048Z",
+    "expiresAt": "2026-12-24T19:24:14.048Z"
+  }
+}
