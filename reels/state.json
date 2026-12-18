@@ -441,5 +441,12 @@
     "postedAt": "2026-12-17T18:00:08.854Z",
     "igMediaId": "18122043428467810",
     "recordedFrom": "published"
+  },
+  "reel:00-founder-07-20k-trial": {
+    "reelContainerId": "18112254002121077",
+    "reelContainerCreatedAt": "2026-12-18T16:52:01.177Z",
+    "postedAt": "2026-12-18T17:00:09.953Z",
+    "igMediaId": "17876691876648901",
+    "recordedFrom": "published"
   }
 }
