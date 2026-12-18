@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-17",
+    "day": "2026-12-18",
     "units": 4,
     "uploads": 1
   },
@@ -648,6 +648,18 @@
     "publishAtSent": "2026-12-18T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-18T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:47-he-stopped-drinking-and-is-lost": {
+    "videoId": "Lj-kZIQQ3wo",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-18T17:04:52.517Z",
+    "slotAt": "2026-12-19T17:00:00.000Z",
+    "titleSent": "حالة 47: \"بطل شرب من يومين طب ليه بقى تايه\"… | Neurology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-19T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-19T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
