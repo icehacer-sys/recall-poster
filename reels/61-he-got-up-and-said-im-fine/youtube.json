@@ -30,11 +30,11 @@
     "sha256": "f7afefb6872d6078417a0c1f10d9aa2d39f4453c12f783affdbab88e5e3677b3",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/61-he-got-up-and-said-im-fine/20261219T174658-reel-case-61-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61-he-got-up-and-said-im-fine/20261219T174658-reel-case-61-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMTlUMTc0NjU4LXJlZWwtY2FzZS02MS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyNDM4LCJleHAiOjE3OTgzMDcyMzh9.3xsirN3YPqiyQYHiD_DbXSsjSyTMaSGUhgmPVMyVX9s",
+      "videoPath": "youtube/61-he-got-up-and-said-im-fine/20261219T180813-reel-case-61-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61-he-got-up-and-said-im-fine/20261219T180813-reel-case-61-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMTlUMTgwODEzLXJlZWwtY2FzZS02MS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzNzMyLCJleHAiOjE4MDAyOTU3MzJ9.suUBskWnpryrUrNNEbRhuzLbHQ481rie0aXEoxVgpZ4",
       "videoBytes": 33250781,
-      "uploadedAt": "2026-12-19T17:47:16.420Z",
-      "expiresAt": "2026-12-26T17:46:16.420Z"
+      "uploadedAt": "2026-12-19T18:08:49.862Z",
+      "expiresAt": "2027-01-18T18:07:49.862Z"
     }
   }
 }

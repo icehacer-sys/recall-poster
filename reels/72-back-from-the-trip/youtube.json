@@ -30,11 +30,11 @@
     "sha256": "f317ce66d58d9ac02182d7b5182280ea65f1bce9b8c4229c00e2a3a20dfb2f6c",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/72-back-from-the-trip/20261219T174950-reel-case-72-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/72-back-from-the-trip/20261219T174950-reel-case-72-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzItYmFjay1mcm9tLXRoZS10cmlwLzIwMjYxMjE5VDE3NDk1MC1yZWVsLWNhc2UtNzIteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjYwMiwiZXhwIjoxNzk4MzA3NDAyfQ.v4vPVf2K063T0H_qum7qNXMInv8QswLjo71Dx--GdRs",
+      "videoPath": "youtube/72-back-from-the-trip/20261219T181254-reel-case-72-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/72-back-from-the-trip/20261219T181254-reel-case-72-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzItYmFjay1mcm9tLXRoZS10cmlwLzIwMjYxMjE5VDE4MTI1NC1yZWVsLWNhc2UtNzIteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMzk5NywiZXhwIjoxODAwMjk1OTk3fQ.kw9iJlkuH7wiLWbE9NBB6_4VGh6DiIDeL0N2CX0-diY",
       "videoBytes": 17683351,
-      "uploadedAt": "2026-12-19T17:49:59.789Z",
-      "expiresAt": "2026-12-26T17:48:59.789Z"
+      "uploadedAt": "2026-12-19T18:13:15.257Z",
+      "expiresAt": "2027-01-18T18:12:15.257Z"
     }
   }
 }

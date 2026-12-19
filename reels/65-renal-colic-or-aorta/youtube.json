@@ -30,11 +30,11 @@
     "sha256": "e230dd7ec611d307069e57beb5741baa98cbc952eac4bdc24b56687df9da6213",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/65-renal-colic-or-aorta/20261219T174809-reel-case-65-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/65-renal-colic-or-aorta/20261219T174809-reel-case-65-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjUtcmVuYWwtY29saWMtb3ItYW9ydGEvMjAyNjEyMTlUMTc0ODA5LXJlZWwtY2FzZS02NS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyNTA5LCJleHAiOjE3OTgzMDczMDl9.ROqeKouy7c7YOx2U8FaRD2AwrzJZ_p7I6K_G6OaMOuc",
+      "videoPath": "youtube/65-renal-colic-or-aorta/20261219T181010-reel-case-65-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/65-renal-colic-or-aorta/20261219T181010-reel-case-65-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjUtcmVuYWwtY29saWMtb3ItYW9ydGEvMjAyNjEyMTlUMTgxMDEwLXJlZWwtY2FzZS02NS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzODQwLCJleHAiOjE4MDAyOTU4NDB9.JsPWruA-Rd8cShfGL6SWYFaqqlY6WXsL9Y8wMFtjv2k",
       "videoBytes": 34180456,
-      "uploadedAt": "2026-12-19T17:48:25.912Z",
-      "expiresAt": "2026-12-26T17:47:25.912Z"
+      "uploadedAt": "2026-12-19T18:10:37.657Z",
+      "expiresAt": "2027-01-18T18:09:37.657Z"
     }
   }
 }

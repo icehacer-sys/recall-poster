@@ -30,11 +30,11 @@
     "sha256": "c98d3647b1fc2dcaf28b13dcd12ff2680f2b5aa008e17ff846873970790e3312",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/62-they-all-said-virus/20261219T174716-reel-case-62-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/62-they-all-said-virus/20261219T174716-reel-case-62-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjItdGhleS1hbGwtc2FpZC12aXJ1cy8yMDI2MTIxOVQxNzQ3MTYtcmVlbC1jYXNlLTYyLXl0LXJlY2FsbGluLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDI0NTgsImV4cCI6MTc5ODMwNzI1OH0.LFH-vhs2CPKdLkmf1fjeU14HnOkRaqWUkknXdL_xfdM",
+      "videoPath": "youtube/62-they-all-said-virus/20261219T180849-reel-case-62-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/62-they-all-said-virus/20261219T180849-reel-case-62-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjItdGhleS1hbGwtc2FpZC12aXJ1cy8yMDI2MTIxOVQxODA4NDktcmVlbC1jYXNlLTYyLXl0LXJlY2FsbGluLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDM3NTksImV4cCI6MTgwMDI5NTc1OX0.PjE373WpJzyzXcFoO1oOp8ZggMVtBn7U3XOUiSD89E8",
       "videoBytes": 35924415,
-      "uploadedAt": "2026-12-19T17:47:35.662Z",
-      "expiresAt": "2026-12-26T17:46:35.662Z"
+      "uploadedAt": "2026-12-19T18:09:16.703Z",
+      "expiresAt": "2027-01-18T18:08:16.703Z"
     }
   }
 }

@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "65-renal-colic-or-aorta/20261219T174422-reel-case-65-v11.mp4",
-    "coverPath": "65-renal-colic-or-aorta/20261219T174422-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261219T174422-reel-case-65-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE5VDE3NDQyMi1yZWVsLWNhc2UtNjUtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDIyODUsImV4cCI6MTc5ODMwNzA4NX0.vwwUBjPjQRS6kpqrGhZqFkd8_tkJoZJ3YtKcaqHHdDM",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261219T174422-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE5VDE3NDQyMi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyMjg2LCJleHAiOjE3OTgzMDcwODZ9.gjE68HwFqyutqKTKYMoijXLXv52lNAzEV5_s8_SCuGE",
+    "videoPath": "65-renal-colic-or-aorta/20261219T180318-reel-case-65-v11.mp4",
+    "coverPath": "65-renal-colic-or-aorta/20261219T180318-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261219T180318-reel-case-65-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE5VDE4MDMxOC1yZWVsLWNhc2UtNjUtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDM0MjIsImV4cCI6MTgwMDI5NTQyMn0.CzLYRy_cVAJ3B-A_169LmgZSDyuO_6f2Ixckhvnwrhk",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261219T180318-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE5VDE4MDMxOC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzNDI0LCJleHAiOjE4MDAyOTU0MjR9.ea4hM-6TRaFdoGDcAlhcwSjiDtZkpLppP261ln_t9_g",
     "videoBytes": 35842000,
-    "uploadedAt": "2026-12-19T17:44:43.738Z",
-    "expiresAt": "2026-12-26T17:43:43.738Z"
+    "uploadedAt": "2026-12-19T18:03:41.690Z",
+    "expiresAt": "2027-01-18T18:02:41.690Z"
   }
 }

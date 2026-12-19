@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "66-asthma-or-aspirin/20261219T174443-reel-case-66-v11.mp4",
-    "coverPath": "66-asthma-or-aspirin/20261219T174443-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T174443-reel-case-66-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDE3NDQ0My1yZWVsLWNhc2UtNjYtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDIzMDMsImV4cCI6MTc5ODMwNzEwM30.pAy5cobsSDuY6cPOKENE6yan5Gf3DLbNbWY_Y76EprA",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T174443-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDE3NDQ0My1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyMzAzLCJleHAiOjE3OTgzMDcxMDN9.WHC-OY7DQfVOZKGkOtx7UrctLJ7qe3Z_mSXKjEwF6YQ",
+    "videoPath": "66-asthma-or-aspirin/20261219T180342-reel-case-66-v11.mp4",
+    "coverPath": "66-asthma-or-aspirin/20261219T180342-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T180342-reel-case-66-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDE4MDM0Mi1yZWVsLWNhc2UtNjYtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDM0NTUsImV4cCI6MTgwMDI5NTQ1NX0.NtX33KCN3b9vBzlIHkYWGQyx7cusKLVjOw2BcCku3YE",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T180342-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDE4MDM0Mi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzNDU3LCJleHAiOjE4MDAyOTU0NTd9.1rgzSvCm3Qp4R7a5CARll9IKjNPIlm53jK1sG7ggkcs",
     "videoBytes": 34194801,
-    "uploadedAt": "2026-12-19T17:45:00.998Z",
-    "expiresAt": "2026-12-26T17:44:00.998Z"
+    "uploadedAt": "2026-12-19T18:04:14.398Z",
+    "expiresAt": "2027-01-18T18:03:14.399Z"
   }
 }

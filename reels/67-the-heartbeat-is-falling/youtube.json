@@ -30,11 +30,11 @@
     "sha256": "af889e5c06638c9c48e2c1a683975c4f5ca51f6e4120224d30fad82a29d31a08",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/67-the-heartbeat-is-falling/20261219T174840-reel-case-67-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/67-the-heartbeat-is-falling/20261219T174840-reel-case-67-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjctdGhlLWhlYXJ0YmVhdC1pcy1mYWxsaW5nLzIwMjYxMjE5VDE3NDg0MC1yZWVsLWNhc2UtNjcteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjUzOCwiZXhwIjoxNzk4MzA3MzM4fQ.ncRIabtBFqxZUz1KMBfbbmMwc4ft3GypRXRDz6geaKs",
+      "videoPath": "youtube/67-the-heartbeat-is-falling/20261219T181100-reel-case-67-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/67-the-heartbeat-is-falling/20261219T181100-reel-case-67-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjctdGhlLWhlYXJ0YmVhdC1pcy1mYWxsaW5nLzIwMjYxMjE5VDE4MTEwMC1yZWVsLWNhc2UtNjcteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMzg4NSwiZXhwIjoxODAwMjk1ODg1fQ.JTV8uSc4u5vkPi0CfFi2-vWeMXNYzl_ssj_moCznxvs",
       "videoBytes": 27623686,
-      "uploadedAt": "2026-12-19T17:48:55.167Z",
-      "expiresAt": "2026-12-26T17:47:55.167Z"
+      "uploadedAt": "2026-12-19T18:11:22.160Z",
+      "expiresAt": "2027-01-18T18:10:22.160Z"
     }
   }
 }

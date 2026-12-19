@@ -30,11 +30,11 @@
     "sha256": "394246bf8f70bfbfa76b365300a587fb571dbf203a7c590313af5ab86ac2fdd2",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/68-legs-then-chest/20261219T174855-reel-case-68-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/68-legs-then-chest/20261219T174855-reel-case-68-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjgtbGVncy10aGVuLWNoZXN0LzIwMjYxMjE5VDE3NDg1NS1yZWVsLWNhc2UtNjgteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjU1MCwiZXhwIjoxNzk4MzA3MzUwfQ.ZjKlgknTkhN2lts-Nmcwt9uUnkuxzv7mWfaYKB3A7Qg",
+      "videoPath": "youtube/68-legs-then-chest/20261219T181122-reel-case-68-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/68-legs-then-chest/20261219T181122-reel-case-68-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjgtbGVncy10aGVuLWNoZXN0LzIwMjYxMjE5VDE4MTEyMi1yZWVsLWNhc2UtNjgteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMzkwOSwiZXhwIjoxODAwMjk1OTA5fQ.loujVrTAkFUDir-23LAFW6jgqST5LxJVlMqfhq71mUk",
       "videoBytes": 25085921,
-      "uploadedAt": "2026-12-19T17:49:08.648Z",
-      "expiresAt": "2026-12-26T17:48:08.648Z"
+      "uploadedAt": "2026-12-19T18:11:46.381Z",
+      "expiresAt": "2027-01-18T18:10:46.381Z"
     }
   }
 }

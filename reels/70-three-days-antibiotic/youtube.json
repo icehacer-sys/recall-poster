@@ -30,11 +30,11 @@
     "sha256": "ce773e9119a166943186e1d738633714e1a64b2e57b2ada74a127f16ad520ffc",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/70-three-days-antibiotic/20261219T174921-reel-case-70-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/70-three-days-antibiotic/20261219T174921-reel-case-70-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzAtdGhyZWUtZGF5cy1hbnRpYmlvdGljLzIwMjYxMjE5VDE3NDkyMS1yZWVsLWNhc2UtNzAteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjU3OSwiZXhwIjoxNzk4MzA3Mzc5fQ.sESOftjyiHUoIE0kKTtHoFmiPY5SoGNh3z7zs0_fJyA",
+      "videoPath": "youtube/70-three-days-antibiotic/20261219T181206-reel-case-70-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/70-three-days-antibiotic/20261219T181206-reel-case-70-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzAtdGhyZWUtZGF5cy1hbnRpYmlvdGljLzIwMjYxMjE5VDE4MTIwNi1yZWVsLWNhc2UtNzAteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMzk1NiwiZXhwIjoxODAwMjk1OTU2fQ.FTmRJNr6SJ_4sqB1GsKioOuK2a3i6JUFDL9uLRSCqnQ",
       "videoBytes": 29048348,
-      "uploadedAt": "2026-12-19T17:49:36.220Z",
-      "expiresAt": "2026-12-26T17:48:36.220Z"
+      "uploadedAt": "2026-12-19T18:12:33.685Z",
+      "expiresAt": "2027-01-18T18:11:33.685Z"
     }
   }
 }
