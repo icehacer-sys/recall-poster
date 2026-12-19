@@ -25,16 +25,16 @@
   "note": "12 Dec 2026 owner: \"Approve 62 to 66\" (current Recall Engine titles, slots 2 to 6 Jan 2027). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case65-ruptured-aaa-v11/out/reel-case-65-full-yt.mp4",
-    "bytes": 34183646,
-    "sha256": "4daa4824e47536c51a27c09f96a21f3ddab1bbf5aeb874ba8f8f061c2dbd2b6c",
+    "file": "W:/Projects/recall-poster/.work/endcard-recallin/out/reel-case-65-yt-recallin.mp4",
+    "bytes": 34180456,
+    "sha256": "e230dd7ec611d307069e57beb5741baa98cbc952eac4bdc24b56687df9da6213",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/65-renal-colic-or-aorta/20261216T115139-reel-case-65-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/65-renal-colic-or-aorta/20261216T115139-reel-case-65-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjUtcmVuYWwtY29saWMtb3ItYW9ydGEvMjAyNjEyMTZUMTE1MTM5LXJlZWwtY2FzZS02NS1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE5MTYsImV4cCI6MTgwMDAxMzkxNn0.LR0byAP4WuScdCpU7UUF21mjJduDrvayqTUZJBO3-VI",
-      "videoBytes": 34183646,
-      "uploadedAt": "2026-12-16T11:51:57.536Z",
-      "expiresAt": "2027-01-15T11:50:57.536Z"
+      "videoPath": "youtube/65-renal-colic-or-aorta/20261219T174809-reel-case-65-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/65-renal-colic-or-aorta/20261219T174809-reel-case-65-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjUtcmVuYWwtY29saWMtb3ItYW9ydGEvMjAyNjEyMTlUMTc0ODA5LXJlZWwtY2FzZS02NS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyNTA5LCJleHAiOjE3OTgzMDczMDl9.ROqeKouy7c7YOx2U8FaRD2AwrzJZ_p7I6K_G6OaMOuc",
+      "videoBytes": 34180456,
+      "uploadedAt": "2026-12-19T17:48:25.912Z",
+      "expiresAt": "2026-12-26T17:47:25.912Z"
     }
   }
 }

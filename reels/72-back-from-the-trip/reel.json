@@ -9,8 +9,8 @@
   "postAtCairo": "Fri 08 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 19895423,
-  "videoSha256": "00271c7f711e764c",
+  "videoBytes": 19723194,
+  "videoSha256": "8807878a308d83b1",
   "draft": false,
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
@@ -24,12 +24,12 @@
   "note": "13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "72-back-from-the-trip/20261216T114725-reel-case-72-v11.mp4",
-    "coverPath": "72-back-from-the-trip/20261216T114725-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/72-back-from-the-trip/20261216T114725-reel-case-72-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcyLWJhY2stZnJvbS10aGUtdHJpcC8yMDI2MTIxNlQxMTQ3MjUtcmVlbC1jYXNlLTcyLXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIxNjU1LCJleHAiOjE4MDAwMTM2NTV9.8JFGb6mwDjWzYpcqZ2smY0tjT2UEhxDOEcg6D93Tto0",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/72-back-from-the-trip/20261216T114725-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcyLWJhY2stZnJvbS10aGUtdHJpcC8yMDI2MTIxNlQxMTQ3MjUtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTY1NiwiZXhwIjoxODAwMDEzNjU2fQ.6jQrHbgm8D4yOWTk7nP4GLf8_1vSXpz0Hou9gl4XzGo",
-    "videoBytes": 19895423,
-    "uploadedAt": "2026-12-16T11:47:37.438Z",
-    "expiresAt": "2027-01-15T11:46:37.438Z"
+    "videoPath": "72-back-from-the-trip/20261219T174620-reel-case-72-v11.mp4",
+    "coverPath": "72-back-from-the-trip/20261219T174620-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/72-back-from-the-trip/20261219T174620-reel-case-72-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcyLWJhY2stZnJvbS10aGUtdHJpcC8yMDI2MTIxOVQxNzQ2MjAtcmVlbC1jYXNlLTcyLXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyMzkzLCJleHAiOjE3OTgzMDcxOTN9.KRNswhjA53TDZGKRY0GqcU0lWI_uXLJdiym2DOsUBGA",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/72-back-from-the-trip/20261219T174620-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcyLWJhY2stZnJvbS10aGUtdHJpcC8yMDI2MTIxOVQxNzQ2MjAtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjM5NCwiZXhwIjoxNzk4MzA3MTk0fQ.zEFG_LyX8rggTDSt6Jb8-k9dm0PvsXqvjDKWFRr0FJI",
+    "videoBytes": 19723194,
+    "uploadedAt": "2026-12-19T17:46:31.766Z",
+    "expiresAt": "2026-12-26T17:45:31.766Z"
   }
 }

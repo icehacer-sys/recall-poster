@@ -9,8 +9,8 @@
   "postAtCairo": "Fri 01 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 35997540,
-  "videoSha256": "7f5fd49c811c09ac",
+  "videoBytes": 35842000,
+  "videoSha256": "a118e793652c36fa",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "65-renal-colic-or-aorta/20261216T114649-reel-case-65-v11.mp4",
-    "coverPath": "65-renal-colic-or-aorta/20261216T114649-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261216T114649-reel-case-65-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE2VDExNDY0OS1yZWVsLWNhc2UtNjUtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE2MjYsImV4cCI6MTgwMDAxMzYyNn0.wyCFSJ3omdPOcEtd3osAqDWeiL1YIKesW91vhg2WXrg",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261216T114649-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE2VDExNDY0OS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIxNjI3LCJleHAiOjE4MDAwMTM2Mjd9.l5CCdChR5Sc_a23kXOafN_cR6SPsEpyUqLatgQIkTwo",
-    "videoBytes": 35997540,
-    "uploadedAt": "2026-12-16T11:47:09.920Z",
-    "expiresAt": "2027-01-15T11:46:09.920Z"
+    "videoPath": "65-renal-colic-or-aorta/20261219T174422-reel-case-65-v11.mp4",
+    "coverPath": "65-renal-colic-or-aorta/20261219T174422-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261219T174422-reel-case-65-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE5VDE3NDQyMi1yZWVsLWNhc2UtNjUtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDIyODUsImV4cCI6MTc5ODMwNzA4NX0.vwwUBjPjQRS6kpqrGhZqFkd8_tkJoZJ3YtKcaqHHdDM",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/65-renal-colic-or-aorta/20261219T174422-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY1LXJlbmFsLWNvbGljLW9yLWFvcnRhLzIwMjYxMjE5VDE3NDQyMi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyMjg2LCJleHAiOjE3OTgzMDcwODZ9.gjE68HwFqyutqKTKYMoijXLXv52lNAzEV5_s8_SCuGE",
+    "videoBytes": 35842000,
+    "uploadedAt": "2026-12-19T17:44:43.738Z",
+    "expiresAt": "2026-12-26T17:43:43.738Z"
   }
 }

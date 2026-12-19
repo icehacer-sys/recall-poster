@@ -25,16 +25,16 @@
   "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case71-myxoedema-coma-v11/out/reel-case-71-full-yt.mp4",
-    "bytes": 29461616,
-    "sha256": "f371a446bf08f92d3d2090db5722a41e0c758304cbf8c0ba46c205f1dc689e0e",
+    "file": "W:/Projects/recall-poster/.work/endcard-recallin/out/reel-case-71-yt-recallin.mp4",
+    "bytes": 29487800,
+    "sha256": "0db37ab4a41253deb696a17115ba9a8c7bad1735d2322c2317fe033b58338b8b",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/71-cold-grandma/20261216T115543-reel-case-71-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/71-cold-grandma/20261216T115543-reel-case-71-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzEtY29sZC1ncmFuZG1hLzIwMjYxMjE2VDExNTU0My1yZWVsLWNhc2UtNzEtZnVsbC15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMTU2LCJleHAiOjE4MDAwMTQxNTZ9.otFE-WeF2G85MrnRSw40EWFoi3MGO3UDdjfPpsArjbU",
-      "videoBytes": 29461616,
-      "uploadedAt": "2026-12-16T11:55:56.780Z",
-      "expiresAt": "2027-01-15T11:54:56.780Z"
+      "videoPath": "youtube/71-cold-grandma/20261219T174936-reel-case-71-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/71-cold-grandma/20261219T174936-reel-case-71-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzEtY29sZC1ncmFuZG1hLzIwMjYxMjE5VDE3NDkzNi1yZWVsLWNhc2UtNzEteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjU5MywiZXhwIjoxNzk4MzA3MzkzfQ.fVdwhIcj0gWVf04N9nAXfYrYwmgXYmKwzvvI_IdIdvw",
+      "videoBytes": 29487800,
+      "uploadedAt": "2026-12-19T17:49:50.080Z",
+      "expiresAt": "2026-12-26T17:48:50.080Z"
     }
   }
 }

@@ -25,16 +25,16 @@
   "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case70-quinsy-v11/out/reel-case-70-full-yt.mp4",
-    "bytes": 29033129,
-    "sha256": "8727ac7f38e5849d27757c47d382f03365944f07aff2e821700e6cadad112b0e",
+    "file": "W:/Projects/recall-poster/.work/endcard-recallin/out/reel-case-70-yt-recallin.mp4",
+    "bytes": 29048348,
+    "sha256": "ce773e9119a166943186e1d738633714e1a64b2e57b2ada74a127f16ad520ffc",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/70-three-days-antibiotic/20261216T115529-reel-case-70-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/70-three-days-antibiotic/20261216T115529-reel-case-70-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzAtdGhyZWUtZGF5cy1hbnRpYmlvdGljLzIwMjYxMjE2VDExNTUyOS1yZWVsLWNhc2UtNzAtZnVsbC15dC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMTQyLCJleHAiOjE4MDAwMTQxNDJ9.w0jnQPWg_sYPCfkJeYNcn4OWXaPCLFR7fQokVWv0ge4",
-      "videoBytes": 29033129,
-      "uploadedAt": "2026-12-16T11:55:43.394Z",
-      "expiresAt": "2027-01-15T11:54:43.394Z"
+      "videoPath": "youtube/70-three-days-antibiotic/20261219T174921-reel-case-70-yt-recallin.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/70-three-days-antibiotic/20261219T174921-reel-case-70-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNzAtdGhyZWUtZGF5cy1hbnRpYmlvdGljLzIwMjYxMjE5VDE3NDkyMS1yZWVsLWNhc2UtNzAteXQtcmVjYWxsaW4ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjU3OSwiZXhwIjoxNzk4MzA3Mzc5fQ.sESOftjyiHUoIE0kKTtHoFmiPY5SoGNh3z7zs0_fJyA",
+      "videoBytes": 29048348,
+      "uploadedAt": "2026-12-19T17:49:36.220Z",
+      "expiresAt": "2026-12-26T17:48:36.220Z"
     }
   }
 }

@@ -9,8 +9,8 @@
   "postAtCairo": "Wed 06 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 31625156,
-  "videoSha256": "e595b75d6a8f66b8",
+  "videoBytes": 31302805,
+  "videoSha256": "f387c16f674f78b8",
   "draft": false,
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
@@ -24,12 +24,12 @@
   "note": "13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "70-three-days-antibiotic/20261216T115340-reel-case-70-v11.mp4",
-    "coverPath": "70-three-days-antibiotic/20261216T115340-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/70-three-days-antibiotic/20261216T115340-reel-case-70-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcwLXRocmVlLWRheXMtYW50aWJpb3RpYy8yMDI2MTIxNlQxMTUzNDAtcmVlbC1jYXNlLTcwLXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMDQxLCJleHAiOjE4MDAwMTQwNDF9.Yy0KZ12teXfvriFEwxkuC-j51fvaSxVOMfGAWFjUeic",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/70-three-days-antibiotic/20261216T115340-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcwLXRocmVlLWRheXMtYW50aWJpb3RpYy8yMDI2MTIxNlQxMTUzNDAtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMjA0MiwiZXhwIjoxODAwMDE0MDQyfQ.ro6OtnYEacKUgUh06qB2iKApoOIHpmz-V8SSJ-82RAo",
-    "videoBytes": 31625156,
-    "uploadedAt": "2026-12-16T11:54:03.389Z",
-    "expiresAt": "2027-01-15T11:53:03.389Z"
+    "videoPath": "70-three-days-antibiotic/20261219T174558-reel-case-70-v11.mp4",
+    "coverPath": "70-three-days-antibiotic/20261219T174558-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/70-three-days-antibiotic/20261219T174558-reel-case-70-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcwLXRocmVlLWRheXMtYW50aWJpb3RpYy8yMDI2MTIxOVQxNzQ1NTgtcmVlbC1jYXNlLTcwLXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyMzgyLCJleHAiOjE3OTgzMDcxODJ9.8vWZL7k5HKvr9fM2uaEIs5yCtOYpdKurQRawjbtQ7KQ",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/70-three-days-antibiotic/20261219T174558-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzcwLXRocmVlLWRheXMtYW50aWJpb3RpYy8yMDI2MTIxOVQxNzQ1NTgtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcwMjM4MywiZXhwIjoxNzk4MzA3MTgzfQ.Nf3uPx3uQkK4uiumUxo57bhwqQqtK7l3drKkY5ULaEA",
+    "videoBytes": 31302805,
+    "uploadedAt": "2026-12-19T17:46:20.321Z",
+    "expiresAt": "2026-12-26T17:45:20.321Z"
   }
 }

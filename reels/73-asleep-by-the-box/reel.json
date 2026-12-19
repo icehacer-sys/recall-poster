@@ -9,8 +9,8 @@
   "postAtCairo": "Sat 09 Jan 2027 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 29151469,
-  "videoSha256": "e10c903583f61cd1",
+  "videoBytes": 29115676,
+  "videoSha256": "eae02b8fe82282e1",
   "draft": false,
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
@@ -24,12 +24,12 @@
   "note": "13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "73-asleep-by-the-box/20261216T115419-reel-case-73-v11.mp4",
-    "coverPath": "73-asleep-by-the-box/20261216T115419-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/73-asleep-by-the-box/20261216T115419-reel-case-73-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzczLWFzbGVlcC1ieS10aGUtYm94LzIwMjYxMjE2VDExNTQxOS1yZWVsLWNhc2UtNzMtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjIwNzMsImV4cCI6MTgwMDAxNDA3M30.ZDJ8wFZWekOhAw8KutRf-vdHn7P8LlfUCPpnsabkgw8",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/73-asleep-by-the-box/20261216T115419-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzczLWFzbGVlcC1ieS10aGUtYm94LzIwMjYxMjE2VDExNTQxOS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDIyMDc1LCJleHAiOjE4MDAwMTQwNzV9.a0fCNMU3DJhi122GUFKjLaOzMsQKzXhsSKncdfB_0LM",
-    "videoBytes": 29151469,
-    "uploadedAt": "2026-12-16T11:54:36.523Z",
-    "expiresAt": "2027-01-15T11:53:36.523Z"
+    "videoPath": "73-asleep-by-the-box/20261219T174631-reel-case-73-v11.mp4",
+    "coverPath": "73-asleep-by-the-box/20261219T174631-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/73-asleep-by-the-box/20261219T174631-reel-case-73-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzczLWFzbGVlcC1ieS10aGUtYm94LzIwMjYxMjE5VDE3NDYzMS1yZWVsLWNhc2UtNzMtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDI0MTAsImV4cCI6MTc5ODMwNzIxMH0.dVjw3bkIX1G-x8pYIZ29PyaPwPOApanuK-o2qsGoqE4",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/73-asleep-by-the-box/20261219T174631-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzczLWFzbGVlcC1ieS10aGUtYm94LzIwMjYxMjE5VDE3NDYzMS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAyNDExLCJleHAiOjE3OTgzMDcyMTF9.OT5tflMt662CJtMLoNvit4M4Wez6tIjlsYVWg2UYY4s",
+    "videoBytes": 29115676,
+    "uploadedAt": "2026-12-19T17:46:49.127Z",
+    "expiresAt": "2026-12-26T17:45:49.127Z"
   }
 }
