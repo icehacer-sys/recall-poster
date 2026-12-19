@@ -89,10 +89,11 @@ check("model label follows the provider", activeModelLabel("claude-sonnet-5-5", 
 // A fifth time on 2 Dec 2026 for the praise style anchor (the owner's approved praise pair and the praise rule).
 // A sixth time on 2 Dec 2026 for the self_harm category (schema and prompt rule 6a: the model can label self-harm, which outranks every other category).
 // A seventh time on 13 Dec 2026 for the gender-neutral praise line and the no-gendered-address rule (owner).
+// An eighth time on 19 Dec 2026 for the handle move to @recallinapp (owner): only the handle text in the prompt changed.
 const CLAUDE_BODY_HASHES = [
-  "509a7d10a4ab06baad0cc0aceeb6b9f92de51f4a663a6dfbcb93a6c68005107d",
+  "1befe07ccc73cc688770ecff36cb3d88d82bbdad965700578a1070b54da6492f",
   "ae5917800f17d89be3992850a2e487199f0c9de71da51108f46dcdf51b53f5d4",
-  "be7868486605e252841508b42b74e560c3490ad03e165ca7097a837281e41c82",
+  "a9497cbb96bdd737fc83a367c7c145b95f6e0ae3759b7de8eeea75cbaae0fa04",
 ];
 const claudeOk = () =>
   json({ id: "m", type: "message", role: "assistant", model: "x", content: [{ type: "text", text: JSON.stringify({ language: "en", category: "banter", decision: "skip", reply_text: "", reason: "r" }) }], stop_reason: "end_turn", usage: { input_tokens: 100, output_tokens: 20 } });

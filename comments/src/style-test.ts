@@ -250,7 +250,7 @@ const S = "ًَُِّْٰ"; // shadda, fathatan, fatha, damma, kasra, sukun, sup
 
 // ---- 8. the prompt
 {
-  check("prompt: the handle is @recallengine everywhere, never @recallin", SYSTEM_PROMPT.includes("@recallengine's Instagram case reels") && !/@recallin\b/.test(SYSTEM_PROMPT) && !/@recallin\b/.test(YT_SYSTEM_PROMPT));
+  check("prompt: the handle is @recallinapp everywhere, never @recallengine or @recallin", SYSTEM_PROMPT.includes("@recallinapp's Instagram case reels") && !/@recallengine/.test(SYSTEM_PROMPT) && !/@recallengine/.test(YT_SYSTEM_PROMPT) && !/@recallin\b/.test(SYSTEM_PROMPT) && !/@recallin\b/.test(YT_SYSTEM_PROMPT));
   check("prompt: YouTube keeps its own identity line and the no-subscribe rule", YT_SYSTEM_PROMPT.includes("Recall Engine's YouTube Shorts") && !YT_SYSTEM_PROMPT.includes("Instagram case reels") && YT_SYSTEM_PROMPT.includes("Never ask anyone to like, subscribe, or comment"));
   const arExamples = SYSTEM_PROMPT.split("\n").filter((l) => l.startsWith("'") && /[؀-ۿ]/.test(l.split("->")[1] ?? ""));
   check("prompt: at least 6 Arabic reply examples", arExamples.length >= 6, String(arExamples.length));
