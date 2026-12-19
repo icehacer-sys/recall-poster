@@ -72,7 +72,7 @@ export function buildDmText(): string {
   ];
   const code = env("BOT_DM_CODE_LINE");
   if (code) lines.push(code);
-  lines.push("تابع @recallengine عشان توصلك حالة كل يوم الساعة 8 🔔", "وقولي إنت في سنة كام؟ 💙");
+  lines.push("تابع @recallinapp عشان توصلك حالة كل يوم الساعة 8 🔔", "وقولي إنت في سنة كام؟ 💙");
   return lines.join("\n");
 }
 

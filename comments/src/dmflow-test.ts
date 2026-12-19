@@ -52,7 +52,7 @@ delete process.env.BOT_DM_ROUTE;
 delete process.env.BOT_DM_CODE_LINE;
 const t1 = buildDmText();
 check("DM carries the tracked link", t1.includes("https://www.recallengine.app/l/clinical"));
-check("DM asks them to follow and asks their year", t1.includes("تابع @recallengine") && t1.includes("في سنة كام"));
+check("DM asks them to follow and asks their year", t1.includes("تابع @recallinapp") && t1.includes("في سنة كام"));
 check("no code line unless the owner sets one", !t1.includes("كود"));
 process.env.BOT_DM_CODE_LINE = "ولو حبيت تشترك استخدم كود TEST10";
 check("the owner's code line is added", buildDmText().includes("كود TEST10"));
