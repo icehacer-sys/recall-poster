@@ -9,8 +9,8 @@
   "postAtCairo": "Tue 29 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 37993215,
-  "videoSha256": "c5d8b0f3888b51e6",
+  "videoBytes": 37981655,
+  "videoSha256": "6a199f2b59494684",
   "draft": false,
   "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
   "poll": {
@@ -24,12 +24,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "62-they-all-said-virus/20261216T114549-reel-case-62-v11.mp4",
-    "coverPath": "62-they-all-said-virus/20261216T114549-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261216T114549-reel-case-62-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTZUMTE0NTQ5LXJlZWwtY2FzZS02Mi12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTU3MCwiZXhwIjoxODAwMDEzNTcwfQ.HR84cTpwddpeK4F5CveFSSz_rXEIf5YVrjyXAcWxdEA",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261216T114549-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTZUMTE0NTQ5LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE1NzEsImV4cCI6MTgwMDAxMzU3MX0.HXB8QBG_xIdJoEUKwLxQGe0W3pAMZbQf5Zj5HuOHwTw",
-    "videoBytes": 37993215,
-    "uploadedAt": "2026-12-16T11:46:12.920Z",
-    "expiresAt": "2027-01-15T11:45:12.920Z"
+    "videoPath": "62-they-all-said-virus/20261219T200513-reel-case-62-v11.mp4",
+    "coverPath": "62-they-all-said-virus/20261219T200513-cover.jpg",
+    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261219T200513-reel-case-62-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTlUMjAwNTEzLXJlZWwtY2FzZS02Mi12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcxMDczNiwiZXhwIjoxODAwMzAyNzM2fQ.rCIu2amLmAGdXe5Dt9VjPzggYKeksOuq2RkN_BXN0rY",
+    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261219T200513-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTlUMjAwNTEzLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MTA3MzcsImV4cCI6MTgwMDMwMjczN30.P2RbkfNFcX8B7s-of0dwsJUz5-AgVhWKtTVm3ROz6xI",
+    "videoBytes": 37981655,
+    "uploadedAt": "2026-12-19T20:05:34.415Z",
+    "expiresAt": "2027-01-18T20:04:34.415Z"
   }
 }
