@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-19",
+    "day": "2026-12-20",
     "units": 4,
     "uploads": 1
   },
@@ -672,6 +672,18 @@
     "publishAtSent": "2026-12-20T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-20T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:50-just-a-stone": {
+    "videoId": "hmNc6WSACX0",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-20T17:04:48.570Z",
+    "slotAt": "2026-12-21T17:00:00.000Z",
+    "titleSent": "حالة 50: \"بتترعش وحرارتها 39! هي الحصوة بس\"… | Urology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-21T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-21T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
