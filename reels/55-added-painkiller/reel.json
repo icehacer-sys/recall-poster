@@ -9,10 +9,10 @@
   "postAtCairo": "Tue 22 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 33117709,
-  "videoSha256": "9af322e097314495",
+  "videoBytes": 33072575,
+  "videoSha256": "06d5dc6ae8660ef3",
   "draft": false,
-  "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
+  "note": "12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner: \"change the water mark to recallin\"). Same storage path and link.",
   "poll": {
     "question": "مسكن للضهر مع دوا اكتئاب. عرق وحرارة 39 ورجلها بتنتفض. عندها إيه؟ 🤔",
     "options": [
@@ -28,8 +28,8 @@
     "coverPath": "55-added-painkiller/20261216T114332-cover.jpg",
     "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/55-added-painkiller/20261216T114332-reel-case-55-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU1LWFkZGVkLXBhaW5raWxsZXIvMjAyNjEyMTZUMTE0MzMyLXJlZWwtY2FzZS01NS12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTQyNiwiZXhwIjoxODAwMDEzNDI2fQ.NI7aLzq5I4P_tZtAY9ilTRuPQcjeIo3fRYK6rw7a2kY",
     "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/55-added-painkiller/20261216T114332-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU1LWFkZGVkLXBhaW5raWxsZXIvMjAyNjEyMTZUMTE0MzMyLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE0MjcsImV4cCI6MTgwMDAxMzQyN30.Cwg5n0_sbCPLagMtuw7M-G8tXyPt4inXXWb2MSJHDD8",
-    "videoBytes": 33117709,
-    "uploadedAt": "2026-12-16T11:43:48.601Z",
+    "videoBytes": 33072575,
+    "uploadedAt": "2026-12-22T17:24:40.619Z",
     "expiresAt": "2027-01-15T11:42:48.601Z"
   }
 }
