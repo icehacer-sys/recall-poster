@@ -9,8 +9,8 @@
     "medical student",
     "clinical case"
   ],
-  "publishAt": "2027-01-01T17:00:00.000Z",
-  "publishAtCairo": "Fri 1 Jan 2027 19:00 Africa/Cairo",
+  "publishAt": "2027-01-29T17:00:00.000Z",
+  "publishAtCairo": "Fri 29 Jan 2027 19:00 Africa/Cairo",
   "categoryId": "27",
   "defaultLanguage": "ar",
   "defaultAudioLanguage": "ar",
@@ -22,7 +22,7 @@
   "durationSec": 73,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
+  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 22 Dec 2026: moved from 1 Jan to 29 Jan (owner: \"Yes, move it\"), because the 8-bit version of this case runs on 22 Dec. Link signed again for 45 days.",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-poster/.work/endcard-recallin/out/reel-case-61-yt-recallin.mp4",
@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/61-he-got-up-and-said-im-fine/20261219T180813-reel-case-61-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61-he-got-up-and-said-im-fine/20261219T180813-reel-case-61-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMTlUMTgwODEzLXJlZWwtY2FzZS02MS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzNzMyLCJleHAiOjE4MDAyOTU3MzJ9.suUBskWnpryrUrNNEbRhuzLbHQ481rie0aXEoxVgpZ4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61-he-got-up-and-said-im-fine/20261219T180813-reel-case-61-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMTlUMTgwODEzLXJlZWwtY2FzZS02MS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3OTU5NjQyLCJleHAiOjE4MDE4NDc2NDJ9.QdsQDI-N3jlI9eEd5EnSiku4DoIjlKdxIssnNUagiLM",
       "videoBytes": 33250781,
       "uploadedAt": "2026-12-19T18:08:49.862Z",
-      "expiresAt": "2027-01-18T18:07:49.862Z"
+      "expiresAt": "2027-02-05T17:13:02.753Z"
     }
   }
 }
