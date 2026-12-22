@@ -836,7 +836,7 @@ const messagesOut = (w: ReturnType<typeof world>) => w.of("send").length + w.of(
     const texts = ["recall", "ريكول", "Recall 🔥", "عايز recall", "recall engine"];
     for (let i = 0; i < texts.length; i++) await post(w, commentChange({ id: `19000000000000${10 + i}`, text: texts[i], from: { id: `70000000000000${10 + i}` }, media: { id: M1 } }));
     const rl = [...w.db.leads.values()];
-    check("recall: five comments make five leads on the recall campaign with one opener each", rl.length === 5 && rl.every((x) => x.campaign_id === "recall") && w.of("private").length === 5 && w.of("private").every((k) => k.body?.message?.text.startsWith("أهلا 👋\nعايز لينك الموقع؟\nتابع @recallengine")));
+    check("recall: five comments make five leads on the recall campaign with one opener each", rl.length === 5 && rl.every((x) => x.campaign_id === "recall") && w.of("private").length === 5 && w.of("private").every((k) => k.body?.message?.text.startsWith("أهلا 👋\nعايز لينك الموقع؟\nتابع @recallinapp")));
     check("recall: each comment gets one public reply that is not the 'link is in your messages' line", w.of("public").length === 5 && w.of("public").every((k) => !String(k.body?.message).includes("لينك")));
     await post(w, commentChange({ id: "1900000000000030", text: "@recallengine", from: { id: "7000000000000030" }, media: { id: M1 } }));
     check("recall: a bare @recallengine mention sends no DM and makes no lead", w.db.leads.size === 5 && w.of("private").length === 5);
