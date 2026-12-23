@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2026-12-22",
+    "day": "2026-12-23",
     "units": 4,
     "uploads": 1
   },
@@ -708,6 +708,18 @@
     "publishAtSent": "2026-12-23T17:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-23T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:61b-8bit-he-got-up-and-said-im-fine": {
+    "videoId": "M_J-tjO-3y4",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-23T11:27:21.943Z",
+    "slotAt": "2026-12-23T18:00:00.000Z",
+    "titleSent": "\"وقع من على العجلة وقام وقال أنا كويس!\" حالة 8-bit | Neurosurgery | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-23T18:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-23T18:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
