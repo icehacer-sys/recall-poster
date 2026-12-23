@@ -854,7 +854,7 @@ const messagesOut = (w: ReturnType<typeof world>) => w.of("send").length + w.of(
     await post(w, messaging(tap()));
     const link = w.of("send").find((k) => k.body?.message?.attachment?.payload?.template_type === "button");
     const pl = link?.body?.message?.attachment?.payload;
-    check("recall: after the follow tap the button template opens the signup link with the 20K utm", pl?.buttons?.length === 1 && pl.buttons[0].title === "افتح Recall Engine" && pl.buttons[0].url === "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall" && pl.text.startsWith("تسلم 🙏\nاضغط على الزرار تحت وافتح Recall Engine") && lead(w).stage === "link_sent");
+    check("recall: after the follow tap the button template opens the signup link with the 20K utm", pl?.buttons?.length === 1 && pl.buttons[0].title === "افتح الموقع" && pl.buttons[0].url === "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall" && pl.text.startsWith("تسلم 🙏\nاضغط على الزرار تحت وافتح الموقع") && lead(w).stage === "link_sent");
     check("recall: the voice note follows the link (same file as clinical)", w.of("send").some((k) => k.body?.message?.attachment?.type === "audio"));
   }
 
