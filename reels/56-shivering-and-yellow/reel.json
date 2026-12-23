@@ -9,9 +9,9 @@
   "postAtCairo": "Wed 23 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 47339354,
-  "videoSha256": "a65055e4ea72d62b",
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026: moved from 23 to 28 Dec (owner: the 8-bit reel posts tonight instead of the still case). 23 Dec 2026, 6:43 PM: the new 8-bit film (owner: \"Yes, post it\"). Instagram by the automatic poster from our own storage, YouTube uploaded and scheduled by hand for 8:00 PM (l4F3nXGu9B8).",
+  "videoBytes": 47328315,
+  "videoSha256": "4a8e20bc7dac96ef",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026: moved from 23 to 28 Dec (owner: the 8-bit reel posts tonight instead of the still case). 23 Dec 2026, 6:43 PM: the new 8-bit film (owner: \"Yes, post it\"). Instagram by the automatic poster from our own storage, YouTube uploaded and scheduled by hand for 8:00 PM (l4F3nXGu9B8). 23 Dec 2026, 6:58 PM: the same film with the voice as recorded (owner: the second one is the nice one). Instagram by the automatic poster from our own storage, YouTube uploaded and scheduled by hand for 8:00 PM (l4F3nXGu9B8).",
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
     "options": [
@@ -23,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "56-shivering-and-yellow/20261223T165355-reel-case-56-8bit.mp4",
-    "coverPath": "56-shivering-and-yellow/20261223T165355-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/56-shivering-and-yellow/20261223T165355-reel-case-56-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU2LXNoaXZlcmluZy1hbmQteWVsbG93LzIwMjYxMjIzVDE2NTM1NS1yZWVsLWNhc2UtNTYtOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDQ0ODcwLCJleHAiOjE4MDE5MzI4NzB9.HNNXt5o0pznzYFhe0iCkU4u28Nqm5CqWqV5fpoV08-4",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/56-shivering-and-yellow/20261223T165355-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU2LXNoaXZlcmluZy1hbmQteWVsbG93LzIwMjYxMjIzVDE2NTM1NS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDQ0ODcwLCJleHAiOjE4MDE5MzI4NzB9.5xF6n6w0PfaUQbiuJg0QtwzTOEMq1EwMIYvNtCYob4Q",
-    "videoBytes": 47339354,
-    "uploadedAt": "2026-12-23T16:54:30.660Z",
-    "expiresAt": "2027-02-06T16:53:30.660Z"
+    "videoPath": "56-shivering-and-yellow/20261223T170146-reel-case-56-8bit.mp4",
+    "coverPath": "56-shivering-and-yellow/20261223T170146-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/56-shivering-and-yellow/20261223T170146-reel-case-56-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU2LXNoaXZlcmluZy1hbmQteWVsbG93LzIwMjYxMjIzVDE3MDE0Ni1yZWVsLWNhc2UtNTYtOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDQ1MzQxLCJleHAiOjE4MDE5MzMzNDF9.xapinoVijDaITRTjeMgHsHKJ_GqeuGVJ-abVkivGJAY",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/56-shivering-and-yellow/20261223T170146-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU2LXNoaXZlcmluZy1hbmQteWVsbG93LzIwMjYxMjIzVDE3MDE0Ni1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDQ1MzQxLCJleHAiOjE4MDE5MzMzNDF9.DbwK2WT0pTSHbxxs9V2Pw4403FbuS_sdM5KOwlFu_Ww",
+    "videoBytes": 47328315,
+    "uploadedAt": "2026-12-23T17:02:21.874Z",
+    "expiresAt": "2027-02-06T17:01:21.874Z"
   }
 }
