@@ -22,19 +22,19 @@
   "durationSec": 74,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll.",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case57-pph-atony-v11/out/reel-case-57-full-yt.mp4",
-    "bytes": 31553954,
-    "sha256": "5dee3e42a201b8ae28ab780eebbf30dff67a40ca7343231940b503a74b2d5cb4",
+    "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/TOMORROW-57/film.mp4",
+    "bytes": 56087929,
+    "sha256": "f482aee3f9cd97e9c3623bb14dc65af0c034008680693c0c95f10c6fd756d7f2",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/57-the-blood-will-not-stop/20261216T114923-reel-case-57-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/57-the-blood-will-not-stop/20261216T114923-reel-case-57-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTctdGhlLWJsb29kLXdpbGwtbm90LXN0b3AvMjAyNjEyMTZUMTE0OTIzLXJlZWwtY2FzZS01Ny1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE3NzcsImV4cCI6MTgwMDAxMzc3N30.DJL0L9wxkzR4jTTPUt76LyOepTMpbqDjZX3tx60XsTA",
-      "videoBytes": 31553954,
-      "uploadedAt": "2026-12-16T11:49:38.014Z",
-      "expiresAt": "2027-01-15T11:48:38.014Z"
+      "videoPath": "youtube/57-the-blood-will-not-stop/20261223T170920-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/57-the-blood-will-not-stop/20261223T170920-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTctdGhlLWJsb29kLXdpbGwtbm90LXN0b3AvMjAyNjEyMjNUMTcwOTIwLWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA0NTgwNywiZXhwIjoxODAxOTMzODA3fQ.ozraQd6-jEPHQdek9POGPsHh85iB-XyobS8WDxcG5qs",
+      "videoBytes": 56087929,
+      "uploadedAt": "2026-12-23T17:10:07.237Z",
+      "expiresAt": "2027-02-06T17:09:07.237Z"
     }
   }
 }
