@@ -9,8 +9,8 @@
     "medical student",
     "clinical case"
   ],
-  "publishAt": "2026-12-27T17:00:00.000Z",
-  "publishAtCairo": "Sun 27 Dec 2026 19:00 Africa/Cairo",
+  "publishAt": "2026-12-25T19:00:00.000Z",
+  "publishAtCairo": "Fri 25 Dec 2026 21:00 Africa/Cairo",
   "categoryId": "27",
   "defaultLanguage": "ar",
   "defaultAudioLanguage": "ar",
@@ -36,5 +36,6 @@
       "uploadedAt": "2026-12-23T14:13:29.277Z",
       "expiresAt": "2027-02-06T14:12:32.000Z"
     }
-  }
+  },
+  "skip": true
 }
