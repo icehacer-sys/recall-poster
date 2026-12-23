@@ -19,23 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "58",
   "approved": true,
-  "durationSec": 70,
+  "durationSec": 72,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts.",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. Owner 'Queue both', 23 Dec 9:18 PM: new first line, no label boxes.",
   "musicCleared": true,
   "video": {
-    "file": "W:/Temp/ClaudeCode/claude/s/901834941710/scratchpad/w58-v5.mp4",
-    "bytes": 58400902,
-    "sha256": "4a9c85fc79784bbff348fdd705a439fac58d41ae21157f7ff6c90ee7298d6346",
+    "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/FRIDAY-58/film.mp4",
+    "bytes": 61250639,
+    "sha256": "d9316efe7a3d2bd82689aab460e2856b4bd05e97c711810deb201965d023e3bb",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/58-a-curtain-over-his-eye/20261223T140040-w58-v5.mp4",
-      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/58-a-curtain-over-his-eye/20261223T140040-w58-v5.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyM1QxNDAwNDAtdzU4LXY1Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwNDQyNTMsImV4cCI6MTgwMTkyMjUzM30.XlJkwSz9vybZc5vAZnm4nX-ILl1U5buXqC4Yx5VRQuY",
-      "videoBytes": 58400902,
-      "uploadedAt": "2026-12-23T14:02:12.100Z",
-      "expiresAt": "2027-02-06T14:01:13.000Z"
+      "videoPath": "youtube/58-a-curtain-over-his-eye/20261223T191933-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/58-a-curtain-over-his-eye/20261223T191933-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyM1QxOTE5MzMtZmlsbS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDUzNjc5LCJleHAiOjE4MDE5NDE2Nzl9.jwRKyC7EDXsFwMgcPN0tFos9YRu1uem3ouuCJmfrOI8",
+      "videoBytes": 61250639,
+      "uploadedAt": "2026-12-23T19:21:19.606Z",
+      "expiresAt": "2027-02-06T19:20:19.606Z"
     }
-  },
-  "skip": true
+  }
 }

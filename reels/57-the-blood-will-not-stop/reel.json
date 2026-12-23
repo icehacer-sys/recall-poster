@@ -9,9 +9,9 @@
   "postAtCairo": "Thu 24 Dec 2026 18:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 56342886,
-  "videoSha256": "60dd0274a0445b67",
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll. 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube).",
+  "videoBytes": 56030206,
+  "videoSha256": "93cf514ebdc76f24",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll. 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). Owner 'Queue both', 23 Dec 9:18 PM: no label boxes.",
   "poll": {
     "question": "ولدت من نص ساعة والدم مش واقف. تفتكر السبب إيه؟ 🤔",
     "options": [
@@ -23,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "57-the-blood-will-not-stop/20261223T184841-reel-case-57-8bit.mp4",
-    "coverPath": "57-the-blood-will-not-stop/20261223T184841-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261223T184841-reel-case-57-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjIzVDE4NDg0MS1yZWVsLWNhc2UtNTctOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDUxNzg1LCJleHAiOjE4MDE5Mzk3ODV9.u0Rgm81aTEpyl1_2idNvQw_Msx4j-l--S_Fy-1fzwQU",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261223T184841-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjIzVDE4NDg0MS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDUxNzg2LCJleHAiOjE4MDE5Mzk3ODZ9.pEnrTol3ntN4xxJDKYoIh5opE78z-Pm8Mt3BtZ6wKJ8",
-    "videoBytes": 56342886,
-    "uploadedAt": "2026-12-23T18:49:46.415Z",
-    "expiresAt": "2027-02-06T18:48:46.415Z"
+    "videoPath": "57-the-blood-will-not-stop/20261223T191927-reel-case-57-8bit.mp4",
+    "coverPath": "57-the-blood-will-not-stop/20261223T191927-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261223T191927-reel-case-57-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjIzVDE5MTkyNy1yZWVsLWNhc2UtNTctOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDUzNjc1LCJleHAiOjE4MDE5NDE2NzV9.X9zLxkP630Uws4zI9Jclm52eS2z2-DOhzoNJ_EPIKm4",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/57-the-blood-will-not-stop/20261223T191927-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU3LXRoZS1ibG9vZC13aWxsLW5vdC1zdG9wLzIwMjYxMjIzVDE5MTkyNy1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDUzNjc2LCJleHAiOjE4MDE5NDE2NzZ9.JXaSqyYw4ZkrQxfbA0WGCBDlzdc0y4H3g5ARlGyFQEU",
+    "videoBytes": 56030206,
+    "uploadedAt": "2026-12-23T19:21:16.231Z",
+    "expiresAt": "2027-02-06T19:20:16.231Z"
   }
 }
