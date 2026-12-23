@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "58",
   "approved": true,
-  "durationSec": 74,
+  "durationSec": 70,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
+  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts.",
   "musicCleared": true,
   "video": {
-    "file": "W:/Recall Engine Promo/case-reels-audit-20261109/case58-retinal-detachment-v11/out/reel-case-58-full-yt.mp4",
-    "bytes": 29489846,
-    "sha256": "c130e636524dffed28be9c7ae83d0aa1d1c12bed359c5141ec9c7a38b94bbc31",
+    "file": "W:/Temp/ClaudeCode/claude/s/901834941710/scratchpad/w58-final.mp4",
+    "bytes": 58305282,
+    "sha256": "6f5b8d9c2e714fc4e3b2c98261cfa1a5d0ee35a062cf8caa930fcb36b9a0de7d",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/58-a-curtain-over-his-eye/20261216T114938-reel-case-58-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/58-a-curtain-over-his-eye/20261216T114938-reel-case-58-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIxNlQxMTQ5MzgtcmVlbC1jYXNlLTU4LWZ1bGwteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTc5NSwiZXhwIjoxODAwMDEzNzk1fQ.7Ee8QmFscpexrt3dt8iJuDygcS_Csz5nsm9OKwNUh5w",
-      "videoBytes": 29489846,
-      "uploadedAt": "2026-12-16T11:49:56.257Z",
-      "expiresAt": "2027-01-15T11:48:56.257Z"
+      "videoPath": "youtube/58-a-curtain-over-his-eye/20261223T121440-w58-final.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/58-a-curtain-over-his-eye/20261223T121440-w58-final.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyM1QxMjE0NDAtdzU4LWZpbmFsLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwMjgxMjcsImV4cCI6MTgwMTkxNjEyN30.ruYnfqBu0bk9eutb77UkiPVzcMNlmXDpRj-avKErnzY",
+      "videoBytes": 58305282,
+      "uploadedAt": "2026-12-23T12:15:27.536Z",
+      "expiresAt": "2027-02-06T12:14:27.536Z"
     }
   }
 }
