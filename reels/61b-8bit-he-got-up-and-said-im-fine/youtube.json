@@ -1,0 +1,40 @@
+{
+  "title": "\"وقع من على العجلة وقام وقال أنا كويس!\" حالة 8-bit | Neurosurgery | Recall Engine",
+  "description": "قام وقال أنا كويس وبعد ساعتين مبقاش بيرد 🧠\nRecall Engine | Neurosurgery | حالة لطلبة الطب\n\nكريم عنده 24 سنة وراسه خبطت في الرصيف من الجنب اليمين\n\nغاب عن الوعي دقايق وصحي وكمل كلامه عادي\n\nوبعد ساعتين بقى ينعس والبؤبؤ اليمين كبر تفتكر عنده إيه؟\n\nاحفظها للامتحان عشان أي ضربة في الراس معاها نعاس أو ترجيع كتير أو صداع جامد محتاجة أشعة مقطعية\n\nابعتها لصاحبك اللي عنده امتحان أعصاب وفاكر إن اللي صحي وبيتكلم بعد خبطة في راسه يبقى كويس 🧠\n\nاتمرن على حالات زي دي من محاضراتك. اللينك في القناة 🔗\n\n#طلبة_طب #أعصاب",
+  "tags": [
+    "medstudent",
+    "neurosurgery",
+    "طلبة طب",
+    "Recallin",
+    "medical student",
+    "clinical case"
+  ],
+  "publishAt": "2026-12-23T18:00:00.000Z",
+  "publishAtCairo": "Wed 23 Dec 2026 20:00 Africa/Cairo",
+  "categoryId": "27",
+  "defaultLanguage": "ar",
+  "defaultAudioLanguage": "ar",
+  "madeForKids": false,
+  "containsSyntheticMedia": false,
+  "notifySubscribers": true,
+  "caseNumber": "61",
+  "approved": true,
+  "durationSec": 81,
+  "width": 1080,
+  "height": 1920,
+  "note": "23 Dec 2026: the 8-bit film of case 61 (three.js, narrator Masry 7). Owner: \"Yes, queue it\" for 23 Dec 8:00 PM on Instagram and YouTube, no AI label. The still version of case 61 stays on 25 and 29 Jan.",
+  "musicCleared": true,
+  "video": {
+    "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/reel-3js/case61-3js-final.mp4",
+    "bytes": 77087112,
+    "sha256": "5092f378ab748d8adc6dbad8caaa32d710319bcd7a734fa40fb65676b67e1ce9",
+    "media": {
+      "bucket": "ig-reel-media",
+      "videoPath": "youtube/61b-8bit-he-got-up-and-said-im-fine/20261223T002457-reel-case-61-8bit.mp4",
+      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61b-8bit-he-got-up-and-said-im-fine/20261223T002457-reel-case-61-8bit.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjFiLThiaXQtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMjNUMDAyNDU3LXJlZWwtY2FzZS02MS04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc5ODU1NzYsImV4cCI6MTgwMTg3MzU3Nn0.oh4k5RM_1ea4I3rkHIKdpDjVOMtwNIN-SMdVRK7t0Bo",
+      "videoBytes": 77087112,
+      "uploadedAt": "2026-12-23T00:26:15.405Z",
+      "expiresAt": "2027-02-06T00:25:48.199Z"
+    }
+  }
+}
