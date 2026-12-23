@@ -9,8 +9,8 @@
     "medical student",
     "clinical case"
   ],
-  "publishAt": "2026-12-23T18:00:00.000Z",
-  "publishAtCairo": "Wed 23 Dec 2026 20:00 Africa/Cairo",
+  "publishAt": "2026-12-28T17:00:00.000Z",
+  "publishAtCairo": "Mon 28 Dec 2026 19:00 Africa/Cairo",
   "categoryId": "27",
   "defaultLanguage": "ar",
   "defaultAudioLanguage": "ar",
@@ -22,7 +22,7 @@
   "durationSec": 81,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026: the 8-bit film of case 61 (three.js, narrator Masry 7). Owner: \"Yes, queue it\" for 23 Dec 8:00 PM on Instagram and YouTube, no AI label. The still version of case 61 stays on 25 and 29 Jan.",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order, 61 moved from 23 to 28 Dec. 23 Dec 2026: the 8-bit film of case 61 (three.js, narrator Masry 7). Owner: \"Yes, queue it\" for 23 Dec 8:00 PM on Instagram and YouTube, no AI label. The still version of case 61 stays on 25 and 29 Jan.",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/reel-3js/case61-3js-final.mp4",

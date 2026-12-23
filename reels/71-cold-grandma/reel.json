@@ -11,7 +11,7 @@
   "shareToFeed": true,
   "videoBytes": 30931192,
   "videoSha256": "bc1e05632d7e574a",
-  "draft": false,
+  "draft": true,
   "poll": {
     "question": "عرفت تشخص حالة النهاردة؟ 🤔",
     "options": [
@@ -21,7 +21,7 @@
     ],
     "extended": true
   },
-  "note": "13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 13 Dec 2026: queued (owner: \"Queue all 7\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. Voices at recorded speed. No first comment (auto comment off since 4 Dec). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\").",
   "media": {
     "bucket": "ig-reel-media",
     "videoPath": "71-cold-grandma/20261219T200823-reel-case-71-v11.mp4",

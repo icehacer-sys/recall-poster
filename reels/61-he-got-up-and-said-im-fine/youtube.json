@@ -22,7 +22,7 @@
   "durationSec": 73,
   "width": 1080,
   "height": 1920,
-  "note": "12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 22 Dec 2026: moved from 1 Jan to 29 Jan (owner: \"Yes, move it\"), because the 8-bit version of this case runs on 22 Dec. Link signed again for 45 days.",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": SKIPPED: the 8-bit film 61b replaced it. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 22 Dec 2026: moved from 1 Jan to 29 Jan (owner: \"Yes, move it\"), because the 8-bit version of this case runs on 22 Dec. Link signed again for 45 days.",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-poster/.work/endcard-recallin/out/reel-case-61-yt-recallin.mp4",
@@ -36,5 +36,6 @@
       "uploadedAt": "2026-12-19T18:08:49.862Z",
       "expiresAt": "2027-02-05T17:13:02.753Z"
     }
-  }
+  },
+  "skip": true
 }

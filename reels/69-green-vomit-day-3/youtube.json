@@ -9,8 +9,8 @@
     "medical student",
     "clinical case"
   ],
-  "publishAt": "2027-01-09T17:00:00.000Z",
-  "publishAtCairo": "Sat 9 Jan 2027 19:00 Africa/Cairo",
+  "publishAt": "2027-01-05T17:00:00.000Z",
+  "publishAtCairo": "Tue 5 Jan 2027 19:00 Africa/Cairo",
   "categoryId": "27",
   "defaultLanguage": "ar",
   "defaultAudioLanguage": "ar",
@@ -22,7 +22,7 @@
   "durationSec": 64,
   "width": 1080,
   "height": 1920,
-  "note": "13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 13 Dec 2026 owner: \"Queue all 7\". v11 YouTube cut, voices at recorded speed; text from seat3-work/YOUTUBE-META-67-73.md. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order).",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-poster/.work/endcard-recallin/out/reel-case-69-yt-recallin.mp4",
