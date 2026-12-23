@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/58-a-curtain-over-his-eye/20261223T140040-w58-v5.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/58-a-curtain-over-his-eye/20261223T140040-w58-v5.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyM1QxNDAwNDAtdzU4LXY1Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwMzQ1MzEsImV4cCI6MTgwMTkyMjUzMX0.ozIAOgp7pVjTbnXOXoRAqDC_Jtsk76obcOdJa3QYNwE",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/58-a-curtain-over-his-eye/20261223T140040-w58-v5.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyM1QxNDAwNDAtdzU4LXY1Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwNDQyNTMsImV4cCI6MTgwMTkyMjUzM30.XlJkwSz9vybZc5vAZnm4nX-ILl1U5buXqC4Yx5VRQuY",
       "videoBytes": 58400902,
       "uploadedAt": "2026-12-23T14:02:12.100Z",
-      "expiresAt": "2027-02-06T14:01:12.100Z"
+      "expiresAt": "2027-02-06T14:01:13.000Z"
     }
   }
 }

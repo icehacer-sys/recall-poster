@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "58-a-curtain-over-his-eye/20261223T140040-reel-case-58-8bit-v2.mp4",
     "coverPath": "58-a-curtain-over-his-eye/20261223T140040-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261223T140040-reel-case-58-8bit-v2.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjNUMTQwMDQwLXJlZWwtY2FzZS01OC04Yml0LXYyLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwMzQ1MDAsImV4cCI6MTgwMTkyMjUwMH0.FV8_Ke8cK6j5JP1a65TNUXzHh3JkpHfQueYZ8cb7A5s",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261223T140040-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjNUMTQwMDQwLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwMzQ1MDEsImV4cCI6MTgwMTkyMjUwMX0.-BcCpjzVszUXAnRmNyV6khOp1_k0axJEP9_Py2XjJAk",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261223T140040-reel-case-58-8bit-v2.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjNUMTQwMDQwLXJlZWwtY2FzZS01OC04Yml0LXYyLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwNDQyNTEsImV4cCI6MTgwMTkyMjUwMH0.0qjT6HIr5JhOmQ5wDgOpry3Rfy0M4uoU7Amoz7o4UBk",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/58-a-curtain-over-his-eye/20261223T140040-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU4LWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjNUMTQwMDQwLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwNDQyNTMsImV4cCI6MTgwMTkyMjUwM30.77VazAWOaMrZA2KtLHMadMCL79fcvO4AtJFcDRTcnCw",
     "videoBytes": 58400902,
     "uploadedAt": "2026-12-23T14:01:43.301Z",
-    "expiresAt": "2027-02-06T14:00:43.301Z"
+    "expiresAt": "2027-02-06T14:00:40.000Z"
   }
 }
