@@ -34,9 +34,9 @@
         "url": "https://recallengine.app/clinical",
         "display": "recallengine.app/clinical",
         "button": "افتح الـ clinical",
-        "text": "تسلم 🙏\n\nاضغط على الزرار تحت وافتح الـ clinical skills\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك"
+        "text": "تسلم 🙏\nاضغط على الزرار تحت وافتح الـ clinical skills\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك"
       },
-      "voice_note_url": "https://www.recallengine.app/voice/welcome.m4a",
+      "voice_note_url": "https://api.recallengine.app/storage/v1/object/public/email-assets/voice/welcome-recallin-20261223.m4a",
       "followup": {
         "delay_minutes": 180,
         "text": "",
@@ -87,7 +87,7 @@
           }
         ]
       },
-      "voice_note_url": "https://www.recallengine.app/voice/welcome.m4a",
+      "voice_note_url": "https://api.recallengine.app/storage/v1/object/public/email-assets/voice/welcome-recallin-20261223.m4a",
       "followup": {
         "delay_minutes": 180,
         "text": "الكود لسه شغال ومتبقيلك يومين ⏳",
@@ -135,9 +135,9 @@
         "url": "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall",
         "display": "recallengine.app",
         "button": "افتح Recall Engine",
-        "text": "تسلم 🙏\n\nاضغط على الزرار تحت وافتح Recall Engine\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك"
+        "text": "تسلم 🙏\nاضغط على الزرار تحت وافتح Recall Engine\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك"
       },
-      "voice_note_url": "https://www.recallengine.app/voice/welcome.m4a",
+      "voice_note_url": "https://api.recallengine.app/storage/v1/object/public/email-assets/voice/welcome-recallin-20261223.m4a",
       "followup": {
         "delay_minutes": 180,
         "text": "",

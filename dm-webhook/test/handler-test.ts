@@ -246,7 +246,7 @@ const messagesOut = (w: ReturnType<typeof world>) => w.of("send").length + w.of(
     check("gate: «تابعت» runs the follow check", follow?.kind === "follow" && follow.url.endsWith(`/${A}?fields=is_user_follow_business`));
     const btn = link?.body?.message?.attachment?.payload?.buttons;
     check("gate: following gets a one-button template whose button is the plain link.url", link?.body?.message?.attachment?.payload?.template_type === "button" && btn?.length === 1 && btn[0].title === "افتح الـ clinical" && btn[0].url === "https://recallengine.app/clinical");
-    check("gate: the template text carries no written link (the button opens it) and one emoji", link?.body?.message?.attachment?.payload?.text === "تسلم 🙏\n\nاضغط على الزرار تحت وافتح الـ clinical skills\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك");
+    check("gate: the template text carries no written link (the button opens it) and one emoji", link?.body?.message?.attachment?.payload?.text === "تسلم 🙏\nاضغط على الزرار تحت وافتح الـ clinical skills\nوالـ Library كلها مفتوحة لك 7 أيام ببلاش من غير اشتراك");
     check("gate: then the voice note", voice?.body?.message?.attachment?.type === "audio" && voice.body.message.attachment.payload.url === "https://cdn.example.com/voice.m4a");
     const qr = year?.body?.message?.quick_replies ?? [];
     check("gate: then the year question with سنة 1 to سنة 6 and «مش طالب طب»", qr.length === 7 && qr[0].title === "سنة 1" && qr[6].title === "مش طالب طب" && qr.every((q: any) => q.title.length <= 20));
@@ -854,7 +854,7 @@ const messagesOut = (w: ReturnType<typeof world>) => w.of("send").length + w.of(
     await post(w, messaging(tap()));
     const link = w.of("send").find((k) => k.body?.message?.attachment?.payload?.template_type === "button");
     const pl = link?.body?.message?.attachment?.payload;
-    check("recall: after the follow tap the button template opens the signup link with the 20K utm", pl?.buttons?.length === 1 && pl.buttons[0].title === "افتح Recall Engine" && pl.buttons[0].url === "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall" && pl.text.startsWith("تسلم 🙏\n\nاضغط على الزرار تحت وافتح Recall Engine") && lead(w).stage === "link_sent");
+    check("recall: after the follow tap the button template opens the signup link with the 20K utm", pl?.buttons?.length === 1 && pl.buttons[0].title === "افتح Recall Engine" && pl.buttons[0].url === "https://www.recallengine.app/signup?utm_source=instagram&utm_medium=dm&utm_campaign=20k_recall" && pl.text.startsWith("تسلم 🙏\nاضغط على الزرار تحت وافتح Recall Engine") && lead(w).stage === "link_sent");
     check("recall: the voice note follows the link (same file as clinical)", w.of("send").some((k) => k.body?.message?.attachment?.type === "audio"));
   }
 
