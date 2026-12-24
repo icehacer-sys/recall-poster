@@ -9,9 +9,9 @@
   "postAtCairo": "Sat 26 Dec 2026 18:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 69679669,
-  "videoSha256": "799ddb658fb27ab4",
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. Owner 'Queue both', 23 Dec 9:18 PM: new first line, no label boxes. 24 Dec 2026: replaced by the new 8-bit film (owner, 12:21 PM: post it as it is), cover from the new film. 24 Dec 2026: the owner swapped it with the bicycle film: now case 61, Sat 26 Dec. 24 Dec 2026: number 61 on the screen, live opening (owner: update all cases).",
+  "videoBytes": 69672116,
+  "videoSha256": "39f7f08880165532",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. Owner 'Queue both', 23 Dec 9:18 PM: new first line, no label boxes. 24 Dec 2026: replaced by the new 8-bit film (owner, 12:21 PM: post it as it is), cover from the new film. 24 Dec 2026: the owner swapped it with the bicycle film: now case 61, Sat 26 Dec. 24 Dec 2026: number 61 on the screen, live opening (owner: update all cases). 24 Dec 2026, 4:55 PM: calm sound that fits the place, all voices at one level (owner, 4:29 PM: the rest is fine).",
   "poll": {
     "question": "ومضات نور وظل بيكبر في عين واحدة ومفيش ألم. عنده إيه؟ 🤔",
     "options": [
@@ -23,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "61-a-curtain-over-his-eye/20261224T133513-reel-case-61-8bit.mp4",
-    "coverPath": "61-a-curtain-over-his-eye/20261224T133513-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/61-a-curtain-over-his-eye/20261224T133513-reel-case-61-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjRUMTMzNTEzLXJlZWwtY2FzZS02MS04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMTk0MDAsImV4cCI6MTgwMjAwNzQwMH0.ugiTzqTZnNA-T91HHEnR7iCkDxY0t5jfKU9EEW0diJ0",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/61-a-curtain-over-his-eye/20261224T133513-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjRUMTMzNTEzLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMTk0MDEsImV4cCI6MTgwMjAwNzQwMX0.LoKnIZLzb_0LZmcWv7xs2vTJXPPESwT2NS7u0UQZNYc",
-    "videoBytes": 69679669,
-    "uploadedAt": "2026-12-24T13:36:40.841Z",
-    "expiresAt": "2027-02-07T13:35:40.841Z"
+    "videoPath": "61-a-curtain-over-his-eye/20261224T145830-reel-case-61-8bit.mp4",
+    "coverPath": "61-a-curtain-over-his-eye/20261224T145830-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/61-a-curtain-over-his-eye/20261224T145830-reel-case-61-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjRUMTQ1ODMwLXJlZWwtY2FzZS02MS04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMjQ0MTYsImV4cCI6MTgwMjAxMjQxNn0.SZHXFKGYjlF9UlDkITDYTNm-X6d965uBFG51Hmx6g_k",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/61-a-curtain-over-his-eye/20261224T145830-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWEtY3VydGFpbi1vdmVyLWhpcy1leWUvMjAyNjEyMjRUMTQ1ODMwLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMjQ0MTYsImV4cCI6MTgwMjAxMjQxNn0.CHXm45gATTbyGZF17gXo1qZW_iB4zRyIr-_jX_8pGjo",
+    "videoBytes": 69672116,
+    "uploadedAt": "2026-12-24T15:00:16.358Z",
+    "expiresAt": "2027-02-07T14:59:16.358Z"
   }
 }

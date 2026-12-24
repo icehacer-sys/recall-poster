@@ -9,9 +9,9 @@
   "postAtCairo": "Sat 26 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 72094544,
-  "videoSha256": "28a1bd05e326914c",
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 24 Dec 2026: new 8-bit version, Mona wakes Sameer, one flight through the heart, the three samples from the first drop (owner: \"Yes, both\").",
+  "videoBytes": 72112078,
+  "videoSha256": "d530b11d34fe0ba9",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": HELD (draft) until the new 8-bit film replaces this file. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 24 Dec 2026: new 8-bit version, Mona wakes Sameer, one flight through the heart, the three samples from the first drop (owner: \"Yes, both\"). 24 Dec 2026, 4:55 PM: calm sound that fits the place, all voices at one level (owner, 4:29 PM: the rest is fine).",
   "poll": {
     "question": "حرارة وعرق بالليل من أسبوعين وقالوا فيروس. عنده إيه؟ 🤔",
     "options": [
@@ -23,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "62-they-all-said-virus/20261224T122757-reel-case-62-8bit.mp4",
-    "coverPath": "62-they-all-said-virus/20261224T122757-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261224T122757-reel-case-62-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMjRUMTIyNzU3LXJlZWwtY2FzZS02Mi04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMTU0NDEsImV4cCI6MTgwMjAwMzQ0MX0.rZKX72ypn7bLJaiM-LD6hzm5th0PEzYJJ9a_40WyaQ8",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261224T122757-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMjRUMTIyNzU3LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMTU0NDIsImV4cCI6MTgwMjAwMzQ0Mn0.vd0mQgNsXLhi_Br_ZlroKcmDkY7z8lkGMiWYpfiKivA",
-    "videoBytes": 72094544,
-    "uploadedAt": "2026-12-24T12:30:42.293Z",
-    "expiresAt": "2027-02-07T12:29:42.293Z"
+    "videoPath": "62-they-all-said-virus/20261224T145839-reel-case-62-8bit.mp4",
+    "coverPath": "62-they-all-said-virus/20261224T145839-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261224T145839-reel-case-62-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMjRUMTQ1ODM5LXJlZWwtY2FzZS02Mi04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMjQ0MjcsImV4cCI6MTgwMjAxMjQyN30.VSJfUJ6S9rPkWK_OlJiXG5vDA1Wc-JJbkDAKlyWdkEc",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261224T145839-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMjRUMTQ1ODM5LWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgxMjQ0MjcsImV4cCI6MTgwMjAxMjQyN30.W_2tEi5GjxC1pmr281Vyld6EAKa-s9SLkr_gT0k_0Cs",
+    "videoBytes": 72112078,
+    "uploadedAt": "2026-12-24T15:00:27.211Z",
+    "expiresAt": "2027-02-07T14:59:27.211Z"
   }
 }

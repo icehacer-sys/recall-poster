@@ -22,19 +22,19 @@
   "durationSec": 72,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026 owner: \"Approve 62 to 66\" (current Recall Engine titles, slots 2 to 6 Jan 2027). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 24 Dec 2026: new 8-bit version, Mona wakes Sameer, one flight through the heart, the three samples from the first drop (owner: \"Yes, both\").",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026 owner: \"Approve 62 to 66\" (current Recall Engine titles, slots 2 to 6 Jan 2027). v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 24 Dec 2026: new 8-bit version, Mona wakes Sameer, one flight through the heart, the three samples from the first drop (owner: \"Yes, both\"). 24 Dec 2026, 4:55 PM: calm sound that fits the place, all voices at one level (owner, 4:29 PM: the rest is fine).",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/SATURDAY-62/film.mp4",
-    "bytes": 72094544,
-    "sha256": "28a1bd05e326914cd6d86aaaeb2b08c112192a783ba677397c372c27c1ebfb70",
+    "bytes": 72112078,
+    "sha256": "d530b11d34fe0ba905820da1e2edde94c3d818169d100cb87e12ecdda264a3bf",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/62-they-all-said-virus/20261224T122757-film.mp4",
-      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/62-they-all-said-virus/20261224T122757-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjItdGhleS1hbGwtc2FpZC12aXJ1cy8yMDI2MTIyNFQxMjI3NTctZmlsbS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTE1NDQzLCJleHAiOjE4MDIwMDM0NDN9.QQVfYttzj7OlJ2qs4A7SkUXEte7BCCVpBRsig4l5ZQ4",
-      "videoBytes": 72094544,
-      "uploadedAt": "2026-12-24T12:30:43.077Z",
-      "expiresAt": "2027-02-07T12:29:43.077Z"
+      "videoPath": "youtube/62-they-all-said-virus/20261224T145839-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/62-they-all-said-virus/20261224T145839-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjItdGhleS1hbGwtc2FpZC12aXJ1cy8yMDI2MTIyNFQxNDU4MzktZmlsbS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTI0NDI5LCJleHAiOjE4MDIwMTI0Mjl9.YUaQHuWhaVWEqQXOBlRzi-hoO_6-AugkEUgrytdrxEM",
+      "videoBytes": 72112078,
+      "uploadedAt": "2026-12-24T15:00:28.872Z",
+      "expiresAt": "2027-02-07T14:59:28.872Z"
     }
   }
 }

@@ -9,9 +9,9 @@
   "postAtCairo": "Fri 25 Dec 2026 18:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 70324789,
-  "videoSha256": "c35c40212c8e7285",
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026: repaired first line (owner: \"Yes, swap it\"). The voice says the full 260, the picture and every later line are the same, 0.77 s longer. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. 24 Dec 2026: new 8-bit version with two voices in the first scene, longer views, and the new sound (owner: \"Yes, post 59\"). 24 Dec 2026, 4:14 PM: new sound, ambience only in the event (owner said yes to the swap).",
+  "videoBytes": 70326848,
+  "videoSha256": "cfd67a0e4a7daed8",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026: repaired first line (owner: \"Yes, swap it\"). The voice says the full 260, the picture and every later line are the same, 0.77 s longer. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. 24 Dec 2026: new 8-bit version with two voices in the first scene, longer views, and the new sound (owner: \"Yes, post 59\"). 24 Dec 2026, 4:14 PM: new sound, ambience only in the event (owner said yes to the swap). 24 Dec 2026, 4:55 PM: calm sound that fits the place, all voices at one level (owner, 4:29 PM: the rest is fine).",
   "poll": {
     "question": "ضغط 230 على 120 وبعد beta blocker الضغط زاد. تعمل إيه؟ 🤔",
     "options": [
@@ -23,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "59-the-wrong-pressure-drug/20261224T141358-reel-case-59-8bit.mp4",
-    "coverPath": "59-the-wrong-pressure-drug/20261224T141358-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261224T141358-reel-case-59-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjI0VDE0MTM1OC1yZWVsLWNhc2UtNTktOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTIxNzc4LCJleHAiOjE4MDIwMDk3Nzh9.oUFwZSBBX2rRDwf2DBukPSrwrf9sfGwe2hXCxWxjk_M",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261224T141358-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjI0VDE0MTM1OC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTIxNzc4LCJleHAiOjE4MDIwMDk3Nzh9.IeKL9JD59qDQg4b72DX1n-C6JB2e61Ni0-IuOwiOghg",
-    "videoBytes": 70324789,
-    "uploadedAt": "2026-12-24T14:16:18.221Z",
-    "expiresAt": "2027-02-07T14:15:18.221Z"
+    "videoPath": "59-the-wrong-pressure-drug/20261224T145457-reel-case-59-8bit.mp4",
+    "coverPath": "59-the-wrong-pressure-drug/20261224T145457-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261224T145457-reel-case-59-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjI0VDE0NTQ1Ny1yZWVsLWNhc2UtNTktOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTI0MjA1LCJleHAiOjE4MDIwMTIyMDV9.oMpRTxNpcItLAt9NjE_n1Tp1Wn0kZfoZ_8BZf776PUY",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/59-the-wrong-pressure-drug/20261224T145457-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzU5LXRoZS13cm9uZy1wcmVzc3VyZS1kcnVnLzIwMjYxMjI0VDE0NTQ1Ny1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTI0MjA1LCJleHAiOjE4MDIwMTIyMDV9.BomahvRravjlNnfdWh0qF3ZCqtINwGog6Wmu9tlmB0I",
+    "videoBytes": 70326848,
+    "uploadedAt": "2026-12-24T14:56:45.267Z",
+    "expiresAt": "2027-02-07T14:55:45.267Z"
   }
 }

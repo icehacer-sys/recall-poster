@@ -9,9 +9,9 @@
   "postAtCairo": "Fri 25 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 66303319,
-  "videoSha256": "df4b4f19bcc8e6e6",
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026, 4:12 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, replace it\"). Same date and texts. 24 Dec 2026: new 8-bit version, the fall and the mother in the first scene, new voices for the mother and the young doctor (owner: \"Yes, both\").",
+  "videoBytes": 66328698,
+  "videoSha256": "2e5f1cb617ad8ec1",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026, 4:12 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, replace it\"). Same date and texts. 24 Dec 2026: new 8-bit version, the fall and the mother in the first scene, new voices for the mother and the young doctor (owner: \"Yes, both\"). 24 Dec 2026, 4:55 PM: calm sound that fits the place, all voices at one level (owner, 4:29 PM: the rest is fine).",
   "poll": {
     "question": "طفل 5 سنين مش بيدوس على رجله وقالوا التهاب بسيط. عنده إيه؟ 🤔",
     "options": [
@@ -23,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "60-he-wont-step-on-his-leg/20261224T122757-reel-case-60-8bit.mp4",
-    "coverPath": "60-he-wont-step-on-his-leg/20261224T122757-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261224T122757-reel-case-60-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjI0VDEyMjc1Ny1yZWVsLWNhc2UtNjAtOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTE1MzQzLCJleHAiOjE4MDIwMDMzNDN9.vezUctr0UrUnjQRYPNZEWNFhtyTdDRA63uwwPISiyTk",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261224T122757-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjI0VDEyMjc1Ny1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTE1MzQ0LCJleHAiOjE4MDIwMDMzNDR9.lxjbMiqvL_mUiZjsqcbEgF-ZE3T917CQHOmGvKeH_uo",
-    "videoBytes": 66303319,
-    "uploadedAt": "2026-12-24T12:29:03.717Z",
-    "expiresAt": "2027-02-07T12:28:03.717Z"
+    "videoPath": "60-he-wont-step-on-his-leg/20261224T145457-reel-case-60-8bit.mp4",
+    "coverPath": "60-he-wont-step-on-his-leg/20261224T145457-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261224T145457-reel-case-60-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjI0VDE0NTQ1Ny1yZWVsLWNhc2UtNjAtOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTI0MTk1LCJleHAiOjE4MDIwMTIxOTV9.6XHBbfdaZ0vpxesVW_e0Y8qf3MXpsiq_uN632rerS_0",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261224T145457-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjI0VDE0NTQ1Ny1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTI0MTk2LCJleHAiOjE4MDIwMTIxOTZ9.9mb4EmON3J_zTn2f7Nzetng3bvQ-7imdLimju0Dun7Y",
+    "videoBytes": 66328698,
+    "uploadedAt": "2026-12-24T14:56:35.499Z",
+    "expiresAt": "2027-02-07T14:55:35.499Z"
   }
 }

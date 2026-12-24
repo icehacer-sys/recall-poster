@@ -22,19 +22,19 @@
   "durationSec": 73,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. Owner 'Queue both', 23 Dec 9:18 PM: new first line, no label boxes. 24 Dec 2026: replaced by the new 8-bit film (owner, 12:21 PM: post it as it is), cover from the new film. 24 Dec 2026: the owner swapped it with the bicycle film: now case 61, Sat 26 Dec. 24 Dec 2026: number 61 on the screen, live opening (owner: update all cases).",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026: replaced by the 8-bit film (owner: \"Yes, replace it\"), cover from the new film. Same date and texts. 23 Dec 2026, 4:00 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, both\"). Same date and texts. Owner 'Queue both', 23 Dec 9:18 PM: new first line, no label boxes. 24 Dec 2026: replaced by the new 8-bit film (owner, 12:21 PM: post it as it is), cover from the new film. 24 Dec 2026: the owner swapped it with the bicycle film: now case 61, Sat 26 Dec. 24 Dec 2026: number 61 on the screen, live opening (owner: update all cases). 24 Dec 2026, 4:55 PM: calm sound that fits the place, all voices at one level (owner, 4:29 PM: the rest is fine).",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/SATURDAY-61-retina/film.mp4",
-    "bytes": 69679669,
-    "sha256": "799ddb658fb27ab4536b98996239b671167d53f3ee856eb67bc9478ca23a0642",
+    "bytes": 69672116,
+    "sha256": "39f7f08880165532e37c76cb666d1bed5462be669ed802e9a08c5e701e0eadef",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/61-a-curtain-over-his-eye/20261224T133121-film.mp4",
-      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/61-a-curtain-over-his-eye/20261224T133121-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyNFQxMzMxMjEtZmlsbS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTE5MTc0LCJleHAiOjE4MDIwMDcxNzR9.pfk5Ig4ZfGtS0WFSjjz2lbvLpcgoJLjpcdxu1CF_mgI",
-      "videoBytes": 69679669,
-      "uploadedAt": "2026-12-24T13:32:54.203Z",
-      "expiresAt": "2027-02-07T13:31:54.203Z"
+      "videoPath": "youtube/61-a-curtain-over-his-eye/20261224T145830-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/61-a-curtain-over-his-eye/20261224T145830-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjEtYS1jdXJ0YWluLW92ZXItaGlzLWV5ZS8yMDI2MTIyNFQxNDU4MzAtZmlsbS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTI0NDA0LCJleHAiOjE4MDIwMTI0MDR9.O63eNrL1v6flfyCYM8rIemnqq5z7jUn05D5RfQZxevE",
+      "videoBytes": 69672116,
+      "uploadedAt": "2026-12-24T15:00:04.251Z",
+      "expiresAt": "2027-02-07T14:59:04.251Z"
     }
   }
 }
