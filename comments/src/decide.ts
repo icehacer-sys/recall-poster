@@ -259,6 +259,17 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
   if (filtered) return filtered;
   // threads-bot reply.ts: personal_medical gets the boundary only with an explicit request.
   // Without one it is skipped (threads-bot rechecks once first; we skip straight away).
+  // 24 Dec 2026 (film 57): a viewer answered "Atony", our own draft said "give oxytocin", the advice guard in reply.ts filed the COMMENT under
+  // personal_medical, and the get-well line was posted. That guard speaks about our draft and not about the person. So when the comment itself
+  // has no personal signal: a clean right answer gets the approved line, a draft stopped by the guard goes to the owner, and no health line posts.
+  if (d.category === "personal_medical" && !requestsPersonalAdvice(text) && !isPersonalStory(text)) {
+    const right = guessModeOutcome("correct_guess", text, reel.acceptedAnswers ?? [], ctx.templates.correct_guess, ctx.recentReplies, rt, medicalReplyGate(text, rt).ok);
+    if (right.post) {
+      ctx.recentReplies.push(right.text);
+      return { decision: "reply", category: "correct_guess", language: right.lang, reply_text: right.text, reason: "approved correct-guess line (the comment has the reel's accepted answer and nothing personal)", source: "template", ownerReview: false };
+    }
+    if (d.reason.includes("guard: reads like an instruction to a person")) return { ...ruleDecision("uncertain", lang, `our draft read like advice and the comment is not personal, nothing posted: ${d.reason}`, true), source: "model" };
+  }
   if (d.category === "personal_medical") {
     d = requestsPersonalAdvice(text)
       ? boundaryReply("personal", "personal_medical", lang, who, `model: ${d.reason}`, ctx, text)
