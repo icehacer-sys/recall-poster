@@ -22,19 +22,19 @@
   "durationSec": 74,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll. 23 Dec 2026, 7:42 PM: Take skip off when the new film is in, before Thu 24 Dec 6 PM. 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). Owner 'Queue both', 23 Dec 9:18 PM: no label boxes. 24 Dec 2026, 9:06 AM: the final refreshed film (new look inside and outside), cover is the same moment of the new film (owner: Yes).",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll. 23 Dec 2026, 7:42 PM: Take skip off when the new film is in, before Thu 24 Dec 6 PM. 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). Owner 'Queue both', 23 Dec 9:18 PM: no label boxes. 24 Dec 2026, 9:06 AM: the final refreshed film (new look inside and outside), cover is the same moment of the new film (owner: Yes). 24 Dec 2026, 12:26 PM: new version with longer views (owner: Yes, post it), voice and texts unchanged.",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/TOMORROW-57/film.mp4",
-    "bytes": 61090181,
-    "sha256": "b0098c08a973051e4941107ed3aa874e0764de01a04e0c525c16597cce3be411",
+    "bytes": 69988033,
+    "sha256": "0aa26d94b9e7a1372e1d1d79db0aee9aa56b0b1faed0d343cf5d7fdcc8cb9d8d",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/57-the-blood-will-not-stop/20261224T070750-film.mp4",
-      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/57-the-blood-will-not-stop/20261224T070750-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTctdGhlLWJsb29kLXdpbGwtbm90LXN0b3AvMjAyNjEyMjRUMDcwNzUwLWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA5NjEzMCwiZXhwIjoxODAxOTg0MTMwfQ.ULKNthA1f8CIejCQ-mAYyesrZQvmXEWXPNabz-XgJvA",
-      "videoBytes": 61090181,
-      "uploadedAt": "2026-12-24T07:08:49.913Z",
-      "expiresAt": "2027-02-07T07:07:49.913Z"
+      "videoPath": "youtube/57-the-blood-will-not-stop/20261224T102703-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/57-the-blood-will-not-stop/20261224T102703-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTctdGhlLWJsb29kLXdpbGwtbm90LXN0b3AvMjAyNjEyMjRUMTAyNzAzLWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODEwODA4NiwiZXhwIjoxODAxOTk2MDg2fQ.3btkjG51EfR9Yxgq27PspbzLWRDJVBlYOcIPhie0j_k",
+      "videoBytes": 69988033,
+      "uploadedAt": "2026-12-24T10:28:06.390Z",
+      "expiresAt": "2027-02-07T10:27:06.390Z"
     }
   }
 }
