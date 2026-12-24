@@ -9,10 +9,9 @@
   "postAtCairo": "Fri 25 Dec 2026 20:00 Africa/Cairo",
   "thumbOffsetMs": 0,
   "shareToFeed": true,
-  "videoBytes": 51656667,
-  "videoSha256": "15accd1de05988d8",
-  "draft": false,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026, 4:12 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, replace it\"). Same date and texts.",
+  "videoBytes": 66303319,
+  "videoSha256": "df4b4f19bcc8e6e6",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order. 12 Dec 2026: queued (owner: \"Instagram then YouTube\"). Caption from seat3-work/captions-tmp with the hook line removed (the poll question opens it) and no tashkeel. No first comment (auto comment off since 4 Dec). 16 Dec 2026 growth sprint: twist-hook poll question, sharper send line, follow line, exam hashtag (owner: use the growth data). 17 Dec 2026: moved one day later (owner: the 20K founder reel takes 17 Dec 8 PM, \"push today's case reel to tomorrow and push others too a day ahead\"). 22 Dec 2026: watermark and end card handle changed from @recallengine to @recallinapp (owner). Same storage path and link. 23 Dec 2026, 4:12 PM: the 8-bit film with the lamps on the music, steady speed, and calm light at the end (owner: \"Yes, replace it\"). Same date and texts. 24 Dec 2026: new 8-bit version, the fall and the mother in the first scene, new voices for the mother and the young doctor (owner: \"Yes, both\").",
   "poll": {
     "question": "طفل 5 سنين مش بيدوس على رجله وقالوا التهاب بسيط. عنده إيه؟ 🤔",
     "options": [
@@ -24,12 +23,12 @@
   },
   "media": {
     "bucket": "ig-reel-media",
-    "videoPath": "60-he-wont-step-on-his-leg/20261223T141242-reel-case-60-8bit.mp4",
-    "coverPath": "60-he-wont-step-on-his-leg/20261223T141242-cover.jpg",
-    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261223T141242-reel-case-60-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjIzVDE0MTI0Mi1yZWVsLWNhc2UtNjAtOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDQ0MjUzLCJleHAiOjE4MDE5MjMyMTF9.zQ-zqIOLUWk7hpJJhmahbR82WKKLY_CF4iHlZ9Qnrl0",
-    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261223T141242-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjIzVDE0MTI0Mi1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDQ0MjU0LCJleHAiOjE4MDE5MjMyMTR9.82jmj6CLbr2ea-Q3uWVoyWa82yPI623T3n9lhyNrTE8",
-    "videoBytes": 51656667,
-    "uploadedAt": "2026-12-23T14:13:32.093Z",
-    "expiresAt": "2027-02-06T14:12:31.000Z"
+    "videoPath": "60-he-wont-step-on-his-leg/20261224T122757-reel-case-60-8bit.mp4",
+    "coverPath": "60-he-wont-step-on-his-leg/20261224T122757-cover.jpg",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261224T122757-reel-case-60-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjI0VDEyMjc1Ny1yZWVsLWNhc2UtNjAtOGJpdC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTE1MzQzLCJleHAiOjE4MDIwMDMzNDN9.vezUctr0UrUnjQRYPNZEWNFhtyTdDRA63uwwPISiyTk",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/60-he-wont-step-on-his-leg/20261224T122757-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYwLWhlLXdvbnQtc3RlcC1vbi1oaXMtbGVnLzIwMjYxMjI0VDEyMjc1Ny1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MTE1MzQ0LCJleHAiOjE4MDIwMDMzNDR9.lxjbMiqvL_mUiZjsqcbEgF-ZE3T917CQHOmGvKeH_uo",
+    "videoBytes": 66303319,
+    "uploadedAt": "2026-12-24T12:29:03.717Z",
+    "expiresAt": "2027-02-07T12:28:03.717Z"
   }
 }
