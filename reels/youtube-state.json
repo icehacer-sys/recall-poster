@@ -1,8 +1,8 @@
 {
   "_quota": {
     "day": "2026-12-24",
-    "units": 10,
-    "uploads": 2
+    "units": 14,
+    "uploads": 3
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -741,6 +741,18 @@
     "publishAtSent": "2026-12-24T19:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-24T19:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:57-the-blood-will-not-stop": {
+    "videoId": "usbPKRK0TKg",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-24T17:04:25.412Z",
+    "slotAt": "2026-12-24T17:30:00.000Z",
+    "titleSent": "حالة 57: \"الدم نازل ومش بيوقف! بسرعة\"… | Obstetrics | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-24T17:30:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-24T17:30:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
