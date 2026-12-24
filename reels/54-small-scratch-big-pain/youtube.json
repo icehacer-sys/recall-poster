@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/54-small-scratch-big-pain/20261216T114832-reel-case-54-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/54-small-scratch-big-pain/20261216T114832-reel-case-54-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTQtc21hbGwtc2NyYXRjaC1iaWctcGFpbi8yMDI2MTIxNlQxMTQ4MzItcmVlbC1jYXNlLTU0LWZ1bGwteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTcyOCwiZXhwIjoxODAwMDEzNzI4fQ.x3uj-Q6jfG5IMOB1VyDM-Y3Ak_BdqG6htdNxOHXwEyA",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/54-small-scratch-big-pain/20261216T114832-reel-case-54-full-yt.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTQtc21hbGwtc2NyYXRjaC1iaWctcGFpbi8yMDI2MTIxNlQxMTQ4MzItcmVlbC1jYXNlLTU0LWZ1bGwteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA5OTExMywiZXhwIjoxNzk4ODIyODAxfQ.FzXJMM_IK01G-qI8vwerTA9SMrGKER_u77473MOPykk",
       "videoBytes": 36166992,
       "uploadedAt": "2026-12-16T11:48:49.685Z",
-      "expiresAt": "2027-01-15T11:47:49.685Z"
+      "expiresAt": "2027-01-01T16:59:59.728Z"
     }
   },
   "skip": true

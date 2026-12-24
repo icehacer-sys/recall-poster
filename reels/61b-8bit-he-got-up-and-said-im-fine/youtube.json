@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/61b-8bit-he-got-up-and-said-im-fine/20261223T002457-reel-case-61-8bit.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/61b-8bit-he-got-up-and-said-im-fine/20261223T002457-reel-case-61-8bit.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjFiLThiaXQtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMjNUMDAyNDU3LXJlZWwtY2FzZS02MS04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc5ODU1NzYsImV4cCI6MTgwMTg3MzU3Nn0.oh4k5RM_1ea4I3rkHIKdpDjVOMtwNIN-SMdVRK7t0Bo",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/61b-8bit-he-got-up-and-said-im-fine/20261223T002457-reel-case-61-8bit.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjFiLThiaXQtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMjNUMDAyNDU3LXJlZWwtY2FzZS02MS04Yml0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTYsImV4cCI6MTc5OTA4MjAwNH0.JVRnLhNyJz35YSYB4sO8ZVST1zCLfRBq-v2Mc1Tlx_Y",
       "videoBytes": 77087112,
       "uploadedAt": "2026-12-23T00:26:15.405Z",
-      "expiresAt": "2027-02-06T00:25:48.199Z"
+      "expiresAt": "2027-01-04T16:59:59.728Z"
     }
   }
 }

@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/63-the-chemo-is-working/20261219T180916-reel-case-63-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/63-the-chemo-is-working/20261219T180916-reel-case-63-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjMtdGhlLWNoZW1vLWlzLXdvcmtpbmcvMjAyNjEyMTlUMTgwOTE2LXJlZWwtY2FzZS02My15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzNzk0LCJleHAiOjE4MDAyOTU3OTR9.Y7M9vGRrv9qN_Dd14Z5_hZ-a6u1F-iRX67NtwkES4DM",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/63-the-chemo-is-working/20261219T180916-reel-case-63-yt-recallin.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjMtdGhlLWNoZW1vLWlzLXdvcmtpbmcvMjAyNjEyMTlUMTgwOTE2LXJlZWwtY2FzZS02My15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTE4LCJleHAiOjE3OTkyNTQ4MDZ9.XiYfp-gHs4OcmDq1KbSfe54sWTaGDq034FdBN9LKRDs",
       "videoBytes": 37102254,
       "uploadedAt": "2026-12-19T18:09:51.758Z",
-      "expiresAt": "2027-01-18T18:08:51.758Z"
+      "expiresAt": "2027-01-06T16:59:59.728Z"
     }
   }
 }

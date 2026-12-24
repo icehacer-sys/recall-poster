@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "63-the-chemo-is-working/20261219T200534-reel-case-63-v11.mp4",
     "coverPath": "63-the-chemo-is-working/20261219T200534-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261219T200534-reel-case-63-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjE5VDIwMDUzNC1yZWVsLWNhc2UtNjMtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MTA3NTYsImV4cCI6MTgwMDMwMjc1Nn0.zXVlRhUofKVfDC96wh37TTFwU2rSspGTfEbxBJJyjXM",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261219T200534-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjE5VDIwMDUzNC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzEwNzU4LCJleHAiOjE4MDAzMDI3NTh9.LsAv2BTeWXYvhfUGcO9TL00zCQKflDXRMkwkwfU-8w4",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261219T200534-reel-case-63-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjE5VDIwMDUzNC1yZWVsLWNhc2UtNjMtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTgsImV4cCI6MTc5OTI1ODQwNn0.5Me81z-_dLohTYn9ehT8QDJnZj7IWncoyIKNlsgSSzM",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/63-the-chemo-is-working/20261219T200534-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYzLXRoZS1jaGVtby1pcy13b3JraW5nLzIwMjYxMjE5VDIwMDUzNC1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTIwLCJleHAiOjE3OTkyNTg0MDh9.KfLRCc4jTMXmWond5idb26-Z60f67gkfKAEZOLwc7HE",
     "videoBytes": 37309862,
     "uploadedAt": "2026-12-19T20:05:55.278Z",
-    "expiresAt": "2027-01-18T20:04:55.278Z"
+    "expiresAt": "2027-01-06T17:59:59.728Z"
   }
 }

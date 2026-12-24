@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "64-new-medicine-rash/20261219T200555-reel-case-64-v11.mp4",
     "coverPath": "64-new-medicine-rash/20261219T200555-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261219T200555-reel-case-64-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjE5VDIwMDU1NS1yZWVsLWNhc2UtNjQtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MTA3ODEsImV4cCI6MTgwMDMwMjc4MX0.-KYqv79BBHi-PFy8fdfaL4f88IGMyiPu_K2Jl-fqv1c",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261219T200555-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjE5VDIwMDU1NS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzEwNzgyLCJleHAiOjE4MDAzMDI3ODJ9.PVw9lZ4einjTpxamxp5314HzPvyqPmxYjOpabprA1Ng",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261219T200555-reel-case-64-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjE5VDIwMDU1NS1yZWVsLWNhc2UtNjQtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTgsImV4cCI6MTc5OTM0NDgwNn0.V2kwO1A_PuboW3xtF6456lwZEUcIAgIv18u2dPtjRpo",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/64-new-medicine-rash/20261219T200555-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY0LW5ldy1tZWRpY2luZS1yYXNoLzIwMjYxMjE5VDIwMDU1NS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTIwLCJleHAiOjE3OTkzNDQ4MDh9.E9E0008zOZfXNjEDwv1ocTuG8jcsBxDHGf4B0NzzZrY",
     "videoBytes": 35110503,
     "uploadedAt": "2026-12-19T20:06:19.956Z",
-    "expiresAt": "2027-01-18T20:05:19.956Z"
+    "expiresAt": "2027-01-07T17:59:59.728Z"
   }
 }

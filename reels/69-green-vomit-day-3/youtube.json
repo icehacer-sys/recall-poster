@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/69-green-vomit-day-3/20261219T181146-reel-case-69-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/69-green-vomit-day-3/20261219T181146-reel-case-69-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjktZ3JlZW4tdm9taXQtZGF5LTMvMjAyNjEyMTlUMTgxMTQ2LXJlZWwtY2FzZS02OS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzAzOTI5LCJleHAiOjE4MDAyOTU5Mjl9.7x2Nx1pl8Vqzmod4EaOg2YAzuJNfKkMbq9LXxuxHyqM",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/69-green-vomit-day-3/20261219T181146-reel-case-69-yt-recallin.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjktZ3JlZW4tdm9taXQtZGF5LTMvMjAyNjEyMTlUMTgxMTQ2LXJlZWwtY2FzZS02OS15dC1yZWNhbGxpbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTI1LCJleHAiOjE3OTk3NzMyMTN9.sgs2w8iu4s1o3m-_gMs4ygHngDTTOMSL-T6M8YdwNn4",
       "videoBytes": 27696616,
       "uploadedAt": "2026-12-19T18:12:06.404Z",
-      "expiresAt": "2027-01-18T18:11:06.404Z"
+      "expiresAt": "2027-01-12T16:59:59.728Z"
     }
   }
 }

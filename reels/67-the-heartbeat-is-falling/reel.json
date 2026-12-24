@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "67-the-heartbeat-is-falling/20261219T200707-reel-case-67-v11.mp4",
     "coverPath": "67-the-heartbeat-is-falling/20261219T200707-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/67-the-heartbeat-is-falling/20261219T200707-reel-case-67-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY3LXRoZS1oZWFydGJlYXQtaXMtZmFsbGluZy8yMDI2MTIxOVQyMDA3MDctcmVlbC1jYXNlLTY3LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzEwODQ4LCJleHAiOjE4MDAzMDI4NDh9.xF8yn2_zZXa1F-s_0yHBB0Fnvz9Fed1lspE4xxq9oH0",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/67-the-heartbeat-is-falling/20261219T200707-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY3LXRoZS1oZWFydGJlYXQtaXMtZmFsbGluZy8yMDI2MTIxOVQyMDA3MDctY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcxMDg0OSwiZXhwIjoxODAwMzAyODQ5fQ.i91uJb8L3OWGvxcpNTyKZ90MwCH9riUe_yr0w_qE5FI",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/67-the-heartbeat-is-falling/20261219T200707-reel-case-67-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY3LXRoZS1oZWFydGJlYXQtaXMtZmFsbGluZy8yMDI2MTIxOVQyMDA3MDctcmVlbC1jYXNlLTY3LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTIzLCJleHAiOjE3OTk2MDQwMTF9.JVnverBO3U61MIMrfhj-g0_yoK9PUNOwPeThmqaJRhU",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/67-the-heartbeat-is-falling/20261219T200707-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY3LXRoZS1oZWFydGJlYXQtaXMtZmFsbGluZy8yMDI2MTIxOVQyMDA3MDctY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA5OTEyNSwiZXhwIjoxNzk5NjA0MDEzfQ.pPjYMvIiSnIByqk7x-sjniItjtECrxKH0ojxsnQFzNY",
     "videoBytes": 29543339,
     "uploadedAt": "2026-12-19T20:07:26.607Z",
-    "expiresAt": "2027-01-18T20:06:26.607Z"
+    "expiresAt": "2027-01-10T17:59:59.728Z"
   }
 }

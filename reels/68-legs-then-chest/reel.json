@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "68-legs-then-chest/20261219T200726-reel-case-68-v11.mp4",
     "coverPath": "68-legs-then-chest/20261219T200726-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261219T200726-reel-case-68-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxOVQyMDA3MjYtcmVlbC1jYXNlLTY4LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzEwODYyLCJleHAiOjE4MDAzMDI4NjJ9.2x40v2DXfzha48wT5Tl0t-AKejr25Fkwsb8LJbQ9a8A",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261219T200726-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxOVQyMDA3MjYtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcxMDg2MywiZXhwIjoxODAwMzAyODYzfQ.jWVhc6vbx5x2i29Wwm3RAqjpLqO3NBfRvvpbKUeogwA",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261219T200726-reel-case-68-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxOVQyMDA3MjYtcmVlbC1jYXNlLTY4LXYxMS5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTI1LCJleHAiOjE3OTk2OTA0MTN9.X9sXN4eHS89PVL4170lzHVsgarYD5UhTzRb81xzU9bg",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/68-legs-then-chest/20261219T200726-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY4LWxlZ3MtdGhlbi1jaGVzdC8yMDI2MTIxOVQyMDA3MjYtY292ZXIuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA5OTEyNywiZXhwIjoxNzk5NjkwNDE1fQ.so8dO3VqKW4L4uRkCVAJdz2113eNbC9jJLVDvfjQmQg",
     "videoBytes": 27681594,
     "uploadedAt": "2026-12-19T20:07:40.707Z",
-    "expiresAt": "2027-01-18T20:06:40.707Z"
+    "expiresAt": "2027-01-11T17:59:59.728Z"
   }
 }

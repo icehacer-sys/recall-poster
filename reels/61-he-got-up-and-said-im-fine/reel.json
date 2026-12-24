@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "61-he-got-up-and-said-im-fine/20261219T200453-reel-case-61-v11.mp4",
     "coverPath": "61-he-got-up-and-said-im-fine/20261219T200453-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261219T200453-reel-case-61-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjE5VDIwMDQ1My1yZWVsLWNhc2UtNjEtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc5NTk2NDAsImV4cCI6MTgwMTg0NzY0MH0._5RnDexJh3eMqwOHwoJAmcMSuoOocd0_GNhshdjNjxU",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261219T200453-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjE5VDIwMDQ1My1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3OTU5NjQxLCJleHAiOjE4MDE4NDc2NDF9.obPhfDZ1P76-JWNsKQK0nGDzQGR_mixI1wYHP8eLIxk",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261219T200453-reel-case-61-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjE5VDIwMDQ1My1yZWVsLWNhc2UtNjEtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTMsImV4cCI6MTgwMTUwNDgwMX0.Ja8BPKOWQJvGbugwpXJ_Bq9sc44w3J4sivWGgaEJ_k0",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/61-he-got-up-and-said-im-fine/20261219T200453-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYxLWhlLWdvdC11cC1hbmQtc2FpZC1pbS1maW5lLzIwMjYxMjE5VDIwMDQ1My1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTE2LCJleHAiOjE4MDE1MDQ4MDR9.BNnObZkjwgf4vp-3zKclm93M8LpPZ8avebeDPidmwB8",
     "videoBytes": 35451780,
     "uploadedAt": "2026-12-19T20:05:13.446Z",
-    "expiresAt": "2027-02-05T17:13:02.750Z"
+    "expiresAt": "2027-02-01T17:59:59.728Z"
   }
 }

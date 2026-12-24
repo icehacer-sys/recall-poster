@@ -32,10 +32,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/53-passed-the-check/20261216T114817-reel-case-53-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/53-passed-the-check/20261216T114817-reel-case-53-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTMtcGFzc2VkLXRoZS1jaGVjay8yMDI2MTIxNlQxMTQ4MTctcmVlbC1jYXNlLTUzLWZ1bGwteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQyMTcxMSwiZXhwIjoxODAwMDEzNzExfQ.N5bClywYhGZCmzIl-niU1yaNfdZW4nO6yZSI8xNgZd0",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/53-passed-the-check/20261216T114817-reel-case-53-full-yt.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTMtcGFzc2VkLXRoZS1jaGVjay8yMDI2MTIxNlQxMTQ4MTctcmVlbC1jYXNlLTUzLWZ1bGwteXQubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA5OTExMywiZXhwIjoxNzk4NzM2NDAxfQ.W0xLk7XfKyab54GGPHkHIe9iQVWyeK4qTJBpgb31vbw",
       "videoBytes": 32102732,
       "uploadedAt": "2026-12-16T11:48:32.426Z",
-      "expiresAt": "2027-01-15T11:47:32.426Z"
+      "expiresAt": "2026-12-31T16:59:59.728Z"
     }
   }
 }

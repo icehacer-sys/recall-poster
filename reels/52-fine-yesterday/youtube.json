@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/52-fine-yesterday/20261216T114802-reel-case-52-full-yt.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/52-fine-yesterday/20261216T114802-reel-case-52-full-yt.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTItZmluZS15ZXN0ZXJkYXkvMjAyNjEyMTZUMTE0ODAyLXJlZWwtY2FzZS01Mi1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0MjE2OTYsImV4cCI6MTgwMDAxMzY5Nn0.XVrTBeMDLTayQ8oWJdlBnTvLiCO0KPbBXtVQwOqTJec",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/52-fine-yesterday/20261216T114802-reel-case-52-full-yt.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTItZmluZS15ZXN0ZXJkYXkvMjAyNjEyMTZUMTE0ODAyLXJlZWwtY2FzZS01Mi1mdWxsLXl0Lm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTMsImV4cCI6MTc5OTQyNzYwMX0.aTgls30g3us85gIX5gxBx9Y42Z2RKhH_5fezdHlUOvE",
       "videoBytes": 33404304,
       "uploadedAt": "2026-12-16T11:48:17.433Z",
-      "expiresAt": "2027-01-15T11:47:17.433Z"
+      "expiresAt": "2027-01-08T16:59:59.728Z"
     }
   },
   "skip": true

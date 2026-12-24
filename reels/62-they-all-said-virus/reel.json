@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "62-they-all-said-virus/20261219T200513-reel-case-62-v11.mp4",
     "coverPath": "62-they-all-said-virus/20261219T200513-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261219T200513-reel-case-62-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTlUMjAwNTEzLXJlZWwtY2FzZS02Mi12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzcxMDczNiwiZXhwIjoxODAwMzAyNzM2fQ.rCIu2amLmAGdXe5Dt9VjPzggYKeksOuq2RkN_BXN0rY",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261219T200513-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTlUMjAwNTEzLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MTA3MzcsImV4cCI6MTgwMDMwMjczN30.P2RbkfNFcX8B7s-of0dwsJUz5-AgVhWKtTVm3ROz6xI",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261219T200513-reel-case-62-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTlUMjAwNTEzLXJlZWwtY2FzZS02Mi12MTEubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODA5OTExNiwiZXhwIjoxNzk5MTcyMDA0fQ._HtGi7qhh783HKi6yQkITMGyK7f1G9hlaEl_WLs_2Os",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/62-they-all-said-virus/20261219T200513-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzYyLXRoZXktYWxsLXNhaWQtdmlydXMvMjAyNjEyMTlUMjAwNTEzLWNvdmVyLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTgsImV4cCI6MTc5OTE3MjAwNn0.STxnHpKFGXiSyfUK_Ok4iItyTzjvY73M73VQ58Y2zTQ",
     "videoBytes": 37981655,
     "uploadedAt": "2026-12-19T20:05:34.415Z",
-    "expiresAt": "2027-01-18T20:04:34.415Z"
+    "expiresAt": "2027-01-05T17:59:59.728Z"
   }
 }

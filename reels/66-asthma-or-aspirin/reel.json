@@ -26,10 +26,10 @@
     "bucket": "ig-reel-media",
     "videoPath": "66-asthma-or-aspirin/20261219T200641-reel-case-66-v11.mp4",
     "coverPath": "66-asthma-or-aspirin/20261219T200641-cover.jpg",
-    "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T200641-reel-case-66-v11.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDIwMDY0MS1yZWVsLWNhc2UtNjYtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MTA4MjYsImV4cCI6MTgwMDMwMjgyNn0.PipLoaqqL-hqYlAUargVqzWpnsXleopURxWJOy-aJtA",
-    "coverUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T200641-cover.jpg?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDIwMDY0MS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NzEwODI5LCJleHAiOjE4MDAzMDI4Mjl9.R_DATxcIOFq0sykeJf6uu0I-TrgQtq0QO0flQephC6E",
+    "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T200641-reel-case-66-v11.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDIwMDY0MS1yZWVsLWNhc2UtNjYtdjExLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMjEsImV4cCI6MTc5OTUxNzYwOX0.ySNsu3o4jPraSt-Nlz93XY3YhKWg0MWMHXiFCdfRGfs",
+    "coverUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/66-asthma-or-aspirin/20261219T200641-cover.jpg?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhLzY2LWFzdGhtYS1vci1hc3BpcmluLzIwMjYxMjE5VDIwMDY0MS1jb3Zlci5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4MDk5MTIzLCJleHAiOjE3OTk1MTc2MTF9.UfDT_9XUwWqgE-ow_4OhhjQF33ub3FxBUuwCiDg4myY",
     "videoBytes": 34521257,
     "uploadedAt": "2026-12-19T20:07:07.239Z",
-    "expiresAt": "2027-01-18T20:06:07.239Z"
+    "expiresAt": "2027-01-09T17:59:59.728Z"
   }
 }

@@ -31,10 +31,10 @@
     "media": {
       "bucket": "ig-reel-media",
       "videoPath": "youtube/62-they-all-said-virus/20261219T180849-reel-case-62-yt-recallin.mp4",
-      "videoUrl": "https://mlmdecvfiyizhuwvyptp.supabase.co/storage/v1/object/sign/ig-reel-media/youtube/62-they-all-said-virus/20261219T180849-reel-case-62-yt-recallin.mp4?token=eyJraWQiOiI3NmJkMDkzNi05NDE2LTRjYmYtOGIwNC1mNDgwMTljZDUwYzAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjItdGhleS1hbGwtc2FpZC12aXJ1cy8yMDI2MTIxOVQxODA4NDktcmVlbC1jYXNlLTYyLXl0LXJlY2FsbGluLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc3MDM3NTksImV4cCI6MTgwMDI5NTc1OX0.PjE373WpJzyzXcFoO1oOp8ZggMVtBn7U3XOUiSD89E8",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/62-they-all-said-virus/20261219T180849-reel-case-62-yt-recallin.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNjItdGhleS1hbGwtc2FpZC12aXJ1cy8yMDI2MTIxOVQxODA4NDktcmVlbC1jYXNlLTYyLXl0LXJlY2FsbGluLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTgwOTkxMTYsImV4cCI6MTc5OTE2ODQwNH0.x7767z5-4uZZt9_7b85NLk8d-Pzqn_rBbxvNJzOfT_k",
       "videoBytes": 35924415,
       "uploadedAt": "2026-12-19T18:09:16.703Z",
-      "expiresAt": "2027-01-18T18:08:16.703Z"
+      "expiresAt": "2027-01-05T16:59:59.728Z"
     }
   }
 }
