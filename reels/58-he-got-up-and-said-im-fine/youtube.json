@@ -19,22 +19,22 @@
   "notifySubscribers": true,
   "caseNumber": "58",
   "approved": true,
-  "durationSec": 88,
+  "durationSec": 89,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order, 61 moved from 23 to 28 Dec. 23 Dec 2026: the 8-bit film of case 61 (three.js, narrator Masry 7). Owner: \"Yes, queue it\" for 23 Dec 8:00 PM on Instagram and YouTube, no AI label. The still version of case 61 stays on 25 and 29 Jan. 24 Dec 2026: owner: goes out today as case 58, new film. 24 Dec 2026: new film, live opening, goes out today as case 58 (owner). 24 Dec 2026, 3:47 PM: ambience only in the event, voices in front (owner). 24 Dec 2026, 3:59 PM: a real accident in picture and sound (owner, 3:49 PM). 24 Dec 2026, 4:20 PM: the calm sound (owner, 4:14 PM: the sound must fit its place).",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": cases in number order, 61 moved from 23 to 28 Dec. 23 Dec 2026: the 8-bit film of case 61 (three.js, narrator Masry 7). Owner: \"Yes, queue it\" for 23 Dec 8:00 PM on Instagram and YouTube, no AI label. The still version of case 61 stays on 25 and 29 Jan. 24 Dec 2026: owner: goes out today as case 58, new film. 24 Dec 2026: new film, live opening, goes out today as case 58 (owner). 24 Dec 2026, 3:47 PM: ambience only in the event, voices in front (owner). 24 Dec 2026, 3:59 PM: a real accident in picture and sound (owner, 3:49 PM). 24 Dec 2026, 4:20 PM: the calm sound (owner, 4:14 PM: the sound must fit its place). 24 Dec 2026, 4:48 PM: clear narrator, new Karim, all voices at one level, every sound ends with its scene (owner, 4:29 PM).",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/TODAY-58-bike/film.mp4",
-    "bytes": 86406222,
-    "sha256": "a41b39bfed06835ceeba50e03954ecf0403317826a348af3cfd332791353dfc2",
+    "bytes": 86855574,
+    "sha256": "a76b2971b04c5b9d865466d37ddc94e544512b6f1977bde710186d09bed0e12b",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/58-he-got-up-and-said-im-fine/20261224T142015-film.mp4",
-      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/58-he-got-up-and-said-im-fine/20261224T142015-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMjRUMTQyMDE1LWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODEyMjE3MCwiZXhwIjoxODAyMDEwMTcwfQ.mHsy0K0sHt8N1IU3AS6CDb3aPlCXtVj2QzrbBRCZyp4",
-      "videoBytes": 86406222,
-      "uploadedAt": "2026-12-24T14:22:49.408Z",
-      "expiresAt": "2027-02-07T14:21:49.408Z"
+      "videoPath": "youtube/58-he-got-up-and-said-im-fine/20261224T145020-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/58-he-got-up-and-said-im-fine/20261224T145020-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTgtaGUtZ290LXVwLWFuZC1zYWlkLWltLWZpbmUvMjAyNjEyMjRUMTQ1MDIwLWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODEyMzkxMCwiZXhwIjoxODAyMDExOTEwfQ.3nHxCi1dwl-6_LdLgF6aXIwum16VCUnSo0AjiI3s_Yc",
+      "videoBytes": 86855574,
+      "uploadedAt": "2026-12-24T14:51:49.904Z",
+      "expiresAt": "2027-02-07T14:50:49.904Z"
     }
   }
 }
