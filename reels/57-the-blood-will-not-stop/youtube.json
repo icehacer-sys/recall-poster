@@ -22,19 +22,19 @@
   "durationSec": 74,
   "width": 1080,
   "height": 1920,
-  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll. 23 Dec 2026, 7:42 PM: Take skip off when the new film is in, before Thu 24 Dec 6 PM. 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). Owner 'Queue both', 23 Dec 9:18 PM: no label boxes. 24 Dec 2026, 9:06 AM: the final refreshed film (new look inside and outside), cover is the same moment of the new film (owner: Yes). 24 Dec 2026, 12:26 PM: new version with longer views (owner: Yes, post it), voice and texts unchanged. 24 Dec 2026: the opening has a living place in its sound: ward, newborn, steps, blood (owner: update all cases, today too). 24 Dec 2026, 3:47 PM: ambience only in the event, voices in front (owner). 24 Dec 2026, 4:06 PM: a real crying baby and steps in the opening (owner, 3:49 PM).",
+  "note": "23 Dec 2026, owner \"Yes, same day\" and \"no old film\": YouTube on the same day as Instagram. 12 Dec 2026: queued (owner \"Instagram then YouTube\"); covered by the owner's 2 Dec batch approval of YouTube 41 to 60 and 61 to 64. v11 YouTube cut (end card fixed 3 Dec); text from seat3-work/YOUTUBE-META-40-66.md with tashkeel removed. 13 Dec 2026 owner: re-cut to 60 to 75 s with the voices at recorded speed. 16 Dec 2026: full-frame render (diagram and scan screens fill the frame, owner order). 23 Dec 2026, 7:12 PM: the new 8-bit film with the voice as recorded (owner: \"Yes, queue 57\"). Same date, texts, and poll. 23 Dec 2026, 7:42 PM: Take skip off when the new film is in, before Thu 24 Dec 6 PM. 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). 23 Dec 2026, 8:10 PM: final film with the corrected mouths and the new simple quiz board (owner: use the new mouth; update the cases on Instagram and YouTube). Owner 'Queue both', 23 Dec 9:18 PM: no label boxes. 24 Dec 2026, 9:06 AM: the final refreshed film (new look inside and outside), cover is the same moment of the new film (owner: Yes). 24 Dec 2026, 12:26 PM: new version with longer views (owner: Yes, post it), voice and texts unchanged. 24 Dec 2026: the opening has a living place in its sound: ward, newborn, steps, blood (owner: update all cases, today too). 24 Dec 2026, 3:47 PM: ambience only in the event, voices in front (owner). 24 Dec 2026, 4:06 PM: a real crying baby and steps in the opening (owner, 3:49 PM). 24 Dec 2026, 4:20 PM: the calm sound (owner, 4:14 PM: the sound must fit its place).",
   "musicCleared": true,
   "video": {
     "file": "W:/Projects/recall-engine/.local/mockups/content-plan-20261222/TODAY-57/film.mp4",
-    "bytes": 70018573,
-    "sha256": "9755b68aa0e76672e9ff45a39cb082faf6f8760925bc492c0b131fa25210fe64",
+    "bytes": 70017088,
+    "sha256": "95d8b8693bec869b37980aa76b1d0540b689b2826f52833b8f642eecfc6416d1",
     "media": {
       "bucket": "ig-reel-media",
-      "videoPath": "youtube/57-the-blood-will-not-stop/20261224T140639-film.mp4",
-      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/57-the-blood-will-not-stop/20261224T140639-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTctdGhlLWJsb29kLXdpbGwtbm90LXN0b3AvMjAyNjEyMjRUMTQwNjM5LWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODEyMTI5NiwiZXhwIjoxODAyMDA5Mjk2fQ.4-hRZj635Srb_1mPbaT4xAXodS6J_hidV9ZgU75uQiI",
-      "videoBytes": 70018573,
-      "uploadedAt": "2026-12-24T14:08:15.901Z",
-      "expiresAt": "2027-02-07T14:07:15.901Z"
+      "videoPath": "youtube/57-the-blood-will-not-stop/20261224T142015-film.mp4",
+      "videoUrl": "https://api.recallengine.app/storage/v1/object/sign/ig-reel-media/youtube/57-the-blood-will-not-stop/20261224T142015-film.mp4?token=eyJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpZy1yZWVsLW1lZGlhL3lvdXR1YmUvNTctdGhlLWJsb29kLXdpbGwtbm90LXN0b3AvMjAyNjEyMjRUMTQyMDE1LWZpbG0ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5ODEyMjE3NSwiZXhwIjoxODAyMDEwMTc1fQ.GUhD-5t40wkJczTtbq9ZQ6cs4ro9R1-KKnuw6eNhXeI",
+      "videoBytes": 70017088,
+      "uploadedAt": "2026-12-24T14:22:54.557Z",
+      "expiresAt": "2027-02-07T14:21:54.557Z"
     }
   }
 }
