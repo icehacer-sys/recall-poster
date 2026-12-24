@@ -1,8 +1,8 @@
 {
   "_quota": {
     "day": "2026-12-24",
-    "units": 4,
-    "uploads": 1
+    "units": 10,
+    "uploads": 2
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -720,6 +720,27 @@
     "publishAtSent": "2026-12-23T18:00:00.000Z",
     "privacyStatusSeen": "public",
     "publishAtSeen": "2026-12-23T18:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:57-the-blood-will-not-stop": {
+    "videoId": "RACmsdUcefU",
+    "recordedFrom": "found",
+    "uploadedAt": "2026-12-24T11:26:47Z",
+    "slotAt": "2026-12-24T17:00:00.000Z",
+    "titleSent": "OLD 57 replaced on 24 Dec",
+    "privacyStatusSeen": "private",
+    "uploadStatusSeen": "processed"
+  },
+  "yt:58-he-got-up-and-said-im-fine": {
+    "videoId": "M2Vg6fELVQg",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-24T16:04:44.930Z",
+    "slotAt": "2026-12-24T19:00:00.000Z",
+    "titleSent": "حالة 58: \"حاسب يا كريم! حاسب!\"… | Neurosurgery | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-24T19:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-24T19:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
