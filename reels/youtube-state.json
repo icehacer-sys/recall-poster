@@ -1,8 +1,8 @@
 {
   "_quota": {
-    "day": "2026-12-24",
-    "units": 17,
-    "uploads": 3
+    "day": "2026-12-25",
+    "units": 4,
+    "uploads": 1
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -753,6 +753,18 @@
     "publishAtSent": "2026-12-24T17:30:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-24T17:30:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:59-the-wrong-pressure-drug": {
+    "videoId": "ulokA9ZVVIg",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2026-12-25T11:29:44.713Z",
+    "slotAt": "2026-12-25T17:00:00.000Z",
+    "titleSent": "حالة 59: \"إديناله دوا الضغط والضغط بيعلى! بقى 260\"… | Endocrinology | Recall Engine",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2026-12-25T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2026-12-25T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
