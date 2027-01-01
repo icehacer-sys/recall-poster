@@ -24,6 +24,7 @@ import { modelAvailable } from "./provider";
 import { cleanReply } from "./clean";
 import { decide, loadTemplates, selfHarmCheck, type Ctx } from "./decide";
 import { selfHarmIn } from "./rules";
+import { applyVote, capKey, openVote, silentEmergency, sweepVotes, voteKey, voteSummary, type VoteComment } from "./vote";
 import { channelThreads, myChannel, ownReplyInThread, quotaUsed, QuotaError, replyToComment, ytSecretsMissing, type YtThread } from "./youtube";
 
 type Mode = "dry-run" | "draft" | "live";
@@ -126,6 +127,10 @@ async function main(): Promise<void> {
       if (changed) console.log("SELF-HARM: owner must reply personally");
       return;
     }
+    // Vote mode: our line asks people to write in the thread, so a real emergency there reaches the owner too. Nothing posts.
+    const slug = slugs.get(c.videoId);
+    const sos = silentEmergency(c.text ?? "", slug ? factsFor(slug, facts) : undefined);
+    if (sos && mode !== "dry-run" && state.addReview(item(sos.category, sos.reason))) console.log("EMERGENCY signs in a comment the bot can not answer: on the owner list");
     if (shDone(c.id)) return;
     const chk = await selfHarmCheck(c.text ?? "", ctx);
     if (chk.ownerReview && mode !== "dry-run") state.addReview(item(chk.category, chk.reason));
@@ -173,6 +178,15 @@ async function main(): Promise<void> {
     if (!ours(t) && (!decidedBelow || selfHarmIn(t.text ?? ""))) await selfHarmFor({ id: t.id, text: t.text, author: t.author, videoId: t.videoId });
     for (const r of t.replies) if (!ours(r)) await selfHarmFor({ id: r.id, text: r.text, author: r.author, videoId: t.videoId });
   }
+  // Vote mode (src/vote.ts): every vote in a comment or a reply is counted before any cap is looked at.
+  const asVote = (c: { id: string; text: string; author: string; authorChannelId?: string; publishedAt?: string }, underOurs = false): VoteComment => ({ id: c.id, user: c.authorChannelId ?? c.author, name: c.author, at: c.publishedAt, text: c.text, underOurs });
+  const voteSlugs = new Set<string>();
+  for (const reel of facts.filter(openVote)) {
+    const on = threads.filter((t) => slugs.get(t.videoId) === reel.slug);
+    if (on.length) voteSlugs.add(reel.slug);
+    sweepVotes(state, reel, "youtube", on.flatMap((t) => [t, ...t.replies].filter((c) => !ours(c)).map((c) => asVote(c, c !== t && t.replies.some(ours)))));
+  }
+  let capLogged = false;
   for (const t of [...threads].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? ""))) {
     const slug = slugs.get(t.videoId);
     const reel = slug ? factsFor(slug, facts) : undefined;
@@ -192,14 +206,28 @@ async function main(): Promise<void> {
     // Caps first: a comment that could not be answered anyway is left for a later run before any paid model call.
     const usedVideo = Math.max(state.repliesToday(slug), ytToday(slug)) + (mode === "live" ? 0 : postedHere.get(slug) ?? 0);
     const usedDay = Math.max(state.repliesToday(), ytToday()) + (mode === "live" ? 0 : replies);
-    if (replies >= MAX_PER_RUN || usedDay >= config.dailyCap) {
-      console.log(`  ${replies >= MAX_PER_RUN ? "run" : "daily"} cap reached: the rest waits for a later run (retry later).`);
-      break;
+    // A comment on an open vote that is not in the tally yet is still read, so a cap never loses a vote. Its reply waits.
+    // It is read once: when it holds no vote, capKey remembers that until the cap resets, so waiting costs no second model call.
+    const looked = state.handled(capKey(t.id)) || state.drafted(capKey(t.id));
+    const countOnly = !!openVote(reel) && !looked && !state.hasVote(voteKey(reel.slug, "youtube"), t.id);
+    const capped = replies >= MAX_PER_RUN || usedDay >= config.dailyCap;
+    if (capped) {
+      if (!capLogged) console.log(`  ${replies >= MAX_PER_RUN ? "run" : "daily"} cap reached: the rest waits for a later run (retry later).`);
+      capLogged = true;
+      if (!voteSlugs.size) break;
+      if (!countOnly) continue;
     }
-    if (usedVideo >= config.perReelDailyCap) continue;
+    if (usedVideo >= config.perReelDailyCap && !countOnly) continue;
     const who = t.authorChannelId ?? t.author;
     ctx.recentReplies = threads.filter((x) => x.videoId === t.videoId).flatMap((x) => x.replies.filter(ours).map((r) => r.text)).slice(-20);
-    const d = await decide({ reel, username: who }, t.text, ctx);
+    const d = applyVote(state, reel, "youtube", asVote(t), await decide({ reel, username: who }, t.text, ctx));
+    if (d.decision === "reply" && (capped || usedVideo >= config.perReelDailyCap)) {
+      if (d.ownerReview && mode !== "dry-run") state.addReview({ at: new Date().toISOString(), reel: slug, mediaId: t.videoId, commentId: t.id, username: t.author, text: t.text, category: d.category, reason: `${d.reason} | its line waits for the cap` });
+      ungive(reel.slug, who, d);
+      if (mode === "live") state.markHandled(capKey(t.id));
+      else if (mode === "draft") state.markDrafted(capKey(t.id));
+      continue;
+    }
     let row = d;
     if (d.decision === "reply" && d.category === "app_question") {
       const appUsed = appToday() + (mode === "live" ? 0 : appHere);
@@ -249,6 +277,7 @@ async function main(): Promise<void> {
       if (e instanceof QuotaError) break;
     }
   }
+  for (const slug of voteSlugs) console.log(voteSummary(slug, "youtube", state.votes(voteKey(slug, "youtube"))));
   const q = quotaUsed();
   console.log(`\nDone. ${mode === "live" ? "Posted" : mode === "draft" ? "Drafted" : "Would post"} ${replies} replies. Owner list pending: ${state.pendingReview().length}. Model calls: ${ctx.modelCalls}. Budget: ${ledgerSummary()}. YouTube quota (Pacific ${q.day}): ${q.units} units.`);
 }

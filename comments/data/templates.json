@@ -157,5 +157,23 @@
       "approvedBy": "owner, 14 Dec 2026 (English twin of the Arabic line)",
       "text": "Wishing you well 🙏 any new or worsening symptom needs a check with your own doctor and sudden breathlessness or severe pain means the emergency department right away"
     }
+  },
+  "vote": {
+    "_note": "Vote mode (owner, 1 Jan 2027). The only lines a vote gets on a reel with an open vote in reels.json. {word} is the word of the chosen option there. A right and a wrong choice get the same line. Arabic only. Change a line or a word only when the owner approves it.",
+    "choice": {
+      "approved": true,
+      "approvedBy": "owner, 1 Jan 2027",
+      "text": "صوتك اتحسب {word} قولنا ليه عشان اللي هيكسب لازم يقول السبب 💙"
+    },
+    "reason": {
+      "approved": true,
+      "approvedBy": "owner, 1 Jan 2027",
+      "text": "صوتك وصل وسببك كمان والإجابة في الجزء التاني 💙"
+    },
+    "answer": {
+      "approved": true,
+      "approvedBy": "owner, 1 Jan 2027",
+      "text": "الإجابة في الجزء التاني استنانا 💙"
+    }
   }
 }

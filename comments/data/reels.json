@@ -4623,5 +4623,95 @@
       ],
       "storyDressing": "- Youssef, the age 2, his mother's belief that he is just sleepy, the grandmother's box, and his recovery are story. The poisoning is accidental and no amount is given. - Source: case73-tricyclic-poisoning-v11 SCRIPT.md and SOURCES.md."
     }
+  ],
+  "voteReels": [
+    {
+      "slug": "96-souad-part-1",
+      "storyDay": "",
+      "title": "Souad Part 1: open vote, A or B",
+      "question": "What do you start with?",
+      "mediaId": "17922785838518269",
+      "shortcode": "DhqT0qJOgwW",
+      "captionStart": "سعاد Part 1 🧠",
+      "stem": "Souad's mouth drops on one side and her arm falls. The film asks what you start with. A. aspirin fast B. brain scan first",
+      "answer": "open vote, answered in Part 2",
+      "takeaway": "open vote, answered in Part 2",
+      "onScreen": [],
+      "acceptedAnswers": [],
+      "partialAnswers": [],
+      "medicalTerms": [],
+      "vote": {
+        "open": true,
+        "patient": [
+          "سعاد",
+          "souad",
+          "soad",
+          "suad"
+        ],
+        "options": [
+          {
+            "letter": "A",
+            "word": "للأسبرين",
+            "phrases": [
+              "أسبرين",
+              "اسبيرين",
+              "اسبرن",
+              "أسبريين",
+              "أسبوسيد",
+              "جوسبرين",
+              "aspirin",
+              "asprin",
+              "aspirine",
+              "asperin",
+              "asbrin",
+              "asbirin",
+              "asbreen",
+              "aspreen",
+              "aspocid",
+              "juspirin",
+              "حباية أسبرين",
+              "قرص أسبرين"
+            ]
+          },
+          {
+            "letter": "B",
+            "word": "للأشعة",
+            "phrases": [
+              "أشعة على المخ",
+              "أشعة",
+              "اشعا",
+              "أشعة مقطعية",
+              "مقطعية",
+              "رنين",
+              "سكان",
+              "سي تي",
+              "brain scan",
+              "ct scan",
+              "ct",
+              "scan",
+              "brain ct",
+              "ct brain",
+              "mri",
+              "ash3a",
+              "ashe3a",
+              "esh3a",
+              "esha3a",
+              "ashi3a",
+              "asha3a",
+              "ashe3a 3ala el mo5",
+              "ma2ta3eya",
+              "مقطعية من غير صبغة",
+              "أشعة مقطعية من غير صبغة",
+              "مقطعية بدون صبغة",
+              "أشعة مقطعية بدون صبغة",
+              "non contrast ct",
+              "non-contrast ct",
+              "noncontrast ct",
+              "ct without contrast"
+            ]
+          }
+        ]
+      }
+    }
   ]
 }

@@ -244,6 +244,27 @@ gh variable delete COMMENTS_LOOP                            # allow loops again 
   model (Azure settings from the environment only) and prints a table with flags. Nothing is posted.
   `npm run eval -- --offline` shows the rule layer only.
 
+## Vote mode: a film that asks A or B (owner, 1 Jan 2027)
+
+A "Part 1" film stops at the hardest moment and asks the viewers A or B. Part 2 gives the answer. Such a reel has a
+`vote` object in `data/reels.json` (`open: true` and two options: the letter, the word for the reply, and the phrases a
+commenter may use, plus the names of the film's patient). The code is in `src/vote.ts`. Without `vote`, or with
+`open: false`, nothing here runs. A vote reel sits in the `voteReels` list of that file and never in `reels`.
+
+- **This repo is public. Never write which option is right** in the data, the code, a test, a commit, or this file.
+- Safety runs first, as on every reel. Signs of a stroke in a real person also reach the emergency line. In a reply under
+  our own line nothing can post, so there they go to the owner list.
+- The rules read the choice. When they cannot, the model labels the comment and never writes a reply.
+- Only the four approved lines in `data/templates.json` (`vote`) post for a vote. They are always in Arabic.
+- A question about the case, a discussion, or a dispute gets no reply and goes to the owner list.
+- One vote per commenter. Their first clear choice counts. Later choices are stored and not counted.
+- The tally sits in the encrypted state. The 30-day clean-up leaves it alone while the vote is open.
+- `npm run votes` on the laptop prints the counts and every reason in time order. Public logs show numbers only.
+- **To close a vote:** run `npm run votes` and keep what you need. Then replace the neutral facts with the real ones and
+  set `open` to false in the same commit (the reel may stay in `voteReels`), or remove the reel's entry. Never close it with the neutral facts still there.
+- **Any push order is safe.** A running loop reads a new `data/reels.json` within 15 minutes but keeps its old code. Code
+  from before vote mode reads only `reels`, so it skips a reel in `voteReels`. The votes are counted once a new loop starts.
+
 ## Commands
 
 ```bash
@@ -251,6 +272,8 @@ npm install
 npm test                 # offline checks: rules, guards, spend, provider switch, and workflows (no keys, no cost)
 npm run draft:test       # offline check of the Instagram draft mode with a fake Azure
 npm run cloud:test       # offline check of the cloud live path (fake Instagram)
+npm run vote:test        # offline check of vote mode (the four lines, safety, the tally, both platforms)
+npm run votes            # laptop: the vote tally of both platforms from the newest saved state
 npm run offline          # fixture comments, no model (rules, template, exact answers only)
 npm run demo             # fixture comments with the model; report in reports/fixtures-latest.md
 npm run eval             # 40 eval comments through the full pipeline (needs the Azure env); nothing posted
@@ -301,6 +324,7 @@ npm run token:refresh    # extend the token before its 60 days run out
 - `src/provider.ts` the COMMENTS_MODEL_PROVIDER switch and the Azure call.
 - `src/clean.ts` the punctuation and tashkeel cleaner and the English placement check. `test/eval-run.mjs` and `test/eval-comments.json` the eval.
 - `src/rules.ts` deterministic first pass. `src/reply.ts` model call, offline matcher, sanitizer.
+- `src/vote.ts` vote mode: reads a choice, checks for a real person, and keeps the tally.
 - `src/voice.ts` the system prompt. `src/reels.ts` vetted facts and reel matching.
 - `src/index.ts` modes and reports. `src/state.ts` handled comments, caps, owner list.
 - `src/instagram.ts` Graph API (Instagram Login). `replyToComment` is the only write call.

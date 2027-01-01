@@ -10,6 +10,7 @@
 //   tsx src/cloud-state.ts pack     files -> cloud-state.enc
 //   tsx src/cloud-state.ts unpack   cloud-state.enc -> files (missing or unreadable: start fresh)
 //   tsx src/cloud-state.ts review   laptop: download the newest state from GitHub and print the owner list
+//   tsx src/cloud-state.ts votes    laptop: the same download for both platforms, then the vote tally (src/vote.ts)
 
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -18,7 +19,8 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { config, ROOT } from "./config";
 import { claudeKey, LEDGER } from "./budget";
-import { State, retentionDays, type ReviewItem } from "./state";
+import { State, retentionDays, type ReviewItem, type VoteEntry } from "./state";
+import { voteReport, voteSummary } from "./vote";
 
 const ENC_FILE = process.env.BOT_CLOUD_STATE ?? join(ROOT, "cloud-state.enc");
 const REPO = process.env.BOT_REPO ?? "icehacer-sys/recall-poster";
@@ -84,24 +86,32 @@ function unpack(): void {
   console.log(`cloud state restored from ${parsed.savedAt} (${Object.keys(parsed.files).join(", ")}).`);
 }
 
-/** Laptop: fetch the newest encrypted state artifact and print the pending owner list. */
-function review(all: boolean): void {
+/** The newest encrypted state artifact of a workflow, decrypted, or null when the last 30 runs have none. */
+function newestState(workflow: string, artifact: string): { runId: number; savedAt: string; files: Record<string, string> } | null {
   const gh = (...a: string[]) => spawnSync("gh", a, { encoding: "utf8" });
-  const runs = gh("run", "list", "-R", REPO, "--workflow", WORKFLOW, "--limit", "30", "--json", "databaseId,createdAt");
+  const runs = gh("run", "list", "-R", REPO, "--workflow", workflow, "--limit", "30", "--json", "databaseId,createdAt");
   if (runs.status !== 0) throw new Error(`gh run list failed: ${runs.stderr}`);
   const list = JSON.parse(runs.stdout) as Array<{ databaseId: number; createdAt: string }>;
   for (const r of list) {
     const dir = mkdtempSync(join(tmpdir(), "comment-state-"));
-    const dl = gh("run", "download", String(r.databaseId), "-R", REPO, "-n", ARTIFACT, "-D", dir);
+    const dl = gh("run", "download", String(r.databaseId), "-R", REPO, "-n", artifact, "-D", dir);
     if (dl.status !== 0) continue;
     const f = readdirSync(dir).find((x) => x.endsWith(".enc"));
     if (!f) continue;
-    const parsed = JSON.parse(decrypt(readFileSync(join(dir, f), "utf8"))) as { savedAt: string; files: Record<string, string> };
+    return { runId: r.databaseId, ...(JSON.parse(decrypt(readFileSync(join(dir, f), "utf8"))) as { savedAt: string; files: Record<string, string> }) };
+  }
+  return null;
+}
+
+/** Laptop: fetch the newest encrypted state artifact and print the pending owner list. */
+function review(all: boolean): void {
+  const parsed = newestState(WORKFLOW, ARTIFACT);
+  if (parsed) {
     // The YouTube copy on the laptop keeps the same 30-day limit as the cloud state.
     const keepDays = YT ? Number(process.env.BOT_RETENTION_DAYS) || 30 : 0;
     const kept = (JSON.parse(parsed.files.review ?? "[]") as ReviewItem[]).filter((i) => !keepDays || Date.now() - Date.parse(i.at) < keepDays * 86_400_000);
     const items = kept.filter((i) => all || Date.now() - Date.parse(i.at) < 48 * 3_600_000).sort((a, b) => Number(b.priority === "urgent") - Number(a.priority === "urgent"));
-    console.log(`Owner list from run ${r.databaseId} (state saved ${parsed.savedAt}), ${all ? "all items" : "last 48 h"}: ${items.length}\n`);
+    console.log(`Owner list from run ${parsed.runId} (state saved ${parsed.savedAt}), ${all ? "all items" : "last 48 h"}: ${items.length}\n`);
     for (const i of items) console.log(`- ${i.priority === "urgent" ? "URGENT SELF-HARM, reply personally: " : ""}${i.at.slice(0, 16)}Z [${i.reel}] ${i.category} @${i.username}: "${i.text.replace(/\s+/g, " ")}"\n    why: ${i.reason}`);
     if (parsed.files.spend) console.log(`\nSpend ledger: ${parsed.files.spend.replace(/\s+/g, " ")}`);
     writeFileSync(REVIEW_COPY, JSON.stringify(kept, null, 2) + "\n");
@@ -111,11 +121,28 @@ function review(all: boolean): void {
   console.log(`No ${ARTIFACT} artifact found in the last 30 ${WORKFLOW} runs.`);
 }
 
+/** What `votes` prints for one saved state. In a public log it is numbers only: no name, no comment text, no reason. */
+export function votesOutput(files: Record<string, string>): string[] {
+  const votes = (JSON.parse(files.state ?? "{}") as { votes?: Record<string, VoteEntry[]> }).votes ?? {};
+  return Object.entries(votes).flatMap(([key, list]) => (config.publicLog ? [voteSummary(...(key.split("|") as [string, string]), list)] : [...voteReport(key, list), ""]));
+}
+
+/** Laptop: the vote tally of both platforms. Prints to this terminal only and saves no copy. */
+function votes(): void {
+  for (const [workflow, artifact] of [["comments.yml", "comment-state"], ["youtube-comments.yml", "yt-comment-state"]]) {
+    const s = newestState(workflow, artifact);
+    const out = s ? votesOutput(s.files) : [];
+    console.log(s ? `\nFrom run ${s.runId} of ${workflow} (state saved ${s.savedAt})\n` : `\nNo ${artifact} artifact found in the last 30 ${workflow} runs.`);
+    if (s) console.log(out.length ? out.join("\n") : "No votes stored yet.");
+  }
+}
+
 const cmd = process.argv[2];
 if (cmd === "pack") pack();
 else if (cmd === "unpack") unpack();
 else if (cmd === "review") review(process.argv.includes("--all"));
+else if (cmd === "votes") votes();
 else if (cmd !== "--lib") {
-  console.error("usage: tsx src/cloud-state.ts pack|unpack|review [--all]");
+  console.error("usage: tsx src/cloud-state.ts pack|unpack|review [--all]|votes");
   process.exit(1);
 }

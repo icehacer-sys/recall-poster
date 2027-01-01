@@ -79,6 +79,10 @@ function firstLine(path: string): string {
 function main(): void {
   const data = JSON.parse(readFileSync(config.reelsFile, "utf8")) as ReelsFile;
   for (const r of data.reels) {
+    if (r.vote) {
+      console.log(`  ${r.slug}: vote reel, kept as is (the answer must never enter this public file)`);
+      continue;
+    }
     const src = join(data.storySource, r.storyDay, "sources.md");
     if (!existsSync(src)) {
       console.log(`  ${r.slug}: ${src} not found, kept as is`);

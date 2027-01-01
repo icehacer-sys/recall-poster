@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { config } from "./config";
 import type { IgMedia } from "./instagram";
+import type { OpenVote } from "./vote";
 
 export interface ReelFacts {
   slug: string;
@@ -31,16 +32,24 @@ export interface ReelFacts {
   storyDressing?: string;
   /** Latin words allowed inside an Arabic reply (owner rule: only medical terms in English). */
   medicalTerms: string[];
+  /** Vote mode (src/vote.ts): the film asks A or B and Part 2 answers. Never write which option is right anywhere in this repo. */
+  vote?: OpenVote;
 }
 
 export interface ReelsFile {
   storySource: string;
   readySource: string;
   reels: ReelFacts[];
+  /**
+   * Reels with a vote (src/vote.ts) sit here and not in "reels". Code from before vote mode reads only "reels", so a loop that still runs
+   * the old code keeps skipping them and can never answer a vote with model text.
+   */
+  voteReels?: ReelFacts[];
 }
 
 export function loadReels(): ReelsFile {
-  return JSON.parse(readFileSync(config.reelsFile, "utf8")) as ReelsFile;
+  const f = JSON.parse(readFileSync(config.reelsFile, "utf8")) as ReelsFile;
+  return { ...f, reels: [...f.reels, ...(f.voteReels ?? [])] };
 }
 
 export function shortcodeFromPermalink(permalink?: string): string | null {

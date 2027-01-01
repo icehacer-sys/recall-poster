@@ -24,6 +24,8 @@
     "cloud:pack": "tsx src/cloud-state.ts pack",
     "cloud:unpack": "tsx src/cloud-state.ts unpack",
     "review": "tsx src/cloud-state.ts review",
+    "votes": "tsx src/cloud-state.ts votes",
+    "vote:test": "tsx src/vote-test.ts",
     "cloud:test": "bash test/cloud-test.sh",
     "draft:test": "node test/ig-draft-test.mjs",
     "yt:dry": "tsx src/yt-run.ts --dry-run",

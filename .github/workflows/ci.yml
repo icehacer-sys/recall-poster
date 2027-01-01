@@ -48,6 +48,9 @@ jobs:
       - name: comments rules and budget tests
         run: npm test
         working-directory: comments
+      - name: comments vote mode test (four approved lines, safety first, one vote each, no answer leak)
+        run: npm run -s vote:test
+        working-directory: comments
       - name: comments cloud test (lost state, thread check, caps, redaction, encryption)
         run: npm run -s cloud:test
         working-directory: comments

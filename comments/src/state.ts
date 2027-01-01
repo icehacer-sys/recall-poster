@@ -3,6 +3,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { config } from "./config";
+import { loadReels } from "./reels";
 
 interface StateShape {
   handledCommentIds: string[];
@@ -22,6 +23,23 @@ interface StateShape {
   dmUserKeys?: string[];
   /** DM flow: "<cairoDate>" -> DMs sent that day. */
   dmDayCounts?: Record<string, number>;
+  /** Vote mode (vote.ts): "<reelSlug>|<platform>" -> every stored vote. Encrypted with the rest of this file, never in a log. */
+  votes?: Record<string, VoteEntry[]>;
+}
+
+/** One comment in the vote tally. Which one counts per person is worked out when it is read (vote.ts countedVotes). */
+export interface VoteEntry {
+  commentId: string;
+  /** Username on Instagram, channel id on YouTube. */
+  user: string;
+  name?: string;
+  /** When the comment was written, not when the bot read it. */
+  at: string;
+  /** Null for a reason sent after the vote. */
+  choice: string | null;
+  reason: boolean;
+  /** The comment text, kept only when it says more than the choice. */
+  text?: string;
 }
 
 /** Days stored comment data may be kept (0 = no limit). The YouTube bot keeps 30 (API Developer Policies III.E.4). */
@@ -43,6 +61,14 @@ export interface ReviewItem {
   kind?: string;
   /** "urgent" for a self-harm comment. The owner reads these first. */
   priority?: string;
+}
+
+function voteMayBeOpen(slug: string): boolean {
+  try {
+    return loadReels().reels.some((r) => r.slug === slug && r.vote?.open === true);
+  } catch {
+    return true;
+  }
 }
 
 export function cairoDate(ms = Date.now()): string {
@@ -136,6 +162,13 @@ export class State {
     if (this.s.dmUserKeys) this.s.dmUserKeys = keep(this.s.dmUserKeys, (k) => `u:${k}`);
     const day = (k: string) => Date.parse(`${k.slice(0, 10)}T23:59:59Z`);
     for (const counts of [this.s.dayCounts, this.s.reelDayCounts, this.s.dmDayCounts ?? {}]) for (const k of Object.keys(counts)) if (day(k) < cutoff) delete counts[k];
+    // Vote mode: the tally is kept whole while the vote is open, because Part 2 needs the first right answer. After that the same limit applies.
+    // An unreadable reels file keeps every vote: a lost tally cannot be rebuilt.
+    for (const [k, list] of Object.entries(this.s.votes ?? {})) {
+      if (voteMayBeOpen(k.split("|")[0])) continue;
+      this.s.votes![k] = list.filter((v) => !(Date.parse(v.at) < cutoff));
+      removed += list.length - this.s.votes![k].length;
+    }
     const before = this.review.length;
     this.review = this.review.filter((r) => !(Date.parse(r.at) < cutoff));
     removed += before - this.review.length;
@@ -165,6 +198,24 @@ export class State {
   repliesToday(reelSlug?: string): number {
     const day = cairoDate();
     return reelSlug ? this.s.reelDayCounts[`${day}|${reelSlug}`] ?? 0 : this.s.dayCounts[day] ?? 0;
+  }
+
+  votes(key: string): VoteEntry[] {
+    return this.s.votes?.[key] ?? [];
+  }
+
+  hasVote(key: string, commentId: string): boolean {
+    return this.votes(key).some((v) => v.commentId === commentId);
+  }
+
+  /** One entry per comment, whatever the number of runs. A second look can only add a reason the first one missed. */
+  addVote(key: string, entry: VoteEntry): void {
+    const list = ((this.s.votes ??= {})[key] ??= []);
+    const old = list.find((v) => v.commentId === entry.commentId);
+    if (old && (old.reason || !entry.reason)) return;
+    if (old) Object.assign(old, { reason: true, text: old.text ?? entry.text });
+    else list.push(entry);
+    this.save();
   }
 
   boundaryKeys(): string[] {

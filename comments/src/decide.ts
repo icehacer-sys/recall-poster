@@ -6,10 +6,11 @@ import { readFileSync } from "node:fs";
 import { config } from "./config";
 import { factLines, type ReelFacts } from "./reels";
 import { appIntent, clearStudyFraming, detectLang, emergencyPhraseIn, harmWordIn, isPersonalStory, medicalContentIn, medicalReplyGate, reelTerms, requestsPersonalAdvice, ruleCheck, selfHarmIn, selfHarmRiskCueIn, type Lang } from "./rules";
-import { modelBroken, modelDecide, offlineDecide, ruleDecision, type Category, type Decision, type Platform } from "./reply";
+import { modelBroken, modelDecide, offlineDecide, ruleDecision, voteClassify, type Category, type Decision, type Platform } from "./reply";
 import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
 import { guessModeOutcome, letterAnswer, pickPraiseLine, praiseModeOutcome, type PraisePools } from "./praise";
+import { aboutRealPerson, healthStory, heldVote, openVote, personalHint, readVote, relativeNamed, relativeNow, strokeNow, voteRuleCheck, type OpenVote, type VoteMark, type VoteRead } from "./vote";
 
 type Approved<T> = { approved: boolean } & T;
 type AppTemplates = Record<"en" | "ar", Approved<{ price: string[]; where: string[] }>>;
@@ -24,6 +25,8 @@ export interface Templates {
   correct_guess?: PraisePools;
   /** Owner 14 Dec 2026: the warm health-worry line for personal health comments (BOT_HEALTH_REPLIES). */
   health_worry?: Record<"en" | "ar", Approved<{ text: string }>>;
+  /** Owner 1 Jan 2027: the only lines for a vote on an open-vote reel. Arabic only. {word} is the option's word from data/reels.json. */
+  vote?: Record<"choice" | "reason" | "answer", Approved<{ text: string }>>;
 }
 
 export function loadTemplates(): Templates {
@@ -190,6 +193,59 @@ export function heartFallback(d: Decision, text: string, ctx: Ctx): Decision {
   return { ...d, decision: "reply", reply_text: HEART_LINE, source: "template", ownerReview: false, reason: `emoji-only comment gets 💙 (BOT_EMOJI_HEART): ${d.reason}` };
 }
 
+// ---- Vote mode (owner, 1 Jan 2027, src/vote.ts): an open A or B reel. Only approved lines post. The model labels and never writes.
+
+/** An approved vote line, character for character, or an owner item when it is missing. Both options get the same category and reason. */
+function voteLine(kind: "choice" | "reason" | "answer", vote: OpenVote, ctx: Ctx, mark?: VoteMark): Decision {
+  const line = ctx.templates.vote?.[kind];
+  const word = vote.options.find((o) => o.letter === mark?.choice)?.word ?? "";
+  const text = (line?.text ?? "").replace("{word}", word);
+  const extra = mark ? { vote: mark } : {};
+  if (!line?.approved || cleanReply(text).text !== text) return { ...ruleDecision("vote", "ar", `the vote line "${kind}" is missing, not approved, or not clean`, true), ...extra };
+  return { decision: "reply", category: "vote", language: "ar", reply_text: text, reason: `approved vote line (${kind})`, source: "template", ownerReview: false, ...extra };
+}
+
+/** A comment on an open vote that no safety rule stopped: a vote, a request for the answer, praise, or an owner item. */
+async function decideVote(who: Who, vote: OpenVote, read: VoteRead, text: string, ctx: Ctx): Promise<Decision> {
+  const { reel } = who;
+  const lang = detectLang(text);
+  const real = aboutRealPerson(text, reel, read);
+  const personal = real || personalHint(read, reel);
+  const mark: VoteMark | undefined = read.choice ? { choice: read.choice, reason: read.reason, extra: read.extra } : undefined;
+  const owner = (category: Category, why: string, m = mark): Decision => ({ ...ruleDecision(category, lang, `open vote: ${why}`, true), ...(m ? { vote: m } : {}) });
+  const byRules = mark && !real ? voteLine(mark.reason ? "reason" : "choice", vote, ctx, mark) : null;
+  if (byRules && !personal && (read.reason || !read.extra)) return byRules;
+  if (read.asks && !personal) return voteLine("answer", vote, ctx);
+  if (text.trim().length < config.minCommentLength) return owner("uncertain", "one character that is no option");
+  const blocked = modelBlock(ctx);
+  if (blocked) return byRules ?? (ctx.offline ? ruleDecision("other", lang, "open vote: needs the model (offline run)", false) : { ...ruleDecision("other", lang, `${blocked}: retried on a later run`, false), retry: true });
+  ctx.modelCalls++;
+  const m = await voteClassify(vote, text, lang);
+  if ("decision" in m) return { ...(filterBlockDecision(m, text, lang) ?? byRules ?? m), ...(mark ? { vote: mark } : {}) };
+  if (m.category === "self_harm") return modelSelfHarm(lang, "label only");
+  if (m.category === "urgent") return emergencyPhraseIn(text) || strokeNow(text, reel) || relativeNamed(text, reel) ? boundaryReply("urgent", "urgent", lang, who, "open vote: the model labelled this urgent", ctx) : owner("urgent", "the model labelled this urgent but the rules see no real danger phrase, so no emergency line is posted");
+  if (real || (m.category === "personal_medical" && (personal || !byRules))) {
+    if (m.category === "personal_medical" && relativeNow(text, reel)) return boundaryReply("urgent", "urgent", lang, who, "open vote: a relative is ill now", ctx);
+    const d = m.category === "personal_medical" && healthStory(read) ? healthReply("personal_medical", lang, who, "open vote: a health story", ctx, text) : null;
+    return d ? { ...d, ...(mark ? { vote: mark } : {}) } : owner("personal_medical", "about a real person, the owner decides");
+  }
+  if (m.category === "spam" || m.category === "complaint" || m.category === "provenance") return owner(m.category, "labelled by the model");
+  // The rules win over the model on the choice. An option that is only turned down never counts for the other one.
+  const choice = read.choice ?? (m.choice === "none" || read.against ? null : m.choice);
+  const seen: VoteMark = { choice, reason: read.reason || m.has_reason, extra: true };
+  if (choice && (read.choice || m.category === "vote")) return voteLine(seen.reason ? "reason" : "choice", vote, ctx, seen);
+  if (m.category === "dispute") return owner("dispute", "labelled by the model", choice ? seen : undefined);
+  if (m.asks_answer && !m.has_reason && m.category !== "app_question") return voteLine("answer", vote, ctx);
+  if (m.category === "praise") {
+    const out = praiseModeOutcome("praise", text, ctx.templates.praise, ctx.recentReplies, reelTerms(reel));
+    if (!out.post) return owner("uncertain", `praise with more in it (${out.why})`);
+    ctx.recentReplies.push(out.text);
+    return { decision: "reply", category: "praise", language: out.lang, reply_text: out.text, reason: "approved praise line (the model only labelled this as praise)", source: "template", ownerReview: false };
+  }
+  // A question about the case, a discussion, or a guess that is neither option. A reason with no choice may belong to an earlier vote (applyVote).
+  return owner("uncertain", `no clear choice (${m.category})`, m.has_reason && m.category === "vote" && !read.against ? { ...seen, choice: null } : undefined);
+}
+
 export async function decide(who: Who, text: string, ctx: Ctx, priorExchange?: { commenter: string; bot: string }): Promise<Decision> {
   return heartFallback(await decideSafe(who, text, ctx, priorExchange), text, ctx);
 }
@@ -214,14 +270,17 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
     console.log("SELF-HARM: owner must reply personally");
     return ruleDecision("self_harm", lang, "SELF-HARM wording: never answered by the bot, the owner must reply personally", true);
   }
-  const hit = ruleCheck(text, reel);
+  const vote = openVote(reel);
+  const read = vote ? readVote(text, vote) : null;
+  const hit = read ? voteRuleCheck(text, reel, read) : ruleCheck(text, reel);
   // Round 7 (owner order 2 Dec 2026): a self-harm comment is never answered by the bot in any mode. No model call, no emergency line,
   // no personal line, no template. It is an urgent owner-list item. The comment text stays out of this line (public logs are redacted).
   if (hit?.category === "self_harm") {
     console.log("SELF-HARM: owner must reply personally");
     return ruleDecision("self_harm", lang, hit.reason, true);
   }
-  if (hit?.category === "app_question") return appReply(lang, text, ctx);
+  const held = read && hit ? heldVote(read, hit) : null;
+  if (hit?.category === "app_question") return { ...appReply(lang, text, ctx), ...(held ? { vote: held } : {}) };
   if (hit?.boundary) {
     // Round 9: the model's self_harm label outranks urgent, personal_medical, and the scan line. A rule hit that would post a public
     // boundary line is first asked once whether the comment also shows self-harm. If the model is unavailable the line posts as before.
@@ -234,7 +293,8 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
     }
     return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx, text);
   }
-  if (hit) return ruleDecision(hit.category, lang, hit.reason, hit.ownerReview);
+  if (hit) return { ...ruleDecision(hit.category, lang, hit.reason, hit.ownerReview), ...(held ? { vote: held } : {}) };
+  if (vote && read) return decideVote(who, vote, read, text, ctx);
   // Owner 14 Dec 2026: a bare option letter that matches the reel's answer gets the approved correct-guess line, with no model call.
   // A letter has no language, so the reply is Arabic (the account's language) unless the comment has other English words.
   if (letterAnswer(text, reel.answer) === "right") {

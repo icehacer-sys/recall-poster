@@ -16,6 +16,7 @@ import { getComments, getMyUsername, getRecentMedia, ownReplyInThread, replyToCo
 import { loadReels, reelForMedia, type ReelFacts } from "./reels";
 import type { Decision } from "./reply";
 import { State, cairoDate } from "./state";
+import { applyVote, capKey, openVote, silentEmergency, sweepVotes, voteKey, voteSummary, type VoteComment } from "./vote";
 import { ledgerSummary } from "./budget";
 import { activeModelLabel, modelAvailable } from "./provider";
 import { decide, loadTemplates, selfHarmCheck, type Ctx } from "./decide";
@@ -229,12 +230,21 @@ async function runAccount(args: Args): Promise<void> {
       if (state.addReview({ at: new Date().toISOString(), reel: reel.slug, mediaId: m.id, commentId: c.id, username: c.username, text: c.text ?? "", category: "self_harm", reason: "SELF-HARM wording: never answered by the bot, the owner must reply personally" })) console.log("SELF-HARM: owner must reply personally");
     }
 
+    // Vote mode (src/vote.ts): every vote on the reel is counted before any cap is looked at. The log line has numbers only.
+    const asVote = (c: IgComment): VoteComment => ({ id: c.id, user: c.username ?? "", at: c.timestamp, text: c.text ?? "", underOurs: !!c.parentId && ours(c.parentId) > 0 });
+    const votes = voteKey(reel.slug, "instagram");
+    const decidedBefore = new Set(state.votes(votes).map((v) => v.commentId));
+    if (openVote(reel)) sweepVotes(state, reel, "instagram", convo.filter((c) => c.username && c.username !== me && !c.hidden).map(asVote));
+
     let postedHere = 0;
     for (const c of candidates) {
       const threadId = c.parentId ?? c.id;
       // Round 9 (round 8 review, finding 2): a reply inside a thread the bot already answered can never be answered again, but it is still
       // checked for self-harm (the rules first, then the model with a self-harm label only). A hit is an urgent owner item. Nothing posts.
       if (ours(threadId) >= config.perThreadCap) {
+        // Vote mode: our line asks people to write here, so a real emergency in such a reply reaches the owner too. Nothing posts.
+        const sos = silentEmergency(c.text ?? "", reel);
+        if (sos && state.addReview({ at: new Date().toISOString(), reel: reel.slug, mediaId: m.id, commentId: c.id, username: c.username ?? "", text: c.text ?? "", category: sos.category, reason: sos.reason })) console.log("EMERGENCY signs in a reply the bot can not answer: on the owner list");
         const chk = await selfHarmCheck(c.text ?? "", ctx);
         if (chk.ownerReview) {
           const row: Row = { reel: reel.slug, user: c.username ?? "", comment: c.text ?? "", d: chk };
@@ -251,7 +261,7 @@ async function runAccount(args: Args): Promise<void> {
       // A bare DM keyword ("clinical") is the DM tool's job (src/keywords.ts). The self-harm pass above already ran on it.
       const kw = dmKeywordIn(c.text ?? "");
       if (kw) {
-        console.log(`    "${kw}" keyword comment by ${c.username}: left to the DM tool.`);
+        console.log(`    "${kw}" keyword comment${config.publicLog ? "" : ` by ${c.username}`}: left to the DM tool.`);
         if (posting) state.markHandled(c.id);
         else if (drafting) state.markDrafted(c.id);
         continue;
@@ -261,9 +271,16 @@ async function runAccount(args: Args): Promise<void> {
       const dayUsed = posting ? Math.max(state.repliesToday(), igDayTotal + postedRun) : Math.max(state.repliesToday(), igDayTotal) + postedRun;
       const reelLeft = config.perReelDailyCap - reelUsed;
       const dayLeft = config.dailyCap - dayUsed;
-      const d = await decide({ reel, username: c.username ?? "" }, c.text ?? "", ctx);
+      // A comment on an open vote that an earlier run already decided only waits for the cap to reset, so it costs no second model call.
+      const capped = reelLeft <= 0 || dayLeft <= 0;
+      if (capped && (decidedBefore.has(c.id) || state.handled(capKey(c.id)))) continue;
+      const d = applyVote(state, reel, "instagram", asVote(c), await decide({ reel, username: c.username ?? "" }, c.text ?? "", ctx));
       const row: Row = { reel: reel.slug, user: c.username ?? "", comment: c.text ?? "", d };
-      if (d.decision === "reply" && (reelLeft <= 0 || dayLeft <= 0)) {
+      if (d.decision === "reply" && capped) {
+        if (openVote(reel)) {
+          if (d.ownerReview) state.addReview({ at: new Date().toISOString(), reel: reel.slug, mediaId: m.id, commentId: c.id, username: c.username ?? "", text: c.text ?? "", category: d.category, reason: `${d.reason} | its line waits for the cap` });
+          if (posting) state.markHandled(capKey(c.id));
+        }
         row.d = { ...d, decision: "skip", reason: "daily cap reached (will retry tomorrow)", ownerReview: false };
         ungive(reel.slug, c.username ?? "", d);
         rows.push(row);
@@ -316,6 +333,7 @@ async function runAccount(args: Args): Promise<void> {
       if (d.retry) continue; // budget or cap skip: not handled, so a later run answers it
       state.markHandled(c.id);
     }
+    if (openVote(reel)) console.log(voteSummary(reel.slug, "instagram", state.votes(votes)));
   }
 
   const owner = rows.filter((r) => r.d.ownerReview);
