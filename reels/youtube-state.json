@@ -1,8 +1,8 @@
 {
   "_quota": {
-    "day": "2026-12-26",
-    "units": 8,
-    "uploads": 2
+    "day": "2027-01-01",
+    "units": 4,
+    "uploads": 1
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -801,6 +801,18 @@
     "publishAtSent": "2026-12-26T19:00:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2026-12-26T19:00:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:96-souad-part-1": {
+    "videoId": "7ymcSvuyzys",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2027-01-01T17:11:59.479Z",
+    "slotAt": "2027-01-01T17:33:00.000Z",
+    "titleSent": "سعاد Part 1: قالوا لطشة هوا! طب مخبية إيدها ليه؟ | Neurology | Recallin",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2027-01-01T17:33:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2027-01-01T17:33:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
