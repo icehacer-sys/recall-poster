@@ -122,6 +122,8 @@ export interface Reel {
   note?: string;
   /** Cloud mode: signed URLs to the PRIVATE bucket, written by `npm run reels:upload` on the laptop. */
   media?: ReelMedia;
+  /** true = Instagram's AI label (is_ai_generated on the container). Only for realistic AI films. */
+  aiLabel?: boolean;
   /** Optional poll. A bad poll is a warning that drops the poll for that run; the reel still posts. */
   poll?: ReelPoll;
 }

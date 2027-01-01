@@ -157,6 +157,8 @@ export interface ReelContainerParams {
   video_url: string;
   caption: string;
   share_to_feed: "true" | "false";
+  /** "true" = Instagram's AI label. Meta accepts it on both the Instagram and the Facebook login. */
+  is_ai_generated?: "true";
   cover_url?: string;
   thumb_offset?: string;
   /** Trial reel: JSON, e.g. {"graduation_strategy":"MANUAL"}. */

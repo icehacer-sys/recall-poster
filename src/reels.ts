@@ -444,6 +444,7 @@ export function containerParams(reel: Reel, withPoll: boolean = pollRoute(reel).
     caption: captionFor(reel.caption, plan),
     share_to_feed: reel.shareToFeed === false ? "false" : "true",
   };
+  if (reel.aiLabel === true) p.is_ai_generated = "true";
   if (signed?.coverUrl) p.cover_url = signed.coverUrl;
   else if (reel.cover && !signed) p.cover_url = publicUrl(reel.slug, reel.cover);
   else p.thumb_offset = String(reel.thumbOffsetMs ?? 0);
