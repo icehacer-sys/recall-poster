@@ -82,7 +82,9 @@ const isCue = (w: string): boolean => CUES.has(w) || (/^[وف]/.test(w) && CUES.
 const LETTERS: Record<string, RegExp> = { A: /^(?:a+|ا+)$/, B: /^(?:b+|ب+|بي)$/, C: /^(?:c+|ج+|سي)$/, D: /^(?:d+|د+|دي)$/ };
 const OPT = "\uE000"; // private-use mark before an option letter that came from a phrase
 const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const fold = (s: string): string => foldArabic(normalizeComment(s));
+/** Students write "b/c" for because. Not inside "A/B/C". */
+const BC = /(?<![\p{L}\p{N}/])b\s?\/\s?c(?![\p{L}\p{N}/])/giu;
+const fold = (s: string): string => foldArabic(normalizeComment(s.replace(BC, " because ")));
 
 /** "because ..." with at least one real word after it. */
 export function saysWhy(raw: string): boolean {

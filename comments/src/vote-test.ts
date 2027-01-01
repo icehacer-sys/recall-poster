@@ -143,6 +143,8 @@ const pairs: Array<[string, string, "choice" | "reason"]> = [
   ["A عشان نلحقها", "B عشان نلحقها", "reason"],
   ["A لأن دي حالة مستعجلة", "B لأن دي حالة مستعجلة", "reason"],
   ["A because every minute counts", "B because every minute counts", "reason"],
+  ["A b/c every minute counts", "B b/c every minute counts", "reason"],
+  ["A B/C every minute counts", "B B/C every minute counts", "reason"],
   ["A 3ashan el wa2t", "B 3ashan el wa2t", "reason"],
   ["أسبرين علشان الوقت مهم", "أشعة علشان الوقت مهم", "reason"],
   ["A والسبب ان الوقت مهم", "B والسبب ان الوقت مهم", "reason"],
