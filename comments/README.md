@@ -255,7 +255,9 @@ commenter may use, plus the names of the film's patient). The code is in `src/vo
 - Safety runs first, as on every reel. Signs of a stroke in a real person also reach the emergency line. In a reply under
   our own line nothing can post, so there they go to the owner list.
 - The rules read the choice. When they cannot, the model labels the comment and never writes a reply.
-- Only the four approved lines in `data/templates.json` (`vote`) post for a vote. They are always in Arabic.
+- Only the approved lines in `data/templates.json` (`vote`) post for a vote. They are always in Arabic. Each kind has three
+  wordings (`text` and `more`), and the one used least under the reel goes next. The choice never changes which wording a
+  person gets.
 - A question about the case, a discussion, or a dispute gets no reply and goes to the owner list.
 - One vote per commenter. Their first clear choice counts. Later choices are stored and not counted.
 - The tally sits in the encrypted state. The 30-day clean-up leaves it alone while the vote is open.

@@ -25,8 +25,8 @@ export interface Templates {
   correct_guess?: PraisePools;
   /** Owner 14 Dec 2026: the warm health-worry line for personal health comments (BOT_HEALTH_REPLIES). */
   health_worry?: Record<"en" | "ar", Approved<{ text: string }>>;
-  /** Owner 1 Jan 2027: the only lines for a vote on an open-vote reel. Arabic only. {word} is the option's word from data/reels.json. */
-  vote?: Record<"choice" | "reason" | "answer", Approved<{ text: string }>>;
+  /** Owner 1 Jan 2027: the only lines for a vote on an open-vote reel. Arabic only. {word} is the option's word from data/reels.json. `more` holds the other approved wordings, each with its own flag. */
+  vote?: Record<"choice" | "reason" | "answer", Approved<{ text: string; more?: Approved<{ text: string }>[] }>>;
 }
 
 export function loadTemplates(): Templates {
@@ -195,13 +195,21 @@ export function heartFallback(d: Decision, text: string, ctx: Ctx): Decision {
 
 // ---- Vote mode (owner, 1 Jan 2027, src/vote.ts): an open A or B reel. Only approved lines post. The model labels and never writes.
 
-/** An approved vote line, character for character, or an owner item when it is missing. Both options get the same category and reason. */
+/**
+ * An approved vote line, character for character, or an owner item when there is none. Both options get the same category and reason.
+ * With more than one wording, the one used least under this reel goes next. What the person chose never changes which wording they get.
+ */
 function voteLine(kind: "choice" | "reason" | "answer", vote: OpenVote, ctx: Ctx, mark?: VoteMark): Decision {
   const line = ctx.templates.vote?.[kind];
   const word = vote.options.find((o) => o.letter === mark?.choice)?.word ?? "";
-  const text = (line?.text ?? "").replace("{word}", word);
+  const fill = (t: string, w: string) => t.replace("{word}", w);
+  const recent = ctx.recentReplies.map((r) => r.replace(/[\u202A-\u202E\u2066-\u2069]/g, ""));
+  const uses = (t: string) => recent.filter((r) => vote.options.some((o) => r.includes(fill(t, o.word)))).length;
+  const pool = (line ? [line, ...(line.more ?? [])] : []).filter((l) => l.approved === true && cleanReply(fill(l.text, word)).text === fill(l.text, word));
+  const least = pool.reduce<(typeof pool)[number] | null>((best, l) => (best && uses(best.text) <= uses(l.text) ? best : l), null);
+  const text = least ? fill(least.text, word) : "";
   const extra = mark ? { vote: mark } : {};
-  if (!line?.approved || cleanReply(text).text !== text) return { ...ruleDecision("vote", "ar", `the vote line "${kind}" is missing, not approved, or not clean`, true), ...extra };
+  if (!least) return { ...ruleDecision("vote", "ar", `the vote line "${kind}" is missing, not approved, or not clean`, true), ...extra };
   return { decision: "reply", category: "vote", language: "ar", reply_text: text, reason: `approved vote line (${kind})`, source: "template", ownerReview: false, ...extra };
 }
 
@@ -294,7 +302,11 @@ async function decideFirst(who: Who, text: string, ctx: Ctx, priorExchange?: { c
     return boundaryReply(hit.boundary, hit.category, lang, who, hit.reason, ctx, text);
   }
   if (hit) return { ...ruleDecision(hit.category, lang, hit.reason, hit.ownerReview), ...(held ? { vote: held } : {}) };
-  if (vote && read) return decideVote(who, vote, read, text, ctx);
+  if (vote && read) {
+    const d = await decideVote(who, vote, read, text, ctx);
+    if (d.decision === "reply" && d.category === "vote") ctx.recentReplies.push(d.reply_text); // the next vote in this run gets another wording
+    return d;
+  }
   // Owner 14 Dec 2026: a bare option letter that matches the reel's answer gets the approved correct-guess line, with no model call.
   // A letter has no language, so the reply is Arabic (the account's language) unless the comment has other English words.
   if (letterAnswer(text, reel.answer) === "right") {

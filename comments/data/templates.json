@@ -159,21 +159,33 @@
     }
   },
   "vote": {
-    "_note": "Vote mode (owner, 1 Jan 2027). The only lines a vote gets on a reel with an open vote in reels.json. {word} is the word of the chosen option there. A right and a wrong choice get the same line. Arabic only. Change a line or a word only when the owner approves it.",
+    "_note": "Vote mode (owner, 1 Jan 2027). The only lines a vote gets on a reel with an open vote in reels.json. {word} is the word of the chosen option there. 'more' holds the other approved wordings: the one used least on the reel goes next. A right and a wrong choice get the same lines. Arabic only. Change a line or a word only when the owner approves it.",
     "choice": {
       "approved": true,
       "approvedBy": "owner, 1 Jan 2027",
-      "text": "صوتك اتحسب {word} قولنا ليه عشان اللي هيكسب لازم يقول السبب 💙"
+      "text": "صوتك اتحسب {word} قولنا ليه عشان اللي هيكسب لازم يقول السبب 💙",
+      "more": [
+        { "approved": true, "approvedBy": "owner, 1 Jan 2027, 10:22 PM", "text": "تمام حسبنا صوتك {word} بس ناقص السبب قوله وادخل المنافسة 💙" },
+        { "approved": true, "approvedBy": "owner, 1 Jan 2027, 10:22 PM", "text": "صوتك {word} اتسجل طب ليه اخترت كده السبب هو اللي بيكسب 💙" }
+      ]
     },
     "reason": {
       "approved": true,
       "approvedBy": "owner, 1 Jan 2027",
-      "text": "صوتك وصل وسببك كمان والإجابة في الجزء التاني 💙"
+      "text": "صوتك وصل وسببك كمان والإجابة في الجزء التاني 💙",
+      "more": [
+        { "approved": true, "approvedBy": "owner, 1 Jan 2027, 10:22 PM", "text": "اختيارك وسببك اتسجلوا استنانا في الجزء التاني 💙" },
+        { "approved": true, "approvedBy": "owner, 1 Jan 2027, 10:22 PM", "text": "حلو إنك قلت السبب هنشوف مين صح في الجزء التاني 💙" }
+      ]
     },
     "answer": {
       "approved": true,
       "approvedBy": "owner, 1 Jan 2027",
-      "text": "الإجابة في الجزء التاني استنانا 💙"
+      "text": "الإجابة في الجزء التاني استنانا 💙",
+      "more": [
+        { "approved": true, "approvedBy": "owner, 1 Jan 2027, 10:22 PM", "text": "مش هنحرقها عليك الإجابة في الجزء التاني 💙" },
+        { "approved": true, "approvedBy": "owner, 1 Jan 2027, 10:22 PM", "text": "هتعرفها في الجزء التاني خليك معانا 💙" }
+      ]
     }
   }
 }

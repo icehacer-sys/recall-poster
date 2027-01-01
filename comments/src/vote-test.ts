@@ -72,9 +72,17 @@ const LINE = {
   reason: "صوتك وصل وسببك كمان والإجابة في الجزء التاني 💙",
   answer: "الإجابة في الجزء التاني استنانا 💙",
 };
+/** The owner's six extra wordings (1 Jan 2027, 10:22 PM), in the order they take turns after LINE. */
+const MORE = {
+  A: ["تمام حسبنا صوتك للأسبرين بس ناقص السبب قوله وادخل المنافسة 💙", "صوتك للأسبرين اتسجل طب ليه اخترت كده السبب هو اللي بيكسب 💙"],
+  B: ["تمام حسبنا صوتك للأشعة بس ناقص السبب قوله وادخل المنافسة 💙", "صوتك للأشعة اتسجل طب ليه اخترت كده السبب هو اللي بيكسب 💙"],
+  reason: ["اختيارك وسببك اتسجلوا استنانا في الجزء التاني 💙", "حلو إنك قلت السبب هنشوف مين صح في الجزء التاني 💙"],
+  answer: ["مش هنحرقها عليك الإجابة في الجزء التاني 💙", "هتعرفها في الجزء التاني خليك معانا 💙"],
+};
 const URGENT = (l: "ar" | "en") => cleanReply(templates.boundary.urgent[l].text).text;
 const TEMPLATE_LINES = new Set([
   ...Object.values(LINE),
+  ...Object.values(MORE).flat(),
   "💙",
   ...(["ar", "en"] as const).flatMap((l) => [
     ...(["personal", "scan", "urgent"] as const).map((k) => cleanReply(templates.boundary[k][l].text).text),
@@ -102,10 +110,28 @@ check("Instagram finds it by media id, shortcode, and caption", reel.mediaId ===
   const t = templates.vote!;
   const choice = (l: string) => t.choice.text.replace("{word}", vote.options.find((o) => o.letter === l)!.word);
   check("the four approved lines, character for character", choice("A") === LINE.A && choice("B") === LINE.B && t.reason.text === LINE.reason && t.answer.text === LINE.answer);
-  check("they pass the reply cleaner unchanged", Object.values(LINE).every((x) => cleanReply(x).ok && cleanReply(x).text === x));
+  const extra = (k: "choice" | "reason" | "answer", l = "A") => (t[k].more ?? []).filter((x) => x.approved).map((x) => x.text.replace("{word}", vote.options.find((o) => o.letter === l)!.word)).join("|");
+  check("the six extra approved lines, character for character", extra("choice") === MORE.A.join("|") && extra("choice", "B") === MORE.B.join("|") && extra("reason") === MORE.reason.join("|") && extra("answer") === MORE.answer.join("|"));
+  check("they pass the reply cleaner unchanged", [...Object.values(LINE), ...Object.values(MORE).flat()].every((x) => cleanReply(x).ok && cleanReply(x).text === x));
+  for (const [first, second] of [["A", "B"], ["B", "A"]] as const) {
+    const ctx = mkCtx();
+    const turn = [];
+    for (const l of [first, second, first, second]) turn.push(got((await ask(l, {}, ctx)).d));
+    check(`the wordings take turns, whatever was chosen (${first} first)`, turn.join("|") === [LINE[first], MORE[second][0], MORE[first][1], LINE[second]].join("|"), turn);
+  }
+  for (const k of ["reason", "answer"] as const) {
+    const ctx = mkCtx();
+    const turn = [];
+    for (let i = 0; i < 4; i++) turn.push(got((await ask(k === "reason" ? "A عشان الوقت مهم" : "الإجابة ايه", {}, ctx)).d));
+    check(`the ${k} wordings take turns`, turn.join("|") === [LINE[k], ...MORE[k], LINE[k]].join("|"), turn);
+  }
+  const used = [LINE.A, LINE.B, LINE.A, MORE.B[0]].map((x) => `\u2067${x}\u2069`);
+  check("replies already under the reel count, so the line used least goes next", got((await ask("A", {}, mkCtx({ recentReplies: used }))).d) === MORE.A[1]);
   const { vote: v, ...facts } = reel;
   check("the facts are neutral and no option carries more than its letter, word, and phrases", facts.answer === "open vote, answered in Part 2" && facts.takeaway === facts.answer && ![facts.onScreen, facts.acceptedAnswers, facts.partialAnswers, facts.medicalTerms].some((x) => x.length) && !facts.storyDressing && v!.options.every((o) => Object.keys(o).sort().join() === "letter,phrases,word"));
-  const noAnswer = { ...templates, vote: { ...t, choice: { ...t.choice, approved: false } } };
+  const oneOff = { ...templates, vote: { ...t, choice: { ...t.choice, approved: false } } };
+  check("a wording that is not approved is never used", got((await ask("A", {}, mkCtx({ templates: oneOff }))).d) === MORE.A[0]);
+  const noAnswer = { ...templates, vote: { ...t, choice: { ...t.choice, approved: false, more: t.choice.more!.map((x) => ({ ...x, approved: false })) } } };
   const un = await ask("A", {}, mkCtx({ templates: noAnswer }));
   check("an unapproved line never posts and the vote still counts", un.d.decision === "skip" && un.d.ownerReview && un.d.vote?.choice === "A", un.d);
 }
@@ -438,7 +464,7 @@ const sum = (state: { votes?: Record<string, import("./state").VoteEntry[]> } | 
   check("instagram dry run: counts for the log and writes no state", /6 counted \(A 3, B 3\)/.test(dry) && !existsSync(ig.env.BOT_STATE_FILE), dry);
   const one = ig.run({ BOT_PER_REEL_DAILY_CAP: "5" });
   const r1 = replies();
-  check("instagram: the right line for each comment, oldest first, up to the cap", r1.c1 === LINE.A && r1.c2 === LINE.B && r1.c3 === LINE.reason && r1.c4 === LINE.reason && r1.c5 === URGENT("ar") && !r1.c6 && !r1.c7 && !r1.c8 && !r1.c9, r1);
+  check("instagram: the right line for each comment, oldest first, up to the cap", r1.c1 === MORE.A[0] && r1.c2 === MORE.B[1] && r1.c3 === LINE.reason && r1.c4 === MORE.reason[0] && r1.c5 === URGENT("ar") && !r1.c6 && !r1.c7 && !r1.c8 && !r1.c9, r1);
   const st1 = json(ig.env.BOT_STATE_FILE);
   check("instagram: votes past the cap, old answered votes, and a later reason are all in the tally", sum(st1, "instagram") === `Votes ${SLUG} (instagram): 6 counted (A 3, B 3), 3 with a reason.`, sum(st1, "instagram"));
   check("instagram: the emergency and the question are on the owner list and no vote is", (json(ig.env.BOT_REVIEW_FILE) as Array<{ commentId: string }>).map((x) => x.commentId).sort().join() === "c5,c6", json(ig.env.BOT_REVIEW_FILE));
@@ -485,7 +511,7 @@ const sum = (state: { votes?: Record<string, import("./state").VoteEntry[]> } | 
   const texts = () => Object.fromEntries((json(yt.env.MOCK_DB).threads as Array<{ id: string; replies: Array<{ authorChannelId: string; text: string }> }>).map((x) => [x.id, x.replies.filter((r) => r.authorChannelId === "UC_TEST").map((r) => r.text.replace(/[\u202A-\u202E\u2066-\u2069]/g, "")).join("|")]));
   const pick = JSON.stringify({ choice: "A", has_reason: false, asks_answer: false, category: "vote" });
   const one = yt.run({ BOT_MAX_REPLIES_PER_RUN: "2" });
-  check("youtube: two replies at a cap of two, with the same approved lines", texts().t1 === LINE.B && texts().t2 === LINE.A && !texts().t3, texts());
+  check("youtube: two replies at a cap of two, with the same approved lines", texts().t1 === LINE.B && texts().t2 === MORE.A[0] && !texts().t3, texts());
   check("youtube: every clear vote is counted behind the cap, a vote inside a reply too", sum(json(yt.env.BOT_STATE_FILE), "youtube") === `Votes ${SLUG} (youtube): 4 counted (A 2, B 2), 1 with a reason.`, sum(json(yt.env.BOT_STATE_FILE), "youtube"));
   const db = json(yt.env.MOCK_DB);
   db.threads.push(t("t8", "شايف ان الاختيار الاولاني احسن", 20));
@@ -493,7 +519,7 @@ const sum = (state: { votes?: Record<string, import("./state").VoteEntry[]> } | 
   const two = yt.run({ BOT_DAILY_CAP: "2", MOCK_AZURE_REPLY: pick });
   check("youtube: a vote only the model can read is counted behind the daily cap, an emergency there reaches the owner, and nothing posts", /A 3, B 2/.test(sum(json(yt.env.BOT_STATE_FILE), "youtube")) && !texts().t3 && !texts().t8 && !texts().t6 && (json(yt.env.BOT_REVIEW_FILE) as Array<{ commentId: string; category: string }>).some((x) => x.commentId === "t6" && x.category === "urgent"), sum(json(yt.env.BOT_STATE_FILE), "youtube"));
   const three = yt.run({ BOT_MAX_REPLIES_PER_RUN: "20", MOCK_AZURE_REPLY: pick });
-  check("youtube: the next run answers the rest with the approved lines, and the emergency gets its line", texts().t3 === LINE.reason && texts().t4 === LINE.answer && texts().t6 === URGENT("en") && texts().t8 === LINE.A && !texts().t5, texts());
+  check("youtube: the next run answers the rest with the approved lines, and the emergency gets its line", texts().t3 === LINE.reason && texts().t4 === LINE.answer && texts().t6 === URGENT("en") && texts().t8 === MORE.A[1] && !texts().t5, texts());
   const more = json(yt.env.MOCK_DB);
   more.threads.push(t("t9", "تفتكروا هنعرف امتى مين الصح فيكم", 15));
   const t1 = (more.threads as Array<{ id: string; replies: unknown[] }>).find((x) => x.id === "t1")!;
@@ -508,7 +534,7 @@ const sum = (state: { votes?: Record<string, import("./state").VoteEntry[]> } | 
   check("youtube: while the cap holds a comment with no vote is read by the model once", voteCalls(w1) === voteCalls(w2) + 1 && voteCalls(w3) === voteCalls(w2) && !texts().t9, [voteCalls(w1), voteCalls(w2), voteCalls(w3)]);
   check("youtube: an emergency under our line reaches the owner, and a reason there that says \"wrong\" is counted", (json(yt.env.BOT_REVIEW_FILE) as Array<{ commentId: string; category: string }>).some((x) => x.commentId === "t1sos" && x.category === "urgent") && /5 counted \(A 3, B 2\), 2 with a reason/.test(sum(json(yt.env.BOT_STATE_FILE), "youtube")), sum(json(yt.env.BOT_STATE_FILE), "youtube"));
   yt.run({ BOT_MAX_REPLIES_PER_RUN: "20", ...asks });
-  check("youtube: after the cap it gets its line", texts().t9 === LINE.answer, texts());
+  check("youtube: after the cap it gets its line", texts().t9 === MORE.answer[0], texts());
   check("youtube: the log of those runs has no name and no text", !SECRETS.test(w1 + w2 + w3) && !/EXIT/.test(w1 + w2 + w3), w1 + w2 + w3);
   check("youtube: the public log has numbers only", /\(youtube\): 5 counted/.test(three) && !SECRETS.test(one + two + three) && !/EXIT/.test(one + two + three), one + two + three);
 }
