@@ -138,8 +138,9 @@ function shouldMove(e: Entry, state: YtState, now: number): boolean {
   if (!yt.public || !s.videoId || !s.publishAtSent || s.unscheduledAt || s.lockedPrivate) return false;
   if (e.y.skip || e.reel.trial || e.reel.draft || !e.y.approved) return false;
   const sent = Date.parse(s.publishAtSent);
+  const seen = Date.parse(s.publishAtSeen ?? s.publishAtSent); // what YouTube last showed: an unconfirmed move is sent again
   const want = Date.parse(e.y.publishAt);
-  return sent > now && want !== sent && want >= now + yt.minScheduleMinutes * 60_000;
+  return sent > now && seen > now && (want !== sent || want !== seen) && want >= now + yt.minScheduleMinutes * 60_000;
 }
 
 // ---------------------------------------------------------------- the video
@@ -285,7 +286,13 @@ async function move(client: YouTubeClient, state: YtState, e: Entry): Promise<vo
   const publishAt = new Date(Date.parse(e.y.publishAt)).toISOString();
   await client.updateStatus(id, { privacyStatus: "private", publishAt, selfDeclaredMadeForKids: e.y.madeForKids, containsSyntheticMedia: e.y.containsSyntheticMedia === true, embeddable: true, license: "youtube" });
   state.set(e.reel.slug, { slotAt: e.y.publishAt, publishAtSent: publishAt });
-  const seen = (await client.videos([id], "status"))[0];
+  // YouTube can show the old time for some seconds after it accepts the new one.
+  let seen: VideoResource | undefined;
+  for (let i = 0; i < 8; i++) {
+    seen = (await client.videos([id], "status"))[0];
+    if (Date.parse(seen?.status?.publishAt ?? "") === Date.parse(publishAt)) break;
+    await new Promise((done) => setTimeout(done, 5_000));
+  }
   recordSeen(state, e.reel.slug, seen);
   if (seen?.status?.privacyStatus !== "private" || Date.parse(seen.status.publishAt ?? "") !== Date.parse(publishAt)) throw new Error(`YouTube shows ${seen?.status?.privacyStatus} at ${seen?.status?.publishAt ?? "no time"}`);
   console.log(`  ${e.reel.slug}: scheduled publish MOVED to ${cairoLabel(publishAt)}. Video ${id} stays private until then.`);
