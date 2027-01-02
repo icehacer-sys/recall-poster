@@ -149,11 +149,20 @@ run(["--sync", "--all"]);
 r = run(["--dry-run", "--only", "f-case"], { YT_CLIENT_ID: "" });
 check("Instagram trial reels never get a YouTube entry", !existsSync(join(REELS, "f-case", "youtube.json")) && /No YouTube entries/.test(r.out), r.out);
 
+// ---- a slot moved after upload: the scheduled publish moves with it, once
+const slotB2 = inHours(30);
+setYt("b-case", { publishAt: slotB2 });
+r = run(["--live", "--only", "b-case"], { YT_CONFIRM_LIVE: "yes", YT_PUBLIC: "on" });
+const mb = () => db().videos.find((v) => v.id === state()["yt:b-case"].videoId);
+check("slot moved after upload: still private, publishes at the new time, label kept", r.code === 0 && /MOVED/.test(r.out) && db().updates === 1 && mb()?.status?.privacyStatus === "private" && mb()?.status?.publishAt === slotB2 && mb()?.status?.containsSyntheticMedia === false && state()["yt:b-case"].publishAtSent === slotB2, r.out);
+r = run(["--live", "--only", "b-case"], { YT_CONFIRM_LIVE: "yes", YT_PUBLIC: "on" });
+check("the next run does not move it again", r.code === 0 && !/MOVED/.test(r.out) && db().updates === 1, r.out);
+
 // ---- a reel pulled back after upload: its scheduled publish is cancelled
 setYt("b-case", { skip: true });
 r = run(["--live"], { YT_CONFIRM_LIVE: "yes", YT_PUBLIC: "on" });
 const vb = db().videos.find((v) => v.id === state()["yt:b-case"].videoId);
-check("skip after upload: scheduled publish cancelled, video stays private", /CANCELLED/.test(r.out) && db().updates === 1 && vb?.status?.privacyStatus === "private" && !vb?.status?.publishAt && !!state()["yt:b-case"].unscheduledAt, r.out);
+check("skip after upload: scheduled publish cancelled, video stays private", /CANCELLED/.test(r.out) && db().updates === 2 && vb?.status?.privacyStatus === "private" && !vb?.status?.publishAt && !!state()["yt:b-case"].unscheduledAt, r.out);
 
 // ---- the bot never makes a video public by itself: a slot too close stays private for the owner
 makeReel("h-case", "09");
