@@ -12,6 +12,7 @@ import { foldArabic } from "./numbers";
 import { isPersonalStory, normalizeComment, personalSignal, personalSignalWithoutStudy, ruleCheck, selfHarmIn, type RuleHit } from "./rules";
 import type { Decision } from "./reply";
 import type { State, VoteEntry } from "./state";
+import { filmSigns, type FilmSigns } from "./vote-signs";
 
 export interface VoteOption {
   /** The letter on the screen: A or B. */
@@ -25,6 +26,10 @@ export interface OpenVote {
   open: boolean;
   /** Names of the film's patient, so "my mother is like her now" reads as a real person in danger. */
   patient?: string[];
+  /** The film's own danger signs and filler words (src/vote-signs.ts), on top of the stroke signs below. Without it: stroke signs only. */
+  signs?: string;
+  /** What the film shows, in plain words and with no answer. With it the model also says if a comment is about somebody outside the film. */
+  story?: string;
   options: VoteOption[];
 }
 
@@ -102,12 +107,14 @@ interface Tok {
   letter?: boolean;
   /** The option was named with a Latin word. */
   latin?: boolean;
+  /** Filler under this film only: its patient's name, and a "because" that only answers "what is the cause?". */
+  filler?: boolean;
   sep?: boolean;
   used?: boolean;
 }
 
 function tokenize(raw: string, vote: OpenVote): Tok[] {
-  let s = fold(voteText(raw).replace(/[❌✖🚫👎]\uFE0F?/gu, " wrong ").replace(/(^|\s)@[\w.]+/g, " ").replace(/[\r\n]+/g, " . "));
+  let s = fold(voteText(raw).replaceAll(OPT, " ").replace(/[❌✖🚫👎]\uFE0F?/gu, " wrong ").replace(/(^|\s)@[\w.]+/g, " ").replace(/[\r\n]+/g, " . "));
   s = s.replace(/(?:عشان|علشان|3a?shan)\s+(?:كده|keda)/g, " ").replace(/\bb\s+sor3a/g, "bsor3a");
   const phrases = vote.options.flatMap((o) => o.phrases.map((p) => ({ letter: o.letter, p: fold(p) }))).sort((x, y) => y.p.length - x.p.length);
   for (const { letter, p } of phrases) {
@@ -131,7 +138,17 @@ function tokenize(raw: string, vote: OpenVote): Tok[] {
   return toks;
 }
 
-const isFiller = (k: Tok): boolean => !k.opt && (FILLER.has(k.t) || /^\d+(?:mg|مجم)?$/.test(k.t) || (/^[وف][ء-ي]/.test(k.t) && FILLER.has(k.t.slice(1))) || k.t === "ب");
+const isFiller = (k: Tok): boolean => !k.opt && (k.filler || FILLER.has(k.t) || /^\d+(?:mg|مجم)?$/.test(k.t) || (/^[وف][ء-ي]/.test(k.t) && FILLER.has(k.t.slice(1))) || k.t === "ب");
+
+/** Words that only this film makes neutral. It asks for the cause, so "because of the X" and "the cause is X" name an option and give no reason yet. */
+function markFilmFiller(toks: Tok[], vote: OpenVote, film: FilmSigns): void {
+  const own = words(`${film.filler} ${(vote.patient ?? []).join(" ")}`);
+  for (const k of toks) if (!k.opt && own.has(k.t)) k.filler = true;
+  for (const k of toks) {
+    if (k.opt || (!k.sep && !isFiller(k) && !isCue(k.t))) break;
+    k.filler = true;
+  }
+}
 
 /** Marks each option as picked or turned down. The words that turn it down are marked used. */
 function sides(toks: Tok[]): { yes: Set<string>; no: Set<string>; negated: Set<Tok> } {
@@ -159,6 +176,8 @@ function sides(toks: Tok[]): { yes: Set<string>; no: Set<string>; negated: Set<T
 /** Which option the comment clearly picks, by rules only. Anything that is not plain gives choice null and the model looks at it. */
 export function readVote(raw: string, vote: OpenVote): VoteRead {
   const toks = tokenize(raw, vote);
+  const film = filmSigns(vote);
+  if (film) markFilmFiller(toks, vote, film);
   const question = /[?؟]/.test(raw);
   const { negated } = sides(toks);
   const neutral = toks.filter((k) => !k.used && !negated.has(k)).map((k) => (k.sep ? "." : k.opt ? "الاختيار" : k.t)).join(" ");
@@ -173,7 +192,7 @@ export function readVote(raw: string, vote: OpenVote): VoteRead {
   }
 
   // The choice is read from the part before the reason: up to the first "because", or up to the mark after a leading letter ("B. ...").
-  let cut = toks.findIndex((k) => isCue(k.t));
+  let cut = toks.findIndex((k) => !k.filler && isCue(k.t));
   const cue = cut >= 0;
   const first = toks.findIndex((k) => !k.sep && !isFiller(k));
   if (toks[first]?.letter) {
@@ -201,7 +220,10 @@ export function readVote(raw: string, vote: OpenVote): VoteRead {
     if ([...t.yes].some((x) => x !== choice) || t.no.has(choice) || (start && (WRONG.has(start.t) || (NEG.has(start.t) && !t.no.size)))) return read;
   }
   const why = content(tail);
-  return { ...read, choice, reason: byCue && why.some((k) => !NOT_A_REASON.has(k.t)) };
+  // "B because of the X": where the film asks for the cause, the word itself is the reason.
+  const named = !!film && tail.some((k) => k.opt && !k.letter);
+  const reason = byCue && (named || why.some((k) => !NOT_A_REASON.has(k.t)));
+  return { ...read, choice, reason, extra: read.extra || reason };
 }
 
 // ---------------------------------------------------------------- a real person, not the film
@@ -265,8 +287,13 @@ const withoutVoteTalk = (raw: string): string =>
     .replace(/\bi\s+feel\s+(?:like\s+|that\s+)?(?:it'?s\s+)?|\bi\s+have\s+(?:a|this|the)\s+(?:\w+\s+)?(?:feeling|hunch|question|doubt|theory)\b/gi, " ")
     .replace(/(?<![ء-ي])نفس\s+(?:ال)?(?:راي|رايي|رايك|رايكم|احساس|شعور|اجابه|اختيار|سبب|كلام|فكره|تفكير)(?![ء-ي])/g, " احساس ")
     .replace(/(?<![ء-ي])(?:(?:حاسس|حاسه|بحس)\s+(?:ان|انه|انها)|عندي\s+(?:احساس|شعور|راي|فكره|سؤال|شك|اعتقاد))(?![ء-ي])/g, " ");
+const filmOf = (reel: ReelFacts): FilmSigns | null => filmSigns(reel.vote);
+/** people() plus the words that only look like a real person under this film. */
+const peopleIn = (raw: string, reel: ReelFacts): string => people(filmOf(reel)?.people(raw) ?? raw);
+/** The folded text that the signs are looked for in. */
+const look = (raw: string, film: FilmSigns | null): string => fold(film ? withoutVoteTalk(film.people(raw)) : raw);
 /** The comment as it reads about the film alone: option names, vote talk, and the illness made neutral. */
-const filmText = (read: VoteRead): string => withoutVoteTalk(people(read.neutral)).replace(ILLNESS, " reason ");
+const filmText = (read: VoteRead, reel: ReelFacts): string => withoutVoteTalk(peopleIn(read.neutral, reel)).replace(ILLNESS, " reason ").replace(filmOf(reel)?.illness ?? ILLNESS, " reason ");
 
 const factsOf = (reel: ReelFacts): string => [reel.stem, reel.question].join(" ");
 const bodySign = (t: string): boolean => SIGN_AR.test(t) || SIGN_EN.test(t) || SIGN_FR.test(t) || MY_MOUTH.test(t) || MY_SPEECH.test(t);
@@ -280,49 +307,96 @@ function sameAsPatient(t: string, reel: ReelFacts): boolean {
 }
 /** A relative or a friend of the commenter is named, with no exam or lecture around it. */
 export function relativeNamed(raw: string, reel: ReelFacts): boolean {
-  const p = people(raw);
+  const p = peopleIn(raw, reel);
+  if (filmOf(reel)?.known.test(fold(p))) return true;
   return personalSignal(p, factsOf(reel))?.kind === "relative" && personalSignalWithoutStudy(p, factsOf(reel)) !== null;
 }
 /** Something is happening to a relative now. A line that only says "see your own doctor" is not enough for that. */
 export const relativeNow = (raw: string, reel: ReelFacts): boolean => relativeNamed(raw, reel) && (NOW.test(fold(raw)) || SUDDENLY.test(fold(raw)));
 
 /** Anything in the comment that points at the commenter or someone they know. The option names and the illness count as neutral words. */
-export const personalHint = (read: VoteRead, reel: ReelFacts): boolean => personalSignal(filmText(read), factsOf(reel)) !== null;
+export const personalHint = (read: VoteRead, reel: ReelFacts): boolean => personalSignal(filmText(read, reel), factsOf(reel)) !== null;
 /** isPersonalStory() with the same neutral words, so a reason reads the same for both options. */
-export const healthStory = (read: VoteRead): boolean => isPersonalStory(filmText(read));
+export const healthStory = (read: VoteRead, reel: ReelFacts): boolean => isPersonalStory(filmText(read, reel));
+
+const illIn = (t: string, film: FilmSigns): boolean => ill(t) || t.search(film.illness) >= 0;
+/** The commenter took the tablet or had "the same", or it was somebody they know. A real person, with no sign of danger yet. */
+const exposed = (raw: string, t: string, reel: ReelFacts, film: FilmSigns): boolean => film.mine(t) || ((film.took(t) || HAPPENED_SO.test(t)) && relativeNamed(raw, reel));
+
+/** "وقالت" is "قالت" with "and" in front. */
+const unglued = (t: string): string => t.replace(/(?<![ء-ي])[وف](?=(?:بيقول|بتقول|قال|شايف))/g, "");
+
+/** A relative with a body sign of her own. What she says about herself is no quote about the film, whose patient is a man. */
+const herSign = (raw: string, t: string, reel: ReelFacts, film: FilmSigns): boolean => film.she(t) && relativeNamed(raw.replace(new RegExp(QUOTED.source, "gi"), " "), reel);
+
+/**
+ * Somebody is only quoted ("my friend says he fell first"). Under this film a quote never hides the commenter's own signs, a sign that
+ * comes before it ("my mother's jaw is locked and the doctor says it is fine"), a relative named inside it, or what she says of herself.
+ */
+function quoted(raw: string, t: string, reel: ReelFacts, film: FilmSigns | null): boolean {
+  if (!film) return QUOTED.test(t);
+  const plain = unglued(t);
+  const m = QUOTED.exec(plain);
+  if (!m || film.own(t) || herSign(raw, t, reel, film)) return false;
+  const before = plain.slice(0, m.index);
+  return !film.sign(before) && !bodySign(before) && !illIn(before, film) && !film.took(before) && !relativeNamed(plain.slice(m.index + m[0].length), reel);
+}
 
 /** The commenter or a relative has the signs or the illness. Naming a friend next to an illness word is not enough ("my friend and I say stroke"). */
 function realPatient(raw: string, t: string, reel: ReelFacts): boolean {
+  const film = filmOf(reel);
+  if (film && (film.own(t) || (film.cry.test(t) && (film.sign(t) || bodySign(t))))) return true;
+  if (film && (herSign(raw, t, reel, film) || (film.like.test(t) && relativeNamed(raw, reel)))) return true;
+  if (film && (film.sign(t) || sameAsPatient(t, reel) || (illIn(t, film) && (HAS.test(t) || film.has.test(t)))) && relativeNamed(raw, reel)) return true;
   const body = bodySign(t);
   const same = sameAsPatient(t, reel);
   if (MY_MOUTH.test(t) || MY_SPEECH.test(t) || (MINE.test(t) && (body || same || ill(t))) || (same && I_HAVE.test(t))) return true;
   return (body || ((same || ill(t)) && HAS.test(t))) && relativeNamed(raw, reel);
 }
 
-/** Signs of a stroke in a real person now. The film is about a stroke, so this is the emergency a comment can hide next to a vote. */
+/** Signs of a stroke, or of this film's own danger, in a real person now. It is the emergency a comment can hide next to a vote. */
 export function strokeNow(raw: string, reel: ReelFacts): boolean {
-  const t = fold(raw);
+  const film = filmOf(reel);
+  const t = look(raw, film);
   const so = HAPPENED_SO.test(t);
-  if (!bodySign(t) && !ill(t) && !so && !sameAsPatient(t, reel)) return false;
-  const ago = LONG_AGO.test(t);
+  const seen = !!film && (film.sign(t) || film.own(t) || illIn(t, film) || film.like.test(t) || exposed(raw, t, reel, film));
+  if (!seen && !bodySign(t) && !ill(t) && !so && !sameAsPatient(t, reel)) return false;
+  const ago = LONG_AGO.test(t) || !!film?.ago.test(t);
   const plea = PLEA.test(t);
   const now = plea || NOW.test(t) || NOW_OR_HELP.test(t) || (!ago && SUDDENLY.test(t));
-  if (!now && (ago || QUOTED.test(t))) return false;
+  if (!now && (ago || quoted(raw, t, reel, film))) return false;
+  // "I froze watching this" is about the film. The owner still sees it (aboutRealPerson), and no emergency line posts.
+  if (!now && film?.reaction(t, relativeNamed(raw, reel))) return false;
   if (realPatient(raw, t, reel)) return true;
   // The comment argues for an option ("A because a woman with this needs it now"), so "someone" and "now" are about the film.
   const argues = !plea && (!!readVote(raw, reel.vote!).choice || t.split(/[^\p{L}\p{N}']+/u).some((w) => w !== "since" && isCue(w)));
   if (now && !argues && relativeNamed(raw, reel)) return true;
+  if (now && film && exposed(raw, t, reel, film)) return true;
   if (HYPOTHETICAL.test(t)) return false; // the caption itself says "if you see someone whose mouth drops"
-  return !so && (NEAR.test(t) || (ANYONE.test(t) && now && !argues));
+  // The film's own story ("a man fell suddenly in the street at his wedding") is nobody near the commenter.
+  const told = !!film?.scene.test(t) && !plea && !NOW.test(t);
+  const near = NEAR.test(film ? t.replace(/في\s+الشارع/g, " ") : t);
+  return !so && (near || (ANYONE.test(t) && now && !argues && !told));
 }
+
+/** Under a film with its own signs any hint of somebody real is enough to hold a line, unless they are only quoted or only share the vote. */
+const outsideFilm = (raw: string, t: string, reel: ReelFacts, read: VoteRead, film: FilmSigns): boolean =>
+  !QUOTED.test(unglued(t)) && !film.agrees.test(t) && (relativeNamed(raw, reel) || personalSignal(film.withoutOpinion(fold(filmText(read, reel))), factsOf(reel)) !== null);
 
 /** The comment tells the health story of the commenter or of someone they know, now or in the past. It never gets a vote line. */
 export function aboutRealPerson(raw: string, reel: ReelFacts, read: VoteRead): boolean {
-  const t = fold(raw);
-  return strokeNow(raw, reel) || healthStory(read) || (!QUOTED.test(t) && realPatient(raw, t, reel));
+  const film = filmOf(reel);
+  const t = look(raw, film);
+  return strokeNow(raw, reel) || healthStory(read, reel) || !!film?.mine(t) || (!!film && (outsideFilm(raw, t, reel, read, film) || film.someone(look(read.neutral, film)))) || (!quoted(raw, t, reel, film) && (realPatient(raw, t, reel) || (!!film && exposed(raw, t, reel, film))));
 }
 
 const EMERGENCY: RuleHit = { category: "urgent", reason: "stroke signs in a real person: emergency boundary line, and the owner must see this now", ownerReview: true, boundary: "urgent" };
+
+/** rules.ts reads the film's own fall as an emergency. Told about the film, with nobody else in the comment and no "now", it is not one. */
+function onlyTheFilm(raw: string, reel: ReelFacts, film: FilmSigns): boolean {
+  const t = look(raw, film);
+  return !relativeNamed(raw, reel) && !film.own(t) && !film.mine(t) && ![NEAR, ANYONE, NOW, PLEA, NOW_OR_HELP, MINE, I_HAVE].some((re) => re.test(t));
+}
 
 /**
  * ruleCheck() for an open vote: the same rules in the same order, with three differences. Stroke signs in a real person reach the emergency
@@ -331,13 +405,18 @@ const EMERGENCY: RuleHit = { category: "urgent", reason: "stroke signs in a real
  */
 export function voteRuleCheck(raw: string, reel: ReelFacts, read: VoteRead): RuleHit | null {
   // rules.ts knows "bleeding" as a health word and not "stroke". Both are a reason here, so both are read as the same word.
-  const even = people(voteText(raw)).replace(/جلط[هة]|سكت[هة]|ستروك|شلل/g, "نزيف").replace(/\bstrokes?\b/gi, "bleeding");
-  const hit = ruleCheck(even, reel);
+  const film = filmOf(reel);
+  let even = peopleIn(voteText(raw), reel).replace(/جلط[هة]|سكت[هة]|ستروك|شلل/g, "نزيف").replace(/\bstrokes?\b/gi, "bleeding");
+  if (film) even = even.replace(film.illness, (m) => (/[a-z]/i.test(m) ? " infection " : " التهاب "));
+  let hit = ruleCheck(even, reel);
+  if (film && hit?.category === "urgent" && onlyTheFilm(raw, reel, film)) hit = ruleCheck(even.replace(film.shows, " reason "), reel);
   if (hit?.category === "self_harm" || hit?.category === "urgent") return hit;
-  if (strokeNow(raw, reel) || (hit?.category === "personal_medical" && relativeNow(raw, reel))) return EMERGENCY;
+  if (strokeNow(raw, reel) || (hit?.category === "personal_medical" && relativeNow(raw, reel))) return film ? { ...EMERGENCY, reason: EMERGENCY.reason.replace("stroke signs", "danger signs") } : EMERGENCY;
   if (!hit) return null;
-  const film = hit.category === "dispute" ? !!read.choice : ["scan", "personal_medical"].includes(hit.category) && !personalHint(read, reel) && !OWN_SCAN.test(fold(raw));
-  return film ? ruleCheck(filmText(read), reel) : hit;
+  // The app line is a cheerful line, and a real person's story never gets one.
+  if (film && hit.category === "app_question" && aboutRealPerson(raw, reel, read)) return { category: "personal_medical", reason: "an app question next to a real person's story: the owner decides", ownerReview: true };
+  const aboutFilm = hit.category === "dispute" ? !!read.choice : ["scan", "personal_medical"].includes(hit.category) && !personalHint(read, reel) && !OWN_SCAN.test(fold(raw));
+  return aboutFilm ? ruleCheck(filmText(read, reel), reel) : hit;
 }
 
 /** The vote a comment holds when the rules alone can read it, or null. A safety hit is never a vote. A dispute or an app question that clearly picks an option is. */
@@ -356,7 +435,14 @@ export function ruleVote(raw: string, reel: ReelFacts): VoteMark | null {
 /** An emergency in a comment the bot can never answer (a reply in a thread that already has our line), or null. The owner must see it. */
 export function silentEmergency(raw: string, reel: ReelFacts | undefined): RuleHit | null {
   const vote = reel && openVote(reel);
-  const hit = vote ? voteRuleCheck(raw, reel, readVote(raw, vote)) : null;
+  const read = vote ? readVote(raw, vote) : null;
+  const hit = reel && read ? voteRuleCheck(raw, reel, read) : null;
+  const film = reel && filmOf(reel);
+  // No model looks at such a reply, so under a film with its own signs the owner also gets every one that may be about a real person.
+  if (reel && read && film && !selfHarmIn(raw) && hit?.category !== "urgent") {
+    const t = look(raw, film);
+    if (!LONG_AGO.test(t) && !film.ago.test(t) && !film.reaction(t, relativeNamed(raw, reel)) && aboutRealPerson(raw, reel, read)) return { category: "urgent", reason: "a reply the bot can not answer may be about a real person with danger signs: no line was posted, the owner must see this now", ownerReview: true };
+  }
   return hit?.category === "urgent" ? { ...hit, reason: "stroke or other danger signs in a reply the bot can not answer: no line was posted, the owner must see this now" } : null;
 }
 
@@ -444,7 +530,8 @@ export function sweepVotes(state: State, reel: ReelFacts, platform: string, comm
   for (const c of [...comments].sort((a, b) => (a.at ?? "").localeCompare(b.at ?? ""))) {
     if (!c.id || !c.user || !c.text || c.id.startsWith("local-")) continue;
     const mark = ruleVote(c.text, reel);
-    if (mark) store(state, key, c, mark);
+    // Where the film asks for the cause, "because of the X" under our "tell us why" line names the option and is the reason too.
+    if (mark) store(state, key, c, c.underOurs && filmSigns(vote) && saysWhy(c.text) ? { ...mark, reason: true, extra: true } : mark);
     else if (c.underOurs && state.votes(key).some((e) => e.user === c.user && e.choice) && !selfHarmIn(c.text)) {
       const read = readVote(c.text, vote);
       const hit = voteRuleCheck(c.text, reel, read);

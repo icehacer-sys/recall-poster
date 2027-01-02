@@ -75,8 +75,8 @@ for (const [name, src] of [["comments.yml", ig], ["youtube-comments.yml", yt]]) 
 
 // ---- the existing caps are unchanged
 const caps = (src) => [...src.matchAll(/^\s+(BOT_[A-Z_]+|YT_COMMENT_UNIT_BUDGET): "(\d+)"/gm)].map((m) => `${m[1]}=${m[2]}`).join(" ");
-check("IG caps unchanged", caps(ig) === "BOT_WINDOW_HOURS=168 BOT_MAX_POSTS=10 BOT_DAILY_MODEL_CALLS=40 BOT_MONTHLY_USD=5 BOT_PER_REEL_DAILY_CAP=20 BOT_DAILY_CAP=40", caps(ig));
-check("YouTube caps unchanged", caps(yt) === "BOT_RETENTION_DAYS=30 BOT_WINDOW_HOURS=72 BOT_MAX_REPLIES_PER_RUN=5 BOT_MAX_MODEL_CALLS=20 BOT_DAILY_MODEL_CALLS=30 BOT_MONTHLY_USD=3 BOT_PER_REEL_DAILY_CAP=15 BOT_DAILY_CAP=30 YT_COMMENT_UNIT_BUDGET=3000", caps(yt));
+check("IG caps unchanged", caps(ig) === "BOT_WINDOW_HOURS=168 BOT_MAX_POSTS=10 BOT_DAILY_MODEL_CALLS=200 BOT_MONTHLY_USD=5 BOT_PER_REEL_DAILY_CAP=20 BOT_DAILY_CAP=40", caps(ig));
+check("YouTube caps unchanged", caps(yt) === "BOT_RETENTION_DAYS=30 BOT_WINDOW_HOURS=72 BOT_MAX_REPLIES_PER_RUN=5 BOT_MAX_MODEL_CALLS=20 BOT_DAILY_MODEL_CALLS=200 BOT_MONTHLY_USD=3 BOT_PER_REEL_DAILY_CAP=15 BOT_DAILY_CAP=30 YT_COMMENT_UNIT_BUDGET=3000", caps(yt));
 const ytLive = (ctx) => evalExpr(yt.split("\n").find((l) => /^\s+BOT_CONFIRM_LIVE:/.test(l)), ctx) === "yes";
 check("YouTube still drafts unless YT_REPLIES is live", !ytLive({ event: "schedule", ytReplies: undefined, mode: "" }) && ytLive({ event: "schedule", ytReplies: "live", mode: "" }) && !ytLive({ event: "workflow_dispatch", ytReplies: "draft", mode: "live" }));
 

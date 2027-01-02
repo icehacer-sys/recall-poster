@@ -11,6 +11,7 @@ import { budgetBlock } from "./budget";
 import { cleanReply } from "./clean";
 import { guessModeOutcome, letterAnswer, pickPraiseLine, praiseModeOutcome, type PraisePools } from "./praise";
 import { aboutRealPerson, healthStory, heldVote, openVote, personalHint, readVote, relativeNamed, relativeNow, strokeNow, voteRuleCheck, type OpenVote, type VoteMark, type VoteRead } from "./vote";
+import { filmSigns } from "./vote-signs";
 
 type Approved<T> = { approved: boolean } & T;
 type AppTemplates = Record<"en" | "ar", Approved<{ price: string[]; where: string[] }>>;
@@ -42,6 +43,8 @@ export interface Ctx {
   boundaries: Set<string>;
   /** Index of the last app variant used, so consecutive app replies differ. */
   lastVariant: number;
+  /** Failed label calls in a row under a film with a story. After two in one run its comments wait for a later run. */
+  filmErrors?: number;
   /** Which platform's prompt and app templates to use (default instagram). */
   platform?: Platform;
   templates: Templates;
@@ -222,19 +225,28 @@ async function decideVote(who: Who, vote: OpenVote, read: VoteRead, text: string
   const mark: VoteMark | undefined = read.choice ? { choice: read.choice, reason: read.reason, extra: read.extra } : undefined;
   const owner = (category: Category, why: string, m = mark): Decision => ({ ...ruleDecision(category, lang, `open vote: ${why}`, true), ...(m ? { vote: m } : {}) });
   const byRules = mark && !real ? voteLine(mark.reason ? "reason" : "choice", vote, ctx, mark) : null;
-  if (byRules && !personal && (read.reason || !read.extra)) return byRules;
+  // Viewers tell their own illness in words no list holds. So under a film that carries its story, or its own danger signs, only a bare choice
+  // posts by the rules alone. Anything longer waits for the model, and the model's "personal" always holds the line back.
+  const film = !!vote.story || filmSigns(vote) !== null;
+  if (byRules && !personal && (film ? !read.extra : read.reason || !read.extra)) return byRules;
   if (read.asks && !personal) return voteLine("answer", vote, ctx);
   if (text.trim().length < config.minCommentLength) return owner("uncertain", "one character that is no option");
-  const blocked = modelBlock(ctx);
-  if (blocked) return byRules ?? (ctx.offline ? ruleDecision("other", lang, "open vote: needs the model (offline run)", false) : { ...ruleDecision("other", lang, `${blocked}: retried on a later run`, false), retry: true });
+  const blocked = modelBlock(ctx) ?? (film && (ctx.filmErrors ?? 0) >= 2 ? "the model failed twice in this run" : null);
+  // A real person does not wait for the model: the owner sees the comment at once.
+  const now = film && real && !ctx.offline ? owner("personal_medical", "about a real person, and the model can not be asked") : null;
+  if (blocked) return now ?? (film ? null : byRules) ?? (ctx.offline ? ruleDecision("other", lang, "open vote: needs the model (offline run)", false) : { ...ruleDecision("other", lang, `${blocked}: retried on a later run`, false), retry: true });
   ctx.modelCalls++;
   const m = await voteClassify(vote, text, lang);
-  if ("decision" in m) return { ...(filterBlockDecision(m, text, lang) ?? byRules ?? m), ...(mark ? { vote: mark } : {}) };
+  // The call failed: a later run asks again. A 400 can come from the comment itself, so like an answer nobody can read it goes to the owner.
+  const again = "decision" in m && film && /^model error/.test(m.reason) && !/azure_http_400/.test(m.reason);
+  ctx.filmErrors = again ? (ctx.filmErrors ?? 0) + 1 : 0;
+  const failed = "decision" in m && film ? (again ? now ?? { ...ruleDecision("other", lang, `open vote: ${m.reason}: retried on a later run`, false), retry: true } : m) : null;
+  if ("decision" in m) return { ...(filterBlockDecision(m, text, lang) ?? failed ?? byRules ?? m), ...(mark ? { vote: mark } : {}) };
   if (m.category === "self_harm") return modelSelfHarm(lang, "label only");
   if (m.category === "urgent") return emergencyPhraseIn(text) || strokeNow(text, reel) || relativeNamed(text, reel) ? boundaryReply("urgent", "urgent", lang, who, "open vote: the model labelled this urgent", ctx) : owner("urgent", "the model labelled this urgent but the rules see no real danger phrase, so no emergency line is posted");
-  if (real || (m.category === "personal_medical" && (personal || !byRules))) {
+  if (real || (m.category === "personal_medical" && (film || personal || !byRules))) {
     if (m.category === "personal_medical" && relativeNow(text, reel)) return boundaryReply("urgent", "urgent", lang, who, "open vote: a relative is ill now", ctx);
-    const d = m.category === "personal_medical" && healthStory(read) ? healthReply("personal_medical", lang, who, "open vote: a health story", ctx, text) : null;
+    const d = m.category === "personal_medical" && healthStory(read, reel) ? healthReply("personal_medical", lang, who, "open vote: a health story", ctx, text) : null;
     return d ? { ...d, ...(mark ? { vote: mark } : {}) } : owner("personal_medical", "about a real person, the owner decides");
   }
   if (m.category === "spam" || m.category === "complaint" || m.category === "provenance") return owner(m.category, "labelled by the model");

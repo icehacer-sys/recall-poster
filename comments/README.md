@@ -69,7 +69,7 @@ replies are hand-written in the same file. A live reel is matched to its facts b
    skip a reply, never post a worse one).
 4. **Caps**: 20 replies per reel per Cairo day, 40 per day, 1 per comment thread, 40 model calls
    per run, a billing breaker that stops model calls after a credit or auth error, a hard cap of
-   40 model calls per Cairo day, and a monthly spend guard of 5 USD computed from the usage
+   200 model calls per Cairo day, and a monthly spend guard of 5 USD computed from the usage
    tokens of every call (`spend.json`). Once a cap or the guard is hit, model replies are
    skipped and left unhandled so a later run answers them.
 5. **Live latch**: nothing is posted unless `BOT_CONFIRM_LIVE=yes`, and only inside
@@ -146,7 +146,7 @@ Replies use the **Claude for Startups key**: `CLAUDE_API_KEY`, read at run time 
 `W:/Projects/recall-engine/.env.local` (or the environment). It is never printed or copied.
 `ANTHROPIC_API_KEY` is ignored on purpose, so no other bot's key is ever used here.
 `npm run key:check` makes one tiny Claude Haiku 5.5 call to prove the key works.
-Caps: `BOT_DAILY_MODEL_CALLS=40`, `BOT_MONTHLY_USD=5` (Sonnet 5.5 at $2 in and $10 out per
+Caps: `BOT_DAILY_MODEL_CALLS=200`, `BOT_MONTHLY_USD=5` (Sonnet 5.5 at $2 in and $10 out per
 million tokens, cache reads $0.20, cache writes $2.50). The ledger is `spend.json`.
 
 ## Model provider (Azure DeepSeek, from 2 Dec 2026)
@@ -196,7 +196,7 @@ following:
 - It packs and saves the encrypted state (`actions/cache/save`, a unique key per save) after every 4 iterations and again at the end. A crash
   loses at most 4 iterations of state. Lost state is safe anyway (see the top of this file).
 - At the end it starts the next loop with `gh workflow run comments.yml -f mode=loop` (the workflow has `actions: write`).
-- The caps are unchanged (40 model calls a day, 5 USD a month, 20 replies per reel per day, 40 a day). The repo is public. Standard runner
+- The caps are the same as for a single run (200 model calls a day, 5 USD a month, 20 replies per reel per day, 40 a day). The repo is public. Standard runner
   minutes are free and a loop costs nothing.
 
 Only one loop runs at a time. All comment runs share the concurrency group `recall-comments` (no cancel), a loop run exits at the start when
@@ -254,7 +254,17 @@ commenter may use, plus the names of the film's patient). The code is in `src/vo
 - **This repo is public. Never write which option is right** in the data, the code, a test, a commit, or this file.
 - Safety runs first, as on every reel. Signs of a stroke in a real person also reach the emergency line. In a reply under
   our own line nothing can post, so there they go to the owner list.
+- A film with other danger signs names a set in `vote.signs` (`"spasm"`: a locked jaw, a stiff body, a tablet, and a wound).
+  The sets are in `src/vote-signs.ts` and come on top of the stroke signs. A film without `signs` uses the stroke signs only.
+- Several votes can be open at once. Each reel has its own options, its own tally, and its own line in the log. A reel that is
+  not posted yet needs no `mediaId` or `shortcode`: Instagram finds it by the poster's `reels/state.json` or by `captionStart`,
+  and YouTube finds it by `reels/youtube-state.json`. In both state files the slug must be the one in `data/reels.json`.
 - The rules read the choice. When they cannot, the model labels the comment and never writes a reply.
+- Under a film with `vote.story` or `vote.signs` only a bare choice posts by the rules alone. A comment that says more is labelled by the model
+  first, and it waits for a later run when the model cannot be asked. A comment that may be about a real person goes to the
+  owner list, whatever the model says, and at once when the model cannot be asked. After two failed calls a run stops asking.
+- `vote.story` tells the model what the film shows, in plain words and with no answer. With it the model first says if the
+  comment is about anybody outside the film. If it is, no vote line posts.
 - Only the approved lines in `data/templates.json` (`vote`) post for a vote. They are always in Arabic. Each kind has three
   wordings (`text` and `more`), and the one used least under the reel goes next. The choice never changes which wording a
   person gets.
@@ -327,6 +337,7 @@ npm run token:refresh    # extend the token before its 60 days run out
 - `src/clean.ts` the punctuation and tashkeel cleaner and the English placement check. `test/eval-run.mjs` and `test/eval-comments.json` the eval.
 - `src/rules.ts` deterministic first pass. `src/reply.ts` model call, offline matcher, sanitizer.
 - `src/vote.ts` vote mode: reads a choice, checks for a real person, and keeps the tally.
+- `src/vote-signs.ts` the danger signs and filler words of one vote film, on top of the stroke signs in `src/vote.ts`.
 - `src/voice.ts` the system prompt. `src/reels.ts` vetted facts and reel matching.
 - `src/index.ts` modes and reports. `src/state.ts` handled comments, caps, owner list.
 - `src/instagram.ts` Graph API (Instagram Login). `replyToComment` is the only write call.

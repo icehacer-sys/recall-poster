@@ -251,7 +251,7 @@ sanitizer refuses `evil.com`, `t.me/x`, and "dot com" too), never a subscribe as
 `youtube_app_question` templates ("the link is on our channel page"). They stay `approved: false` until
 the owner OKs them and go out at most once per commenter per Short and 5 times a day. Held and
 likely-spam comments go to the owner list and are never approved. Caps: 5 replies per run, 30 a day, 15
-per Short a day, 1 per thread, 30 model calls a day, and 3 USD a month. The caps are checked before any
+per Short a day, 1 per thread, 200 model calls a day, and 3 USD a month. The caps are checked before any
 paid model call. Comment data (names, texts, and ids) is deleted after 30 days: the YouTube API
 Developer Policies require it.
 

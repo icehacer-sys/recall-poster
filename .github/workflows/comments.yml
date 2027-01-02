@@ -3,7 +3,7 @@ name: comments
 run-name: ${{ inputs.mode == 'loop' && 'comments loop' || 'comments' }}
 
 # Replies to comments under @recallengine reels, 10:00 to 01:59 Cairo (owner GO 24 Oct 2026, widened 2 Dec 2026: "approved the widen hours").
-# Caps: 40 model calls a day, a 5 USD monthly guard, 20 replies per reel per day, 40 a day, 1 per thread.
+# Caps: 200 model calls a day (owner, 2 Jan 2027, was 40), a 5 USD monthly guard, 20 replies per reel per day, 40 a day, 1 per thread.
 # Privacy: this repo is PUBLIC. state.json, review-queue.json, and spend.json (commenters' names and
 # texts) are never committed. They travel as one AES-256-GCM file (key derived from CLAUDE_API_KEY) in
 # the Actions cache, with a 7-day artifact as backup. The run log hides names and texts (BOT_PUBLIC_LOG).
@@ -56,7 +56,7 @@ jobs:
     env:
       BOT_WINDOW_HOURS: "168"
       BOT_MAX_POSTS: "10"
-      BOT_DAILY_MODEL_CALLS: "40"
+      BOT_DAILY_MODEL_CALLS: "200"
       BOT_MONTHLY_USD: "5"
       BOT_PER_REEL_DAILY_CAP: "20"
       BOT_DAILY_CAP: "40"
