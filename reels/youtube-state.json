@@ -1,8 +1,8 @@
 {
   "_quota": {
     "day": "2027-01-02",
-    "units": 108,
-    "uploads": 1
+    "units": 112,
+    "uploads": 2
   },
   "yt:01-copd": {
     "videoId": "c5bXg0YPJ7E",
@@ -826,5 +826,17 @@
     "privacyStatusSeen": "private",
     "publishAtSeen": "2027-01-03T17:00:00Z",
     "uploadStatusSeen": "processed"
+  },
+  "yt:98-souad-part-2": {
+    "videoId": "PidnEDar89g",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2027-01-02T12:50:16.654Z",
+    "slotAt": "2027-01-02T17:00:00.000Z",
+    "titleSent": "سعاد Part 2: الأسبرين كان هيلحقها ولا هيضيعها؟ | Neurology | Recallin",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2027-01-02T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2027-01-02T17:00:00Z",
+    "uploadStatusSeen": "uploaded"
   }
 }
