@@ -1,7 +1,7 @@
 {
   "_quota": {
     "day": "2027-01-02",
-    "units": 56,
+    "units": 108,
     "uploads": 1
   },
   "yt:01-copd": {
@@ -824,7 +824,7 @@
     "privacyStatusSent": "private",
     "publishAtSent": "2027-01-03T17:00:00.000Z",
     "privacyStatusSeen": "private",
-    "publishAtSeen": "2027-01-02T17:00:00Z",
+    "publishAtSeen": "2027-01-03T17:00:00Z",
     "uploadStatusSeen": "processed"
   }
 }
