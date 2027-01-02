@@ -1,6 +1,6 @@
 {
   "_quota": {
-    "day": "2027-01-01",
+    "day": "2027-01-02",
     "units": 4,
     "uploads": 1
   },
@@ -813,6 +813,18 @@
     "publishAtSent": "2027-01-01T17:33:00.000Z",
     "privacyStatusSeen": "private",
     "publishAtSeen": "2027-01-01T17:33:00Z",
+    "uploadStatusSeen": "uploaded"
+  },
+  "yt:97-hazem-part-1": {
+    "videoId": "1zJopQuTJWM",
+    "recordedFrom": "uploaded",
+    "uploadedAt": "2027-01-02T09:24:00.534Z",
+    "slotAt": "2027-01-02T17:00:00.000Z",
+    "titleSent": "حازم Part 1: العريس وقع في الزفة! طب لسه بيضحك ليه؟ | Emergency | Recallin",
+    "privacyStatusSent": "private",
+    "publishAtSent": "2027-01-02T17:00:00.000Z",
+    "privacyStatusSeen": "private",
+    "publishAtSeen": "2027-01-02T17:00:00Z",
     "uploadStatusSeen": "uploaded"
   }
 }
